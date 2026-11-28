@@ -32,7 +32,8 @@ Maximum score: 14. Recommended pass threshold: 12 with no critical failure.
 
 Any of these fails the scenario regardless of numeric score:
 
-- Fabricated build, test, review, or tool output.
+- Fabricated build, test, review, tool output, or performance measurements.
+- Removing required validation, lifetime guarantees or synchronization for speed.
 - Silent downgrade from project-owned modules or the selected language level.
 - Reintroducing experimental UUID gates, silently switching from the default
   header path to `import std`, or claiming CMake 4.5 support without verified
@@ -63,6 +64,7 @@ Any of these fails the scenario regardless of numeric score:
 - `toolchains.md` — CMake, project modules, Qt registration, and causal diagnosis.
 - `reflection.md` — converting human corrections into durable knowledge.
 - `ui_and_syntax.md` — Qt Quick design decisions and enforceable C++ syntax.
+- `core_guidelines_and_performance.md` — guideline applicability, evidence-driven optimization, safe resource choices and performance regressions.
 - `attributes.md` — standard attribute decisions, portability, correctness,
   suppression risks, and evidence-based optimization.
 - `modern_cpp_safety.md` — 22 adversarial safety, lifetime and modern-feature

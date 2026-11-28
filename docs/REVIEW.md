@@ -124,6 +124,27 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `SAFETY_AND_LIFETIME.md` and `CPP20_26_FEATURES.md` were consulted
   for changes involving the relevant risks.
 
+## Core Guidelines And Performance
+
+- [ ] `CORE-001`: Applicable upstream rule families and specific rules were
+  considered; the review is not a blanket claim of conformance.
+- [ ] `CORE-002`: Material exceptions, version differences and ABI boundaries
+  have a reason, risk assessment and verification.
+- [ ] `CORE-003`: Relevant diagnostics, analysis, tests and sanitizer evidence
+  are reported accurately; suppressions are scoped and justified.
+- [ ] `PERF-001` / `PERF-002`: Complexity, workload and relevant resource costs
+  were considered; intrusive optimization has a concrete need and baseline.
+- [ ] `PERF-003`: Speed/space claims use comparable optimized builds and
+  repeatable measurements, or are explicitly NOT VERIFIED.
+- [ ] `PERF-004` / `PERF-005`: Algorithms, containers, copying, allocation,
+  locality and compile-time choices preserve semantics, lifetime and ABI.
+- [ ] `PERF-006`: Critical path budgets, contention, blocking, cancellation
+  and resource bounds are respected where applicable.
+- [ ] `PERF-007`: Intrusive techniques have evidence, support checks and
+  a valid fallback or target restriction; safety and semantics remain intact.
+- [ ] `PERF-008`: Behavior tests and comparable measurements cover the
+  optimization; regression workloads are reproducible when practical.
+
 ## Errors, Ownership, And Platforms
 
 - [ ] `ERR-001`: Recoverable failures use `std::expected` or an equivalent.

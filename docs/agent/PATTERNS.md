@@ -930,3 +930,54 @@ apple-rounded-icon.png
 The incorrect form violates `APP-002` through `APP-007`: it double-masks
 Android, ignores Windows and Linux native artifact families, and treats a large
 launcher composition as a small interface asset.
+
+## Evidence-Driven Performance Engineering
+
+**Correct** — when the input count is known, validated and within the resource
+budget, reserve once and construct each live element.
+
+```cpp
+auto collect(std::span<const int> input) -> std::vector<int>
+{
+    std::vector<int> output;
+    output.reserve(input.size());
+    for (const auto value : input) {
+        output.push_back(value);
+    }
+    return output;
+}
+```
+
+**Incorrect**
+
+```cpp
+auto collect(std::span<const int> input) -> std::vector<int>
+{
+    std::vector<int> output;
+    for (const auto value : input) {
+        output.reserve(output.size() + 1);
+        output.push_back(value);
+    }
+    return std::move(output);
+}
+```
+
+Repeated exact reservation can defeat amortized growth and cause repeated
+reallocations; the explicit move inhibits NRVO. Neither a particular growth
+factor nor a speedup is guaranteed. In a real identity-copy operation, also
+consider direct range construction. Preserve SAFE-014/SAFE-015 and measure
+relevant changes before claiming a speedup (PERF-003/PERF-004).
+
+**Correct performance report shape (placeholders, not measured results)**
+
+```text
+Baseline/candidate: <revisions>
+Target and workload: <metric, budget, data, environment>
+Commands and build flags: <reproduction>
+Samples and variability: <observed values>
+Correctness tests: <observed results>
+Decision and trade-offs: <evidence-based outcome>
+```
+
+**Incorrect** — "Replacing std::vector with a list, adding std::move
+everywhere and enabling fast-math makes the application faster."

@@ -29,6 +29,8 @@ and update the guide in the same change when authorized.
 | Where should this behavior live? | `ARCHITECTURE.md` |
 | Is this declaration or implementation? | `MODULES.md` |
 | What should this symbol be called? | `NAMING.md` |
+| Which upstream C++ Core Guidelines apply to this C++ task? | `CORE_GUIDELINES.md` and applicable routed guides |
+| How should I design for performance, profile, benchmark or prevent regressions? | `PERFORMANCE.md`, then `TESTING_AND_VERIFICATION.md` and relevant safety guides |
 | Which C++ syntax and style shape is required? | `SYNTAX_AND_STYLE.md` |
 | When should I use or avoid C++ attributes? | `ATTRIBUTES.md`, then `SYNTAX_AND_STYLE.md` as needed |
 | Is this input/view/thread/coroutine code memory-safe and validated? | `SAFETY_AND_LIFETIME.md`, then `ERRORS_AND_RESOURCES.md` as needed |

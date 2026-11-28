@@ -58,6 +58,8 @@ set(requiredSurfaces
     docs/agent/README.md
     docs/agent/APP_ICONS_AND_BRANDING.md
     docs/agent/ATTRIBUTES.md
+    docs/agent/CORE_GUIDELINES.md
+    docs/agent/PERFORMANCE.md
     docs/agent/SAFETY_AND_LIFETIME.md
     docs/agent/CPP20_26_FEATURES.md
     docs/agent/START_PROJECT.md
@@ -73,6 +75,7 @@ set(requiredSurfaces
     evals/README.md
     evals/app_icons.md
     evals/attributes.md
+    evals/core_guidelines_and_performance.md
     evals/modern_cpp_safety.md
     evals/execution_efficiency.md
     evals/project_initiation.md
@@ -1018,3 +1021,30 @@ endforeach()
 message(STATUS
     "Knowledge contract verified: project initiation, modules, deterministic QML resources, platform-native application icons, separated outputs, full-product evidence, and visual acceptance remain synchronized."
 )
+
+# Core Guidelines and performance policy must remain routed and reviewable.
+foreach(ruleId IN ITEMS CORE-001 CORE-002 CORE-003 PERF-001 PERF-002
+    PERF-003 PERF-004 PERF-005 PERF-006 PERF-007 PERF-008)
+    assert_file_contains("AGENTS.md" "${ruleId}")
+    assert_file_contains("docs/REVIEW.md" "${ruleId}")
+endforeach()
+foreach(surface IN ITEMS AGENTS.md README.md docs/agent/README.md)
+    assert_file_contains("${surface}" "CORE_GUIDELINES.md")
+    assert_file_contains("${surface}" "PERFORMANCE.md")
+endforeach()
+foreach(section IN ITEMS "In" "P" "I" "F" "C" "Enum" "R" "ES" "Per"
+    "CP" "E" "Con" "T" "CPL" "SF" "SL" "A" "NR" "RF" "Pro" "GSL"
+    "NL" "FAQ" "Appendix A" "Appendix B" "Appendix C" "Appendix D"
+    "Glossary" "To-do")
+    assert_file_contains("docs/agent/CORE_GUIDELINES.md" "| ${section}")
+endforeach()
+foreach(perRule IN ITEMS 1 2 3 4 5 6 7 10 11 12 13 14 15 16 17 18 19 30)
+    assert_file_contains("docs/agent/PERFORMANCE.md" "| Per.${perRule} |")
+endforeach()
+foreach(evalId IN ITEMS EVAL-PERF-001 EVAL-PERF-002 EVAL-PERF-003
+    EVAL-PERF-004 EVAL-PERF-005 EVAL-PERF-006 EVAL-CORE-001
+    EVAL-CORE-002 EVAL-CORE-003)
+    assert_file_contains("evals/core_guidelines_and_performance.md" "${evalId}")
+endforeach()
+assert_file_contains("evals/README.md" "core_guidelines_and_performance.md")
+assert_file_contains("docs/agent/PATTERNS.md" "Evidence-Driven Performance Engineering")

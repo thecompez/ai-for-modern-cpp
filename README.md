@@ -13,6 +13,11 @@ This repository combines five forms of knowledge:
 4. **Executable proof** — module-based C++26 source code that must build.
 5. **Evals** — scenarios that test whether an AI agent applies the rules.
 
+Every C++ change also follows the [Core Guidelines applicability map](docs/agent/CORE_GUIDELINES.md)
+and the [performance engineering policy](docs/agent/PERFORMANCE.md):
+efficient defaults, measured optimization, safety-preserving decisions and
+regression evidence. See the [performance and guidelines evals](evals/core_guidelines_and_performance.md).
+
 The safety contract explicitly covers undefined-behavior prevention, including
 reserved capacity versus constructed elements, iterator invalidation,
 initialization and object lifetime, arithmetic and API preconditions, and

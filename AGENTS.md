@@ -102,6 +102,8 @@ After reading this file, read only the guides required for the task.
 | Process untrusted data, binary packets, ranges, coroutines, integer sizes or concurrent state | `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Write or review containers, indexing, iterator stability, arithmetic, object lifetime or UB-prone operations | `docs/agent/SAFETY_AND_LIFETIME.md` and `docs/agent/PATTERNS.md` |
 | Select a C++20/23/26 language or library feature | `docs/agent/CPP20_26_FEATURES.md` and its applicable safety/attribute guide |
+| Any C++ design, implementation, refactor or review | `docs/agent/CORE_GUIDELINES.md` and applicable routed guides |
+| Investigate performance, optimize a hot path, or change performance-sensitive code | `docs/agent/PERFORMANCE.md`, `docs/agent/CORE_GUIDELINES.md`, and applicable safety/verification guides |
 | Add OS-specific behavior | `docs/agent/PLATFORM_BOUNDARIES.md` |
 | Create, replace, package, or verify application icons or in-application brand marks | `docs/agent/APP_ICONS_AND_BRANDING.md`, `docs/agent/PLATFORM_BOUNDARIES.md`, and `docs/agent/QT_QUICK_UI.md` when the mark appears in the interface |
 | Select the interface for an unspecified user-facing interactive application | `docs/agent/QT_QUICK_UI.md` and `docs/agent/ARCHITECTURE.md` |
@@ -131,6 +133,7 @@ Inspect the current diff and working tree
 Locate the owning subsystem and module boundary
 Read only the relevant implementation, tests, and routed guides
 Classify the verification level and important assumptions
+Assess applicable Core Guidelines and performance costs for C++ changes
 Make the smallest correct change
 Run the smallest verification gate that proves the changed surface
 Inspect the first causal failure
@@ -620,6 +623,67 @@ structured errors, coroutines, diagnostics, and concurrency.
   fallback, and tests with checks enabled and disabled. Existing
   unrelated C++26 use MUST NOT be downgraded solely because of the
   ballot. SAFE-010 unconditional runtime validation remains mandatory.
+
+---
+
+## 11C. Core Guidelines And Performance Engineering
+
+The C++ Core Guidelines are an engineering authority, not an ISO language
+specification. Apply relevant guidance to every C++ design, implementation,
+refactor and review; do not mechanically apply every rule to every file.
+
+- **CORE-001** — For every C++ task, MUST use the applicability map in
+  `docs/agent/CORE_GUIDELINES.md` and consult relevant upstream rules and
+  routed guides. Assess the changed surface for applicable rules, not just
+  syntax. Preserve repository policy, actual language/toolchain semantics,
+  external ABI contracts, and documented human-approved exceptions.
+- **CORE-002** — When guidance is inapplicable, conflicting, incomplete or
+  superseded by newer language facilities, MUST resolve the specific issue
+  against the local contract and authoritative language/library semantics.
+  Record material deviations, rule IDs, rationale, risk and verification.
+  Do not claim blanket compliance or introduce GSL/dependencies automatically.
+- **CORE-003** — Review MUST use available compiler diagnostics, relevant
+  static analysis (including applicable `cppcoreguidelines-*` checks where
+  supported), tests and sanitizer evidence proportional to risk. Tool coverage
+  is partial; do not silence findings indiscriminately or claim proof of safety.
+
+- **PERF-001** — Every C++ change MUST consider algorithmic time/space
+  complexity, expected input sizes, copies, allocations, ownership,
+  data access and I/O/synchronization costs relevant to the change.
+  Prefer clear, efficient defaults and designs that permit later optimization.
+- **PERF-002** — Optimize a demonstrated bottleneck or explicit performance
+  requirement, not speculative micro-optimizations. Establish a baseline,
+  relevant workload and measurable target before intrusive optimization.
+- **PERF-003** — Performance claims MUST have reproducible measurements on
+  relevant optimized builds with comparable settings, inputs and environments.
+  Report actual metrics, variability, costs and limitations; otherwise label
+  the claim `NOT VERIFIED`. Complexity reasoning is not a measured speedup.
+- **PERF-004** — Choose algorithms and containers by required semantics,
+  complexity, access patterns, data size, invalidation and memory costs.
+  Avoid redundant traversals, copies, allocations and indirections when
+  eliminating them preserves semantics and clarity; do not assume one
+  container, reference, move or emplacement strategy is universally faster.
+- **PERF-005** — Prefer useful type information and compile-time work where
+  semantics permit; consider compile time, binary size and portability.
+  Keep hot data compact and access predictable when justified. Do not alter
+  ABI/layout, aliasing, alignment or object lifetime for speculative speed.
+- **PERF-006** — Critical paths MUST respect established latency, memory,
+  allocation and blocking budgets. Consider batching, bounded queues,
+  contention, false sharing, context switches and cancellation where relevant;
+  avoid allocation or blocking on paths that explicitly prohibit them.
+- **PERF-007** — Intrusive optimization (SIMD, custom allocators, pooling,
+  lock-free code, branch hints, forced inlining, LTO/PGO, ISA or math flags)
+  requires workload evidence, verified support, correctness and portability
+  review, and a justified fallback or target restriction. Never weaken
+  validation, synchronization, numerical contracts or safety to gain speed.
+- **PERF-008** — Optimization changes MUST preserve observable behavior,
+  verify relevant boundary/failure cases and compare before/after results.
+  Add a reproducible regression workload when practical; use stable budgets
+  and avoid flaky timing assertions in ordinary unit tests.
+
+Read `docs/agent/PERFORMANCE.md` for performance-sensitive work, explicit
+optimization or regression investigation. Ordinary changes apply the
+lightweight PERF-001 review without requiring a benchmark for every edit.
 
 ---
 
@@ -1143,6 +1207,8 @@ Agents MUST NOT:
 - Clean-configure and rebuild the entire project after every small source or QML
   edit when an incremental affected-surface gate is valid.
 - Invent build, test, review, or tool results.
+- Claim a performance improvement without representative measurements or
+  remove correctness, validation or safety checks for speculative speed.
 - Hide failures or present cascading errors as independent root causes.
 - Replace modules with classic include architecture.
 - Treat standard-library headers as permission to replace `.cppm`
