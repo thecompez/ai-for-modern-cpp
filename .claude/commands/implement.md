@@ -13,7 +13,8 @@ Inspect the current diff, owning subsystem, directly relevant source/tests, and
 build target. Apply ARC-008: search existing semantic rules and owners before
 creating reusable behavior; reuse the canonical contract or record the
 justified difference. Apply API-009 for intrinsic value invariants and
-meaningful generic policies. Work as one agent by default. Classify the change `V0` through
+meaningful generic policies. For storage changes, read docs/agent/PERSISTENCE.md
+and apply DB-001 through DB-010. Work as one agent by default. Classify the change `V0` through
 `V4` using `docs/agent/TESTING_AND_VERIFICATION.md`, then make the smallest
 coherent change while preserving C++ modules, `.cppm` declarations, `.cpp`
 implementations, standard headers in the global module fragment, and target-local CMake

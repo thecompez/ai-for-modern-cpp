@@ -124,6 +124,16 @@ assert_file_absent("scripts/bootstrap-linux-cmake.sh")
 assert_file_absent("tests/import_std_metadata.cmake")
 
 foreach(ruleId IN ITEMS
+    DB-001
+    DB-002
+    DB-003
+    DB-004
+    DB-005
+    DB-006
+    DB-007
+    DB-008
+    DB-009
+    DB-010
     ARC-008
     API-009
     KNO-005
@@ -212,6 +222,16 @@ foreach(ruleId IN ITEMS
 endforeach()
 
 foreach(reviewRule IN ITEMS
+    DB-001
+    DB-002
+    DB-003
+    DB-004
+    DB-005
+    DB-006
+    DB-007
+    DB-008
+    DB-009
+    DB-010
     ARC-008
     API-009
     INI-001
@@ -1061,4 +1081,10 @@ endforeach()
 foreach(valueSurface IN ITEMS docs/agent/API_DESIGN.md docs/REVIEW.md
     evals/review.md .agents/skills/source-command-implement/SKILL.md .claude/commands/implement.md)
     assert_file_contains("${valueSurface}" "API-009")
+endforeach()
+
+foreach(persistenceSurface IN ITEMS docs/agent/PERSISTENCE.md docs/agent/ARCHITECTURE.md
+    docs/REVIEW.md evals/review.md .agents/skills/source-command-implement/SKILL.md .claude/commands/implement.md)
+    assert_file_contains("${persistenceSurface}" "DB-001")
+    assert_file_contains("${persistenceSurface}" "DB-010")
 endforeach()

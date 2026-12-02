@@ -57,6 +57,13 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `MOD-012`: Standard headers did not become an excuse for project-owned
   header fallback or a duplicate source tree.
 
+## Persistence
+
+- [ ] `DB-001`, `DB-002`, `DB-003`: Connection and physical naming are externally configured, versioned and centralized; domain contracts contain no SQL.
+- [ ] `DB-004`, `DB-005`, `DB-006`: Mapping/composition is meaningful, reusable, value-bound and correctly quoted.
+- [ ] `DB-007`, `DB-008`: Applied migrations remain unchanged; constraints, functions, triggers, references and transaction/replay semantics survive naming changes.
+- [ ] `DB-009`, `DB-010`: Actual target and least privilege are verified; alternate naming and failure paths receive live integration evidence or explicit NOT VERIFIED status.
+
 ## Naming And API
 
 - [ ] `NAM-001`: Module names are dotted, lowercase, and domain-oriented.

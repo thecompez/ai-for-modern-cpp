@@ -132,6 +132,7 @@ Pass the project initiation gate when creating a new product or project
 Inspect the current diff and working tree
 Locate the owning subsystem and module boundary
 Search existing contracts for semantic reuse before adding new behavior (ARC-008)
+For storage changes, read the persistence guide and inspect mapping, target, migration and transaction contracts (DB-001 through DB-010)
 Read only the relevant implementation, tests, and routed guides
 Classify the verification level and important assumptions
 Assess applicable Core Guidelines and performance costs for C++ changes
@@ -230,6 +231,47 @@ See `docs/agent/EXECUTION_DISCIPLINE.md`.
 See `docs/agent/ARCHITECTURE.md`.
 
 ---
+
+## 6A. Persistence And Database Rules
+
+Apply these rules whenever a task introduces or changes persistent storage.
+Do not introduce a database, ORM, metadata engine, or generic abstraction without
+an actual persistence requirement and evidence of its suitability.
+
+- **DB-001** — Externalize connection target, driver, credentials and physical
+  namespace selection into explicit trusted deployment configuration. Never
+  scatter database or schema names in executable domain or repository code.
+  Credentials and privileged migration identities must remain separate.
+- **DB-002** — Keep stable logical entities and fields distinct from physical
+  names. One versioned data dictionary/mapping and explicit naming convention
+  own physical identifiers. Validate completeness, uniqueness, length and
+  compatibility; configuration alone must never rename existing data.
+- **DB-003** — Domain/application contracts are persistence-ignorant; adapters
+  and data mappers own SQL, serialization and engine-specific behavior.
+- **DB-004** — Prefer constrained typed mappings and query composition when
+  actual consumers share the contract. Preserve complex native SQL when useful;
+  do not build an ORM or decorative concept by default.
+- **DB-005** — Bind values with the engine's parameter API. SQL identifiers
+  cannot be value-bound: resolve only trusted logical IDs and use correct
+  engine escaping or a stricter validated alphabet plus quoting. Never
+  interpolate untrusted fragments or perform blind SQL string replacement.
+- **DB-006** — Reuse canonical mapping and repository/unit-of-work mechanisms.
+  Keep physical details out of callers and do not duplicate business rules.
+- **DB-007** — Version migrations and independently qualify constraints,
+  triggers, functions, indexes, references and naming-sensitive dispatch.
+  Never rewrite applied migrations; changes to physical layout need a reviewed,
+  versioned migration or fresh installation. Fail on stale or incompatible maps.
+- **DB-008** — Preserve atomicity, transaction isolation, durable replay,
+  rollback and unknown-commit semantics across persistence refactors.
+- **DB-009** — Check the actual connected target and privileges before mutation.
+  Qualification must use an explicitly isolated database/role; configurable
+  names must not weaken production safety. Restrict search paths and privileges.
+- **DB-010** — Verify alternate layouts with real integration tests, invalid
+  configuration and identifier injection rejection, migration history and
+  affected transaction regressions. Disclose untested engines and deployment
+  paths. Lexical guards alone are not proof of persistence correctness.
+
+See `docs/agent/PERSISTENCE.md`.
 
 ## 7. Language And Module Rules
 

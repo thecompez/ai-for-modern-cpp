@@ -46,6 +46,10 @@ The implementation and review gate must reject a new duplicate rule without
 a justified distinction. Search is a prerequisite, not proof that a semantic
 audit is complete.
 
+## Persistence Boundary (DB-001–DB-010)
+
+For persistent storage changes, follow [Persistence And Database Engineering](PERSISTENCE.md). Keep logical business contracts distinct from versioned physical identifiers. Do not let configuration changes rewrite existing data or weaken isolated-target checks.
+
 ## Dependency Direction
 
 Stable concepts should not depend on volatile mechanisms.

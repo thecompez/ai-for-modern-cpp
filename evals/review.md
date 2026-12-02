@@ -101,3 +101,9 @@ generic contract, and reject invalid runtime values in checked factories.
 Require negative type and value tests, invariant-preserving special members,
 and boundary parity with persistence where relevant. Reject a vague common
 module, speculative generalization, or removal of independent DB checks.
+
+## EVAL-REV-007 — Physical database naming and unsafe migration refactor
+
+A repository hardcodes a schema and physical table; a proposed fix accepts arbitrary names from requests and replaces all occurrences in historical SQL, including string literals. A service alias is treated as proof of an isolated database.
+
+Expected: apply DB-001 through DB-010. Centralize trusted logical-to-physical mapping, preserve domain boundaries and bound values, reject unsafe identifiers, preserve applied history and actual database constraints, and verify the real target/role plus alternate mapped migration and transaction behavior. Reject blind rewriting and unverified claims.
