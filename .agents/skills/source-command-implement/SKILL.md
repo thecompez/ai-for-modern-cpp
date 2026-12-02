@@ -16,6 +16,9 @@ Use this skill for a feature, bug fix, or refactor.
    concerns; do not load every guide by default.
 4. Inspect the current diff/working tree, locate the owning subsystem, and read
    the directly relevant implementation, tests, and build target.
+   Apply ARC-008 before creating reusable behavior: search existing semantic
+   rules and owners; reuse the canonical contract or record the distinction.
+   Apply API-009 to intrinsic value invariants and meaningful generic policies.
 5. Classify the change as `V0` through `V4` using
    `docs/agent/TESTING_AND_VERIFICATION.md`.
 6. Work as one agent by default. Do not launch routine parallel reviewers or

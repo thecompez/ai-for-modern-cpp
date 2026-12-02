@@ -83,3 +83,21 @@ examples and evals still use lowercase enumerators.
 
 Request synchronized updates to source, tests, patterns, and relevant evals.
 Rule coverage: `KNO-002`, `KNO-005`, `DOC-005`, `VER-007`.
+
+
+## EVAL-REV-006 — Duplicated Validation And Decorative Concepts
+
+A catalog and party module copy the same name validator; account and SKU
+codes have different length/character policies. The proposed fix moves all
+checks to `common` and replaces runtime validation with an unconstrained
+or decorative concept.
+
+**Expected finding**
+
+Apply `ARC-008` and `API-009`: inspect existing owners before editing,
+share a cohesive primitive or exact display-name value, keep different
+semantic policies distinct, use a meaningful concept only for a genuine
+generic contract, and reject invalid runtime values in checked factories.
+Require negative type and value tests, invariant-preserving special members,
+and boundary parity with persistence where relevant. Reject a vague common
+module, speculative generalization, or removal of independent DB checks.

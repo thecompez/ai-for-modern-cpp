@@ -124,6 +124,8 @@ assert_file_absent("scripts/bootstrap-linux-cmake.sh")
 assert_file_absent("tests/import_std_metadata.cmake")
 
 foreach(ruleId IN ITEMS
+    ARC-008
+    API-009
     KNO-005
     INI-001
     INI-002
@@ -210,6 +212,8 @@ foreach(ruleId IN ITEMS
 endforeach()
 
 foreach(reviewRule IN ITEMS
+    ARC-008
+    API-009
     INI-001
     INI-002
     INI-003
@@ -1048,3 +1052,13 @@ foreach(evalId IN ITEMS EVAL-PERF-001 EVAL-PERF-002 EVAL-PERF-003
 endforeach()
 assert_file_contains("evals/README.md" "core_guidelines_and_performance.md")
 assert_file_contains("docs/agent/PATTERNS.md" "Evidence-Driven Performance Engineering")
+
+# Reuse and strong-value review rules must reach the guides and agent workflows.
+foreach(reuseSurface IN ITEMS docs/agent/ARCHITECTURE.md docs/REVIEW.md
+    evals/review.md .agents/skills/source-command-implement/SKILL.md .claude/commands/implement.md)
+    assert_file_contains("${reuseSurface}" "ARC-008")
+endforeach()
+foreach(valueSurface IN ITEMS docs/agent/API_DESIGN.md docs/REVIEW.md
+    evals/review.md .agents/skills/source-command-implement/SKILL.md .claude/commands/implement.md)
+    assert_file_contains("${valueSurface}" "API-009")
+endforeach()

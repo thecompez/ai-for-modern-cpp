@@ -131,6 +131,7 @@ Read the request and applicable rules
 Pass the project initiation gate when creating a new product or project
 Inspect the current diff and working tree
 Locate the owning subsystem and module boundary
+Search existing contracts for semantic reuse before adding new behavior (ARC-008)
 Read only the relevant implementation, tests, and routed guides
 Classify the verification level and important assumptions
 Assess applicable Core Guidelines and performance costs for C++ changes
@@ -214,6 +215,17 @@ See `docs/agent/EXECUTION_DISCIPLINE.md`.
   user-facing applications SHOULD separate domain, application, presentation,
   adapter, composition, and UI assets when those responsibilities exist; empty
   ceremonial layers and technology-named dumping grounds are forbidden.
+
+- **ARC-008** — Before adding or changing a reusable rule, validation policy,
+  arithmetic operation, identity/value contract or cross-cutting mechanism,
+  agents MUST search existing owners and consumers for semantic equivalents.
+  One rule MUST have one canonical implementation at the narrowest stable
+  owner; consume it instead of copying it. Share primitives and compose
+  explicitly distinct policies rather than merging superficially similar
+  semantics. Do not create a generic dumping ground or erase necessary
+  domain boundaries. Independent trust-boundary enforcement (including
+  database constraints) remains mandatory where applicable; test semantic
+  parity rather than treating defense in depth as redundant duplication.
 
 See `docs/agent/ARCHITECTURE.md`.
 
@@ -482,6 +494,16 @@ complete standard-attribute matrix, examples, portability, and evidence.
 - **API-007** — Concepts MUST express real contracts and MUST NOT be decorative.
 - **API-008** — Use `constexpr`, `consteval`, `constinit`, ranges, and coroutines
   only when they improve correctness or clarity.
+
+- **API-009** — For a value with a reusable intrinsic invariant or distinct
+  semantic meaning, prefer a strong value type with checked construction
+  and invariant-preserving copy/move/assignment. Use constrained generic
+  policies only when actual callers share a meaningful contract. A concept
+  checks type-level requirements, not untrusted runtime values, authorization,
+  persistence state or semantic purity. Reject invalid runtime data with
+  typed failures at trust boundaries. Test negative construction, type
+  substitution, lifetime and boundary behavior; do not add decorative templates
+  or blanket validation frameworks.
 
 See `docs/agent/API_DESIGN.md`.
 

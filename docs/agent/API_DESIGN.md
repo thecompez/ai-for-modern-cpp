@@ -64,6 +64,24 @@ Avoid unconstrained public templates whose errors appear deep inside an
 implementation. Also avoid concepts that merely rename `typename` without
 improving diagnostics or safety.
 
+## Policy-Based Value Construction (API-009)
+
+Separate a reusable validation mechanism from its rule owner. A meaningful
+concept can constrain a static policy that accepts raw input and returns a
+typed result; the policy's function must still validate each runtime value.
+When the invariant is intrinsic, prefer an owning strong type whose factory
+rejects invalid input and whose copy, move and assignment preserve validity.
+Distinct semantic tags can prevent mixing identifiers or codes even when
+their byte profile is identical. Document any moved-from state, exception
+guarantee and borrowed-view lifetime; disallow unsafe rvalue views.
+
+Do not make every predicate a concept. Runtime identity resolution,
+authorization, currency compatibility, fiscal state and database existence
+require runtime checks at their owner. Keep invalid raw DTOs at boundaries
+and convert before entering invariant-bearing domain types. Use compile-time
+negative tests for wrong types/policies and runtime boundary tests for values.
+A shared kernel must remain cohesive, dependency-light and evidence-driven.
+
 ## Attribute Contracts
 
 Choose API attributes for real contracts, not decoration. See

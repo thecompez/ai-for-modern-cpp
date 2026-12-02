@@ -40,6 +40,9 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `ARC-002`: Dependency direction remains stable and intentional.
 - [ ] `ARC-007`: Repository layout exposes real responsibilities without empty
   layers or dumping grounds.
+- [ ] `ARC-008`: Existing semantic rule owners and consumers were searched;
+  canonical rules are reused, differences are explicit, and independent
+  trust-boundary enforcement and parity tests are preserved.
 - [ ] `MOD-001`: New internal production code uses modules.
 - [ ] `MOD-002`: Exported declarations are in `.cppm`.
 - [ ] `MOD-003`: Non-trivial implementation is in `.cpp`.
@@ -87,6 +90,9 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `API-001`: Exported APIs have English Doxygen contracts.
 - [ ] `API-002`: Ownership, lifetime, optionality, and failure are explicit.
 - [ ] `API-005`: Public templates use meaningful constraints where required.
+- [ ] `API-009`: Checked strong-value construction, meaningful concepts,
+  invariant-preserving special members and negative type/value tests are
+  appropriate; runtime checks are not replaced by compile-time constraints.
 
 ## C++20+ Safety And Feature Gates
 

@@ -21,6 +21,31 @@ Do not start by choosing a filename. Start by naming the responsibility.
 
 If no owner is clear, the architecture is not understood well enough to edit.
 
+## Semantic Reuse Gate (ARC-008)
+
+Before implementing a rule, search the repository for its existing owner,
+callers, equivalent predicates, types, constants, and tests. Record the rule's
+meaning, owner, existing implementation, intended reuse or justified
+difference, and verification. This is the DRY / Single Source of Truth gate:
+duplicate knowledge is the problem, not merely identical lines.
+
+- Shared primitives (checked arithmetic, bounded byte classification) belong
+  to a cohesive dependency-light foundation or shared kernel only when actual
+  consumers share the contract.
+- Domain policies belong to their semantic domain owner. Similar validators
+  may intentionally differ in length, character set, units or authority.
+  Compose explicit policies over the shared mechanism.
+- Prefer a standard facility to a new utility when its semantics are exact.
+  Do not create a helpers/common bucket or speculative abstraction.
+- Preserve checks at independent trust boundaries, such as parsing and
+  database constraints. Test equivalent boundary cases and document intentional
+  representation differences. Do not remove authorization, transactional,
+  or persistence checks merely because C++ already checked an input.
+
+The implementation and review gate must reject a new duplicate rule without
+a justified distinction. Search is a prerequisite, not proof that a semantic
+audit is complete.
+
 ## Dependency Direction
 
 Stable concepts should not depend on volatile mechanisms.
