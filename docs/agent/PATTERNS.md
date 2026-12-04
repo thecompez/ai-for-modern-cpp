@@ -981,3 +981,31 @@ Decision and trade-offs: <evidence-based outcome>
 
 **Incorrect** — "Replacing std::vector with a list, adding std::move
 everywhere and enabling fast-math makes the application faster."
+
+## Extreme Performance Patterns
+
+**Correct — data-oriented hot/cold split (PERF-009/PERF-012).** Compare a
+contiguous hot position array with the existing entity layout under actual
+traversal; keep cold metadata separate only when the measured access pattern
+benefits. Preserve stable entity identity and synchronization.
+
+**Correct — bounded arena (PERF-013).** A request-scoped monotonic resource
+may use a fixed backing buffer and `std::pmr::null_memory_resource()` when
+exhaustion must fail instead of allocate upstream. Destroy live objects before
+releasing the resource; test exhaustion and alignment. Do not use a large
+stack buffer without checking the stack budget.
+
+**Correct — specialize behind a stable interface (PERF-015/PERF-018/PERF-021).**
+Keep a scalar reference and supported vector backends, select after CPU/OS
+capability checks, and compare odd sizes, empty inputs, numerical edge cases
+and representative workloads. Document fallback or supported-target restriction.
+
+**Incorrect:** Force packed structs, unaligned unsafe loads, `-ffast-math`,
+lock-free queues, branchless code and native ISA flags globally because a
+microbenchmark on one machine improved. These choices may violate ABI,
+semantics, portability and latency budgets (PERF-007/PERF-023/PERF-025).
+
+**Correct — optimization evidence (PERF-026/PERF-027/PERF-035).** Record
+baseline/candidate revisions, bottleneck classification, measured ceiling or
+its limitations, equivalent outputs, workload and configuration, variability,
+regression checks, target-specific results and a reason to accept or stop.

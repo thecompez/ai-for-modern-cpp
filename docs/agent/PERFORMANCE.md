@@ -1,6 +1,6 @@
 # Performance Engineering
 
-Canonical rules: PERF-001–PERF-008 in [AGENTS.md](../../AGENTS.md).
+Canonical rules: PERF-001–PERF-035 in [AGENTS.md](../../AGENTS.md).
 Upstream: [C++ Core Guidelines — Performance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines?#s-performance).
 See [CORE_GUIDELINES.md](CORE_GUIDELINES.md) for other rule families.
 
@@ -100,6 +100,188 @@ interpretations are scoped engineering guidance, not blanket requirements.
 - **System:** optimize the actual bottleneck, including network round trips,
   storage, serialization, rendering/upload and event-loop work where relevant.
   A faster isolated routine may not improve the end-to-end product.
+
+## Extreme Performance Engineering (PERF-009–PERF-035)
+
+The canonical IDs extend rather than replace PERF-001 through PERF-008.
+Assess applicability during design; apply intrusive techniques only with evidence.
+For explicit optimization, iterate measurement, diagnosis, implementation and
+validation within the task budget. Correctness, safety and required semantics
+are constraints, not trade-offs to waive. No language, flag or technique is
+universally fastest.
+
+### PERF-009 — Data-oriented architecture
+
+Evaluate AoS, SoA, AoSoA, hot/cold splitting and dense or indexed storage according to actual access patterns; preserve ownership, alignment and ABI.
+
+**Validation and trade-offs:** Measure working-set size, useful bytes per cache line and end-to-end traversal; AoS can win when complete entities are consumed. Do not assume ECS or packed layouts are inherently faster.
+
+### PERF-010 — Minimum work
+
+Eliminate redundant work before tuning instructions: repeated parsing, sorting, traversal, recomputation and avoidable materialization. Consider incremental updates, lazy evaluation, caching and early exits.
+
+**Validation and trade-offs:** Prove invalidation, concurrency, exception and observable ordering semantics; account for cache footprint, hit rate and worst-case work. Fuse loops only when locality or traffic actually improves.
+
+### PERF-011 — Algorithm and representation
+
+Compare asymptotic, amortized and worst-case cost and actual input distributions before choosing algorithms or containers.
+
+**Validation and trade-offs:** Compare linear scans, flat hashing, trees and indexed storage at realistic sizes; include adversarial inputs, memory footprint and invalidation. Big-O alone is not a latency estimate.
+
+### PERF-012 — Cache and data movement
+
+Minimize unnecessary traffic, pointer chasing and working-set size; consider traversal order, tiling, fusion, reuse and hot/cold splitting.
+
+**Validation and trade-offs:** Measure cache/TLB behavior and bytes transferred. Prefetching, compression and alignment may increase work, footprint or contention; verify bounds and valid object representation.
+
+### PERF-013 — Allocation architecture
+
+Evaluate allocation count, size distribution and lifetime; consider reserve, small buffers, pools, slabs, arenas, bump allocation and standard polymorphic memory resources.
+
+**Validation and trade-offs:** Preserve alignment, overflow checks, live-object construction/destruction and resource lifetime. Bound memory and define exhaustion/upstream behavior; measure retention and fragmentation as well as throughput.
+
+### PERF-014 — Compile-time specialization
+
+Move suitable invariant computation and type-based decisions to compile time; consider constexpr, consteval, constrained templates and if constexpr.
+
+**Validation and trade-offs:** Check feature support and cost of constant evaluation, template instantiation, binary growth and instruction cache. Do not replace runtime input validation with compile-time constraints.
+
+### PERF-015 — Zero-overhead abstractions
+
+Evaluate dispatch, indirection, allocation and temporary objects in critical paths; prefer abstractions that permit useful optimization without weakening contracts.
+
+**Validation and trade-offs:** Compare static dispatch, devirtualization, type erasure and virtual dispatch as appropriate. Keep dynamic dispatch where runtime extensibility or ABI requires it; inspect generated code and avoid indiscriminate inlining.
+
+### PERF-016 — Zero-copy pipelines
+
+Avoid unnecessary copies using explicit ownership transfer, borrowing, views, copy elision, scatter/gather and shared buffers when valid.
+
+**Validation and trade-offs:** Prove extent, lifetime, aliasing, invalidation, synchronization and async completion. Copy deliberately when isolation, locality or lifetime requires it; measure actual bytes moved.
+
+### PERF-017 — Hot-path prioritization
+
+Use measured execution frequency and cost to prioritize critical paths and distinguish local improvements from end-to-end impact.
+
+**Validation and trade-offs:** Use Amdahl's law as a model, not a guarantee. Separate startup, steady-state, cold/warm and failure paths; consider total CPU time and latency distributions.
+
+### PERF-018 — Vectorization
+
+Investigate compiler auto-vectorization first; consider portable SIMD, then ISA-specific intrinsics or assembly only when justified.
+
+**Validation and trade-offs:** Inspect optimization reports and assembly; verify aliasing, alignment, tails, feature detection, floating-point behavior and scalar equivalence. Check supported C++/STL versions and compare across target CPUs.
+
+### PERF-019 — Microarchitecture
+
+Evaluate branch prediction, dependency chains, instruction-level and memory-level parallelism, loop transformations and execution resource pressure.
+
+**Validation and trade-offs:** Use counters and generated code; branchless execution can perform unnecessary work, unrolling can inflate code, and software prefetch can harm caches. Never invent compiler assumptions.
+
+### PERF-020 — Concurrency and coherence
+
+Design around ownership, bounded parallelism, contention and cache coherence; consider sharding, batching, work stealing, SPSC/MPSC queues and false sharing.
+
+**Validation and trade-offs:** Measure scaling, queue depth, wakeups and tail latency. Lock-free/wait-free claims require a progress proof, valid atomic memory orders and reclamation; compare against simple locks and account for backpressure.
+
+### PERF-021 — Hardware and topology
+
+Evaluate ISA, cache geometry, heterogeneous cores, SMT, NUMA placement, affinity and memory topology for actual deployment targets.
+
+**Validation and trade-offs:** Isolate specialized backends; verify CPU and OS feature support, portable fallback or explicit restriction. Measure remote-memory traffic and scaling; do not hardcode cache line sizes or pin threads without evidence.
+
+### PERF-022 — Compiler and binary optimization
+
+Compare supported optimization levels, target tuning, LTO/ThinLTO, representative PGO and post-link optimization such as BOLT on supported targets.
+
+**Validation and trade-offs:** Keep target-local settings and reproducible profiles. Check code size, cold paths, build cost, deployment ISA and numerical semantics. Never enable fast-math or native-only ISA globally without a compatible contract.
+
+### PERF-023 — Performance counters
+
+Use appropriate profiling and PMU evidence for substantial CPU-bound optimization when available; distinguish frontend, backend, memory, synchronization and I/O limits.
+
+**Validation and trade-offs:** Record tool, event definitions, hardware, units and sampling/multiplexing limits. IPC alone is not a speed metric; unavailable counters must be reported, not invented.
+
+### PERF-024 — Regression budgets
+
+Define workload-specific performance budgets and regression gates for critical paths; preserve latency, throughput, memory, allocation and other relevant metrics.
+
+**Validation and trade-offs:** Use stable dedicated runners, repeated samples, noise-aware tolerances and baseline revisions; do not hardcode universal percentages or fail ordinary unit tests on noisy timing.
+
+### PERF-025 — Safety and correctness
+
+Never trade defined behavior, lifetime, bounds, synchronization, security checks or required numerical semantics for performance.
+
+**Validation and trade-offs:** Use applicable negative tests, differential tests, sanitizers and static analysis; report coverage limits. No finding does not prove absence of UB; separate sanitized from optimized benchmark builds.
+
+### PERF-026 — Hardware ceilings
+
+For critical kernels estimate applicable empirical or theoretical ceilings and identify distance to the bottleneck limit; do not claim universal optimality.
+
+**Validation and trade-offs:** For arithmetic kernels use Roofline min(peak compute, bandwidth × arithmetic intensity) with consistent units and memory level; for dependent loads use latency/critical-path bounds, and for I/O use measured device/network limits. State assumptions and uncertainty.
+
+### PERF-027 — Scientific benchmarking
+
+Require equivalent semantics and representative optimized baseline/candidate workloads before asserting speedups; retain reproducible commands and raw or summarized samples.
+
+**Validation and trade-offs:** Record compiler/STL/flags, machine/OS, workload sizes/distributions, warmup, repetitions, dispersion, thermal/frequency conditions and output validation. Prevent dead-code elimination; distinguish micro, component, end-to-end and stress benchmarks.
+
+### PERF-028 — Kernel and asynchronous I/O
+
+Evaluate syscall batching, event-driven I/O, scatter/gather, memory mapping, network round trips, OS scheduling and specialized kernel interfaces when relevant.
+
+**Validation and trade-offs:** Preserve resource limits, cancellation, partial I/O, deadlines and error handling; compare under representative concurrency. Kernel bypass requires explicit deployment/security justification; keep platform adapters.
+
+### PERF-029 — GPU and heterogeneous compute
+
+Consider accelerators only when workload parallelism and data reuse justify offload; account for transfers, synchronization, dispatch and device memory.
+
+**Validation and trade-offs:** Compare full pipeline latency and throughput with optimized CPU baseline; validate precision, device availability, fallback and error handling. Do not assume GPU wins on small workloads.
+
+### PERF-030 — Energy efficiency
+
+Evaluate energy per unit of useful work, power and thermal limits where product requirements or workload warrant it.
+
+**Validation and trade-offs:** Record energy measurement source and workload; compare joules per operation alongside latency and throughput. Distinguish measured power from estimates and control thermal throttling.
+
+### PERF-031 — Startup and binary footprint
+
+Evaluate initialization, loading, dependency cost, code layout and instruction-cache pressure where startup or footprint matters.
+
+**Validation and trade-offs:** Measure cold/warm startup, binary sections, page faults and working set; defer initialization only if semantics and first-use latency remain acceptable. Avoid template/inlining bloat without benefit.
+
+### PERF-032 — Real-time and tail latency
+
+Honor explicit real-time deadlines and jitter/tail budgets; distinguish hard guarantees from statistical observations.
+
+**Validation and trade-offs:** Measure p50/p95/p99/p99.9 with adequate samples, overload and cancellation; avoid coordinated omission. Analyze worst-case blocking, allocation, scheduling and page faults; a benchmark alone cannot prove a hard deadline.
+
+### PERF-033 — Serialization and numerical contracts
+
+Evaluate compact representations, parsing, serialization, precision and numerical stability as part of the complete data pipeline.
+
+**Validation and trade-offs:** Preserve format compatibility, endianness, alignment, hostile-input validation, overflow and error bounds. Compare meaningful accuracy and throughput; do not silently reduce precision or use unsafe bit reinterpretation.
+
+### PERF-034 — Dependency and build cost
+
+Audit dependencies, compilation scalability and link-time/resource costs where relevant; avoid unnecessary libraries, instantiation and rebuild work.
+
+**Validation and trade-offs:** Measure clean/incremental build time and memory separately from runtime; preserve module architecture, feature support and reproducibility. Do not trade correctness or maintainability for unsupported claims.
+
+### PERF-035 — Continuous optimization and portability
+
+For explicit performance work iterate baseline, profile, hypothesis, scoped change, correctness verification and comparable measurements until the target is met, gains saturate or a stated resource/verification constraint is reached.
+
+**Validation and trade-offs:** Revalidate affected target configurations, maintainability, API/ABI and trade-offs. Revert or reject changes without justified benefit; report remaining bottlenecks and NOT VERIFIED surfaces. No unbounded optimization loop.
+
+## Practical Models And Tooling
+
+- Amdahl: speedup = 1 / ((1 - f) + f / s), for fixed workload and assumed fraction f and local speedup s.
+- Roofline: use sustained bandwidth and compatible compute precision; distinguish cache and DRAM traffic. Report the measured-to-ceiling ratio only when the model is applicable.
+- Clang vectorization diagnostics: `-Rpass=loop-vectorize`, `-Rpass-missed=loop-vectorize`, `-Rpass-analysis=loop-vectorize`.
+- Linux example: `perf stat -r 10 -e cycles,instructions,branches,branch-misses,cache-misses -- ./app`; select available events and representative arguments.
+- PGO: instrument with `-fprofile-instr-generate`, collect representative workloads, merge with `llvm-profdata merge`, rebuild with `-fprofile-instr-use`; evaluate LTO and post-link optimization independently.
+- Use Instruments, ETW/WPA, VTune, uProf, LLVM MCA or Google Benchmark as appropriate; static machine-code models are not real execution measurements.
+
+References: [LLVM vectorizers](https://llvm.org/docs/Vectorizers.html), [ThinLTO](https://clang.llvm.org/docs/ThinLTO.html), [Clang user manual](https://clang.llvm.org/docs/UsersManual.html), [BOLT](https://github.com/llvm/llvm-project/tree/main/bolt), [Google Benchmark](https://github.com/google/benchmark), [Agner Fog optimization manuals](https://www.agner.org/optimize/), [Roofline model](https://doi.org/10.1145/1498765.1498785).
 
 ## Reporting
 

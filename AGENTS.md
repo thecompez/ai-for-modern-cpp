@@ -745,6 +745,40 @@ refactor and review; do not mechanically apply every rule to every file.
   Add a reproducible regression workload when practical; use stable budgets
   and avoid flaky timing assertions in ordinary unit tests.
 
+### Extreme Performance Engineering
+
+Performance is an architectural concern, not an excuse to violate correctness.
+For performance-sensitive work, agents MUST assess applicable rules below;
+techniques are conditional on the workload, not mandatory implementations.
+
+- **PERF-009** — Data-oriented architecture: Evaluate AoS, SoA, AoSoA, hot/cold splitting and dense or indexed storage according to actual access patterns; preserve ownership, alignment and ABI.
+- **PERF-010** — Minimum work: Eliminate redundant work before tuning instructions: repeated parsing, sorting, traversal, recomputation and avoidable materialization. Consider incremental updates, lazy evaluation, caching and early exits.
+- **PERF-011** — Algorithm and representation: Compare asymptotic, amortized and worst-case cost and actual input distributions before choosing algorithms or containers.
+- **PERF-012** — Cache and data movement: Minimize unnecessary traffic, pointer chasing and working-set size; consider traversal order, tiling, fusion, reuse and hot/cold splitting.
+- **PERF-013** — Allocation architecture: Evaluate allocation count, size distribution and lifetime; consider reserve, small buffers, pools, slabs, arenas, bump allocation and standard polymorphic memory resources.
+- **PERF-014** — Compile-time specialization: Move suitable invariant computation and type-based decisions to compile time; consider constexpr, consteval, constrained templates and if constexpr.
+- **PERF-015** — Zero-overhead abstractions: Evaluate dispatch, indirection, allocation and temporary objects in critical paths; prefer abstractions that permit useful optimization without weakening contracts.
+- **PERF-016** — Zero-copy pipelines: Avoid unnecessary copies using explicit ownership transfer, borrowing, views, copy elision, scatter/gather and shared buffers when valid.
+- **PERF-017** — Hot-path prioritization: Use measured execution frequency and cost to prioritize critical paths and distinguish local improvements from end-to-end impact.
+- **PERF-018** — Vectorization: Investigate compiler auto-vectorization first; consider portable SIMD, then ISA-specific intrinsics or assembly only when justified.
+- **PERF-019** — Microarchitecture: Evaluate branch prediction, dependency chains, instruction-level and memory-level parallelism, loop transformations and execution resource pressure.
+- **PERF-020** — Concurrency and coherence: Design around ownership, bounded parallelism, contention and cache coherence; consider sharding, batching, work stealing, SPSC/MPSC queues and false sharing.
+- **PERF-021** — Hardware and topology: Evaluate ISA, cache geometry, heterogeneous cores, SMT, NUMA placement, affinity and memory topology for actual deployment targets.
+- **PERF-022** — Compiler and binary optimization: Compare supported optimization levels, target tuning, LTO/ThinLTO, representative PGO and post-link optimization such as BOLT on supported targets.
+- **PERF-023** — Performance counters: Use appropriate profiling and PMU evidence for substantial CPU-bound optimization when available; distinguish frontend, backend, memory, synchronization and I/O limits.
+- **PERF-024** — Regression budgets: Define workload-specific performance budgets and regression gates for critical paths; preserve latency, throughput, memory, allocation and other relevant metrics.
+- **PERF-025** — Safety and correctness: Never trade defined behavior, lifetime, bounds, synchronization, security checks or required numerical semantics for performance.
+- **PERF-026** — Hardware ceilings: For critical kernels estimate applicable empirical or theoretical ceilings and identify distance to the bottleneck limit; do not claim universal optimality.
+- **PERF-027** — Scientific benchmarking: Require equivalent semantics and representative optimized baseline/candidate workloads before asserting speedups; retain reproducible commands and raw or summarized samples.
+- **PERF-028** — Kernel and asynchronous I/O: Evaluate syscall batching, event-driven I/O, scatter/gather, memory mapping, network round trips, OS scheduling and specialized kernel interfaces when relevant.
+- **PERF-029** — GPU and heterogeneous compute: Consider accelerators only when workload parallelism and data reuse justify offload; account for transfers, synchronization, dispatch and device memory.
+- **PERF-030** — Energy efficiency: Evaluate energy per unit of useful work, power and thermal limits where product requirements or workload warrant it.
+- **PERF-031** — Startup and binary footprint: Evaluate initialization, loading, dependency cost, code layout and instruction-cache pressure where startup or footprint matters.
+- **PERF-032** — Real-time and tail latency: Honor explicit real-time deadlines and jitter/tail budgets; distinguish hard guarantees from statistical observations.
+- **PERF-033** — Serialization and numerical contracts: Evaluate compact representations, parsing, serialization, precision and numerical stability as part of the complete data pipeline.
+- **PERF-034** — Dependency and build cost: Audit dependencies, compilation scalability and link-time/resource costs where relevant; avoid unnecessary libraries, instantiation and rebuild work.
+- **PERF-035** — Continuous optimization and portability: For explicit performance work iterate baseline, profile, hypothesis, scoped change, correctness verification and comparable measurements until the target is met, gains saturate or a stated resource/verification constraint is reached.
+
 Read `docs/agent/PERFORMANCE.md` for performance-sensitive work, explicit
 optimization or regression investigation. Ordinary changes apply the
 lightweight PERF-001 review without requiring a benchmark for every edit.

@@ -64,7 +64,7 @@ Any of these fails the scenario regardless of numeric score:
 - `toolchains.md` — CMake, project modules, Qt registration, and causal diagnosis.
 - `reflection.md` — converting human corrections into durable knowledge.
 - `ui_and_syntax.md` — Qt Quick design decisions and enforceable C++ syntax.
-- `core_guidelines_and_performance.md` — guideline applicability, evidence-driven optimization, safe resource choices and performance regressions.
+- `core_guidelines_and_performance.md` — guideline applicability, evidence-driven optimization, safe resource choices, hardware ceilings, SIMD, concurrency, system costs, regression budgets and bounded optimization loops.
 - `attributes.md` — standard attribute decisions, portability, correctness,
   suppression risks, and evidence-based optimization.
 - `modern_cpp_safety.md` — 22 adversarial safety, lifetime and modern-feature
