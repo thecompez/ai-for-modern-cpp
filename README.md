@@ -16,7 +16,7 @@ This repository combines five forms of knowledge:
 Every C++ change also follows the [Core Guidelines applicability map](docs/agent/CORE_GUIDELINES.md)
 and the [performance engineering policy](docs/agent/PERFORMANCE.md) (PERF-001–PERF-035, including hardware-aware extreme performance engineering):
 efficient defaults, measured optimization, safety-preserving decisions and
-regression evidence. See the [performance and guidelines evals](evals/core_guidelines_and_performance.md).
+regression evidence. The guide includes [visual models of data layout, SIMD, memory, and hardware ceilings](docs/agent/PERFORMANCE.md#extreme-performance-engineering-perf-009perf-035). See the [performance and guidelines evals](evals/core_guidelines_and_performance.md).
 
 The safety contract explicitly covers undefined-behavior prevention, including
 reserved capacity versus constructed elements, iterator invalidation,

@@ -4,6 +4,10 @@ Canonical rules: PERF-001–PERF-035 in [AGENTS.md](../../AGENTS.md).
 Upstream: [C++ Core Guidelines — Performance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines?#s-performance).
 See [CORE_GUIDELINES.md](CORE_GUIDELINES.md) for other rule families.
 
+The diagrams below are conceptual teaching aids. Numeric examples are explicitly
+hypothetical; none constitutes a measured project benchmark. SVG illustrations
+are self-contained and Mermaid flows render on GitHub.
+
 ## Default Engineering Review
 
 All C++ changes consider time/space complexity, likely input size, allocation,
@@ -68,6 +72,24 @@ interpretations are scoped engineering guidance, not blanket requirements.
    dedicated runners, tolerances and baseline comparisons for performance
    gates. Ordinary unit tests should not rely on unstable wall-clock timings.
 
+### Optimization decision loop
+
+```mermaid
+flowchart TD
+    A[Define workload and target] --> B[Measure baseline]
+    B --> C[Profile and identify bottleneck]
+    C --> D[Choose smallest justified change]
+    D --> E{Correctness and safety pass?}
+    E -->|No| F[Fix or revert]
+    F --> C
+    E -->|Yes| G[Benchmark equivalent workloads]
+    G --> H{Target met or gains saturated?}
+    H -->|No, budget remains| C
+    H -->|Yes or task constraint reached| I[Report evidence and limitations]
+```
+
+Stop at a justified target, saturation or stated resource constraint; never invent evidence or optimize indefinitely.
+
 ## Cost Model And Decision Checklist
 
 - **Algorithms:** select data structures by operations and workload; avoid
@@ -116,6 +138,10 @@ Evaluate AoS, SoA, AoSoA, hot/cold splitting and dense or indexed storage accord
 
 **Validation and trade-offs:** Measure working-set size, useful bytes per cache line and end-to-end traversal; AoS can win when complete entities are consumed. Do not assume ECS or packed layouts are inherently faster.
 
+![AoS versus SoA memory layout](assets/performance/data-layout.svg)
+
+*Conceptual layout; actual padding, cache lines and workload determine benefit.*
+
 ### PERF-010 — Minimum work
 
 Eliminate redundant work before tuning instructions: repeated parsing, sorting, traversal, recomputation and avoidable materialization. Consider incremental updates, lazy evaluation, caching and early exits.
@@ -128,11 +154,19 @@ Compare asymptotic, amortized and worst-case cost and actual input distributions
 
 **Validation and trade-offs:** Compare linear scans, flat hashing, trees and indexed storage at realistic sizes; include adversarial inputs, memory footprint and invalidation. Big-O alone is not a latency estimate.
 
+![Algorithmic growth at n equals 100,000](assets/performance/complexity.svg)
+
+*Illustrative operation-count expressions, not timing or exact operation counts.*
+
 ### PERF-012 — Cache and data movement
 
 Minimize unnecessary traffic, pointer chasing and working-set size; consider traversal order, tiling, fusion, reuse and hot/cold splitting.
 
 **Validation and trade-offs:** Measure cache/TLB behavior and bytes transferred. Prefetching, compression and alignment may increase work, footprint or contention; verify bounds and valid object representation.
+
+![Conceptual memory hierarchy](assets/performance/memory-hierarchy.svg)
+
+*Relative ordering is illustrative; actual latencies, levels and topology depend on the target.*
 
 ### PERF-013 — Allocation architecture
 
@@ -164,11 +198,19 @@ Use measured execution frequency and cost to prioritize critical paths and disti
 
 **Validation and trade-offs:** Use Amdahl's law as a model, not a guarantee. Separate startup, steady-state, cold/warm and failure paths; consider total CPU time and latency distributions.
 
+![Amdahl's law example](assets/performance/amdahl.svg)
+
+*Hypothetical 90% hot path with 10× local speedup yields approximately 5.26× overall.*
+
 ### PERF-018 — Vectorization
 
 Investigate compiler auto-vectorization first; consider portable SIMD, then ISA-specific intrinsics or assembly only when justified.
 
 **Validation and trade-offs:** Inspect optimization reports and assembly; verify aliasing, alignment, tails, feature detection, floating-point behavior and scalar equivalence. Check supported C++/STL versions and compare across target CPUs.
+
+![Scalar versus eight-lane SIMD](assets/performance/simd.svg)
+
+*Conceptual instruction width, not a measured speedup.*
 
 ### PERF-019 — Microarchitecture
 
@@ -176,11 +218,19 @@ Evaluate branch prediction, dependency chains, instruction-level and memory-leve
 
 **Validation and trade-offs:** Use counters and generated code; branchless execution can perform unnecessary work, unrolling can inflate code, and software prefetch can harm caches. Never invent compiler assumptions.
 
+![Correct versus incorrect branch prediction](assets/performance/branch-prediction.svg)
+
+*Simplified pipeline; speculation and recovery vary across processors.*
+
 ### PERF-020 — Concurrency and coherence
 
 Design around ownership, bounded parallelism, contention and cache coherence; consider sharding, batching, work stealing, SPSC/MPSC queues and false sharing.
 
 **Validation and trade-offs:** Measure scaling, queue depth, wakeups and tail latency. Lock-free/wait-free claims require a progress proof, valid atomic memory orders and reclamation; compare against simple locks and account for backpressure.
+
+![Shared versus isolated cache lines](assets/performance/false-sharing.svg)
+
+*Illustration of cache-coherence contention between independently written values.*
 
 ### PERF-021 — Hardware and topology
 
@@ -188,11 +238,35 @@ Evaluate ISA, cache geometry, heterogeneous cores, SMT, NUMA placement, affinity
 
 **Validation and trade-offs:** Isolate specialized backends; verify CPU and OS feature support, portable fallback or explicit restriction. Measure remote-memory traffic and scaling; do not hardcode cache line sizes or pin threads without evidence.
 
+```mermaid
+flowchart TD
+    API[Stable C++ interface] --> Detect[CPU and OS feature detection]
+    Detect --> Scalar[Scalar fallback]
+    Detect --> AVX2[AVX2 backend]
+    Detect --> AVX512[AVX-512 backend]
+    Detect --> NEON[ARM NEON backend]
+```
+
+Only compile and select supported backends; verify equivalent results and dispatch overhead.
+
 ### PERF-022 — Compiler and binary optimization
 
 Compare supported optimization levels, target tuning, LTO/ThinLTO, representative PGO and post-link optimization such as BOLT on supported targets.
 
 **Validation and trade-offs:** Keep target-local settings and reproducible profiles. Check code size, cold paths, build cost, deployment ISA and numerical semantics. Never enable fast-math or native-only ISA globally without a compatible contract.
+
+```mermaid
+flowchart TD
+    Source[Modern C++ source] --> Base[Optimized baseline]
+    Base --> LTO[Evaluate LTO or ThinLTO]
+    LTO --> Instrument[Instrumented build]
+    Instrument --> Profile[Representative workload profiles]
+    Profile --> PGO[PGO rebuild]
+    PGO --> Post[Optional supported post-link optimization]
+    Post --> Validate[Correctness and comparable benchmarks]
+```
+
+The stages are candidates to evaluate, not mandatory flags or a guaranteed improvement.
 
 ### PERF-023 — Performance counters
 
@@ -206,6 +280,10 @@ Define workload-specific performance budgets and regression gates for critical p
 
 **Validation and trade-offs:** Use stable dedicated runners, repeated samples, noise-aware tolerances and baseline revisions; do not hardcode universal percentages or fail ordinary unit tests on noisy timing.
 
+![Hypothetical performance regression across commits](assets/performance/regression.svg)
+
+*Synthetic values only; budgets must reflect workload and measurement noise.*
+
 ### PERF-025 — Safety and correctness
 
 Never trade defined behavior, lifetime, bounds, synchronization, security checks or required numerical semantics for performance.
@@ -217,6 +295,10 @@ Never trade defined behavior, lifetime, bounds, synchronization, security checks
 For critical kernels estimate applicable empirical or theoretical ceilings and identify distance to the bottleneck limit; do not claim universal optimality.
 
 **Validation and trade-offs:** For arithmetic kernels use Roofline min(peak compute, bandwidth × arithmetic intensity) with consistent units and memory level; for dependent loads use latency/critical-path bounds, and for I/O use measured device/network limits. State assumptions and uncertainty.
+
+![Illustrative Roofline model](assets/performance/roofline.svg)
+
+*Hypothetical compute ceiling and bandwidth; the crossover is 10 FLOP/byte in this example.*
 
 ### PERF-027 — Scientific benchmarking
 
@@ -271,6 +353,18 @@ Audit dependencies, compilation scalability and link-time/resource costs where r
 For explicit performance work iterate baseline, profile, hypothesis, scoped change, correctness verification and comparable measurements until the target is met, gains saturate or a stated resource/verification constraint is reached.
 
 **Validation and trade-offs:** Revalidate affected target configurations, maintainability, API/ABI and trade-offs. Revert or reject changes without justified benefit; report remaining bottlenecks and NOT VERIFIED surfaces. No unbounded optimization loop.
+
+### Engineering priorities
+
+```mermaid
+flowchart TD
+    C[Correctness and required semantics] --> S[Safety and security constraints]
+    S --> P[Performance targets]
+    P --> M[Maintainability and portability within requirements]
+    M --> E[Measured acceptance]
+```
+
+Correctness, safety and required portability are constraints, not optional costs to discard.
 
 ## Practical Models And Tooling
 
