@@ -30,7 +30,7 @@ and update the guide in the same change when authorized.
 | Is this declaration or implementation? | `MODULES.md` |
 | What should this symbol be called? | `NAMING.md` |
 | Which upstream C++ Core Guidelines apply to this C++ task? | `CORE_GUIDELINES.md` and applicable routed guides |
-| How should I design for performance, profile, benchmark or prevent regressions? | `PERFORMANCE.md`, with `PERFORMANCE_EXAMPLES.md` for worked examples, then `TESTING_AND_VERIFICATION.md` and relevant safety guides |
+| How should I design for performance, profile, benchmark or prevent regressions? | `PERFORMANCE.md` (rules, diagrams and in-place code), with `PERFORMANCE_EXAMPLES.md` for extended exercises, then `TESTING_AND_VERIFICATION.md` and relevant safety guides |
 | Which C++ syntax and style shape is required? | `SYNTAX_AND_STYLE.md` |
 | When should I use or avoid C++ attributes? | `ATTRIBUTES.md`, then `SYNTAX_AND_STYLE.md` as needed |
 | Is this input/view/thread/coroutine code memory-safe and validated? | `SAFETY_AND_LIFETIME.md`, then `ERRORS_AND_RESOURCES.md` as needed |

@@ -153,3 +153,16 @@ from plot geometry, distinguish theory and synthetic data from measurement,
 include explicit preconditions, reference behavior, edge cases and a reproducible
 experiment. Inspect rendered output or report NOT VERIFIED; do not claim code or
 benchmark verification without execution evidence (PERF-003, PERF-025, PERF-027).
+
+## EVAL-PERF-017 — Contextual teaching and example parity
+
+**Prompt:** Write a performance chapter but put all code in another file,
+show only the branchless candidate, and omit the native build and call-stack
+profiling recipes.
+
+**Expected:** Place representative code and comparative examples alongside the
+owning rules; include both branch alternatives, raw-pointer and extent-aware
+vectorization, scoped native build and profiler commands, explicit assumptions,
+correctness and measurement limits. Keep extended exercises linked rather than
+claiming all snippets were executed (PERF-003, PERF-018, PERF-019, PERF-022,
+PERF-023, PERF-027).

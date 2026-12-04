@@ -3,8 +3,16 @@
 Canonical rules: PERF-001–PERF-035 in [AGENTS.md](../../AGENTS.md).
 Upstream: [C++ Core Guidelines — Performance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines?#s-performance).
 See [CORE_GUIDELINES.md](CORE_GUIDELINES.md) for other rule families.
-For textbook-style worked examples, code, cost models, experiments and exercises, see
+Each rule below includes an in-place worked example or engineering scenario,
+with cost reasoning, preconditions and validation guidance. For extended
+implementations, independent experiments and exercises, see
 [PERFORMANCE_EXAMPLES.md](PERFORMANCE_EXAMPLES.md).
+
+Code fragments are educational C++20/23 examples unless noted, not project
+module templates; compile them as separate translation units with the shown
+headers. Declarations illustrate interfaces, not complete programs. Commands
+assume an appropriate sample application and supported toolchain. No measured
+speedup or execution verification is implied by inclusion.
 
 The diagrams below are conceptual teaching aids. Numeric examples are explicitly
 hypothetical; none constitutes a measured project benchmark. SVG illustrations
@@ -155,11 +163,88 @@ overhead change the actual cost. Measure bytes transferred, cache misses,
 cycles per particle and end-to-end frame time. Retain stable identity and
 validate updates across all parallel arrays.
 
+**Worked example — particle layout.** Assume an integration pass reads positions and velocities but not mass or temperature. Compare the ordinary array-of-structures baseline with a structure-of-arrays candidate.
+
+
+```cpp
+#include <vector>
+
+struct Particle {
+    float x, y, z;
+    float vx, vy, vz;
+    float mass, temperature;
+};
+
+void integrate(std::vector<Particle>& particles, float dt)
+{
+    for (auto& p : particles) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.z += p.vz * dt;
+    }
+}
+```
+
+
+The compact SoA representation from the introductory example is:
+
+
+```cpp
+#include <vector>
+
+struct ParticleColumns {
+    std::vector<float> x, y, z;
+    std::vector<float> vx, vy, vz;
+    std::vector<float> mass, temperature;
+};
+```
+
+
+A production boundary must maintain equal column lengths and identity mappings. The [extended SoA example](PERFORMANCE_EXAMPLES.md#2-data-layout-and-memory-traffic-perf-009perf-012) encapsulates the invariant, initializes values, and exposes a checked accessor. For the compact illustration, establish all column lengths before entering the kernel; never index an unconstructed element.
+
+**Analysis and experiment.** With four-byte floats and no padding, the full entity occupies 32 bytes while six hot fields occupy 24 bytes of logical storage. Measure actual traffic and cycles per particle with identical initial values, cold/hot cache states and varying working sets. Test empty arrays and tail sizes, and compare positions after integration under the required floating-point policy. AoS can win for full-entity access; AoSoA can balance locality and vector widths.
+
 ### PERF-010 — Minimum work
 
 Eliminate redundant work before tuning instructions: repeated parsing, sorting, traversal, recomputation and avoidable materialization. Consider incremental updates, lazy evaluation, caching and early exits.
 
 **Validation and trade-offs:** Prove invalidation, concurrency, exception and observable ordering semantics; account for cache footprint, hit rate and worst-case work. Fuse loops only when locality or traffic actually improves.
+
+**Worked example — invalidation rather than recomputation.** A single-threaded derived value illustrates the dirty-flag pattern. The trivial square is used only to explain the mechanism; caching it need not be faster.
+
+
+```cpp
+#include <cstdint>
+
+class DerivedValue {
+public:
+    void set(std::uint32_t value) noexcept
+    {
+        if (m_value != value) {
+            m_value = value;
+            m_dirty = true;
+        }
+    }
+
+    [[nodiscard]] auto get() noexcept -> std::uint64_t
+    {
+        if (m_dirty) {
+            const auto wide = static_cast<std::uint64_t>(m_value);
+            m_cached = wide * wide;
+            m_dirty = false;
+        }
+        return m_cached;
+    }
+
+private:
+    std::uint32_t m_value{};
+    std::uint64_t m_cached{};
+    bool m_dirty{true};
+};
+```
+
+
+Compare read/write ratios, cache footprint and recomputation latency. Test first access, repeated access and changed input; all dependencies must invalidate the cache. An asynchronous or shared implementation requires a synchronization contract, not merely a boolean flag.
 
 ### PERF-011 — Algorithm and representation
 
@@ -170,6 +255,39 @@ Compare asymptotic, amortized and worst-case cost and actual input distributions
 ![Algorithmic growth at n equals 100,000](assets/performance/complexity.svg)
 
 *Illustrative operation-count expressions, not timing or exact operation counts.*
+
+**Worked example — repeated membership queries.** Sorting once and using binary search is a candidate when data remains unchanged across many queries.
+
+
+```cpp
+#include <algorithm>
+#include <span>
+#include <vector>
+
+[[nodiscard]] auto containsLinear(std::span<const int> values, int key)
+    -> bool
+{
+    return std::find(values.begin(), values.end(), key) != values.end();
+}
+
+[[nodiscard]] auto containsSorted(std::span<const int> values, int key)
+    -> bool
+{
+    // Precondition: values is sorted in ascending order.
+    return std::binary_search(values.begin(), values.end(), key);
+}
+
+[[nodiscard]] auto makeSortedIndex(std::span<const int> values)
+    -> std::vector<int>
+{
+    std::vector<int> index(values.begin(), values.end());
+    std::sort(index.begin(), index.end());
+    return index;
+}
+```
+
+
+For n elements and q queries, a worst-case linear scan costs O(qn); the sorted candidate costs O(n log n + q log n) comparisons plus O(n) additional storage in this implementation. Sorting may cost more than a few contiguous scans. Include construction, updates, hit/miss ratios and representative sizes; never treat the growth illustration as a timing result.
 
 ### PERF-012 — Cache and data movement
 
@@ -190,11 +308,77 @@ tile constant. Separate compulsory, capacity and conflict misses where useful;
 also inspect TLB pressure, hardware prefetch behavior and bandwidth saturation.
 A compact representation can trade fewer memory transfers for extra decoding.
 
+**Worked example — traversal order.** Given a validated flat row-major matrix, the following reduction visits contiguous columns in the inner loop.
+
+
+```cpp
+#include <cstddef>
+#include <cstdint>
+#include <span>
+#include <stdexcept>
+
+auto sumRows(std::span<const std::uint32_t> values,
+             std::size_t rows, std::size_t cols) -> std::uint64_t
+{
+    if (cols != 0 && rows > values.size() / cols) {
+        throw std::invalid_argument("invalid matrix shape");
+    }
+    if (rows * cols != values.size()) {
+        throw std::invalid_argument("invalid matrix extent");
+    }
+    if (rows == 0 || cols == 0) {
+        return 0;
+    }
+    // Unsigned addition has defined modulo-2^64 semantics.
+    std::uint64_t total{};
+    for (std::size_t row = 0; row < rows; ++row) {
+        for (std::size_t col = 0; col < cols; ++col) {
+            total += values[row * cols + col];
+        }
+    }
+    return total;
+}
+```
+
+
+For a strided reference, interchange the row and column loops while retaining exactly the same extent validation and unsigned accumulation semantics. The sum is modulo 2^64; if exact arithmetic is required, prove the maximum sum or use checked accumulation. Test empty and invalid shapes and equal results, then compare bandwidth and cache/TLB events. Inspect generated code because a compiler may transform the loop. Tiling is useful when a larger kernel actually reuses data; a single reduction is not proof of a benefit.
+
 ### PERF-013 — Allocation architecture
 
 Evaluate allocation count, size distribution and lifetime; consider reserve, small buffers, pools, slabs, arenas, bump allocation and standard polymorphic memory resources.
 
 **Validation and trade-offs:** Preserve alignment, overflow checks, live-object construction/destruction and resource lifetime. Bound memory and define exhaustion/upstream behavior; measure retention and fragmentation as well as throughput.
+
+**Worked example — standard arena allocation.** The following version explicitly bounds the upstream resource rather than silently allocating more heap memory.
+
+
+```cpp
+#include <array>
+#include <cstddef>
+#include <memory_resource>
+#include <vector>
+
+void process()
+{
+    alignas(std::max_align_t)
+        std::array<std::byte, 65536> buffer;
+
+    std::pmr::monotonic_buffer_resource arena{
+        buffer.data(), buffer.size(),
+        std::pmr::null_memory_resource()
+    };
+    std::pmr::vector<int> values{&arena};
+    values.reserve(4096);
+
+    for (int i = 0; i < 4096; ++i) {
+        values.push_back(i);
+    }
+    // Consume values here; no reference may escape the arena.
+}
+```
+
+
+The vector dies before the resource and buffer; allocation failure propagates as std::bad_alloc. The 64 KiB stack allocation requires an appropriate stack budget. The original two-argument resource construction uses the default upstream resource and can grow beyond the initial buffer. Select the correct exhaustion policy deliberately. Compare ordinary growth, one reserve and arena allocation; record allocation counts, peak memory, latency and failure paths. Freeing raw storage is not a substitute for object destruction.
 
 ### PERF-014 — Compile-time specialization
 
@@ -202,17 +386,82 @@ Move suitable invariant computation and type-based decisions to compile time; co
 
 **Validation and trade-offs:** Check feature support and cost of constant evaluation, template instantiation, binary growth and instruction cache. Do not replace runtime input validation with compile-time constraints.
 
+**Worked example — compile-time lookup table.**
+
+
+```cpp
+#include <array>
+#include <cstddef>
+
+consteval auto makeTable()
+{
+    std::array<unsigned, 256> table{};
+    for (std::size_t i = 0; i < table.size(); ++i) {
+        table[i] = static_cast<unsigned>(i * i);
+    }
+    return table;
+}
+
+inline constexpr auto squareTable = makeTable();
+static_assert(squareTable[15] == 225);
+```
+
+
+The initializer is evaluated at compile time. A runtime lookup still requires a valid index and memory access. Compare with direct arithmetic, inspect the optimized binary and consider compilation time and instruction/data cache pressure. Use fixed-width types when numerical width is part of the contract; here the values fit even the minimum width of unsigned.
+
 ### PERF-015 — Zero-overhead abstractions
 
 Evaluate dispatch, indirection, allocation and temporary objects in critical paths; prefer abstractions that permit useful optimization without weakening contracts.
 
 **Validation and trade-offs:** Compare static dispatch, devirtualization, type erasure and virtual dispatch as appropriate. Keep dynamic dispatch where runtime extensibility or ABI requires it; inspect generated code and avoid indiscriminate inlining.
 
+**Worked example — constrained static dispatch.**
+
+
+```cpp
+#include <concepts>
+
+template<typename T>
+concept Renderer = requires(T& value) {
+    { value.render() } -> std::same_as<void>;
+};
+
+template<Renderer T>
+void draw(T& renderer)
+{
+    renderer.render();
+}
+```
+
+
+The concrete type is known at instantiation, allowing inlining and specialization where profitable. The concept guarantees a callable expression returning void, not a cost bound or semantic correctness. Compare equivalent virtual dispatch if runtime extension is required. Inspect generated code and binary size rather than assuming every template is faster.
+
 ### PERF-016 — Zero-copy pipelines
 
 Avoid unnecessary copies using explicit ownership transfer, borrowing, views, copy elision, scatter/gather and shared buffers when valid.
 
 **Validation and trade-offs:** Prove extent, lifetime, aliasing, invalidation, synchronization and async completion. Copy deliberately when isolation, locality or lifetime requires it; measure actual bytes moved.
+
+**Worked example — owning input versus a borrowed view.** Compare alternative declarations for a synchronous read-only parser; they are alternatives, not a recommended overload set.
+
+
+```cpp
+#include <string>
+#include <string_view>
+#include <span>
+
+namespace owning {
+    void parse(std::string input);
+}
+
+namespace borrowing {
+    void parse(std::string_view input);
+    void process(std::span<const float> data);
+}
+```
+
+
+Passing an lvalue string by value can copy; an rvalue may move. The view has no ownership and does not extend lifetime. If the parser queues work or retains data, it needs ownership or a documented lifetime guarantee. A string_view is not necessarily null terminated. The [extended example](PERFORMANCE_EXAMPLES.md#7-zero-copy-interfaces-perf-016) includes executable counting and reduction functions. Benchmark actual bytes copied and end-to-end cost; copying into dense storage may improve later traversal.
 
 ### PERF-017 — Hot-path prioritization
 
@@ -231,6 +480,8 @@ local speedup leaves the unchanged 10%, so this model bounds the overall
 speedup at 10×. Re-profile after each improvement because the dominant cost
 can migrate. Do not apply fixed-workload Amdahl assumptions blindly to changing
 workload sizes or parallel scaling.
+
+**Worked calculation.** If 90 of 100 time units can be accelerated by 10×, the candidate takes 9 + 10 = 19 units. Overall speedup is 100/19 ≈ 5.26×, not 10×. If a 2× faster kernel represents only 5% of total runtime, the modeled overall speedup is 1/(0.95 + 0.05/2) ≈ 1.026×. Prioritize measured wall-clock contributions, not line counts.
 
 ### PERF-018 — Vectorization
 
@@ -252,6 +503,59 @@ test overlapping buffers according to the actual interface contract. If using
 a no-alias or alignment assumption, prove it for every call before applying it.
 Compare scalar and vector outputs under the required numerical tolerance.
 
+**Worked example — scalar source suitable for auto-vectorization.** Start with the original raw-pointer kernel. The caller must supply live, sufficiently large buffers; dst must be disjoint from each input or exactly alias it. Partial overlap with dst is excluded by this interface contract.
+
+
+```cpp
+#include <cstddef>
+
+void add(float* dst, const float* a, const float* b, std::size_t count)
+{
+    for (std::size_t i = 0; i < count; ++i) {
+        dst[i] = a[i] + b[i];
+    }
+}
+```
+
+
+A safer interface retains extents:
+
+
+```cpp
+#include <cstddef>
+#include <span>
+#include <stdexcept>
+
+void add(std::span<float> dst,
+         std::span<const float> a,
+         std::span<const float> b)
+{
+    if (dst.size() != a.size() || dst.size() != b.size()) {
+        throw std::invalid_argument("size mismatch");
+    }
+    // Caller contract: dst is disjoint from both inputs, or exactly aliases
+    // an input; no partial overlap with dst is allowed.
+    for (std::size_t i = 0; i < dst.size(); ++i) {
+        dst[i] = a[i] + b[i];
+    }
+}
+```
+
+
+Extent validation is not proof of lifetime or non-overlap. No non-standard no-alias assumption is made. Inspect vectorization remarks:
+
+
+```bash
+clang++ -std=c++23 -O3 \
+    -Rpass=loop-vectorize \
+    -Rpass-missed=loop-vectorize \
+    -Rpass-analysis=loop-vectorize \
+    -c vector_example.cpp
+```
+
+
+The compiler may use runtime alias checks, vector instructions and a scalar tail. Benchmark both implementations with equal semantics and inspect the generated instructions. Test zero count, odd lengths, valid exact aliasing, misalignment relative to vector width and numerical edge cases. Do not infer 8× throughput merely from eight vector lanes.
+
 ### PERF-019 — Microarchitecture
 
 Evaluate branch prediction, dependency chains, instruction-level and memory-level parallelism, loop transformations and execution resource pressure.
@@ -271,6 +575,39 @@ and latency across predictable, random and adversarial input distributions.
 Instruction-level parallelism improves when independent work is available;
 unrolling is useful only if register and instruction-cache costs remain
 acceptable.
+
+**Worked example — branch versus boolean increment.** Both alternatives count elements above a threshold; the accumulator cannot exceed the input size.
+
+
+```cpp
+#include <cstddef>
+#include <span>
+
+auto countBranch(std::span<const int> values, int threshold)
+    -> std::size_t
+{
+    std::size_t count{};
+    for (int value : values) {
+        if (value > threshold) {
+            ++count;
+        }
+    }
+    return count;
+}
+
+auto countBranchless(std::span<const int> values, int threshold)
+    -> std::size_t
+{
+    std::size_t count{};
+    for (int value : values) {
+        count += (value > threshold);
+    }
+    return count;
+}
+```
+
+
+Neither spelling guarantees a particular machine instruction; the compiler may generate identical vectorized code for both. Compare predictable, alternating and random distributions, cycles and branch misses. A branchless transform must not introduce an invalid access, arithmetic error or unintended side effect.
 
 ### PERF-020 — Concurrency and coherence
 
@@ -292,6 +629,34 @@ events where available. Padding increases working set and can worsen locality.
 It does not repair a C++ data race; memory ordering and lifetime still require
 a correctness argument.
 
+**Worked example — independently updated counters.**
+
+
+```cpp
+#include <atomic>
+#include <cstdint>
+#include <new>
+
+#if defined(__cpp_lib_hardware_interference_size)
+struct alignas(std::hardware_destructive_interference_size) Counter {
+    std::atomic<std::uint64_t> value{0};
+};
+#else
+// Portable fallback: no unsupported cache-line-size assumption.
+struct Counter {
+    std::atomic<std::uint64_t> value{0};
+};
+#endif
+
+void increment(Counter& counter) noexcept
+{
+    counter.value.fetch_add(1, std::memory_order_relaxed);
+}
+```
+
+
+Compare an ordinary array of atomic counters with the separated representation on supported implementations. Relaxed ordering here is only for independent statistics, not publication of other data. Thread-local accumulation followed by aggregation after join may eliminate atomic traffic entirely. Validate the final count, scale across thread counts and measure coherence events where available. The fallback remains correct but may not avoid false sharing.
+
 ### PERF-021 — Hardware and topology
 
 Evaluate ISA, cache geometry, heterogeneous cores, SMT, NUMA placement, affinity and memory topology for actual deployment targets.
@@ -308,6 +673,8 @@ flowchart TD
 ```
 
 Only compile and select supported backends; verify equivalent results and dispatch overhead.
+
+**Engineering example — dispatch boundary.** Keep one public kernel signature and select an implementation after checking actual CPU and OS feature support. Compile specialized code in a separate target or function with supported target attributes; keep initialization and detection on a baseline ISA. Select once outside the hot loop when feasible. For x86, CPU feature bits alone are not sufficient for instructions requiring OS-managed vector state. For ARM and other targets use supported platform capability APIs. Test the fallback, every enabled backend and unsupported-feature behavior; measure dispatch overhead and actual target coverage.
 
 ### PERF-022 — Compiler and binary optimization
 
@@ -328,11 +695,55 @@ flowchart TD
 
 The stages are candidates to evaluate, not mandatory flags or a guaranteed improvement.
 
+**Worked example — optimized native build for a controlled machine.**
+
+
+```bash
+clang++ -std=c++23 \
+    -O3 \
+    -march=native \
+    -flto=thin \
+    -DNDEBUG \
+    main.cpp -o app
+```
+
+
+This is a candidate configuration for a compatible compiler, architecture and linker, not a portable distribution default. On some targets another architecture-selection option is appropriate. Keep required validation independent of assert/NDEBUG. Compare O2 and O3, and evaluate native tuning, ThinLTO and PGO as separate hypotheses.
+
+**Representative PGO workflow (Clang).**
+
+
+```bash
+clang++ -std=c++23 -O3 -fprofile-instr-generate main.cpp -o app-train
+LLVM_PROFILE_FILE="app.profraw" ./app-train
+llvm-profdata merge app.profraw -o app.profdata
+clang++ -std=c++23 -O3 -fprofile-instr-use=app.profdata \
+    -flto=thin main.cpp -o app-pgo
+```
+
+
+Train using representative workloads and validate using independent workloads; use distinct profile filenames for multiple processes when required. Optional post-link BOLT requires a supported binary format/toolchain and its own measurements. Do not enable fast-math without a reviewed numerical contract.
+
 ### PERF-023 — Performance counters
 
 Use appropriate profiling and PMU evidence for substantial CPU-bound optimization when available; distinguish frontend, backend, memory, synchronization and I/O limits.
 
 **Validation and trade-offs:** Record tool, event definitions, hardware, units and sampling/multiplexing limits. IPC alone is not a speed metric; unavailable counters must be reported, not invented.
+
+**Worked example — Linux performance counters and call stacks.**
+
+
+```bash
+perf stat -r 10 \
+    -e cycles,instructions,cache-references,cache-misses,branches,branch-misses \
+    -- ./app
+
+perf record -g -- ./app
+perf report
+```
+
+
+Use available PMU events and permissions. Build with suitable debug information and unwinding support for the chosen profiling mode. Generic cache events differ across machines; verify event definitions. Interpret IPC = instructions/cycles only for comparable counting scopes; higher IPC does not alone prove lower latency. Identify hot functions, then distinguish compute, memory, frontend, synchronization and I/O bottlenecks. Record workload arguments and sampling limitations.
 
 ### PERF-024 — Regression budgets
 
@@ -354,11 +765,27 @@ intervals as appropriate, and a noise-aware decision policy. Do not infer
 statistical significance from a single illustrative point. Preserve the
 benchmark configuration and baseline revision for reproducibility.
 
+**Worked budget example (synthetic, not a recommendation).** A service may establish separate budgets for median latency, P99 latency, throughput, peak memory and hot-path allocation counts. For a 110 µs absolute latency limit, 124 µs exceeds the limit by 14 µs, or 12.7%. Compare to both the service budget and a recorded accepted baseline. Use repeated independent samples, sufficient tail observations and noise-aware gates; ordinary unit tests should assert behavior, not unstable wall-clock thresholds.
+
 ### PERF-025 — Safety and correctness
 
 Never trade defined behavior, lifetime, bounds, synchronization, security checks or required numerical semantics for performance.
 
 **Validation and trade-offs:** Use applicable negative tests, differential tests, sanitizers and static analysis; report coverage limits. No finding does not prove absence of UB; separate sanitized from optimized benchmark builds.
+
+**Worked example — separate correctness build.**
+
+
+```bash
+clang++ -std=c++23 -O1 -g \
+    -fsanitize=address,undefined \
+    -fno-omit-frame-pointer \
+    main.cpp -o app_sanitized
+./app_sanitized
+```
+
+
+Run representative and adversarial inputs, not only startup. TSan normally requires a separate build; MSan needs an appropriate instrumented environment. These builds have different overhead and cannot substitute for comparable optimized performance builds. Review integer overflow, lifetime, range validity, aliasing and data races manually as well. Never weaken the required contract to make a benchmark look faster.
 
 ### PERF-026 — Hardware ceilings
 
@@ -388,11 +815,50 @@ instruction mix and scheduling may impose tighter bounds. A different
 algorithm may change both $W$ and $Q$; the model does not prove global
 optimality or that another language cannot outperform the implementation.
 
+**Worked calculation — vector addition.** If each element performs one floating-point addition and ideally reads two 4-byte inputs and writes one 4-byte output across the chosen boundary, the simplified arithmetic intensity is 1/12 FLOP/byte. At a hypothetical sustained bandwidth of 100 GB/s the modeled ceiling is about 8.33 GFLOP/s. Write allocation, cache reuse and non-temporal stores can change the traffic; the 12-byte model is an assumption, not an observed counter value. Compare achieved useful throughput against a consistent ceiling and report the assumptions.
+
 ### PERF-027 — Scientific benchmarking
 
 Require equivalent semantics and representative optimized baseline/candidate workloads before asserting speedups; retain reproducible commands and raw or summarized samples.
 
 **Validation and trade-offs:** Record compiler/STL/flags, machine/OS, workload sizes/distributions, warmup, repetitions, dispersion, thermal/frequency conditions and output validation. Prevent dead-code elimination; distinguish micro, component, end-to-end and stress benchmarks.
+
+**Worked example — Google Benchmark.** External dependency; not required by the repository's normal build.
+
+
+```cpp
+#include <benchmark/benchmark.h>
+#include <cstddef>
+#include <cstdint>
+#include <numeric>
+#include <vector>
+
+static void BM_Sum(benchmark::State& state)
+{
+    std::vector<int> values(static_cast<std::size_t>(state.range(0)), 1);
+    for (auto _ : state) {
+        benchmark::DoNotOptimize(values.data());
+        benchmark::ClobberMemory();
+        const auto result =
+            std::accumulate(values.begin(), values.end(), std::int64_t{0});
+        benchmark::DoNotOptimize(result);
+    }
+}
+
+BENCHMARK(BM_Sum)->RangeMultiplier(4)->Range(256, 1048576);
+BENCHMARK_MAIN();
+```
+
+
+For a configured benchmark library, collect repeated results with a command such as:
+
+
+```bash
+./benchmark_app --benchmark_repetitions=10 --benchmark_out=results.json --benchmark_out_format=json
+```
+
+
+The fixture measures warm reduction; vector construction is outside the timed loop. The optimizer barriers are not a correctness oracle. Verify expected sums separately, inspect generated code when needed and compare equivalent baseline/candidate kernels under identical settings. Record raw samples and variability; include end-to-end tests before claiming product-level speedup.
 
 ### PERF-028 — Kernel and asynchronous I/O
 
@@ -400,11 +866,15 @@ Evaluate syscall batching, event-driven I/O, scatter/gather, memory mapping, net
 
 **Validation and trade-offs:** Preserve resource limits, cancellation, partial I/O, deadlines and error handling; compare under representative concurrency. Kernel bypass requires explicit deployment/security justification; keep platform adapters.
 
+**Worked engineering scenario.** A network service that sends many small fragments may replace multiple writes with a bounded scatter/gather operation where the OS supports it. Preserve ordering and partial-write handling, cancellation, deadlines and backpressure. Compare syscalls/request, CPU time, bytes/sec and P99 latency at representative concurrency. A faster syscall microbenchmark cannot establish a faster service; kernel bypass requires an explicit operational and security justification.
+
 ### PERF-029 — GPU and heterogeneous compute
 
 Consider accelerators only when workload parallelism and data reuse justify offload; account for transfers, synchronization, dispatch and device memory.
 
 **Validation and trade-offs:** Compare full pipeline latency and throughput with optimized CPU baseline; validate precision, device availability, fallback and error handling. Do not assume GPU wins on small workloads.
+
+**Worked engineering scenario.** For a batch kernel, compare total CPU time with host-to-device transfer + dispatch + device execution + synchronization + result transfer. Overlapping stages may change the critical path; measure it rather than adding all durations blindly. Test small and large batches, device loss, precision and CPU fallback. Unified memory does not imply zero migration or synchronization cost.
 
 ### PERF-030 — Energy efficiency
 
@@ -412,11 +882,15 @@ Evaluate energy per unit of useful work, power and thermal limits where product 
 
 **Validation and trade-offs:** Record energy measurement source and workload; compare joules per operation alongside latency and throughput. Distinguish measured power from estimates and control thermal throttling.
 
+**Worked calculation (hypothetical).** A 20 W average incremental power draw over 2 s for 1,000 completed operations is 40 J, or 0.04 J/operation. A 30 W candidate completing the same work in 1 s uses 30 J, or 0.03 J/operation. State whether power is whole-system, package or incremental and compare the same work and measurement boundary. Report throughput, latency and thermal conditions alongside energy.
+
 ### PERF-031 — Startup and binary footprint
 
 Evaluate initialization, loading, dependency cost, code layout and instruction-cache pressure where startup or footprint matters.
 
 **Validation and trade-offs:** Measure cold/warm startup, binary sections, page faults and working set; defer initialization only if semantics and first-use latency remain acceptable. Avoid template/inlining bloat without benefit.
+
+**Worked engineering scenario.** Moving a large table from eager startup initialization to lazy initialization can lower time-to-ready while increasing first-use latency and contention. Measure cold start, warm start and first request separately. Keep failure behavior and thread-safe initialization intact; do not move cost outside the measured window and call it removed. Inspect binary sections and page faults when footprint is material.
 
 ### PERF-032 — Real-time and tail latency
 
@@ -424,11 +898,43 @@ Honor explicit real-time deadlines and jitter/tail budgets; distinguish hard gua
 
 **Validation and trade-offs:** Measure p50/p95/p99/p99.9 with adequate samples, overload and cancellation; avoid coordinated omission. Analyze worst-case blocking, allocation, scheduling and page faults; a benchmark alone cannot prove a hard deadline.
 
+**Worked engineering scenario.** A handler with a 5 ms P99 target and bounded queue must account for queue wait, scheduling, processing and downstream I/O. Measure arrivals independently of completions when modeling offered load; otherwise coordinated omission may hide overload. Use bounded queues, explicit overload behavior and cancellation. Percentiles are statistical observations, not a proof of a hard deadline.
+
 ### PERF-033 — Serialization and numerical contracts
 
 Evaluate compact representations, parsing, serialization, precision and numerical stability as part of the complete data pipeline.
 
 **Validation and trade-offs:** Preserve format compatibility, endianness, alignment, hostile-input validation, overflow and error bounds. Compare meaningful accuracy and throughput; do not silently reduce precision or use unsafe bit reinterpretation.
+
+**Worked example — bounded endian-aware decoding.**
+
+
+```cpp
+#include <climits>
+#include <cstddef>
+#include <cstdint>
+#include <optional>
+#include <span>
+
+static_assert(CHAR_BIT == 8, "wire format requires octets");
+
+[[nodiscard]] auto readU32BE(std::span<const std::byte> bytes)
+    -> std::optional<std::uint32_t>
+{
+    if (bytes.size() < 4) {
+        return std::nullopt;
+    }
+    std::uint32_t value{};
+    for (std::size_t i = 0; i < 4; ++i) {
+        value = static_cast<std::uint32_t>(
+            (value << 8) | std::to_integer<std::uint32_t>(bytes[i]));
+    }
+    return value;
+}
+```
+
+
+This reads the first four octets on targets with eight-bit bytes; it does not assume native endian, pointer alignment or object lifetime for a reinterpreted integer. Test truncated inputs and known wire vectors. If adopting a faster target-specific decoder, preserve exact format semantics and compare realistic packet sizes. Numerical kernels similarly need explicit precision and error bounds before reassociation or approximate arithmetic.
 
 ### PERF-034 — Dependency and build cost
 
@@ -436,11 +942,15 @@ Audit dependencies, compilation scalability and link-time/resource costs where r
 
 **Validation and trade-offs:** Measure clean/incremental build time and memory separately from runtime; preserve module architecture, feature support and reproducibility. Do not trade correctness or maintainability for unsupported claims.
 
+**Worked engineering scenario.** Before adding a large dependency for a small hot kernel, compare clean/incremental build time, peak build memory, binary size, deployment cost and measured runtime. A header-heavy template dependency may multiply instantiations; a module boundary or explicit instantiation may reduce repeated work. Preserve the existing repository module contract and verify the actual supported compiler matrix.
+
 ### PERF-035 — Continuous optimization and portability
 
 For explicit performance work iterate baseline, profile, hypothesis, scoped change, correctness verification and comparable measurements until the target is met, gains saturate or a stated resource/verification constraint is reached.
 
 **Validation and trade-offs:** Revalidate affected target configurations, maintainability, API/ABI and trade-offs. Revert or reject changes without justified benefit; report remaining bottlenecks and NOT VERIFIED surfaces. No unbounded optimization loop.
+
+**Worked acceptance decision.** Suppose a measured hot-path change meets its throughput target but violates the P99 budget on another supported platform. It is not an unconditional win. Reject it, narrow its supported dispatch scope with an explicit valid fallback, or investigate the regression. Stop when acceptance criteria are met, meaningful gains saturate or a documented resource/verification constraint is reached. Keep the reproducible workload and report any NOT VERIFIED surfaces.
 
 ### Engineering priorities
 

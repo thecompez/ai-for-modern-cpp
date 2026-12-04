@@ -6,6 +6,10 @@ and AI coding agents. Its organization follows the engineering textbook pattern:
 problem definition, cost model, reference implementation, candidate, assumptions,
 validation, limitations, and exercises. It does not claim measured speedups.
 
+The main guide now includes the introductory examples in context beside each
+rule. Use this companion for longer implementations and independent exercises;
+its examples are intentionally not a replacement for the main rule explanations.
+
 ## 1. How to use this chapter
 
 All snippets marked C++ are standalone educational fragments using C++20
@@ -381,7 +385,7 @@ auto countAbove(std::span<const int> values, int threshold) -> std::size_t
 }
 ```
 
-The alternative uses an if statement with braces. Both may compile to the
+For a side-by-side reference and candidate, see the [complete branch comparison](PERFORMANCE.md#perf-019--microarchitecture). Both may compile to the
 same instructions. Use predictable, mixed and random inputs, inspect assembly
 and compare branch misses, cycles and throughput. Branchless is a hypothesis,
 not a blanket rule. Never speculatively evaluate an expression whose effects
@@ -427,7 +431,10 @@ lock-free algorithms always win.
 
 ## 10. Compiler, measurement and reproducibility (PERF-022–PERF-027)
 
-Use optimized builds with matching configuration and recorded flags.
+Use optimized builds with matching configuration and recorded flags. The main
+[compiler rule](PERFORMANCE.md#perf-022--compiler-and-binary-optimization)
+includes the native ISA/ThinLTO example; the [counter rule](PERFORMANCE.md#perf-023--performance-counters)
+includes perf record and perf report.
 The following commands are examples for a compatible Clang target, not
 universal shipping defaults:
 

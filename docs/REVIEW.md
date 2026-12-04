@@ -189,7 +189,9 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] Performance teaching figures preserve correct geometry, continuous
   stacked-bar boundaries, readable labels and units; rendered evidence is
   inspected or reported NOT VERIFIED. Worked code examples distinguish
-  assumptions, correctness and measurement claims.
+  assumptions, correctness and measurement claims. The main performance guide
+  includes contextual examples rather than requiring readers to open a separate
+  chapter for every rule.
 
 ## Errors, Ownership, And Platforms
 
