@@ -1009,3 +1009,7 @@ semantics, portability and latency budgets (PERF-007/PERF-023/PERF-025).
 baseline/candidate revisions, bottleneck classification, measured ceiling or
 its limitations, equivalent outputs, workload and configuration, variability,
 regression checks, target-specific results and a reason to accept or stop.
+
+For complete educational code fragments, controlled experiments, incorrect
+assumptions and worked quantitative examples, see
+[PERFORMANCE_EXAMPLES.md](PERFORMANCE_EXAMPLES.md).

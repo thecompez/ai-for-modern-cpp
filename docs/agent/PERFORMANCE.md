@@ -3,6 +3,8 @@
 Canonical rules: PERF-001–PERF-035 in [AGENTS.md](../../AGENTS.md).
 Upstream: [C++ Core Guidelines — Performance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines?#s-performance).
 See [CORE_GUIDELINES.md](CORE_GUIDELINES.md) for other rule families.
+For textbook-style worked examples, code, cost models, experiments and exercises, see
+[PERFORMANCE_EXAMPLES.md](PERFORMANCE_EXAMPLES.md).
 
 The diagrams below are conceptual teaching aids. Numeric examples are explicitly
 hypothetical; none constitutes a measured project benchmark. SVG illustrations
@@ -461,6 +463,9 @@ Treat engineering diagrams as part of the documentation contract, not decoration
 - Reserve separate regions for legends, annotations, axis labels and data
   marks. No text may intersect a plotted curve, threshold, gridline or
   unrelated shape. Preserve intentional text inside diagram nodes.
+- Stacked bars MUST have a continuous silhouette: only external corners may
+  be rounded; internal segment boundaries must be straight, contiguous and
+  free from gaps or accidental outlines. Preserve the same scale across bars.
 - Keep mathematical geometry consistent with the displayed data, use
   sufficient padding, readable contrast and predictable typography.
 - Review rendered diagrams at normal and reduced display widths; inspect

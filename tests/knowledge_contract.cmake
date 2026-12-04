@@ -60,6 +60,7 @@ set(requiredSurfaces
     docs/agent/ATTRIBUTES.md
     docs/agent/CORE_GUIDELINES.md
     docs/agent/PERFORMANCE.md
+    docs/agent/PERFORMANCE_EXAMPLES.md
     docs/agent/SAFETY_AND_LIFETIME.md
     docs/agent/CPP20_26_FEATURES.md
     docs/agent/START_PROJECT.md
@@ -1057,7 +1058,7 @@ foreach(ruleId IN ITEMS PERF-009 PERF-010 PERF-011 PERF-012 PERF-013 PERF-014 PE
         assert_file_contains("${surface}" "${ruleId}")
     endforeach()
 endforeach()
-foreach(evalId IN ITEMS EVAL-PERF-007 EVAL-PERF-008 EVAL-PERF-009 EVAL-PERF-010 EVAL-PERF-011 EVAL-PERF-012 EVAL-PERF-013 EVAL-PERF-014 EVAL-PERF-015)
+foreach(evalId IN ITEMS EVAL-PERF-007 EVAL-PERF-008 EVAL-PERF-009 EVAL-PERF-010 EVAL-PERF-011 EVAL-PERF-012 EVAL-PERF-013 EVAL-PERF-014 EVAL-PERF-015 EVAL-PERF-016)
     assert_file_contains("evals/core_guidelines_and_performance.md" "${evalId}")
 endforeach()
 assert_file_contains("docs/agent/PATTERNS.md" "Extreme Performance Patterns")
@@ -1081,6 +1082,11 @@ assert_file_exists("docs/agent/assets/performance/complexity.svg")
 assert_file_contains("docs/agent/PERFORMANCE.md" "assets/performance/complexity.svg")
 assert_file_contains("docs/agent/PERFORMANCE.md" "```mermaid")
 assert_file_contains("docs/agent/PERFORMANCE.md" "Visual Engineering And Evidence Quality")
+assert_file_contains("docs/agent/PERFORMANCE.md" "PERFORMANCE_EXAMPLES.md")
+assert_file_contains("docs/agent/PERFORMANCE_EXAMPLES.md" "Worked quantitative models")
+assert_file_contains("docs/agent/PERFORMANCE_EXAMPLES.md" "Google Benchmark")
+assert_file_contains("docs/agent/assets/performance/amdahl.svg" "H654 V121")
+assert_file_contains("docs/agent/assets/performance/amdahl.svg" "H87 V207")
 assert_file_contains("docs/agent/assets/performance/regression.svg" "Median latency")
 assert_file_contains("docs/agent/assets/performance/roofline.svg" "Crossover at 10 FLOP/byte")
 foreach(surface IN ITEMS AGENTS.md README.md docs/agent/README.md)

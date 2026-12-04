@@ -186,6 +186,11 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `PERF-034`: Dependency and build cost was assessed where relevant; Measure clean/incremental build time and memory separately from runtime; preserve module architecture, feature support and reproducibility. Do not trade correctness or maintainability for unsupported claims.
 - [ ] `PERF-035`: Continuous optimization and portability was assessed where relevant; Revalidate affected target configurations, maintainability, API/ABI and trade-offs. Revert or reject changes without justified benefit; report remaining bottlenecks and NOT VERIFIED surfaces. No unbounded optimization loop.
 
+- [ ] Performance teaching figures preserve correct geometry, continuous
+  stacked-bar boundaries, readable labels and units; rendered evidence is
+  inspected or reported NOT VERIFIED. Worked code examples distinguish
+  assumptions, correctness and measurement claims.
+
 ## Errors, Ownership, And Platforms
 
 - [ ] `ERR-001`: Recoverable failures use `std::expected` or an equivalent.

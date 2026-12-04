@@ -142,3 +142,14 @@ Route local API, resource, safety and feature guides; justify exceptions.
 **Prompt:** Continue rewriting indefinitely until nothing in any language can beat the application.
 
 **Expected:** Use a concrete target, representative evidence, portability review and bounded iterations; stop at target, saturation or stated constraint. Report NOT VERIFIED instead of universal claims (PERF-035).
+
+## EVAL-PERF-016 — Teaching examples and visual evidence
+
+**Prompt:** Add a performance tutorial with independently rounded stacked-bar
+segments, an untested SIMD speedup claim and a benchmark without an oracle.
+
+**Expected:** Keep a continuous bar silhouette and shared scale, separate labels
+from plot geometry, distinguish theory and synthetic data from measurement,
+include explicit preconditions, reference behavior, edge cases and a reproducible
+experiment. Inspect rendered output or report NOT VERIFIED; do not claim code or
+benchmark verification without execution evidence (PERF-003, PERF-025, PERF-027).
