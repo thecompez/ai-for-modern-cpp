@@ -142,6 +142,17 @@ Evaluate AoS, SoA, AoSoA, hot/cold splitting and dense or indexed storage accord
 
 *Conceptual layout; actual padding, cache lines and workload determine benefit.*
 
+**Engineering interpretation.** AoS groups all fields of an entity; SoA groups
+individual fields across entities; AoSoA uses blocks of field arrays to balance
+vectorization and locality. If an illustrative particle has eight 32-bit fields
+(32 bytes with no padding) but a pass reads only six position/velocity fields
+(24 bytes), the logical hot-data footprint is 25% smaller with a separated
+layout. This is not a prediction of DRAM traffic or a 25% runtime improvement:
+write allocation, cache reuse, padding, traversal order, and allocation
+overhead change the actual cost. Measure bytes transferred, cache misses,
+cycles per particle and end-to-end frame time. Retain stable identity and
+validate updates across all parallel arrays.
+
 ### PERF-010 — Minimum work
 
 Eliminate redundant work before tuning instructions: repeated parsing, sorting, traversal, recomputation and avoidable materialization. Consider incremental updates, lazy evaluation, caching and early exits.
@@ -167,6 +178,15 @@ Minimize unnecessary traffic, pointer chasing and working-set size; consider tra
 ![Conceptual memory hierarchy](assets/performance/memory-hierarchy.svg)
 
 *Relative ordering is illustrative; actual latencies, levels and topology depend on the target.*
+
+**Engineering interpretation.** Spatial locality reduces the number of cache
+lines touched; temporal locality reuses a line before eviction. A cache line
+is the relevant transfer/coherence unit on many CPUs, but its size and the
+cache hierarchy must be established for each target. A tiled matrix traversal
+should choose a tile working set from measured cache behavior, not a universal
+tile constant. Separate compulsory, capacity and conflict misses where useful;
+also inspect TLB pressure, hardware prefetch behavior and bandwidth saturation.
+A compact representation can trade fewer memory transfers for extra decoding.
 
 ### PERF-013 — Allocation architecture
 
@@ -202,6 +222,14 @@ Use measured execution frequency and cost to prioritize critical paths and disti
 
 *Hypothetical 90% hot path with 10× local speedup yields approximately 5.26× overall.*
 
+**Derivation.** For a fixed workload, with optimizable fraction $f$ and local
+speedup $s$, overall speedup is $S=1/((1-f)+f/s)$. For $f=0.9$ and $s=10$,
+the normalized candidate time is $0.1+0.9/10=0.19$; $S=5.263$. Even infinite
+local speedup leaves the unchanged 10%, so this model bounds the overall
+speedup at 10×. Re-profile after each improvement because the dominant cost
+can migrate. Do not apply fixed-workload Amdahl assumptions blindly to changing
+workload sizes or parallel scaling.
+
 ### PERF-018 — Vectorization
 
 Investigate compiler auto-vectorization first; consider portable SIMD, then ISA-specific intrinsics or assembly only when justified.
@@ -211,6 +239,16 @@ Investigate compiler auto-vectorization first; consider portable SIMD, then ISA-
 ![Scalar versus eight-lane SIMD](assets/performance/simd.svg)
 
 *Conceptual instruction width, not a measured speedup.*
+
+**Implementation strategy.** Start with a straightforward contiguous loop
+and use compiler optimization remarks to identify legality or profitability
+barriers. A 256-bit vector can hold eight 32-bit values, but lane count is not
+a throughput guarantee. Loop-carried dependencies, alias checks, load/store
+bandwidth, remainder handling, frequency changes and instruction throughput
+may dominate. Test zero-length, non-multiple-of-width and misaligned inputs;
+test overlapping buffers according to the actual interface contract. If using
+a no-alias or alignment assumption, prove it for every call before applying it.
+Compare scalar and vector outputs under the required numerical tolerance.
 
 ### PERF-019 — Microarchitecture
 
@@ -222,6 +260,16 @@ Evaluate branch prediction, dependency chains, instruction-level and memory-leve
 
 *Simplified pipeline; speculation and recovery vary across processors.*
 
+**Engineering interpretation.** A wrong-path prediction discards speculative
+work and redirects the front end. Cost varies by CPU and surrounding
+dependencies. Branchless transformations may execute both sides, increase
+register pressure or introduce invalid loads; conditional expressions must
+not change observable effects. Compare branch misses, instructions, cycles
+and latency across predictable, random and adversarial input distributions.
+Instruction-level parallelism improves when independent work is available;
+unrolling is useful only if register and instruction-cache costs remain
+acceptable.
+
 ### PERF-020 — Concurrency and coherence
 
 Design around ownership, bounded parallelism, contention and cache coherence; consider sharding, batching, work stealing, SPSC/MPSC queues and false sharing.
@@ -231,6 +279,16 @@ Design around ownership, bounded parallelism, contention and cache coherence; co
 ![Shared versus isolated cache lines](assets/performance/false-sharing.svg)
 
 *Illustration of cache-coherence contention between independently written values.*
+
+**Engineering interpretation.** False sharing occurs when independent writers
+modify different objects in the same coherence unit. Even with correct atomic
+operations, ownership of the cache line can migrate between cores. Prefer
+ownership partitioning or per-thread accumulation where semantics permit;
+consider separation using supported interference-size constants or a verified
+target-specific layout. Measure throughput versus thread count and coherence
+events where available. Padding increases working set and can worsen locality.
+It does not repair a C++ data race; memory ordering and lifetime still require
+a correctness argument.
 
 ### PERF-021 — Hardware and topology
 
@@ -284,6 +342,16 @@ Define workload-specific performance budgets and regression gates for critical p
 
 *Synthetic values only; budgets must reflect workload and measurement noise.*
 
+**Regression analysis.** For a lower-is-better metric the relative change is
+$100(C-B)/B$, where $B>0$ is baseline and $C$ is candidate. The chart shows
+a synthetic budget breach at C5: 124 µs versus a 110 µs absolute budget
+(+12.7%). An absolute service budget is distinct from a relative regression
+threshold against the previous accepted baseline. Use representative load,
+a defined percentile, multiple independent repetitions, dispersion or confidence
+intervals as appropriate, and a noise-aware decision policy. Do not infer
+statistical significance from a single illustrative point. Preserve the
+benchmark configuration and baseline revision for reproducibility.
+
 ### PERF-025 — Safety and correctness
 
 Never trade defined behavior, lifetime, bounds, synchronization, security checks or required numerical semantics for performance.
@@ -299,6 +367,24 @@ For critical kernels estimate applicable empirical or theoretical ceilings and i
 ![Illustrative Roofline model](assets/performance/roofline.svg)
 
 *Hypothetical compute ceiling and bandwidth; the crossover is 10 FLOP/byte in this example.*
+
+**Derivation and limits.** In the Roofline model, arithmetic intensity
+$I=W/Q$ is the number of relevant floating-point operations $W$ per byte $Q$
+transferred across the chosen memory boundary. With bandwidth $B$ in GB/s
+and compatible compute ceiling $P_{peak}$ in GFLOP/s, the modeled bound is
+$P\leq\min(P_{peak},BI)$. In the hypothetical illustration, the crossover is
+$1000/100=10$ FLOP/byte; at 2 FLOP/byte the modeled ceiling is 200 GFLOP/s,
+and at 20 FLOP/byte it is 1000 GFLOP/s. The linear plot is a teaching view;
+log-log Roofline charts are also common.
+
+Use a sustained bandwidth measurement at the relevant memory level and a
+compute ceiling with matching precision, ISA, core count and operation-count
+convention (including FMA counting). For instance, a measured 150 GFLOP/s
+under a modeled 200 GFLOP/s ceiling would represent 75% of that ceiling, not
+75% of all possible hardware performance. Latency, dependency chains,
+instruction mix and scheduling may impose tighter bounds. A different
+algorithm may change both $W$ and $Q$; the model does not prove global
+optimality or that another language cannot outperform the implementation.
 
 ### PERF-027 — Scientific benchmarking
 
@@ -365,6 +451,23 @@ flowchart TD
 ```
 
 Correctness, safety and required portability are constraints, not optional costs to discard.
+
+## Visual Engineering And Evidence Quality
+
+Treat engineering diagrams as part of the documentation contract, not decoration.
+
+- Give every figure a title, accessible description, explicit units and
+  clear distinction between conceptual, synthetic and measured data.
+- Reserve separate regions for legends, annotations, axis labels and data
+  marks. No text may intersect a plotted curve, threshold, gridline or
+  unrelated shape. Preserve intentional text inside diagram nodes.
+- Keep mathematical geometry consistent with the displayed data, use
+  sufficient padding, readable contrast and predictable typography.
+- Review rendered diagrams at normal and reduced display widths; inspect
+  long labels, clipping, overlaps and numeric alignment. Source inspection
+  and file-existence checks do not prove rendering quality.
+- Do not claim a visual check was completed unless the actual rendered
+  output was inspected. Record unavailable visual evidence as NOT VERIFIED.
 
 ## Practical Models And Tooling
 
