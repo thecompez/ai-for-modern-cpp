@@ -111,7 +111,8 @@ After reading this file, read only the guides required for the task.
 | Generate a new Qt Quick/C++ project baseline | `docs/agent/PROJECT_CMAKE_BASELINE.md`, `docs/agent/QT_QUICK_UI.md`, and `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
 | Change CMake, compilers, modules, or standard-library integration | `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
 | Add or change behavior | `docs/agent/TESTING_AND_VERIFICATION.md` |
-| Start or resume a continuous project/roadmap mission (`execute`, `resume`) | `docs/agent/EXECUTION_DISCIPLINE.md` and the project's canonical roadmap/checkpoint |
+| Start or resume a continuous project/roadmap mission (`execute`, `resume`) | `docs/agent/EXECUTION_DISCIPLINE.md`, `docs/agent/ROADMAP_AND_STATUS.md`, and the project's canonical roadmap/checkpoint |
+| Create, update, audit or display a roadmap, phase status or project progress (`status`) | `docs/agent/ROADMAP_AND_STATUS.md` and canonical project evidence |
 | Control exploration, tool usage, subagents, or verification cost | `docs/agent/EXECUTION_DISCIPLINE.md` |
 | Diagnose a known build or module failure | `docs/agent/COMMON_FAILURES.md` |
 | Learn approved and forbidden code shapes | `docs/agent/PATTERNS.md` |
@@ -253,7 +254,44 @@ focused agent, routed reading, and evidence proportional to the changed surface.
   unverified gates, blockers and exact next action. Never promise background
   execution or autonomous restart without a supported mechanism.
 
-See `docs/agent/EXECUTION_DISCIPLINE.md`.
+### Roadmap and Visual Development Status
+
+- **RDM-001** — Every approved product implementation MUST establish or reuse
+  a canonical project roadmap and a readable visual status overview, linked
+  from the project README and agent instructions. Default owner is
+  `docs/ROADMAP.md`; a separate `docs/STATUS.md` MAY be a derived view, never
+  a competing source of truth. Apply this to existing projects when adopting
+  continuous governance; do not create project files before INI-* permits it.
+- **RDM-002** — Record stable phase/package IDs, approved scope, dependencies,
+  priorities, acceptance criteria, evidence and explicit state. Distinguish
+  planned, ready, in progress, blocked, implemented but unverified, verified,
+  and deferred/out-of-scope work. Never delete or renumber accepted baseline
+  IDs to manufacture progress. Record approved scope changes and preserve
+  separate baseline versus added/removed scope accounting.
+- **RDM-003** — Show overall and per-phase verified/total counts, percentage
+  and readable progress bars; show the active phase/package, next eligible
+  action, blockers and last observed revision/evidence. Use one canonical
+  task source and deterministic derivation; include a dependency/phase
+  diagram (Mermaid or equivalent) plus a text/table fallback. Status must
+  be understandable without color, accessible in light/dark rendering,
+  and readable on narrow displays. Do not require a live dashboard service.
+- **RDM-004** — Count only acceptance-verified in-scope work against an explicit
+  denominator. State whether progress is unweighted package coverage or an
+  explicitly approved weighted metric; never present it as effort, schedule,
+  release readiness or a promise. Keep independent release/security/platform
+  gates visible; unknown or not applicable denominators are not 100%.
+  Reopen stale or regressed evidence when necessary. Never round a partial
+  result to 100% or count a partial slice as its completed parent.
+- **RDM-005** — Update canonical task state and derived visual status at every
+  accepted increment, scope/state transition and before yielding when possible;
+  synchronize checkpoint and evidence, and validate counts, IDs, dependencies,
+  links and rendering. Standalone `status` in an established project is a
+  read-only snapshot request, not a new implementation or deployment request.
+  Report stale/unavailable data explicitly; do not interrupt an active owner
+  or mutate files merely to answer status.
+
+See `docs/agent/EXECUTION_DISCIPLINE.md` and
+`docs/agent/ROADMAP_AND_STATUS.md`.
 
 ---
 
@@ -1290,6 +1328,16 @@ See `docs/MCP.md` for the MCP safety model.
   unless the user requested that workflow. An explicitly authorized persistent
   project delivery policy may cover routine incremental delivery without
   repeated confirmation; `execute` and `resume` alone do not grant it.
+- **CHG-005** — Before any authorized commit, inspect repository-local Git
+  identity, effective author and committer (`git var GIT_AUTHOR_IDENT`,
+  `git var GIT_COMMITTER_IDENT`) and trusted project identity/history. Do not
+  silently use root, host-derived, placeholder, unrelated or unapproved
+  identities. If identity is absent or ambiguous, resolve it from trusted
+  project configuration or explicit owner approval before committing. Set
+  identity repository-locally when authorized; do not change global/system
+  Git config. Verify actual commit metadata before push. Repair published
+  identity only with explicit rewrite authorization, a checked remote head,
+  and an exact force-with-lease; never overwrite concurrent commits.
 
 Good commit titles:
 

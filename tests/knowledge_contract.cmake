@@ -71,6 +71,7 @@ set(requiredSurfaces
     docs/agent/QT_QUICK_UI.md
     docs/agent/COMMON_FAILURES.md
     docs/agent/EXECUTION_DISCIPLINE.md
+    docs/agent/ROADMAP_AND_STATUS.md
     docs/agent/PATTERNS.md
     docs/agent/TESTING_AND_VERIFICATION.md
     evals/README.md
@@ -698,6 +699,30 @@ foreach(adaptiveWorkflow IN ITEMS
     assert_file_contains("${adaptiveWorkflow}" "V4")
     assert_file_contains("${adaptiveWorkflow}" "NOT VERIFIED")
 endforeach()
+
+foreach(roadmapRule IN ITEMS RDM-001 RDM-002 RDM-003 RDM-004 RDM-005 CHG-005)
+    assert_file_contains("AGENTS.md" "${roadmapRule}")
+    assert_file_contains("docs/REVIEW.md" "${roadmapRule}")
+endforeach()
+foreach(roadmapSurface IN ITEMS AGENTS.md README.md docs/agent/README.md
+    docs/agent/START_PROJECT.md docs/agent/EXECUTION_DISCIPLINE.md)
+    assert_file_contains("${roadmapSurface}" "ROADMAP_AND_STATUS.md")
+endforeach()
+foreach(roadmapText IN ITEMS
+    "Canonical task model" "Progress calculation" "Worked visual roadmap example"
+    "3/10" "30%" "flowchart TD" "Text fallback" "Implemented / unverified"
+    "release gate" "read-only" "git var GIT_AUTHOR_IDENT"
+    "git var GIT_COMMITTER_IDENT" "force-with-lease"
+)
+    assert_file_contains("docs/agent/ROADMAP_AND_STATUS.md" "${roadmapText}")
+endforeach()
+foreach(roadmapEval IN ITEMS EVAL-RDM-001 EVAL-RDM-002 EVAL-CHG-005)
+    assert_file_contains("evals/execution_efficiency.md" "${roadmapEval}")
+endforeach()
+assert_file_contains("AGENTS.md" "git var GIT_AUTHOR_IDENT")
+assert_file_contains("AGENTS.md" "git var GIT_COMMITTER_IDENT")
+assert_file_contains("AGENTS.md" "exact force-with-lease")
+assert_file_contains("AGENTS.md" "read-only snapshot request")
 
 foreach(exeRule IN ITEMS EXE-001 EXE-002 EXE-003 EXE-004 EXE-005 EXE-006 EXE-007 EXE-008)
     assert_file_contains("AGENTS.md" "${exeRule}")

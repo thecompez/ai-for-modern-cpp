@@ -136,6 +136,19 @@ The commands do not grant production/deployment or Git permissions and do not
 extend session limits or start background execution. New sessions can recover
 via `resume` when project context and files are available.
 
+## Visual Roadmap And Development Status
+
+Every approved project implementation owns a canonical visual roadmap linked
+from its README. It shows phase dependencies, active work, per-phase and
+aggregate verified/total counts, progress bars, blockers, next action and
+revision-bound acceptance evidence. A separate status view, if useful, is
+derived from the same task records. See [Roadmap and Status](docs/agent/ROADMAP_AND_STATUS.md)
+for the Markdown/Mermaid example, state model and validation rules (`RDM-001`
+through `RDM-005`). A standalone `status` is read-only; it does not activate
+the continuous mission. Percentages are acceptance coverage, not time or
+release readiness. Git delivery also requires verified author and committer
+identity under `CHG-005`.
+
 ## Start A New Product Or Project
 
 Project identity is a human decision. Before any agent writes code for a new
@@ -162,7 +175,8 @@ authority. Before producing code, files, build configuration, or an archive:
    directory, or branding identifiers before the name is approved.
 5. After I approve the name, follow the remaining routed guides. For approved
    product implementation, establish the canonical roadmap, persistent
-   execution protocol and checkpoint under EXE-001 through EXE-008; execute
+   execution protocol and checkpoint under EXE-001 through EXE-008, and the
+   visual roadmap under RDM-001 through RDM-005; execute
    the approved mission continuously and report only observed verification.
    Subsequent standalone execute or resume commands reuse that state.
 ```

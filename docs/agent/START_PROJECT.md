@@ -70,6 +70,10 @@ instructions. Record scope, stable tasks/dependencies, acceptance and explicit
 Git delivery authorization (if any). Do not create a parallel backlog. A
 design-only request does not authorize implementation. Future standalone
 `execute` and `resume` messages in that project use the persistent contract.
+Apply RDM-001 through RDM-005 and [ROADMAP_AND_STATUS.md](ROADMAP_AND_STATUS.md)
+from project inception: link a visual overview from README, track phases and
+acceptance evidence, and derive progress from canonical task states. A standalone
+`status` reads that evidence without starting development.
 
 ## Cross-Agent Entry Points
 

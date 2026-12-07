@@ -144,7 +144,9 @@ roadmap, execution protocol, and execution checkpoint in the product
 repository. Use `docs/ROADMAP.md`, `docs/EXECUTION_PROTOCOL.md` and
 `docs/EXECUTION_STATE.md` only when equivalent documents do not exist.
 The product's AGENTS.md (and agent-specific adapters if applicable) routes to
-this guide and the product documents. Record the exact knowledge revision,
+this guide and the product documents. Apply RDM-001 through RDM-005 in
+[ROADMAP_AND_STATUS.md](ROADMAP_AND_STATUS.md) to make progress visible and
+keep the derived overview in sync. Record the exact knowledge revision,
 approved scope, stable task IDs, dependencies, priorities, acceptance
 conditions, and any standing Git/verification policy. Do not copy the entire
 upstream contract or invent product requirements, production permissions,
@@ -179,10 +181,12 @@ flowchart TD
    its required evidence exists.
 3. Apply the inner loop and its V0–V4 verification level. Fix the first causal
    failure, rerun from the earliest invalidated stage, and bound retries.
-4. Update the persistent pointer and canonical evidence. If Git delivery is
-   authorized, deliver the coherent accepted increment under CHG-*; otherwise
+4. Update the persistent pointer, canonical evidence and derived visual
+   roadmap under RDM-005 before delivery. If Git delivery is authorized,
+   verify effective Git identity under CHG-005 before committing the coherent
+   accepted increment, then verify resulting metadata before push. Otherwise
    preserve local changes and honestly record that delivery was not authorized.
-   No force-push, unrelated staging, or artificial checkpoint-only commits.
+   No routine force-push, unrelated staging, or artificial checkpoint-only commits.
 5. Immediately choose the next eligible increment. If a dependency is blocked,
    record why, which tasks depend on it, and continue independent work.
    A progress message, successful test, commit, push, or phase boundary does
