@@ -81,7 +81,9 @@ Do not load all guides merely because the task is graphical.
 14. Report exact evidence. For final generated Qt `V4`, include the linked
     runtime target, generated `qmldir`, and `.qmltypes` paths. Any required
     unavailable surface is `NOT VERIFIED`.
-15. Stop when the requested UI change and required verification are complete.
+15. Stop a bounded UI request when its change and verification are complete.
+    In a continuous mission apply EXE-004, checkpoint, deliver if authorized,
+    and transition to the next eligible increment.
 
 Critical Qt invariants when those surfaces are touched: run
 `aimcpp_reject_final_qml_creatable_types`; a QML-creatable QObject must not be `final`; reject binding loops and a timer-only smoke flow; for a final polished

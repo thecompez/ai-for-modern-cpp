@@ -20,7 +20,9 @@ project-creation action.
 5. After the human supplies the name, record the approved display name and
    derive technical identifiers according to `docs/agent/NAMING.md`.
 6. Read the remaining guides selected by the task-routing table and continue
-   with the appropriate implementation or design workflow.
+   with the appropriate implementation or design workflow. For approved product
+   implementation, initialize or reuse continuous governance and checkpoint
+   under EXE-001 through EXE-008; honor design-only scope.
 7. When this repository is an external authority, report the exact revision
    and routed guides actually read before implementation.
 

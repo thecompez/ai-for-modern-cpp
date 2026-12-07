@@ -94,7 +94,7 @@ Escalate to clean/full verification only when the change or final claim requires
     ↓
 Report exact evidence and NOT VERIFIED layers
     ↓
-Stop; reflect only durable human corrections back into the knowledge base
+Bounded task: stop; continuous mission: checkpoint, deliver if authorized, repeat
 ```
 
 ## Repository Map
@@ -118,6 +118,23 @@ CMakeLists.txt             Project-module and standard-header integration
 Start with [`AGENTS.md`](AGENTS.md), then use the routing table in that file.
 The detailed knowledge map is in
 [`docs/agent/README.md`](docs/agent/README.md).
+
+## Continuous Project Execution
+
+For an established project using this knowledge contract, send one word:
+
+- `execute` — activate the approved roadmap mission without resetting progress.
+- `resume` — recover the persistent checkpoint and continue from actual evidence.
+
+The agent automatically transitions between eligible tasks, packages and phases
+until an actual termination condition, without routine confirmation. Narrow
+fixes and review-only requests retain their original scope. The project owns
+its roadmap, acceptance criteria, execution checkpoint and explicit Git policy;
+this knowledge base supplies the reusable engineering lifecycle (`EXE-001`
+through `EXE-008`). See [Execution And Resource Discipline](docs/agent/EXECUTION_DISCIPLINE.md).
+The commands do not grant production/deployment or Git permissions and do not
+extend session limits or start background execution. New sessions can recover
+via `resume` when project context and files are available.
 
 ## Start A New Product Or Project
 
@@ -143,8 +160,11 @@ authority. Before producing code, files, build configuration, or an archive:
    should be called and stop. Wait for my answer.
 4. Do not invent CMake, target, module, namespace, QML URI, package, bundle,
    directory, or branding identifiers before the name is approved.
-5. After I approve the name, follow the remaining routed guides, implement the
-   complete requested product, and report only observed verification evidence.
+5. After I approve the name, follow the remaining routed guides. For approved
+   product implementation, establish the canonical roadmap, persistent
+   execution protocol and checkpoint under EXE-001 through EXE-008; execute
+   the approved mission continuously and report only observed verification.
+   Subsequent standalone execute or resume commands reuse that state.
 ```
 
 See [`docs/agent/START_PROJECT.md`](docs/agent/START_PROJECT.md) for named

@@ -32,7 +32,16 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `EFF-005`: Discovery and reading were targeted rather than repetitive.
 - [ ] `EFF-007`: Discovery stopped once ownership, contract, and verification path were known.
 - [ ] `EFF-009`: Compatible incremental build state was reused when appropriate.
-- [ ] `EFF-010`: Work stopped after the requested behavior and required evidence were complete.
+- [ ] `EFF-010`: Bounded work stopped at the requested scope; continuous work
+  transitioned at a verified increment rather than stopping early.
+- [ ] `EXE-001`: Bounded and continuous scopes were correctly distinguished.
+- [ ] `EXE-002`: Canonical roadmap, protocol and checkpoint were reused without duplicate progress tracking.
+- [ ] `EXE-003`: `execute`/`resume` reconciled Git and observed evidence without resetting completed work.
+- [ ] `EXE-004`: Each accepted increment transitioned to eligible work without routine confirmation.
+- [ ] `EXE-005`: The checkpoint records actual evidence, ownership, blockers and exact next action.
+- [ ] `EXE-006`: Recovery was bounded; blocked dependencies, verification and Git/security permissions were preserved.
+- [ ] `EXE-007`: Mission termination had a genuine reason; recovery state was preserved where possible.
+- [ ] `EXE-008`: Progress reports did not substitute for execution or claim unsupported background work.
 
 ## Architecture And Modules
 

@@ -111,6 +111,7 @@ After reading this file, read only the guides required for the task.
 | Generate a new Qt Quick/C++ project baseline | `docs/agent/PROJECT_CMAKE_BASELINE.md`, `docs/agent/QT_QUICK_UI.md`, and `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
 | Change CMake, compilers, modules, or standard-library integration | `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
 | Add or change behavior | `docs/agent/TESTING_AND_VERIFICATION.md` |
+| Start or resume a continuous project/roadmap mission (`execute`, `resume`) | `docs/agent/EXECUTION_DISCIPLINE.md` and the project's canonical roadmap/checkpoint |
 | Control exploration, tool usage, subagents, or verification cost | `docs/agent/EXECUTION_DISCIPLINE.md` |
 | Diagnose a known build or module failure | `docs/agent/COMMON_FAILURES.md` |
 | Learn approved and forbidden code shapes | `docs/agent/PATTERNS.md` |
@@ -124,7 +125,9 @@ selected guide completely.
 
 ## 4. Required Agent Loop
 
-Every implementation task MUST follow this loop:
+Every implementation increment MUST follow this loop. Classify the requested
+scope as a bounded task or an authorized continuous mission under `EXE-001`
+before starting. The inner loop does not define mission termination:
 
 ```text
 Read the request and applicable rules
@@ -142,8 +145,9 @@ Inspect the first causal failure
 Fix and rerun from the earliest stage invalidated by that fix
 Escalate verification only when risk, uncertainty, or changed scope requires it
 Review the final diff
-Report exact evidence and anything not verified
-Stop
+Record exact evidence and anything not verified
+Bounded task: report and stop
+Continuous mission: checkpoint, deliver if authorized, select next eligible increment, repeat
 ```
 
 - **SCP-001** — Agents MUST inspect before editing and MUST NOT guess project
@@ -192,9 +196,62 @@ focused agent, routed reading, and evidence proportional to the changed surface.
 - **EFF-009** — A compatible configured build tree SHOULD be reused for
   incremental verification. Clean configuration is reserved for changes that
   invalidate build-system/toolchain state or for the final product gate.
-- **EFF-010** — Once the requested behavior is implemented, the required
+- **EFF-010** — Once an explicitly bounded task is implemented, the required
   verification level passes, and the final diff is reviewed, the agent MUST
-  stop instead of continuing exploratory or cosmetic work.
+  stop instead of continuing exploratory or cosmetic work. For a continuous
+  mission this is an increment boundary, not a termination condition; apply
+  `EXE-001` through `EXE-008` instead of stopping the mission.
+
+### Continuous Mission Execution
+
+- **EXE-001** — Distinguish bounded tasks from continuous missions. A standalone
+  case-insensitive `execute` or `resume` in an established project context,
+  or an explicit broad implementation/continuation request for the approved
+  roadmap, activates continuous execution. Quoted examples, read-only review,
+  and narrow requests MUST NOT implicitly activate or expand the mission.
+  Preserve `INI-001` through `INI-004`, user scope and higher-priority limits.
+- **EXE-002** — Use the project's canonical roadmap, dependency graph and
+  acceptance gates; establish or reuse a persistent execution protocol and
+  checkpoint in the consumer repository. Default paths are
+  `docs/ROADMAP.md`, `docs/EXECUTION_PROTOCOL.md`, and
+  `docs/EXECUTION_STATE.md`; reuse equivalent existing owners. Never duplicate
+  progress registers, invent approved scope, or treat this knowledge repository
+  as the consumer project's product backlog.
+- **EXE-003** — `execute` activates the approved mission without resetting
+  progress. `resume` recovers the checkpoint and reconciles it with current
+  Git, working tree, actual evidence and active process ownership. Missing or
+  stale checkpoints MUST be reconstructed from available evidence rather than
+  restarting completed work or requiring the original prompt. Do not guess
+  the project when context is ambiguous.
+- **EXE-004** — Select the highest-priority dependency-ready coherent increment;
+  inspect owners, implement, verify, repair, review, record evidence and
+  checkpoint, deliver under `CHG-001` through `CHG-004`, then immediately
+  select the next eligible increment, package, phase or release gate.
+  Successful build, test, commit, push, milestone, progress message or completed
+  package MUST NOT end an active continuous mission. Do not ask for routine
+  continuation or approval between eligible increments.
+- **EXE-005** — Maintain a durable, evidence-linked checkpoint at meaningful
+  boundaries and before yielding when possible: observed revision/branch,
+  active scope and task, working-tree/delivery state, accepted evidence,
+  unresolved blockers, active process identifiers if available, and the exact
+  next executable action. Protect unrelated work, secrets and concurrent
+  ownership; use atomic persistence where supported. Do not invent evidence.
+- **EXE-006** — Bound retries; diagnose causal failures, rerun invalidated gates,
+  and continue independent eligible work when a dependency is genuinely
+  blocked. Never bypass acceptance or weaken tests. Keep verification levels,
+  risk gates and release qualification independent of task counts. Neither
+  command grants new production, destructive, publishing or Git permissions;
+  `SEC-*` and `CHG-*` still apply. Delivery is only performed when authorized.
+- **EXE-007** — Terminate only on completion of the authorized mission, explicit
+  pause/stop or bounded-scope completion, no remaining eligible independent
+  work, or an actual execution/resource/permission/safety/time-budget limit.
+  Persist the recovery point where possible; otherwise report what is known.
+  A repository contract cannot create another session or extend platform limits.
+- **EXE-008** — Keep required progress notifications concise and non-blocking;
+  continue work after intermediate updates. At actual termination report
+  observed accepted increments, revision/delivery status, verification and
+  unverified gates, blockers and exact next action. Never promise background
+  execution or autonomous restart without a supported mechanism.
 
 See `docs/agent/EXECUTION_DISCIPLINE.md`.
 
@@ -1230,7 +1287,9 @@ See `docs/MCP.md` for the MCP safety model.
 - **CHG-003** — Tags, releases, deployments, and publishing require explicit
   human approval.
 - **CHG-004** — Agents MUST NOT stage, commit, push, or open a pull request
-  unless the user requested that workflow.
+  unless the user requested that workflow. An explicitly authorized persistent
+  project delivery policy may cover routine incremental delivery without
+  repeated confirmation; `execute` and `resume` alone do not grant it.
 
 Good commit titles:
 
@@ -1279,6 +1338,9 @@ Every completed implementation report MUST include:
   level (`V0`–`V4`) and the reason that level matches the changed surface.
 - **REP-012** — Skipped, prohibited, unavailable, or deferred verification
   stages MUST be listed explicitly with the resulting `NOT VERIFIED` scope.
+- For a continuous mission, apply `EXE-008`: intermediate evidence is recorded
+  at increment boundaries; a consolidated handoff is reserved for an actual
+  termination condition.
 
 Never report:
 

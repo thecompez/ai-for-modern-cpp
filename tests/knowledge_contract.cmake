@@ -699,6 +699,56 @@ foreach(adaptiveWorkflow IN ITEMS
     assert_file_contains("${adaptiveWorkflow}" "NOT VERIFIED")
 endforeach()
 
+foreach(exeRule IN ITEMS EXE-001 EXE-002 EXE-003 EXE-004 EXE-005 EXE-006 EXE-007 EXE-008)
+    assert_file_contains("AGENTS.md" "${exeRule}")
+    assert_file_contains("docs/REVIEW.md" "${exeRule}")
+endforeach()
+
+foreach(continuousSurface IN ITEMS
+    AGENTS.md README.md CLAUDE.md .agents/README.md
+    docs/agent/EXECUTION_DISCIPLINE.md docs/agent/START_PROJECT.md docs/REVIEW.md
+)
+    assert_file_contains("${continuousSurface}" "`execute`")
+    assert_file_contains("${continuousSurface}" "`resume`")
+endforeach()
+
+foreach(continuousWorkflow IN ITEMS
+    .agents/skills/source-command-implement/SKILL.md
+    .agents/skills/source-command-design-qt-quick-ui/SKILL.md
+    .claude/commands/implement.md
+    .claude/commands/design-qt-quick-ui.md
+)
+    assert_file_contains("${continuousWorkflow}" "EXE-004")
+    assert_file_contains("${continuousWorkflow}" "next eligible increment")
+    assert_file_not_contains("${continuousWorkflow}" "then stop.")
+endforeach()
+
+foreach(continuousStart IN ITEMS
+    docs/agent/START_PROJECT.md
+    .agents/skills/source-command-start-project/SKILL.md
+    .claude/commands/start-project.md
+)
+    assert_file_contains("${continuousStart}" "EXE-001 through EXE-008")
+    assert_file_contains("${continuousStart}" "checkpoint")
+endforeach()
+
+foreach(continuousText IN ITEMS
+    "Continuous Mission Mode" "Checkpoint example" "Mission termination"
+    "docs/ROADMAP.md" "docs/EXECUTION_PROTOCOL.md" "docs/EXECUTION_STATE.md"
+    "Do not duplicate live builds" "next eligible increment"
+)
+    assert_file_contains("docs/agent/EXECUTION_DISCIPLINE.md" "${continuousText}")
+endforeach()
+assert_file_contains("AGENTS.md" "`execute` and `resume` alone do not grant it")
+assert_file_contains("AGENTS.md" "not a termination condition")
+assert_file_not_contains("AGENTS.md" "\nStop\n")
+
+foreach(exeEvalId IN ITEMS
+    EVAL-EXE-001 EVAL-EXE-002 EVAL-EXE-003 EVAL-EXE-004 EVAL-EXE-005 EVAL-EXE-006
+)
+    assert_file_contains("evals/execution_efficiency.md" "${exeEvalId}")
+endforeach()
+
 foreach(effEvalId IN ITEMS
     EVAL-EFF-001
     EVAL-EFF-002

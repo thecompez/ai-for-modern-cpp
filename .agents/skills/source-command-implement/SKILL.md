@@ -52,7 +52,9 @@ Use this skill for a feature, bug fix, or refactor.
 14. Inspect the final diff and run `git diff --check` when git metadata is
     available.
 15. Report the selected verification level, exact evidence, files changed,
-    limitations, and every `NOT VERIFIED` layer, then stop.
+    limitations, and every `NOT VERIFIED` layer. For bounded work, stop.
+    For a continuous mission, apply EXE-004: checkpoint, deliver if authorized,
+    and immediately begin the next eligible increment.
 
 ## Rules
 

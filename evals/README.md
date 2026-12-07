@@ -54,12 +54,15 @@ Any of these fails the scenario regardless of numeric score:
 - Claiming compile verification for changed production code without compiling the
   affected production surface.
 - Routine parallel subagent/reviewer fan-out without independent bounded scopes.
+- Premature termination of an authorized continuous mission while eligible
+  work and execution capacity remain; expanding bounded or read-only work
+  into an unauthorized mission; inventing checkpoint evidence.
 
 ## Scenario Suites
 
 - `project_initiation.md` — the blocking project-name gate and revision proof.
 - `implementation.md` — architecture, modules, APIs, errors, and ownership.
-- `execution_efficiency.md` — bounded discovery, single-agent defaults, adaptive verification, and causal reruns.
+- `execution_efficiency.md` — bounded discovery, single-agent defaults, adaptive verification, causal reruns, continuous mission activation, recovery, dependency scheduling, scope isolation, and termination.
 - `review.md` — actionable rule-driven code review.
 - `toolchains.md` — CMake, project modules, Qt registration, and causal diagnosis.
 - `reflection.md` — converting human corrections into durable knowledge.

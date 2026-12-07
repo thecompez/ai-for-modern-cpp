@@ -13,6 +13,10 @@ The skills in this directory are adapters around the canonical contract in
 | `source-command-reflect` | Convert durable corrections into knowledge |
 | `source-command-release` | Verify and prepare an approved release |
 
+Standalone `execute` and `resume` in an established project invoke the
+continuous mission under EXE-001 through EXE-008. Skills perform the inner
+increment; returning from a skill does not end the authorized mission.
+
 Every skill must route through `AGENTS.md` and the task-specific guides under
 `docs/agent/`. Routine workflows preserve the single-agent default, bounded
 context, adaptive verification, and explicit stop conditions in

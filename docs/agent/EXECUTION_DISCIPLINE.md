@@ -1,7 +1,7 @@
 # Execution And Resource Discipline
 
 Use this guide to keep agentic engineering focused, economical, and verifiable.
-Canonical rules: `EFF-*`, `SCP-*`, and `VER-013` through `VER-018`.
+Canonical rules: `EFF-*`, `EXE-*`, `SCP-*`, and `VER-013` through `VER-018`.
 
 The objective is not to minimize verification. It is to spend investigation,
 context, commands, and parallelism only where they increase confidence in the
@@ -17,8 +17,8 @@ One agent
   -> smallest coherent edit
   -> adaptive verification
   -> final diff
-  -> exact report
-  -> stop
+  -> exact evidence
+  -> stop bounded task / transition to next continuous increment
 ```
 
 A routine bug fix, UI adjustment, focused refactor, or build diagnosis should not
@@ -118,9 +118,123 @@ habit.
 If a later failure reveals that the assumed scope was too narrow, escalate the
 verification level and record why.
 
+## Continuous Mission Mode
+
+The unit of delivery is an increment. The unit of execution is the approved
+mission. This is an outer loop around the bounded implementation/verification
+loop above, not a reason to relax verification or expand a narrow request.
+
+| Input in an established project context | Meaning |
+|---|---|
+| `execute` | Activate the approved mission and reconcile existing progress. |
+| `resume` | Recover the last checkpoint, reconcile and continue. |
+| Explicit broad roadmap implementation | Continuous mission within approved scope. |
+| Explicit bounded fix, review, or test | Scoped work; stop at that scope. |
+| Quoted command or explanation | No activation. |
+
+Treat standalone commands case-insensitively after trimming whitespace. If
+the project is not identifiable, resolve it through read-only context or ask
+one necessary question. Do not bypass the project-name gate. The source of
+engineering rules is the pinned knowledge revision, not the product roadmap.
+
+### Bootstrap and persistent state
+
+For new named, approved product implementation, create or reuse a canonical
+roadmap, execution protocol, and execution checkpoint in the product
+repository. Use `docs/ROADMAP.md`, `docs/EXECUTION_PROTOCOL.md` and
+`docs/EXECUTION_STATE.md` only when equivalent documents do not exist.
+The product's AGENTS.md (and agent-specific adapters if applicable) routes to
+this guide and the product documents. Record the exact knowledge revision,
+approved scope, stable task IDs, dependencies, priorities, acceptance
+conditions, and any standing Git/verification policy. Do not copy the entire
+upstream contract or invent product requirements, production permissions,
+or a delivery policy. If the user only requests design, respect that scope.
+
+```mermaid
+flowchart TD
+    A[Recover and reconcile state] --> B{Eligible work?}
+    B -->|Yes| C[Select and implement coherent increment]
+    C --> D[Adaptive verification and review]
+    D -->|Recoverable failure| E[Diagnose and correct]
+    E --> C
+    D -->|Verified| F[Record evidence and next action]
+    F --> G[Deliver if authorized]
+    D -->|External blocker| H[Record blocker and affected dependencies]
+    G --> I{Actual termination condition?}
+    H --> I
+    I -->|No| A
+    I -->|Yes| J[Consolidated handoff]
+    B -->|None| J
+```
+
+### Dependency selection and recovery
+
+1. Reconcile the checkpoint with Git revision, dirty changes, current
+   roadmap, test artifacts, build tree, and process sessions. Reuse evidence
+   only when its source and inputs remain compatible. Do not claim a
+   historical test qualified new code.
+2. Pick the highest-priority eligible task with satisfied dependencies and
+   explicit acceptance criteria. Split large packages into independently
+   verifiable vertical increments. Do not mark the parent accepted until all
+   its required evidence exists.
+3. Apply the inner loop and its V0–V4 verification level. Fix the first causal
+   failure, rerun from the earliest invalidated stage, and bound retries.
+4. Update the persistent pointer and canonical evidence. If Git delivery is
+   authorized, deliver the coherent accepted increment under CHG-*; otherwise
+   preserve local changes and honestly record that delivery was not authorized.
+   No force-push, unrelated staging, or artificial checkpoint-only commits.
+5. Immediately choose the next eligible increment. If a dependency is blocked,
+   record why, which tasks depend on it, and continue independent work.
+   A progress message, successful test, commit, push, or phase boundary does
+   not end the mission.
+
+Example: task A (persistence) depends on a missing authorized test database;
+task B (pure domain behavior) is independent; task C depends on A. Mark A
+blocked with the exact missing prerequisite, keep C blocked, and implement
+and verify B. Do not invent database credentials, bypass A, or stop while B
+remains eligible.
+
+### Checkpoint example
+
+Use the existing product checkpoint format if it already exists. A minimal
+Markdown record (illustrative values, not actual evidence):
+
+```text
+Mission: approved product roadmap
+Observed revision: <actual SHA>; branch: <actual branch>
+Authority revision: <pinned knowledge SHA>
+Last accepted: TASK-01 / evidence reference
+Active: TASK-02 / next coherent slice
+Working tree: actual changed paths and ownership
+Verification: command, tested revision/input, observed result or NOT VERIFIED
+Delivery: not authorized | pending | actual commit and remote confirmation
+Active sessions: ID, owner, last status; none if unavailable
+Blocked: task, missing prerequisite, affected dependents
+Next action: exact file/target/command or decision to perform
+```
+
+Keep the pointer free of credentials, tokens and private logs. Do not embed
+a commit's own hash in the content of that commit. Persist at meaningful
+boundaries before delivery, and update actual observed Git state on resume.
+If interrupted before checkpointing, reconstruct from current Git, source,
+process ownership and evidence. Do not duplicate live builds or concurrent
+edits to the same files or build tree. A stale pointer never overrides facts.
+
+### Mission termination
+
+Terminate only when the approved mission is complete, the owner explicitly
+pauses/stops, the bounded request is complete, all remaining eligible work is
+blocked, or an actual platform, resource, permission, safety, or explicit
+budget constraint prevents useful progress. Before yielding, checkpoint if
+possible and report exact observed evidence, limitations and next action.
+A repository rule cannot keep an unavailable model executing, launch another
+session by itself or authorize background work. A later `resume` recovers
+the same mission without the long prompt.
+
 ## Stop Conditions
 
-Stop when all are true:
+For a bounded task (or an inner increment in continuous mode), finish the
+local verification/review when all are true:
 
 - requested behavior is implemented;
 - no unrelated human work was disturbed;
@@ -131,3 +245,5 @@ Stop when all are true:
 
 Do not continue into unrelated cleanup, redesign, benchmarking, documentation,
 web research, or additional review merely because time or tool access remains.
+In continuous mode, these conditions finish the increment, not the approved
+mission; select the next eligible task under EXE-004.

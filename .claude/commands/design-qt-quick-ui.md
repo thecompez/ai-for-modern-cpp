@@ -33,8 +33,9 @@ minimum/standard/wide visual acceptance matrix; record linked runtime plus
 `qmldir` and `.qmltypes` paths for generated Qt projects.
 
 Reuse compatible build state for `V1`/`V2`; after a failure, rerun from the
-earliest invalidated stage. Report exact evidence and `NOT VERIFIED` layers,
-then stop.
+earliest invalidated stage. Report exact evidence and `NOT VERIFIED` layers.
+Stop a bounded UI task; for a continuous mission apply EXE-004, checkpoint,
+deliver if authorized, and immediately transition to the next eligible increment.
 
 Critical Qt invariants when those surfaces are touched: run
 `aimcpp_reject_final_qml_creatable_types`; a QML-creatable QObject must not be `final`; reject binding loops and a timer-only smoke flow; for a final polished

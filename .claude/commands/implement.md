@@ -30,7 +30,9 @@ state requires it. A final generated Qt gate records the linked runtime,
 After a failure, fix the first causal error and rerun from the earliest stage
 invalidated by that fix; do not repeat the complete verification loop by
 habit. Inspect the final diff, run `git diff --check` when available, report the
-verification level, exact evidence and every `NOT VERIFIED` layer, then stop.
+verification level, exact evidence and every `NOT VERIFIED` layer. Stop a
+bounded task; in continuous mode apply EXE-004 and immediately transition to
+the next eligible increment after checkpointing and authorized delivery.
 
 Do not create new project-owned `.h` files or classic header/source architecture.
 Do not claim a production surface passed unless the required evidence actually

@@ -60,6 +60,17 @@ immutable revision that was read. If the environment can only cite the
 repository URL but cannot read the required files or identify the revision,
 report the project as blocked rather than claiming compliance.
 
+## Initialize Continuous Engineering
+
+After the project-name gate and approved implementation scope are established,
+apply EXE-001 through EXE-008 in `AGENTS.md` and the continuous mission section
+of `EXECUTION_DISCIPLINE.md`. Establish or reuse the product's canonical
+roadmap, persistent protocol and checkpoint, and link them from its agent
+instructions. Record scope, stable tasks/dependencies, acceptance and explicit
+Git delivery authorization (if any). Do not create a parallel backlog. A
+design-only request does not authorize implementation. Future standalone
+`execute` and `resume` messages in that project use the persistent contract.
+
 ## Cross-Agent Entry Points
 
 - Codex: invoke `$source-command-start-project`.
