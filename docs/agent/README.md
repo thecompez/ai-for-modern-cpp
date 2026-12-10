@@ -37,6 +37,7 @@ and update the guide in the same change when authorized.
 | Can container capacity, invalidation, arithmetic or object lifetime introduce UB? | `SAFETY_AND_LIFETIME.md` (SAFE-014–SAFE-020), then `PATTERNS.md` |
 | Which new C++20, C++23 or C++26 feature fits here? | `CPP20_26_FEATURES.md` and the relevant safety/attribute guide |
 | Is a draft C++26 Contract appropriate while ISO standardization is unsettled? | `CPP20_26_FEATURES.md` (FEAT-006), then `SAFETY_AND_LIFETIME.md` (SAFE-010) |
+| How should I design aggregates, domain values, metadata, or compile-time architectural contracts? | `DATA_MODELING.md` (MDL-001–MDL-008), then `API_DESIGN.md` and applicable safety/performance guides |
 | What should the public contract expose? | `API_DESIGN.md` and `ATTRIBUTES.md` for attribute contracts |
 | Is this `expected`, an exception, or RAII? | `ERRORS_AND_RESOURCES.md` |
 | Where does OS-specific code belong? | `PLATFORM_BOUNDARIES.md` |

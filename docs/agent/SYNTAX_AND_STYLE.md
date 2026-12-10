@@ -238,6 +238,11 @@ expresses the operation.
 
 ## Initialization And Mutability
 
+For passive aggregates, C++20 designated initializers and meaningful default
+member initialization, see [DATA_MODELING.md](DATA_MODELING.md) (MDL-001,
+MDL-002). Avoid user-declared constructors solely for member assignment; do
+not preserve aggregate status at the expense of a required invariant.
+
 - Initialize every variable at declaration.
 - Prefer `const` when a local does not change.
 - Give data members safe default state when meaningful.

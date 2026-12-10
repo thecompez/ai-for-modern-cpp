@@ -41,6 +41,13 @@ if(AIMCPP_BUILD_TESTS)
 
     add_test(NAME core_tests COMMAND ai-modern-cpp-tests)
 
+    add_executable(ai-modern-cpp-data-modeling-tests tests/data_modeling_tests.cpp)
+    target_compile_features(ai-modern-cpp-data-modeling-tests PRIVATE cxx_std_26)
+    set_property(TARGET ai-modern-cpp-data-modeling-tests PROPERTY CXX_SCAN_FOR_MODULES OFF)
+    add_test(NAME data_modeling_tests COMMAND ai-modern-cpp-data-modeling-tests)
+    add_test(NAME data_modeling_valid_runtime
+        COMMAND ai-modern-cpp-data-modeling-tests a b c d e f g h i)
+
     add_test(
         NAME knowledge_contract
         COMMAND

@@ -116,6 +116,25 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
   invariant-preserving special members and negative type/value tests are
   appropriate; runtime checks are not replaced by compile-time constraints.
 
+## Modern Data Modeling (MDL-001–MDL-008)
+
+Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
+- [ ] `MDL-001`: Passive aggregates and encapsulated invariant-bearing types
+  are distinguished; constructors and finality have a purpose.
+- [ ] `MDL-002`: Defaults are meaningful; designated initialization is in
+  declaration order; required state is validated rather than silently invented.
+- [ ] `MDL-003`: Related fields are composed; absence, alternatives and errors
+  use appropriate types; compatibility sentinels are confined to boundaries.
+- [ ] `MDL-004`: Semantic types, width, signedness and checked construction
+  follow the actual domain/format contract.
+- [ ] `MDL-005`: Rule of Zero and borrowed-storage lifetime are justified.
+- [ ] `MDL-006`: Traits/concepts/assertions enforce real contracts; constant
+  metadata and runtime input are separately validated.
+- [ ] `MDL-007`: Layout and ABI claims have target evidence; object bytes and
+  pointers are not used as portable serialization.
+- [ ] `MDL-008`: Reflection is feature-gated; relevant positive and negative
+  verification is recorded without overstating coverage.
+
 ## C++20+ Safety And Feature Gates
 
 - [ ] `SAFE-001`–`SAFE-004`: Non-owning views have live backing storage,

@@ -3,6 +3,13 @@
 Examples in this file are teaching material. Blocks labeled **Incorrect** must
 never be copied into production code.
 
+## Modern Aggregate And Domain Modeling
+
+See [DATA_MODELING.md](DATA_MODELING.md) for the worked before/after revision
+descriptor, explicit optionality, checked domain construction and
+compile-time architectural enforcement (MDL-001–MDL-008). The positive and
+negative compile-time examples are exercised by `tests/data_modeling_tests.cpp`.
+
 ## Module Declaration And Implementation
 
 **Correct**

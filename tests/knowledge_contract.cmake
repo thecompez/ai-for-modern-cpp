@@ -58,6 +58,9 @@ set(requiredSurfaces
     docs/agent/README.md
     docs/agent/APP_ICONS_AND_BRANDING.md
     docs/agent/ATTRIBUTES.md
+    docs/agent/DATA_MODELING.md
+    evals/data_modeling.md
+    tests/data_modeling_tests.cpp
     docs/agent/CORE_GUIDELINES.md
     docs/agent/PERFORMANCE.md
     docs/agent/PERFORMANCE_EXAMPLES.md
@@ -1203,4 +1206,26 @@ foreach(persistenceSurface IN ITEMS docs/agent/PERSISTENCE.md docs/agent/ARCHITE
     docs/REVIEW.md evals/review.md .agents/skills/source-command-implement/SKILL.md .claude/commands/implement.md)
     assert_file_contains("${persistenceSurface}" "DB-001")
     assert_file_contains("${persistenceSurface}" "DB-010")
+endforeach()
+
+# Modern data modeling policy must remain discoverable, reviewable and tested.
+foreach(modelRule IN ITEMS MDL-001 MDL-002 MDL-003 MDL-004 MDL-005 MDL-006 MDL-007 MDL-008)
+    foreach(surface IN ITEMS AGENTS.md docs/REVIEW.md docs/agent/DATA_MODELING.md)
+        assert_file_contains("${surface}" "${modelRule}")
+    endforeach()
+endforeach()
+foreach(surface IN ITEMS AGENTS.md README.md docs/agent/README.md
+    docs/agent/API_DESIGN.md docs/agent/SYNTAX_AND_STYLE.md docs/agent/PATTERNS.md
+    .agents/skills/source-command-implement/SKILL.md .claude/commands/implement.md)
+    assert_file_contains("${surface}" "DATA_MODELING.md")
+endforeach()
+foreach(modelEval IN ITEMS EVAL-MDL-001 EVAL-MDL-002 EVAL-MDL-003 EVAL-MDL-004 EVAL-MDL-005 EVAL-MDL-006)
+    assert_file_contains("evals/data_modeling.md" "${modelEval}")
+endforeach()
+assert_file_contains("evals/README.md" "data_modeling.md")
+assert_file_contains("CMakeLists.txt" "NAME data_modeling_tests")
+foreach(exampleText IN ITEMS "std::is_aggregate_v<Descriptor>" "std::optional<Revision>"
+    "concept PassiveData" "PositiveVersion::make" "static_assert(valid(users))")
+    assert_file_contains("docs/agent/DATA_MODELING.md" "${exampleText}")
+    assert_file_contains("tests/data_modeling_tests.cpp" "${exampleText}")
 endforeach()

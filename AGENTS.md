@@ -96,6 +96,7 @@ After reading this file, read only the guides required for the task.
 | Understand repository structure or introduce a subsystem | `docs/agent/ARCHITECTURE.md` |
 | Add or change a C++ module | `docs/agent/MODULES.md`, `docs/agent/NAMING.md`, and `docs/agent/SYNTAX_AND_STYLE.md` |
 | Write or review C++ syntax, identifiers, or formatting | `docs/agent/SYNTAX_AND_STYLE.md` and `docs/agent/NAMING.md`; also `docs/agent/ATTRIBUTES.md` when attributes are involved |
+| Design or review aggregates, domain values, metadata, or static architectural contracts | `docs/agent/DATA_MODELING.md`, `docs/agent/API_DESIGN.md`, and applicable safety/performance guides |
 | Design or review a public API | `docs/agent/API_DESIGN.md`, `docs/agent/ERRORS_AND_RESOURCES.md`, and `docs/agent/ATTRIBUTES.md` for attribute contracts; `docs/agent/SAFETY_AND_LIFETIME.md` when borrowing or concurrency applies |
 | Add or audit C++ attributes, annotations, or attribute portability | `docs/agent/ATTRIBUTES.md` and `docs/agent/SYNTAX_AND_STYLE.md` |
 | Add ownership, handles, files, sockets, or threads | `docs/agent/ERRORS_AND_RESOURCES.md` and `docs/agent/SAFETY_AND_LIFETIME.md` |
@@ -643,6 +644,52 @@ complete standard-attribute matrix, examples, portability, and evidence.
   or blanket validation frameworks.
 
 See `docs/agent/API_DESIGN.md`.
+
+## 10A. Modern Data Modeling And Static Architecture
+
+- **MDL-001** — Prefer transparent aggregates for passive data whose public
+  state does not conceal an invariant. Do not add constructors merely for
+  member assignment; use `final` only when derivation is intentionally
+  forbidden. Types that own invariants MUST encapsulate their state and
+  enforce valid construction (API-009, SYN-016).
+- **MDL-002** — Initialize members deliberately, using safe semantic defaults
+  or explicitly required construction. Prefer C++20 designated initializers
+  for readable nontrivial aggregate construction; designators follow member
+  declaration order. Omitted members MUST have a meaningful default or be
+  rejected at the applicable validation boundary. Never invent an enum's zero
+  value or a valid-looking default to conceal missing required data.
+- **MDL-003** — Compose related fields into meaningful value types; represent
+  genuine absence with `std::optional<T>`, not magic sentinel values or
+  independently mutable flags and payloads. Use `std::variant` for exclusive
+  alternatives and `std::expected` for recoverable failure. Preserve existing
+  wire/storage sentinels at compatibility boundaries only when required.
+- **MDL-004** — Distinguish semantic quantities, identifiers, units and version
+  numbers where mixing them is erroneous. Select numeric width and signedness
+  from range, arithmetic and format requirements; fixed-width integers are
+  not a universal upgrade. Strong types MUST enforce intrinsic invariants
+  when promised; an aggregate wrapper alone provides distinction, not validity.
+- **MDL-005** — Prefer Rule of Zero value semantics. For borrowed members
+  (`std::string_view`, `std::span`), prove storage lifetime and invalidation
+  across all copies and uses; own the data when that proof is unavailable.
+  Neither `constexpr` nor a type trait proves borrowed lifetime in general.
+- **MDL-006** — Use `constexpr`, `consteval`, `static_assert`, type traits and
+  meaningful concepts to enforce actual compile-time architectural contracts.
+  Assert aggregate status, layout, triviality or move guarantees only when a
+  consumer depends on them. Validate constant metadata values separately and
+  validate untrusted runtime inputs at their boundary; do not mistake a type
+  property for a value invariant.
+- **MDL-007** — Treat size, alignment, padding, triviality and ABI as explicit
+  requirements only where needed. Measure on supported targets before claiming
+  a layout/performance improvement. Trivially copyable or standard-layout
+  types are not inherently portable serialized formats or stable ABI; never
+  serialize borrowed pointers or raw object representations as portable data.
+- **MDL-008** — Use C++26 reflection for metadata or structural validation only
+  when it materially simplifies an actual requirement and the configured
+  toolchain supports the needed feature. Follow FEAT-001–FEAT-006 and MOD rules;
+  keep a verified portable path when required. Add relevant positive and
+  negative tests; distinguish evaluated behavior from unverified examples.
+
+See `docs/agent/DATA_MODELING.md`.
 
 ---
 

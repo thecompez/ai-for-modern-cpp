@@ -18,6 +18,10 @@ Thread-safety assumptions:
 Complexity or blocking behavior when important:
 ```
 
+For aggregate design, semantic composition, optional revisions, and static
+architectural enforcement, apply [DATA_MODELING.md](DATA_MODELING.md)
+(MDL-001–MDL-008) alongside API-009.
+
 ## Type Selection
 
 | Meaning | Preferred type |

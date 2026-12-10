@@ -300,6 +300,10 @@ the archive is not described as final.
 
 The complete C++ syntax and identifier contract is documented in
 [`docs/agent/SYNTAX_AND_STYLE.md`](docs/agent/SYNTAX_AND_STYLE.md).
+Modern aggregate and domain modeling, meaningful defaults, designated
+initialization, semantic composition, lifetime and compile-time architectural
+enforcement are covered in
+[`docs/agent/DATA_MODELING.md`](docs/agent/DATA_MODELING.md) (MDL-001–MDL-008).
 Standard C++ attributes have a dedicated **use only where appropriate**
 policy, compatibility matrix and safety/ABI decision guide in
 [`docs/agent/ATTRIBUTES.md`](docs/agent/ATTRIBUTES.md).
