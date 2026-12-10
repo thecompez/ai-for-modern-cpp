@@ -37,12 +37,11 @@ void printSection(const T& section)
 /**
  * @brief Converts a verification phase list into a visual pipeline.
  */
-[[nodiscard]] auto renderPipeline(
-    std::span<const modern::cpp::agent::VerificationPhase> phases
-) -> std::string
+[[nodiscard]] auto renderPipeline(std::span<const modern::cpp::agent::VerificationPhase> phases)
+    -> std::string
 {
-    auto output = std::string {};
-    auto index = std::size_t {0};
+    auto output = std::string{};
+    auto index = std::size_t{0};
 
     for (const auto phase : phases) {
         if (index > 0) {
@@ -88,38 +87,22 @@ int main()
 
     const auto now = std::chrono::system_clock::now();
 
-    printSection(
-        ShowcaseSection {
-            .title = "Modern C++ Agent Knowledge Reference",
-            .body = makePolicySummary(repositoryName, *selectedStandard)
-        }
-    );
+    printSection(ShowcaseSection{
+        .title = "Modern C++ Agent Knowledge Reference",
+        .body = makePolicySummary(repositoryName, *selectedStandard)});
+
+    printSection(ShowcaseSection{
+        .title = "Toolchain",
+        .body = std::format(
+            "Preferred compiler: {}\nMinimum language family: C++{}\nGenerated at: {:%Y-%m-%d %H:%M:%S} UTC",
+            preferredCompiler(),
+            minimumStandard,
+            std::chrono::floor<std::chrono::seconds>(now))});
 
     printSection(
-        ShowcaseSection {
-            .title = "Toolchain",
-            .body = std::format(
-                "Preferred compiler: {}\nMinimum language family: C++{}\nGenerated at: {:%Y-%m-%d %H:%M:%S} UTC",
-                preferredCompiler(),
-                minimumStandard,
-                std::chrono::floor<std::chrono::seconds>(now)
-            )
-        }
-    );
+        ShowcaseSection{.title = "Verification Pipeline", .body = renderPipeline(pipeline)});
 
-    printSection(
-        ShowcaseSection {
-            .title = "Verification Pipeline",
-            .body = renderPipeline(pipeline)
-        }
-    );
-
-    printSection(
-        ShowcaseSection {
-            .title = "Agent Rules",
-            .body = renderRules(rules)
-        }
-    );
+    printSection(ShowcaseSection{.title = "Agent Rules", .body = renderRules(rules)});
 
     if (const auto rule = findRuleByTitle(rules, "RAII")) {
         std::println("Highlighted rule: {} — {}", rule->title, rule->description);

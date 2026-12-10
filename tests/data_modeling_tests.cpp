@@ -7,7 +7,11 @@
 
 namespace {
 
-enum class Relation { Unspecified, Table, View };
+enum class Relation {
+    Unspecified,
+    Table,
+    View
+};
 
 struct SchemaVersion final {
     std::uint32_t value{};
@@ -32,24 +36,15 @@ inline constexpr Descriptor users{
     .relation = Relation::Table,
     .columns = "id, name",
     .introduced = SchemaVersion{9},
-    .revised = Revision{
-        .columns = "id, name, email",
-        .version = SchemaVersion{10}
-    },
-    .latest = Revision{
-        .columns = "id, name, email, status",
-        .version = SchemaVersion{11}
-    }
-};
+    .revised = Revision{.columns = "id, name, email", .version = SchemaVersion{10}},
+    .latest = Revision{.columns = "id, name, email, status", .version = SchemaVersion{11}}};
 
-static_assert(std::is_aggregate_v<Descriptor>,
-              "Metadata must support designated initialization.");
+static_assert(std::is_aggregate_v<Descriptor>, "Metadata must support designated initialization.");
 
 constexpr bool valid(const Descriptor& descriptor) noexcept
 {
     if (descriptor.key.empty() || descriptor.columns.empty() ||
-        (descriptor.relation != Relation::Table &&
-         descriptor.relation != Relation::View) ||
+        (descriptor.relation != Relation::Table && descriptor.relation != Relation::View) ||
         descriptor.introduced.value == 0) {
         return false;
     }
@@ -70,11 +65,7 @@ static_assert(valid(users));
 static_assert(!valid(Descriptor{}));
 static_assert(users.revised.has_value() && users.latest.has_value());
 
-constexpr Descriptor base{
-    .key = "items",
-    .relation = Relation::Table,
-    .columns = "id"
-};
+constexpr Descriptor base{.key = "items", .relation = Relation::Table, .columns = "id"};
 
 static_assert(valid(base));
 static_assert(!base.revised && !base.latest);
@@ -84,34 +75,27 @@ constexpr Descriptor badOrder{
     .key = "items",
     .relation = Relation::Table,
     .columns = "id",
-    .revised = Revision{.columns = "id, name", .version = SchemaVersion{9}}
-};
+    .revised = Revision{.columns = "id, name", .version = SchemaVersion{9}}};
 
 constexpr Descriptor badColumns{
     .key = "items",
     .relation = Relation::Table,
     .columns = "id",
-    .revised = Revision{.columns = "", .version = SchemaVersion{10}}
-};
+    .revised = Revision{.columns = "", .version = SchemaVersion{10}}};
 
-constexpr Descriptor unspecifiedRelation{
-    .key = "items",
-    .columns = "id"
-};
+constexpr Descriptor unspecifiedRelation{.key = "items", .columns = "id"};
 
 constexpr Descriptor zeroVersion{
     .key = "items",
     .relation = Relation::Table,
     .columns = "id",
-    .introduced = SchemaVersion{0}
-};
+    .introduced = SchemaVersion{0}};
 
 constexpr Descriptor latestOnly{
     .key = "items",
     .relation = Relation::Table,
     .columns = "id",
-    .latest = Revision{.columns = "id, name", .version = SchemaVersion{12}}
-};
+    .latest = Revision{.columns = "id, name", .version = SchemaVersion{12}}};
 
 static_assert(!valid(badOrder));
 static_assert(!valid(badColumns));
@@ -119,7 +103,9 @@ static_assert(!valid(unspecifiedRelation));
 static_assert(!valid(zeroVersion));
 static_assert(valid(latestOnly));
 
-enum class VersionError { Zero };
+enum class VersionError {
+    Zero
+};
 
 class PositiveVersion final {
 public:
@@ -138,9 +124,9 @@ public:
     }
 
 private:
-    explicit constexpr PositiveVersion(std::uint32_t value) noexcept
-        : m_value{value}
-    {}
+    explicit constexpr PositiveVersion(std::uint32_t value) noexcept : m_value{value}
+    {
+    }
 
     std::uint32_t m_value;
 };
@@ -152,11 +138,9 @@ static_assert(!std::is_default_constructible_v<PositiveVersion>);
 static_assert(!std::is_constructible_v<PositiveVersion, std::uint32_t>);
 static_assert(!std::is_aggregate_v<PositiveVersion>);
 
-template<typename T>
+template <typename T>
 concept PassiveData =
-    std::is_aggregate_v<T> &&
-    std::is_trivially_copyable_v<T> &&
-    std::is_standard_layout_v<T>;
+    std::is_aggregate_v<T> && std::is_trivially_copyable_v<T> && std::is_standard_layout_v<T>;
 
 struct Coordinate final {
     double x{};
@@ -181,10 +165,8 @@ int main(int argc, char**)
 {
     // Exercise runtime validation independently of constant expressions.
     auto descriptor = base;
-    descriptor.revised = Revision{
-        .columns = "id, name",
-        .version = SchemaVersion{static_cast<std::uint32_t>(argc)}
-    };
+    descriptor.revised =
+        Revision{.columns = "id, name", .version = SchemaVersion{static_cast<std::uint32_t>(argc)}};
     const auto validVersion = argc > 9;
     if (valid(descriptor) != validVersion) {
         return 1;

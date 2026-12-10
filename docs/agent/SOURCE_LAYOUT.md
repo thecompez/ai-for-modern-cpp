@@ -1,0 +1,174 @@
+# Structured Source Layout And Declaration Formatting
+
+Canonical rules: SYN-024 through SYN-030 in [AGENTS.md](../../AGENTS.md).
+Applies to project-owned `.cppm`, `.cpp`, `.hpp`, and `.h` files. Module
+interfaces are public contracts, not compressed transport formats. Formatting
+is a review and delivery requirement, not an ISO C++ language requirement.
+
+## SYN-024 — Vertical Whitespace
+
+Use exactly one empty line between independent namespace-level declarations,
+definitions, aliases, and their attached documentation. Keep contiguous
+includes/imports, related data members, and assertions for one contract
+together; separate different logical groups with one empty line. Leave a
+blank line inside a nonempty namespace before the first declaration.
+Do not separate a Doxygen block, template declaration, attribute or requires
+clause from the declaration it describes. Avoid multiple blank lines.
+
+## SYN-025 — Horizontal Whitespace
+
+Write `using Request = Query;`, not `using Request=Query;`. Separate binary
+operators with spaces, put one space after commas, and use `if (condition)`.
+Reference and pointer declarators attach to the type (`const Request& request`).
+Do not add spaces inside ordinary parentheses; use language-aware formatting
+for unary operators, templates and scope resolution. Never minify statements.
+
+## SYN-026 — Declaration Structure
+
+Use one member, enumerator or statement per line. Nonempty struct/class/enum
+definitions and function bodies are multiline; empty markers may use `{}`.
+Prefer named parameters in public interfaces, especially when documenting
+their contracts. For long declarations use continuation indentation and
+logical wrapping; avoid mechanically forcing every short declaration to span
+multiple lines. Apply MDL-001–MDL-008 separately to semantics and defaults.
+
+## SYN-027 — Module Sections
+
+Required visual sequence, when sections exist:
+
+```text
+File documentation
+<blank line>
+module;
+<blank line>
+Contiguous includes
+<blank line>
+Named module declaration (attached documentation if useful)
+<blank line>
+Contiguous imports
+<blank line>
+Namespace declaration (attached documentation if useful)
+<blank line>
+Independent declarations and attached documentation
+<blank line>
+Closing namespace brace
+```
+
+Do not invent empty sections or reorder dependencies. A module using approved
+`import std;` without headers need not have a global module fragment.
+Implementation units follow the same separation and preserve their module role.
+
+## SYN-028 — Documentation
+
+Document public exports with English Doxygen (API-001). A brief single-line
+block is fine for a small type; use multiline documentation for nontrivial
+functions, ownership, lifetimes, errors and parameters. Attach it directly
+above the declaration or template prefix. Preserve existing `@file`, `@author`,
+`@since`, `@copyright` and licensing facts. Do not generate guessed authors,
+dates or licenses. Use `/*! ... */` or the existing consistent `/** ... */`
+convention; formatter settings preserve documentation text.
+
+## SYN-029 — Indentation And Wrapping
+
+Indent with four spaces, no indentation tabs or trailing whitespace.
+Use attached braces for classes, enums, namespaces and control flow;
+function definitions use an opening brace on a separate line. Namespace
+contents are not additionally indented. Use 100 columns as the normal
+wrapping target. Do not change raw strings, macros, license text,
+preprocessing or other significant source content merely to fit a limit.
+
+## Worked example — module interface
+
+**Incorrect (compressed declarations):**
+
+```cpp
+module;
+#include <cstdint>
+#include <string_view>
+export module example.search;
+export namespace example::search {
+struct Conflict final {};
+struct Query final { std::string_view definition;std::uint64_t revision; };
+using Request=Query;
+[[nodiscard]] bool execute(const Request&);
+}
+```
+
+**Correct (same contract, named parameters and documented layout):**
+
+```cpp
+module;
+
+#include <cstdint>
+#include <string_view>
+
+/*! @brief Scoped search request contracts. */
+export module example.search;
+
+/*! @brief Search operation declarations. */
+export namespace example::search {
+
+/*! @brief Represents a conflicting request. */
+struct Conflict final {};
+
+/*! @brief Represents a borrowed search request. */
+struct Query final {
+    std::string_view definition;
+    std::uint64_t revision;
+};
+
+/*! @brief Search request type. */
+using Request = Query;
+
+/*!
+ * @brief Execute one scoped request.
+ * @param request Request whose backing text must remain valid during the call.
+ * @return Whether execution succeeded.
+ */
+[[nodiscard]] bool execute(const Request& request);
+
+}
+```
+
+This is a layout-only illustration; semantic design, initialization and
+ownership require their own review. Adding parameter names does not change
+the function type. Do not use a formatting pass to modify behavior.
+
+## SYN-030 — Automated Formatting And Quality Gate
+
+The versioned root [`.clang-format`](../../.clang-format) uses clang-format
+18.x as the tested baseline. Install that version and run from the root:
+
+```sh
+python3 scripts/check-format.py
+python3 -B tests/source_layout_tests.py
+```
+
+To format only the changed files, use:
+
+```sh
+python3 scripts/check-format.py --apply src/example.cppm src/example.cpp
+```
+
+To use a nondefault executable path, pass `--clang-format /path/to/clang-format-18`.
+The default scope is tracked project-owned C++ files, including tracked fixtures;
+vendor, third-party, external, generated and build directories are excluded.
+Pass explicit paths for new untracked files before staging. `--apply` runs
+clang-format and then checks layout; manually repair remaining diagnostics.
+Always inspect the diff, rerun the gate without `--apply`, and build/test any
+changed C++ translation units. Do not use repository-wide formatting in an
+unrelated implementation task; keep formatting-only changes separate.
+
+The supplemental checker uses conservative lexical rules for module sections,
+namespace-scope separation, consecutive blank lines, detached declaration-level
+Doxygen blocks and whitespace. It
+masks comments and literals, but is not a full C++ parser or Doxygen validator;
+complex macros, conditional syntax, raw literals and future language features
+still require human review. Clang-format handles mechanical formatting, not
+the truth or completeness of public API documentation. CI runs both the
+checker regression tests and the formatter gate. If a newer language feature
+is unsupported by the pinned tool, document the limitation and update the
+formatter profile and regression evidence deliberately, never silently skip.
+
+Related: [SYNTAX_AND_STYLE.md](SYNTAX_AND_STYLE.md), [MODULES.md](MODULES.md),
+[DATA_MODELING.md](DATA_MODELING.md), [REVIEW.md](../REVIEW.md).

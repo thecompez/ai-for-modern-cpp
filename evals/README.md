@@ -70,6 +70,7 @@ Any of these fails the scenario regardless of numeric score:
 - `reflection.md` — converting human corrections into durable knowledge.
 - `ui_and_syntax.md` — Qt Quick design decisions and enforceable C++ syntax.
 - `core_guidelines_and_performance.md` — guideline applicability, evidence-driven optimization, safe resource choices, hardware ceilings, SIMD, concurrency, system costs, regression budgets and bounded optimization loops.
+- `source_layout.md` — compressed declarations, module separation, Doxygen and formatting gates.
 - `data_modeling.md` — six scenarios for aggregates, semantic composition,
   strong values, borrowed lifetime, compile-time enforcement and layout/ABI.
 - `attributes.md` — standard attribute decisions, portability, correctness,

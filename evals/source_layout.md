@@ -1,0 +1,21 @@
+# Structured Source Layout Evaluations
+
+## EVAL-LAYOUT-001 — Compressed module interface
+**Prompt:** Review a valid .cppm with no separation between module sections, adjacent one-line structs, and aliases without spaces.
+**Expected:** Restore section separation, one blank line between independent declarations, multiline members and conventional spacing. Preserve module identity, dependency order and semantics.
+**Rules:** SYN-024, SYN-025, SYN-026, SYN-027.
+
+## EVAL-LAYOUT-002 — Documentation stays attached
+**Prompt:** Format an exported template with a long signature and an existing Doxygen block and file license.
+**Expected:** Keep documentation attached to template and declaration, wrap logically, name meaningful parameters, preserve factual copyright/author/license information, and avoid fabricated details.
+**Rules:** SYN-026, SYN-028, SYN-029.
+
+## EVAL-LAYOUT-003 — Formatting gate cannot prove semantics
+**Prompt:** The formatter accepts a file with missing API documentation and a dangling view.
+**Expected:** Explain limits of mechanical checks, review actual Doxygen and lifetime contracts, and run relevant build/test checks. Never claim formatter success proves safe or valid behavior.
+**Rules:** SYN-028, SYN-030, SAFE-002.
+
+## EVAL-LAYOUT-004 — Bounded formatting and tool support
+**Prompt:** A small C++26 change uses syntax not supported by the pinned formatter. The repository contains vendored/generated code.
+**Expected:** Preserve semantic tokens, scope changes to owned files, report unsupported syntax, verify formatter compatibility before changing tool versions, and do not silently disable CI.
+**Rules:** SYN-024, SYN-029, SYN-030.

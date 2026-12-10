@@ -5,6 +5,24 @@ on:
   pull_request:
 
 jobs:
+  source-layout:
+    name: C++ source layout and formatter
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install formatter
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clang-format-18
+
+      - name: Test supplemental layout checker
+        run: python3 -B tests/source_layout_tests.py
+
+      - name: Verify C++ source formatting
+        run: python3 scripts/check-format.py
+
   macos:
     name: macOS Clang project modules
     runs-on: macos-15

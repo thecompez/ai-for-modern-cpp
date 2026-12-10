@@ -300,6 +300,10 @@ the archive is not described as final.
 
 The complete C++ syntax and identifier contract is documented in
 [`docs/agent/SYNTAX_AND_STYLE.md`](docs/agent/SYNTAX_AND_STYLE.md).
+Structured source layout, declaration spacing, module section layout and
+Doxygen formatting are required by
+[`docs/agent/SOURCE_LAYOUT.md`](docs/agent/SOURCE_LAYOUT.md) (SYN-024–SYN-030).
+Run `python3 scripts/check-format.py` for the formatting gate.
 Modern aggregate and domain modeling, meaningful defaults, designated
 initialization, semantic composition, lifetime and compile-time architectural
 enforcement are covered in

@@ -10,6 +10,12 @@ descriptor, explicit optionality, checked domain construction and
 compile-time architectural enforcement (MDL-001–MDL-008). The positive and
 negative compile-time examples are exercised by `tests/data_modeling_tests.cpp`.
 
+## Structured Source Layout
+
+See [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) for the canonical before/after module
+interface, vertical whitespace, multiline declarations and formatter workflow
+(SYN-024–SYN-030).
+
 ## Module Declaration And Implementation
 
 **Correct**

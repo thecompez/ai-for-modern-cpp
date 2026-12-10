@@ -116,6 +116,18 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
   invariant-preserving special members and negative type/value tests are
   appropriate; runtime checks are not replaced by compile-time constraints.
 
+## Structured Source Layout
+
+- [ ] `SYN-024`: One blank line separates independent declarations and logical groups; documentation remains attached.
+- [ ] `SYN-025`: Horizontal spacing is conventional; no compressed aliases or multiple statements on one line.
+- [ ] `SYN-026`: Nonempty types and function bodies are multiline; public parameters and long declarations are readable.
+- [ ] `SYN-027`: Global fragment, includes, module, imports and namespace are visually separated without altering dependency order.
+- [ ] `SYN-028`: English Doxygen accurately describes public contracts and stays attached; file metadata is factual.
+- [ ] `SYN-029`: Four spaces, no indentation tabs or trailing whitespace, consistent braces and sensible wrapping.
+- [ ] `SYN-030`: Formatter and supplemental layout gate passed or limitations are explicitly recorded; semantic documentation is reviewed.
+
+See [SOURCE_LAYOUT.md](agent/SOURCE_LAYOUT.md).
+
 ## Modern Data Modeling (MDL-001–MDL-008)
 
 Consult [DATA_MODELING.md](agent/DATA_MODELING.md).

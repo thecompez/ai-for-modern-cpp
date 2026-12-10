@@ -49,8 +49,7 @@ auto toString(VerificationPhase phase) noexcept -> std::string_view
     std::unreachable();
 }
 
-RepositoryName::RepositoryName(std::string value)
-    : m_value(std::move(value))
+RepositoryName::RepositoryName(std::string value) : m_value(std::move(value))
 {
     if (m_value.empty()) {
         throw std::invalid_argument{"Repository name must not be empty."};
@@ -62,16 +61,14 @@ auto RepositoryName::value() const noexcept -> std::string_view
     return m_value;
 }
 
-auto makePolicySummary(
-    const RepositoryName& repositoryName,
-    StandardLevel standardLevel
-) -> std::string
+auto makePolicySummary(const RepositoryName& repositoryName, StandardLevel standardLevel)
+    -> std::string
 {
     return std::format(
-        "{} is an executable {}+ knowledge reference with modules, cppm/cpp separation, concepts, tests, and AI loop verification.",
+        "{} is an executable {}+ knowledge reference with modules, cppm/cpp "
+        "separation, concepts, tests, and AI loop verification.",
         repositoryName.value(),
-        toString(standardLevel)
-    );
+        toString(standardLevel));
 }
 
 auto makeVerificationPipeline() -> std::vector<VerificationPhase>
@@ -80,43 +77,30 @@ auto makeVerificationPipeline() -> std::vector<VerificationPhase>
         VerificationPhase::Configure,
         VerificationPhase::Build,
         VerificationPhase::Test,
-        VerificationPhase::Review
-    };
+        VerificationPhase::Review};
 }
 
 auto makeDefaultRules() -> std::vector<AgentRule>
 {
     return {
-        {
-            .title = "Modules first",
-            .description = "Use .cppm for declarations and .cpp for implementations."
-        },
-        {
-            .title = "Compile-time contracts",
-            .description = "Use concepts, static_assert, constexpr, consteval, and constinit when they improve correctness."
-        },
-        {
-            .title = "RAII ownership",
-            .description = "Keep low-level resource handling isolated behind deterministic cleanup types."
-        },
-        {
-            .title = "Honest verification",
-            .description = "Never claim build or test success unless the commands actually passed."
-        }
-    };
+        {.title = "Modules first",
+         .description = "Use .cppm for declarations and .cpp for implementations."},
+        {.title = "Compile-time contracts",
+         .description = "Use concepts, static_assert, constexpr, consteval, and constinit when "
+                        "they improve correctness."},
+        {.title = "RAII ownership",
+         .description =
+             "Keep low-level resource handling isolated behind deterministic cleanup types."},
+        {.title = "Honest verification",
+         .description = "Never claim build or test success unless the commands actually passed."}};
 }
 
-auto findRuleByTitle(
-    std::span<const AgentRule> rules,
-    std::string_view titlePart
-) -> std::optional<AgentRule>
+auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart)
+    -> std::optional<AgentRule>
 {
-    const auto found = std::ranges::find_if(
-        rules,
-        [titlePart](const AgentRule& rule) {
-            return rule.title.contains(titlePart);
-        }
-    );
+    const auto found = std::ranges::find_if(rules, [titlePart](const AgentRule& rule) {
+        return rule.title.contains(titlePart);
+    });
 
     if (found == rules.end()) {
         return std::nullopt;
@@ -127,16 +111,11 @@ auto findRuleByTitle(
 
 auto renderRules(std::span<const AgentRule> rules) -> std::string
 {
-    auto output = std::string {};
-    auto index = std::size_t {1};
+    auto output = std::string{};
+    auto index = std::size_t{1};
 
     for (const auto& rule : rules) {
-        output += std::format(
-            "{}. {} — {}",
-            index,
-            rule.title,
-            rule.description
-        );
+        output += std::format("{}. {} — {}", index, rule.title, rule.description);
 
         output += '\n';
         ++index;
@@ -145,9 +124,7 @@ auto renderRules(std::span<const AgentRule> rules) -> std::string
     return output;
 }
 
-auto validateMinimumStandard(
-    StandardLevel level
-) -> std::expected<StandardLevel, std::string>
+auto validateMinimumStandard(StandardLevel level) -> std::expected<StandardLevel, std::string>
 {
     using enum StandardLevel;
 

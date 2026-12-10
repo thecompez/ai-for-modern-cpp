@@ -59,6 +59,11 @@ set(requiredSurfaces
     docs/agent/APP_ICONS_AND_BRANDING.md
     docs/agent/ATTRIBUTES.md
     docs/agent/DATA_MODELING.md
+    docs/agent/SOURCE_LAYOUT.md
+    evals/source_layout.md
+    .clang-format
+    scripts/check-format.py
+    tests/source_layout_tests.py
     evals/data_modeling.md
     tests/data_modeling_tests.cpp
     docs/agent/CORE_GUIDELINES.md
@@ -1229,3 +1234,23 @@ foreach(exampleText IN ITEMS "std::is_aggregate_v<Descriptor>" "std::optional<Re
     assert_file_contains("docs/agent/DATA_MODELING.md" "${exampleText}")
     assert_file_contains("tests/data_modeling_tests.cpp" "${exampleText}")
 endforeach()
+
+# Source layout policy, tooling and agent routing remain synchronized.
+foreach(layoutRule IN ITEMS SYN-024 SYN-025 SYN-026 SYN-027 SYN-028 SYN-029 SYN-030)
+    foreach(surface IN ITEMS AGENTS.md docs/REVIEW.md docs/agent/SOURCE_LAYOUT.md)
+        assert_file_contains("${surface}" "${layoutRule}")
+    endforeach()
+endforeach()
+foreach(surface IN ITEMS AGENTS.md README.md docs/agent/README.md
+    docs/agent/SYNTAX_AND_STYLE.md docs/agent/MODULES.md docs/agent/PATTERNS.md
+    .agents/skills/source-command-implement/SKILL.md .claude/commands/implement.md)
+    assert_file_contains("${surface}" "SOURCE_LAYOUT.md")
+endforeach()
+foreach(layoutEval IN ITEMS EVAL-LAYOUT-001 EVAL-LAYOUT-002 EVAL-LAYOUT-003 EVAL-LAYOUT-004)
+    assert_file_contains("evals/source_layout.md" "${layoutEval}")
+endforeach()
+assert_file_contains("evals/README.md" "source_layout.md")
+assert_file_contains(".clang-format" "IndentWidth: 4")
+assert_file_contains(".clang-format" "SeparateDefinitionBlocks: Always")
+assert_file_contains(".github/workflows/ci.yml" "python3 scripts/check-format.py")
+assert_file_contains(".github/workflows/ci.yml" "python3 -B tests/source_layout_tests.py")

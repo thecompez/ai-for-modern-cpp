@@ -75,27 +75,24 @@ struct AgentRule final {
  * @brief Defines a compile-time contract for stream-insertable adapter values.
  */
 template <typename T>
-concept Printable =
-    requires(std::ostream& output, const T& value) {
-        { output << value } -> std::same_as<std::ostream&>;
-    };
+concept Printable = requires(std::ostream& output, const T& value) {
+    { output << value } -> std::same_as<std::ostream&>;
+};
 
 /**
  * @brief Defines a compile-time contract for values that can be rendered as text.
  */
 template <typename T>
-concept TextRenderable =
-    requires(const T& value) {
-        { value.toText() } -> std::convertible_to<std::string>;
-    };
+concept TextRenderable = requires(const T& value) {
+    { value.toText() } -> std::convertible_to<std::string>;
+};
 
 /**
  * @brief Creates a short agent policy summary for a repository.
  */
 [[nodiscard]] auto makePolicySummary(
     const RepositoryName& repositoryName,
-    StandardLevel standardLevel
-) -> std::string;
+    StandardLevel standardLevel) -> std::string;
 
 /**
  * @brief Creates the recommended verification pipeline for AI-generated changes.
@@ -110,10 +107,8 @@ concept TextRenderable =
 /**
  * @brief Finds the first rule whose title contains the requested text.
  */
-[[nodiscard]] auto findRuleByTitle(
-    std::span<const AgentRule> rules,
-    std::string_view titlePart
-) -> std::optional<AgentRule>;
+[[nodiscard]] auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart)
+    -> std::optional<AgentRule>;
 
 /**
  * @brief Renders a collection of rules into a clean multi-line report.
@@ -123,9 +118,8 @@ concept TextRenderable =
 /**
  * @brief Validates that the requested standard level is acceptable.
  */
-[[nodiscard]] auto validateMinimumStandard(
-    StandardLevel level
-) -> std::expected<StandardLevel, std::string>;
+[[nodiscard]] auto validateMinimumStandard(StandardLevel level)
+    -> std::expected<StandardLevel, std::string>;
 
 /**
  * @brief Returns the preferred compiler family and minimum version for this reference.

@@ -94,8 +94,8 @@ After reading this file, read only the guides required for the task.
 |---|---|
 | Start a new product, project, repository, or idea implementation | `docs/agent/START_PROJECT.md` before every other routed guide |
 | Understand repository structure or introduce a subsystem | `docs/agent/ARCHITECTURE.md` |
-| Add or change a C++ module | `docs/agent/MODULES.md`, `docs/agent/NAMING.md`, and `docs/agent/SYNTAX_AND_STYLE.md` |
-| Write or review C++ syntax, identifiers, or formatting | `docs/agent/SYNTAX_AND_STYLE.md` and `docs/agent/NAMING.md`; also `docs/agent/ATTRIBUTES.md` when attributes are involved |
+| Add or change a C++ module | `docs/agent/MODULES.md`, `docs/agent/NAMING.md`, `docs/agent/SYNTAX_AND_STYLE.md`, and `docs/agent/SOURCE_LAYOUT.md` |
+| Write or review C++ syntax, identifiers, or formatting | `docs/agent/SOURCE_LAYOUT.md`, `docs/agent/SYNTAX_AND_STYLE.md` and `docs/agent/NAMING.md`; also `docs/agent/ATTRIBUTES.md` when attributes are involved |
 | Design or review aggregates, domain values, metadata, or static architectural contracts | `docs/agent/DATA_MODELING.md`, `docs/agent/API_DESIGN.md`, and applicable safety/performance guides |
 | Design or review a public API | `docs/agent/API_DESIGN.md`, `docs/agent/ERRORS_AND_RESOURCES.md`, and `docs/agent/ATTRIBUTES.md` for attribute contracts; `docs/agent/SAFETY_AND_LIFETIME.md` when borrowing or concurrency applies |
 | Add or audit C++ attributes, annotations, or attribute portability | `docs/agent/ATTRIBUTES.md` and `docs/agent/SYNTAX_AND_STYLE.md` |
@@ -545,6 +545,38 @@ Modern syntax is a correctness and readability contract, not optional polish.
   `std::print` or `std::println`. Stream insertion with `std::cout`,
   `std::cerr`, or `std::clog` is forbidden for ordinary output; a stream-only
   compatibility boundary requires an explicit local justification.
+- **SYN-024** — Independent namespace-scope declarations and definitions MUST
+  be separated by exactly one blank line, including their attached Doxygen
+  blocks. Keep related members and contiguous imports/includes together; use
+  one blank line between logical member groups. Contiguous assertions for the
+  same contract may form one group. Do not insert blank lines
+  between a documentation block, template/attributes and its declaration.
+- **SYN-025** — Use conventional horizontal spacing: around binary and
+  assignment operators, after commas, and between keywords and control-flow
+  parentheses. Keep reference/pointer declarators attached to their type;
+  never minify statements or alias declarations.
+- **SYN-026** — Nonempty classes, structs, enums and function bodies MUST use
+  multiline blocks, with one member or enumerator per line. Empty marker
+  types may remain compact. Wrap long aliases, signatures and parameter lists
+  at logical boundaries; name public API parameters where meaningful.
+- **SYN-027** — Separate the file documentation, global module fragment,
+  includes, named module declaration, imports and namespace by one blank line
+  when present. Preserve correct module grammar and dependency order;
+  never insert an unnecessary global fragment for import-only modules.
+- **SYN-028** — Attach English Doxygen directly to exported public declarations
+  (API-001). Separate brief/details with a documentation paragraph when useful;
+  document meaningful parameters, results, errors and ownership. Preserve
+  factual file-header authorship, dates and licensing; never invent metadata.
+- **SYN-029** — Use four-space indentation, no indentation tabs, no trailing
+  whitespace, attached class/namespace/control braces and a separate opening
+  brace for multiline function definitions. Target 100 columns; avoid forced
+  wrapping that damages meaning, macros, literals or tooling.
+- **SYN-030** — Apply the repository's versioned `.clang-format` and complementary
+  layout checks to project-owned .cppm/.cpp/.hpp/.h sources before delivery.
+  Formatting and Doxygen review are acceptance criteria, not optional polish.
+  Exclude generated/vendor sources; report unsupported formatter syntax or
+  legitimate local exceptions rather than rewriting semantics. Read
+  `docs/agent/SOURCE_LAYOUT.md` for the check commands and limitations.
 
 Correct:
 

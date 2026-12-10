@@ -19,6 +19,8 @@ Use this skill for a feature, bug fix, or refactor.
    Apply ARC-008 before creating reusable behavior: search existing semantic
    rules and owners; reuse the canonical contract or record the distinction.
    Apply API-009 to intrinsic value invariants and meaningful generic policies.
+   Apply SYN-024–SYN-030 in `docs/agent/SOURCE_LAYOUT.md` to C++ sources;
+   run the layout gate before delivery.
    For data models and static architectural contracts, read
    `docs/agent/DATA_MODELING.md` and apply MDL-001 through MDL-008.
    For persistence changes, read docs/agent/PERSISTENCE.md and apply DB-001 through DB-010 before changing SQL, mapping or migrations.

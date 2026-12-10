@@ -46,6 +46,10 @@ Move code to `.cpp` when it:
 
 ## Canonical Shape
 
+Apply [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) (SYN-024–SYN-030) to both interface
+and implementation units: separate module sections and independent declarations;
+keep attached documentation and template prefixes with their declaration.
+
 ```cpp
 module;
 

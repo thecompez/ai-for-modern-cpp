@@ -14,9 +14,9 @@ namespace {
 
 [[nodiscard]] bool hasSmokeArgument(int argc, char* argv[])
 {
-    const auto arguments = std::span {argv, static_cast<std::size_t>(argc)};
+    const auto arguments = std::span{argv, static_cast<std::size_t>(argc)};
     return std::ranges::any_of(arguments, [](const char* argument) {
-        return std::string_view {argument} == "--smoke-test";
+        return std::string_view{argument} == "--smoke-test";
     });
 }
 
@@ -27,10 +27,10 @@ namespace {
     }
 
     const auto* root = engine.rootObjects().front();
-    return root->property("ready").toBool()
-        && root->findChild<QObject*>(QStringLiteral("homePage")) != nullptr
-        && root->findChild<QObject*>(QStringLiteral("primaryAction")) != nullptr
-        && root->findChild<QObject*>(QStringLiteral("statusPanel")) != nullptr;
+    return root->property("ready").toBool() &&
+           root->findChild<QObject*>(QStringLiteral("homePage")) != nullptr &&
+           root->findChild<QObject*>(QStringLiteral("primaryAction")) != nullptr &&
+           root->findChild<QObject*>(QStringLiteral("statusPanel")) != nullptr;
 }
 
 }
@@ -40,8 +40,7 @@ int main(int argc, char* argv[])
     QGuiApplication application(argc, argv);
     auto applicationFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
     const auto availableFamilies = QFontDatabase::families();
-    if (!availableFamilies.contains(applicationFont.family())
-        && !availableFamilies.isEmpty()) {
+    if (!availableFamilies.contains(applicationFont.family()) && !availableFamilies.isEmpty()) {
         applicationFont.setFamily(availableFamilies.front());
     }
     application.setFont(applicationFont);
