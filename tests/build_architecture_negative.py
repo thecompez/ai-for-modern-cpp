@@ -9,7 +9,10 @@ manifest, build, config = sys.argv[1:]
 source = Path(manifest)
 policy = json.loads(source.read_text())
 checker = Path(__file__).resolve().parents[1] / "scripts/check-build-architecture.py"
-policy["targets"]["aimcpp_architecture_application"] = []
+policy["targets"]["aimcpp_architecture_application"] = [
+    target for target in policy["targets"]["aimcpp_architecture_application"]
+    if target != "aimcpp_architecture_domain"
+]
 policy["modules"]["example.application"] = []
 with tempfile.TemporaryDirectory() as directory:
     forbidden = Path(directory) / "forbidden.json"

@@ -80,8 +80,16 @@ def scanner_graph(build, mapping):
         found = False
         for path in scans:
             data = read(path)
-            if data.get("version") != 1 or not data.get("rules"):
-                raise ValueError(f"Unsupported P1689 scan: {path}")
+            # GCC emits version 0/revision 0; Clang emits version 1/revision 0.
+            # Both expose the same logical-name provides/requires fields used here.
+            version = data.get("version")
+            revision = data.get("revision")
+            rules = data.get("rules")
+            if (type(version) is not int or version not in (0, 1)
+                    or type(revision) is not int or revision != 0
+                    or not isinstance(rules, list) or not rules):
+                raise ValueError(
+                    f"Unsupported P1689 scan (version={version}, revision={revision}): {path}")
             for rule in data["rules"]:
                 provides = {v["logical-name"] for v in rule.get("provides", [])}
                 if expected_owner.startswith("@"):

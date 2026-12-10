@@ -40,6 +40,15 @@ python3 scripts/check-build-architecture.py tests/fixtures/architecture/architec
 CMake File API codemodel v2 exposes actual configured target dependencies
 (including transitive/order dependencies); P1689 scanner JSON from CMake/Ninja
 exposes actual named module imports, including the composition executable.
+The scanner reader accepts GCC P1689 version 0/revision 0 and Clang version
+1/revision 0; unknown versions fail closed. These are observed compiler
+serialization variants, not C++ language versions. CMake 4.5/GCC 16 may
+also generate the exact target `@cmake_cxx_std@synth_0` for the standard
+library module infrastructure. The reference manifest explicitly permits
+this optional edge; it does not ignore arbitrary synthetic, external,
+or unknown target names. See
+[GCC implementation history](https://gcc.gnu.org/pipermail/gcc-patches/2023-July/623418.html)
+and [Clang module dependency scanning](https://clang.llvm.org/docs/StandardCPlusPlusModules.html).
 Missing, unknown, forbidden or cyclic evidence fails. A negative test changes
 the allowed edges and checks that both real target and import violations are
 rejected. Use an up-to-date single-config Ninja build for this checker.

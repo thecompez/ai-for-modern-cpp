@@ -15,18 +15,23 @@
     ]
   },
   "targets": {
-    "aimcpp_architecture_domain": [],
+    "aimcpp_architecture_domain": [
+      "@cmake_cxx_std@synth_0"
+    ],
     "aimcpp_architecture_application": [
-      "aimcpp_architecture_domain"
+      "aimcpp_architecture_domain",
+      "@cmake_cxx_std@synth_0"
     ],
     "aimcpp_architecture_adapter": [
       "aimcpp_architecture_application",
-      "aimcpp_architecture_domain"
+      "aimcpp_architecture_domain",
+      "@cmake_cxx_std@synth_0"
     ],
     "ai-modern-cpp-architecture-tests": [
       "aimcpp_architecture_adapter",
       "aimcpp_architecture_application",
-      "aimcpp_architecture_domain"
+      "aimcpp_architecture_domain",
+      "@cmake_cxx_std@synth_0"
     ]
   },
   "scanner_targets": {
