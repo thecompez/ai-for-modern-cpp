@@ -128,6 +128,17 @@ set_property(TARGET project_identity PROPERTY CXX_SCAN_FOR_MODULES ON)
 The interface belongs in a `CXX_MODULES` file set. The implementation is a
 normal private source. Consumers link the target and import the module.
 
+## Declaration Ownership And Redeclaration (MOD-013 / MOD-014)
+
+Import the canonical owning module rather than forward-declaring its entity
+from another named module. A namespace is not a module ownership boundary.
+The interface and its implementation/partitions must attach declarations
+and definitions of the same named-module-owned entity to that module.
+Check linkage, reachability, corresponding overloads, constraints, type and
+ODR rules. Some cross-unit violations require no diagnostic.
+See [LANGUAGE_AND_SYSTEM_BOUNDARIES.md](LANGUAGE_AND_SYSTEM_BOUNDARIES.md)
+for worked examples and standard exceptions.
+
 ## Re-exports And Facades
 
 A facade module may re-export cohesive public modules when it provides a stable

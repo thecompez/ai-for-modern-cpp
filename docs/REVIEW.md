@@ -184,6 +184,22 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
   actual toolchain probes and required fallback; Contracts obey FEAT-006.
 - [ ] `FEAT-011`: Migration status and replacements are checked against
   `COMPATIBILITY_AND_MIGRATION.md`, Annex C/D and target evidence.
+- [ ] `MOD-013` / `MOD-014`: Canonical declaration ownership, module
+  attachment, reachability, consistent redeclarations and ODR are reviewed.
+- [ ] `ATTR-005`: Deprecation has an actionable replacement and migration
+  criteria; redeclaration does not silently reverse deprecation.
+- [ ] `FEAT-012`: Deleted operations express real prohibitions and have
+  negative overload/construction tests; draft reason syntax is gated.
+- [ ] `FEAT-013`: I/O uses appropriate ownership, state/error checks,
+  size limits, encoding and concurrency semantics.
+- [ ] `FEAT-014`: Time uses typed clocks/units; calendar, DST and conversion
+  ranges are handled at the correct boundary.
+- [ ] `FEAT-015`: Literal encoding, lifetime, embedded NULs and ownership
+  are explicit; no pointer-identity or sanitization assumptions.
+- [ ] `FEAT-016`: Diagnostic capture is bounded and feature/link verified;
+  symbolization failures, privacy and execution context are considered.
+- [ ] `FEAT-017`: ISA/assembly boundary, fallback, ABI, dispatch and evidence
+  are justified; no substitution for C++ memory synchronization.
 - [ ] `FEAT-006`: C++26 is not described as ISO-final or downgraded
   solely because the DIS ballot failed. Draft Contracts are not added
   to production/public APIs by default. Approved experiments have

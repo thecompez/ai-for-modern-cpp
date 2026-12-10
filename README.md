@@ -320,7 +320,10 @@ The broader, **use only when justified** feature matrix is in
 The language decision matrix and edition-specific legacy migration catalogue
 are in [`MODERN_LANGUAGE.md`](docs/agent/MODERN_LANGUAGE.md) and
 [`COMPATIBILITY_AND_MIGRATION.md`](docs/agent/COMPATIBILITY_AND_MIGRATION.md).
-They distinguish standard requirements, draft features, and engineering
+The [language and system boundaries guide](docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md)
+adds module ownership, deleted functions, I/O, chrono, literal encoding,
+stacktrace diagnostics and assembly (MOD-013–014, FEAT-012–017).
+These guides distinguish standard requirements, draft features, and engineering
 preferences (FEAT-005, FEAT-007–FEAT-011).
 The copy-ready CMake shape for generated Qt Quick projects is documented in
 [`docs/agent/PROJECT_CMAKE_BASELINE.md`](docs/agent/PROJECT_CMAKE_BASELINE.md).

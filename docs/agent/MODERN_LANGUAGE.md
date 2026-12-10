@@ -132,6 +132,13 @@ Use the exact spelling and macro values in the target revision and library.
 Do not add this guard to every file; a configure-time compile probe for an
 entire target is usually sufficient.
 
+## Related declaration and system facilities
+
+Apply [LANGUAGE_AND_SYSTEM_BOUNDARIES.md](LANGUAGE_AND_SYSTEM_BOUNDARIES.md)
+for conflicting declarations, module ownership, deleted functions,
+deprecation, literal encoding, I/O, chrono, stacktrace and asm
+(MOD-013–MOD-014, FEAT-012–FEAT-017).
+
 ## Review and verification
 
 1. Identify actual semantics and selected standard; consult exact cppreference

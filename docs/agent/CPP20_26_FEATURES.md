@@ -11,6 +11,10 @@ For edition-specific removals, deprecations and semantic changes, see
 [COMPATIBILITY_AND_MIGRATION.md](COMPATIBILITY_AND_MIGRATION.md) (FEAT-005,
 FEAT-011).
 
+See [LANGUAGE_AND_SYSTEM_BOUNDARIES.md](LANGUAGE_AND_SYSTEM_BOUNDARIES.md)
+for declaration ownership, I/O, time, literals, diagnostics and ISA boundaries
+(FEAT-012–FEAT-017).
+
 ## FEAT-001 — Capability And Release Gate
 
 Target language level does not guarantee corresponding **library** support.

@@ -127,7 +127,12 @@ Do not annotate every old symbol; avoid introducing deprecation warnings without
 an agreed removal/migration plan. The attribute may apply to functions,
 types, aliases, namespaces, enumerators and other permitted declarations;
 choose the narrowest intended surface. It discourages use; it does not
-prohibit it or remove an API.
+prohibit it or remove an API. Once a name or entity is declared deprecated,
+a later declaration without the attribute does not undo the deprecation.
+Use an actionable message, migration owner and compatibility/removal criteria;
+retain warnings in callers rather than globally suppressing them.
+See [deprecated](https://cppreference.com/cpp/language/attributes/deprecated)
+and [LANGUAGE_AND_SYSTEM_BOUNDARIES.md](LANGUAGE_AND_SYSTEM_BOUNDARIES.md).
 
 ### `[[fallthrough]]` — `ATTR-007`
 

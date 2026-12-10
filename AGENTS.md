@@ -103,6 +103,7 @@ After reading this file, read only the guides required for the task.
 | Process untrusted data, binary packets, ranges, coroutines, integer sizes or concurrent state | `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Write or review containers, indexing, iterator stability, arithmetic, object lifetime or UB-prone operations | `docs/agent/SAFETY_AND_LIFETIME.md` and `docs/agent/PATTERNS.md` |
 | Select a C++20/23/26 language or library feature | `docs/agent/CPP20_26_FEATURES.md`, `docs/agent/MODERN_LANGUAGE.md`, and applicable safety/attribute guides |
+| Design or review declaration ownership, I/O, time, string literals, deleted operations, diagnostics or assembly | `docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md` and the applicable module, safety, attribute or platform guides |
 | Audit obsolete APIs, compatibility or migrate a C++ standard | `docs/agent/COMPATIBILITY_AND_MIGRATION.md`, `docs/agent/MODERN_LANGUAGE.md`, and `docs/agent/CPP20_26_FEATURES.md` |
 | Any C++ design, implementation, refactor or review | `docs/agent/CORE_GUIDELINES.md` and applicable routed guides |
 | Investigate performance, optimize a hot path, or change performance-sensitive code | `docs/agent/PERFORMANCE.md`, `docs/agent/CORE_GUIDELINES.md`, and applicable safety/verification guides |
@@ -407,6 +408,18 @@ derived repositories.
 - **MOD-012** — Standard-library headers do not authorize new project-owned
   `.h` or `.hpp` files. Standard headers and project headers are distinct
   architectural concerns.
+- **MOD-013** — Every project-owned entity MUST have one canonical
+  declaration owner. Reuse the owning module's declaration by import;
+  do not redeclare or forward-declare an entity owned by a different
+  named module. Definitions MUST attach to the same module as their
+  declarations, subject to the standard's exact attachment exceptions.
+  Namespaces do not establish module ownership.
+- **MOD-014** — Multiple declarations of one entity MUST agree in type,
+  constraints, exception specification and other required properties.
+  Respect scope, linkage, reachability, overload and ODR rules; an alias
+  of a parameter type does not create a new overload. Do not rely on
+  a successful link to rule out ill-formed-no-diagnostic-required cases.
+  Review cross-unit declarations and verify importers on supported targets.
 
 Preferred layout:
 
@@ -621,6 +634,8 @@ complete standard-attribute matrix, examples, portability, and evidence.
   never return normally and its first declaration agrees with the contract.
 - **ATTR-005** — `[[deprecated("reason")]]` SHOULD accompany a deliberate
   public API migration with an actionable replacement, not arbitrary old code.
+  Record migration scope, compatibility period/removal criteria and owner;
+  do not attempt to undo deprecation by a later unannotated declaration.
 - **ATTR-006** — Unused parameters SHOULD be unnamed. `[[maybe_unused]]`
   SHOULD be used only for legitimate conditionally unused entities and MUST
   NOT conceal dead or forgotten logic.
@@ -893,6 +908,39 @@ structured errors, coroutines, diagnostics, and concurrency.
   draft features instead of treating a moving working draft as ISO-final.
   Do not claim a whole-codebase migration or exhaustive reference audit
   from a partial scan.
+- **FEAT-012** — Use explicitly deleted functions to prohibit operations,
+  conversions or special members when the prohibition is part of the type
+  contract. Delete on the first declaration (subject to standard exceptions);
+  account for overload resolution and implicit special-member generation.
+  Prefer Rule of Zero otherwise. C++26 deletion reasons require a probe.
+- **FEAT-013** — Select I/O by actual transport and ownership: use modern
+  formatted output per SYN-023, RAII file streams or bounded byte I/O,
+  spanstream for appropriate fixed buffers and osyncstream for cooperating
+  stream writers. Check stream state, short reads/writes, size limits,
+  encoding, failure and concurrency; flushing is not durability.
+- **FEAT-014** — Use typed `std::chrono` durations, time points and calendar
+  types rather than undocumented integer time units. Use steady_clock for
+  elapsed time/deadlines and system_clock/sys_time for wall-clock instants.
+  Validate calendar dates, timezone/DST ambiguity and conversion ranges;
+  preserve explicit timezone and calendar policy at product boundaries.
+- **FEAT-015** — Select string literals, raw literals and owning/borrowed
+  string types by encoding and lifetime. Preserve embedded NULs with explicit
+  lengths; never modify literal storage, assume address identity, confuse
+  UTF code units with characters, or treat raw strings as sanitization.
+- **FEAT-016** — Use source_location or bounded, opt-in stacktrace diagnostics
+  at appropriate failure boundaries. Probe stacktrace library/link support;
+  treat missing frames/symbols as normal, redact sensitive metadata and
+  avoid capture/symbolization on hot paths or async-signal-unsafe contexts.
+- **FEAT-017** — Assembly and ISA-specific code MUST remain in isolated
+  platform/toolchain boundaries, after portable algorithms, auto-vectorization,
+  standard facilities and intrinsics have been evaluated. Require documented
+  necessity, ABI/register/memory constraints, feature dispatch, portable
+  fallback where supported, and correctness plus performance evidence when
+  optimization is the motivation. asm volatile is not a C++ synchronization
+  primitive.
+
+See `docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md` for FEAT-012–FEAT-017
+and the related module and attribute rules.
 
 ---
 

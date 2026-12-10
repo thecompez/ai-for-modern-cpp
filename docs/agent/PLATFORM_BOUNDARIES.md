@@ -37,6 +37,14 @@ Wrap handles, descriptors, and C APIs behind RAII types. Export project-owned
 types rather than exposing platform headers or raw native handles through the
 main domain API.
 
+## ISA-Specific Code And Assembly
+
+Apply FEAT-017 and PERF-018: prefer portable C++, compiler vectorization,
+standard facilities and intrinsics before assembly. Isolate necessary
+architecture/compiler-specific code in implementation units, with feature
+dispatch, verified ABI/clobbers, a supported fallback and tests. See
+[LANGUAGE_AND_SYSTEM_BOUNDARIES.md](LANGUAGE_AND_SYSTEM_BOUNDARIES.md).
+
 ## Unsupported Platforms
 
 Fail explicitly during configuration or at a deliberate factory boundary.

@@ -72,6 +72,9 @@ set(requiredSurfaces
     docs/agent/SAFETY_AND_LIFETIME.md
     docs/agent/CPP20_26_FEATURES.md
     docs/agent/MODERN_LANGUAGE.md
+    docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md
+    evals/language_and_system_boundaries.md
+    tests/system_boundaries_tests.cpp
     docs/agent/COMPATIBILITY_AND_MIGRATION.md
     evals/modern_language.md
     tests/modern_language_tests.cpp
@@ -1291,3 +1294,27 @@ foreach(evalId IN ITEMS EVAL-FEAT-007 EVAL-FEAT-008 EVAL-FEAT-009 EVAL-FEAT-010
 endforeach()
 assert_file_contains("evals/README.md" "modern_language.md")
 assert_file_contains("CMakeLists.txt" "NAME modern_language_tests")
+
+# Declaration ownership and system-boundary guidance remain discoverable.
+foreach(boundaryRule IN ITEMS MOD-013 MOD-014 ATTR-005 FEAT-012 FEAT-013
+    FEAT-014 FEAT-015 FEAT-016 FEAT-017)
+    assert_file_contains("AGENTS.md" "${boundaryRule}")
+    assert_file_contains("docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md" "${boundaryRule}")
+    assert_file_contains("docs/REVIEW.md" "${boundaryRule}")
+endforeach()
+foreach(topic IN ITEMS "language/conflicting_declarations#Multiple_declarations_of_the_same_entity"
+    "language/modules#Module_ownership" io language/attributes/deprecated chrono
+    "language/function#Deleted_functions" language/string_literal utility/stacktrace_entry language/asm)
+    assert_file_contains("docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md" "https://cppreference.com/cpp/${topic}")
+endforeach()
+foreach(surface IN ITEMS AGENTS.md README.md docs/agent/README.md docs/agent/MODULES.md
+    docs/agent/ATTRIBUTES.md docs/agent/PLATFORM_BOUNDARIES.md
+    docs/agent/MODERN_LANGUAGE.md docs/agent/CPP20_26_FEATURES.md)
+    assert_file_contains("${surface}" "LANGUAGE_AND_SYSTEM_BOUNDARIES.md")
+endforeach()
+foreach(boundaryEval IN ITEMS EVAL-BOUNDARY-001 EVAL-BOUNDARY-002 EVAL-BOUNDARY-003
+    EVAL-BOUNDARY-004 EVAL-BOUNDARY-005 EVAL-BOUNDARY-006)
+    assert_file_contains("evals/language_and_system_boundaries.md" "${boundaryEval}")
+endforeach()
+assert_file_contains("evals/README.md" "language_and_system_boundaries.md")
+assert_file_contains("CMakeLists.txt" "NAME system_boundaries_tests")
