@@ -422,6 +422,15 @@ MIT
 
 ## System architecture and production engineering
 
+The executable [system reference slices](tests/fixtures/system_reference/README.md)
+cover durable distributed replay, offline replication and versioned shared-library
+plugins. Test builds require Python 3.9+ and SQLite 3.24+ development libraries.
+The [actual build-graph gate](docs/agent/architecture/ARCHITECTURE_DECISIONS.md)
+checks CMake codemodel and compiler scan evidence in a single-config Ninja build.
+The [controlled agent evaluation protocol](evals/CONTROLLED_EVALUATION.md)
+provides paired prompts, response integrity and blind review; actual model results
+require authorized independent model runs.
+
 Use [architecture selection](docs/agent/architecture/ARCHITECTURE_SELECTION.md),
 [ADR and fitness](docs/agent/architecture/ARCHITECTURE_DECISIONS.md),
 [design patterns and DDD](docs/agent/architecture/DESIGN_PATTERNS.md),

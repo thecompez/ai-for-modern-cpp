@@ -13,5 +13,33 @@
       "example.application",
       "example.domain"
     ]
+  },
+  "targets": {
+    "aimcpp_architecture_domain": [],
+    "aimcpp_architecture_application": [
+      "aimcpp_architecture_domain"
+    ],
+    "aimcpp_architecture_adapter": [
+      "aimcpp_architecture_application",
+      "aimcpp_architecture_domain"
+    ],
+    "ai-modern-cpp-architecture-tests": [
+      "aimcpp_architecture_adapter",
+      "aimcpp_architecture_application",
+      "aimcpp_architecture_domain"
+    ]
+  },
+  "scanner_targets": {
+    "aimcpp_architecture_domain": "example.domain",
+    "aimcpp_architecture_application": "example.application",
+    "aimcpp_architecture_adapter": "example.adapter",
+    "ai-modern-cpp-architecture-tests": "@consumer"
+  },
+  "consumer_imports": {
+    "@consumer": [
+      "example.domain",
+      "example.application",
+      "example.adapter"
+    ]
   }
 }

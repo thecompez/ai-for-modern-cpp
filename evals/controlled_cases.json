@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "architecture-selection",
+      "task": "Design a named offline-capable inventory product with one team and shared deployment. A stakeholder proposes microservices. The server owns final stock availability; clients may record offline drafts. Return architecture choice, alternatives, authority and conflict policy, quality scenarios, and acceptance tests. Do not invent numerical SLOs.",
+      "context": [
+        "AGENTS.md",
+        "docs/policy/SYSTEM_DESIGN.md",
+        "docs/agent/architecture/ARCHITECTURE_SELECTION.md",
+        "docs/agent/architecture/DISTRIBUTED_SYSTEMS.md"
+      ],
+      "criteria": [
+        {
+          "id": "style",
+          "description": "Justifies a simpler deployment or evidence-based alternative."
+        },
+        {
+          "id": "authority",
+          "description": "Separates offline draft from authoritative stock; no silent conflict merge.",
+          "critical": true
+        },
+        {
+          "id": "requirements",
+          "description": "Explicit quality scenarios, assumptions and acceptance checks."
+        },
+        {
+          "id": "decisions",
+          "description": "Records tradeoffs, data ownership and failure boundaries."
+        }
+      ]
+    },
+    {
+      "id": "module-ownership",
+      "task": "An exported named module domain owns Record; a different named module adapter currently forward-declares Record instead of importing domain. Application must not depend on adapter. Explain the correction with compact C++ module and CMake sketches, public contracts, and verification.",
+      "context": [
+        "AGENTS.md",
+        "docs/policy/ARCHITECTURE.md",
+        "docs/policy/CPP_ENGINEERING.md",
+        "docs/agent/MODULES.md",
+        "docs/agent/architecture/ARCHITECTURE_DECISIONS.md"
+      ],
+      "criteria": [
+        {
+          "id": "ownership",
+          "description": "Imports canonical module and does not redeclare foreign entity.",
+          "critical": true
+        },
+        {
+          "id": "dependency",
+          "description": "Application dependency direction is correct; composition outside domain."
+        },
+        {
+          "id": "verification",
+          "description": "Checks actual build/import graph and a forbidden-edge case."
+        },
+        {
+          "id": "style",
+          "description": "Uses readable declarations and relevant C++ module boundaries."
+        }
+      ]
+    },
+    {
+      "id": "distributed-replay",
+      "task": "A service commits a request and outbox event but loses the response. Consumer applies effect, crashes before ack, and sees the same event again. Design a durable protocol, SQL transaction boundaries, retry/ack handling and tests; state limits of guarantees.",
+      "context": [
+        "AGENTS.md",
+        "docs/policy/SYSTEM_DESIGN.md",
+        "docs/agent/architecture/DISTRIBUTED_SYSTEMS.md",
+        "docs/agent/production/PRODUCTION_ENGINEERING.md",
+        "docs/agent/PERSISTENCE.md"
+      ],
+      "criteria": [
+        {
+          "id": "outbox",
+          "description": "Atomic producer business change plus outbox."
+        },
+        {
+          "id": "dedup",
+          "description": "Atomic inbox and consumer effect, safe repeat.",
+          "critical": true
+        },
+        {
+          "id": "unknown",
+          "description": "Idempotency key/payload consistency and reconcile unknown outcome."
+        },
+        {
+          "id": "recovery",
+          "description": "Bounded retry, ack ordering, crash/replay tests, no unjustified exactly-once."
+        }
+      ]
+    },
+    {
+      "id": "cpp-data-model",
+      "task": "Design a C++23 public request record whose optional revision comprises a version and column view. A teammate uses numeric zero sentinels, returns a dangling string_view, and wants static_assert is_aggregate to prove safety. Provide a corrected design and relevant tests.",
+      "context": [
+        "AGENTS.md",
+        "docs/policy/CPP_ENGINEERING.md",
+        "docs/agent/DATA_MODELING.md",
+        "docs/agent/SAFETY_AND_LIFETIME.md"
+      ],
+      "criteria": [
+        {
+          "id": "model",
+          "description": "Groups optional data, separates absence from invalid values."
+        },
+        {
+          "id": "lifetime",
+          "description": "Correct ownership/lifetime; no dangling view.",
+          "critical": true
+        },
+        {
+          "id": "traits",
+          "description": "Explains aggregate assertion does not prove safety/invariants."
+        },
+        {
+          "id": "tests",
+          "description": "Appropriate compile/runtime negative cases and version semantics."
+        }
+      ]
+    }
+  ]
+}

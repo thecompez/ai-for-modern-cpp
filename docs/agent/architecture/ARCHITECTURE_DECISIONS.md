@@ -33,9 +33,20 @@ python3 scripts/check-architecture.py tests/fixtures/architecture/architecture.j
 python3 -B tests/architecture_fitness_tests.py
 ```
 The lexical tool checks the explicitly listed source set and namespace prefix.
-It does not cover the composition executable, arbitrary header dependencies,
-conditional preprocessing, partitions or target links. Review compiler/build
-graphs separately for a production claim. The C++ reference fixture compiles
-its actual module imports and exercises invalid and valid use cases.
+After building, run the stronger scoped gate:
+```sh
+python3 scripts/check-build-architecture.py tests/fixtures/architecture/architecture.json build --config Debug
+```
+CMake File API codemodel v2 exposes actual configured target dependencies
+(including transitive/order dependencies); P1689 scanner JSON from CMake/Ninja
+exposes actual named module imports, including the composition executable.
+Missing, unknown, forbidden or cyclic evidence fails. A negative test changes
+the allowed edges and checks that both real target and import violations are
+rejected. Use an up-to-date single-config Ninja build for this checker.
+This does not infer arbitrary header/symbol/runtime dependencies, prove every
+configuration, or cover arbitrary target layouts and partition arrangements.
+Extend the manifest/scanner mapping and inspect actual build evidence for the
+consumer's topology. The C++ reference now uses three separate library targets
+and exercises invalid and valid use cases.
 
 See [C4](https://c4model.com/) and [ADR](https://architecture-decision-record.github.io/en-001/).

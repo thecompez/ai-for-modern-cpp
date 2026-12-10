@@ -32,4 +32,4 @@ duplicate/reordered messages, slow dependency and incompatible version.
 
 Test faults deterministically and against actual transports/storage where
 appropriate. Document operational cost and failure modes, not just diagrams.
-See PERF, DB, FEAT and production policies.
+See PERF, DB, FEAT and production policies. The [executable system reference slices](../../../tests/fixtures/system_reference/README.md) demonstrate real SQLite transactions, process crash/restart, loopback lost responses, offline convergence and dynamic plugin loading. Their stated limits remain binding.

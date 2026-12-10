@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.30)
 
 project(ai_for_modern_cpp VERSION 0.1.0 LANGUAGES CXX)
 
+cmake_file_api(QUERY API_VERSION 1 CODEMODEL 2)
+
 option(AIMCPP_BUILD_TESTS "Build tests" ON)
 
 set(CMAKE_CXX_STANDARD 26)
@@ -32,6 +34,13 @@ set_property(TARGET ai-modern-cpp PROPERTY CXX_SCAN_FOR_MODULES ON)
 
 if(AIMCPP_BUILD_TESTS)
     enable_testing()
+    find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+    find_package(SQLite3 3.24 REQUIRED)
+    if(TARGET SQLite3::SQLite3)
+        set(AIMCPP_SQLITE_TARGET SQLite3::SQLite3)
+    else()
+        set(AIMCPP_SQLITE_TARGET SQLite::SQLite3)
+    endif()
 
     add_executable(ai-modern-cpp-tests tests/core_tests.cpp)
 
@@ -73,18 +82,58 @@ if(AIMCPP_BUILD_TESTS)
     set_property(TARGET ai-modern-cpp-modern-language-fallback-tests PROPERTY CXX_SCAN_FOR_MODULES OFF)
     add_test(NAME modern_language_fallback_tests COMMAND ai-modern-cpp-modern-language-fallback-tests)
 
-    add_library(aimcpp_architecture_reference)
-    target_compile_features(aimcpp_architecture_reference PUBLIC cxx_std_26)
-    target_sources(aimcpp_architecture_reference PUBLIC FILE_SET CXX_MODULES FILES
-        tests/fixtures/architecture/domain.cppm
-        tests/fixtures/architecture/application.cppm
-        tests/fixtures/architecture/adapter.cppm)
-    set_property(TARGET aimcpp_architecture_reference PROPERTY CXX_SCAN_FOR_MODULES ON)
-
+    foreach(layer IN ITEMS domain application adapter)
+        add_library(aimcpp_architecture_${layer})
+        target_compile_features(aimcpp_architecture_${layer} PUBLIC cxx_std_26)
+        target_sources(aimcpp_architecture_${layer} PUBLIC FILE_SET CXX_MODULES FILES
+            tests/fixtures/architecture/${layer}.cppm)
+        set_property(TARGET aimcpp_architecture_${layer} PROPERTY CXX_SCAN_FOR_MODULES ON)
+    endforeach()
+    target_link_libraries(aimcpp_architecture_application PUBLIC aimcpp_architecture_domain)
+    target_link_libraries(aimcpp_architecture_adapter PUBLIC
+        aimcpp_architecture_application aimcpp_architecture_domain)
     add_executable(ai-modern-cpp-architecture-tests tests/architecture_reference_tests.cpp)
-    target_link_libraries(ai-modern-cpp-architecture-tests PRIVATE aimcpp_architecture_reference)
+    target_link_libraries(ai-modern-cpp-architecture-tests PRIVATE
+        aimcpp_architecture_adapter aimcpp_architecture_application aimcpp_architecture_domain)
     set_property(TARGET ai-modern-cpp-architecture-tests PROPERTY CXX_SCAN_FOR_MODULES ON)
     add_test(NAME architecture_reference_tests COMMAND ai-modern-cpp-architecture-tests)
+
+    foreach(reference IN ITEMS distributed local_first)
+        add_executable(aimcpp_reference_${reference} tests/fixtures/system_reference/${reference}.cpp)
+        target_compile_features(aimcpp_reference_${reference} PRIVATE cxx_std_26)
+        target_link_libraries(aimcpp_reference_${reference} PRIVATE ${AIMCPP_SQLITE_TARGET})
+        set_property(TARGET aimcpp_reference_${reference} PROPERTY CXX_SCAN_FOR_MODULES OFF)
+    endforeach()
+    add_test(NAME system_reference_tests COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/system_reference_tests.py"
+        "$<TARGET_FILE:aimcpp_reference_distributed>" "$<TARGET_FILE:aimcpp_reference_local_first>")
+    set_tests_properties(system_reference_tests PROPERTIES TIMEOUT 120)
+
+    add_library(aimcpp_reference_plugin SHARED tests/fixtures/system_reference/plugin.cpp)
+    target_compile_definitions(aimcpp_reference_plugin PRIVATE REFERENCE_PLUGIN_BUILD)
+    set_target_properties(aimcpp_reference_plugin PROPERTIES
+        CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON CXX_SCAN_FOR_MODULES OFF)
+    add_executable(aimcpp_reference_plugin_host tests/fixtures/system_reference/plugin_host.cpp)
+    target_link_libraries(aimcpp_reference_plugin_host PRIVATE ${CMAKE_DL_LIBS})
+    set_property(TARGET aimcpp_reference_plugin_host PROPERTY CXX_SCAN_FOR_MODULES OFF)
+    add_test(NAME plugin_reference_tests COMMAND aimcpp_reference_plugin_host
+        "$<TARGET_FILE:aimcpp_reference_plugin>")
+
+    add_test(NAME architecture_fitness_tests COMMAND "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/architecture_fitness_tests.py")
+    add_test(NAME architecture_build_graph COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/scripts/check-build-architecture.py"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/architecture/architecture.json"
+        "${CMAKE_BINARY_DIR}" --config "$<CONFIG>")
+    set_tests_properties(architecture_build_graph PROPERTIES LABELS architecture)
+    add_test(NAME build_architecture_parser_tests COMMAND "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/build_architecture_tests.py")
+    add_test(NAME architecture_build_graph_negative COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/build_architecture_negative.py"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/architecture/architecture.json"
+        "${CMAKE_BINARY_DIR}" "$<CONFIG>")
+    add_test(NAME agent_eval_harness_tests COMMAND "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/agent_eval_tests.py")
 
     add_executable(ai-modern-cpp-system-boundaries-tests tests/system_boundaries_tests.cpp)
     target_compile_features(ai-modern-cpp-system-boundaries-tests PRIVATE cxx_std_26)

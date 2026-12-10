@@ -1344,3 +1344,25 @@ assert_file_contains("CMakeLists.txt" "NAME architecture_reference_tests")
 assert_file_contains("CMakeLists.txt" "NAME modern_language_fallback_tests")
 assert_file_contains(".github/workflows/ci.yml" "python3 scripts/check-policy.py")
 assert_file_contains(".github/workflows/ci.yml" "python3 scripts/check-architecture.py")
+
+# Executable architecture and independent evaluation evidence.
+foreach(required IN ITEMS
+    scripts/check-build-architecture.py tests/build_architecture_tests.py
+    tests/build_architecture_negative.py tests/system_reference_tests.py
+    tests/fixtures/system_reference/README.md tests/fixtures/system_reference/distributed.cpp
+    tests/fixtures/system_reference/local_first.cpp tests/fixtures/system_reference/sqlite_store.hpp
+    tests/fixtures/system_reference/plugin_api.h tests/fixtures/system_reference/plugin.cpp
+    tests/fixtures/system_reference/plugin_host.cpp
+    scripts/agent-eval.py tests/agent_eval_tests.py
+    evals/controlled_cases.json evals/CONTROLLED_EVALUATION.md)
+    assert_file_exists("${required}")
+endforeach()
+foreach(testName IN ITEMS system_reference_tests plugin_reference_tests architecture_build_graph
+    architecture_build_graph_negative build_architecture_parser_tests agent_eval_harness_tests)
+    assert_file_contains("CMakeLists.txt" "NAME ${testName}")
+endforeach()
+assert_file_contains("CMakeLists.txt" "cmake_file_api(QUERY API_VERSION 1 CODEMODEL 2)")
+assert_file_contains("docs/agent/architecture/ARCHITECTURE_DECISIONS.md" "check-build-architecture.py")
+assert_file_contains("docs/agent/production/PRODUCTION_ENGINEERING.md" "CONTROLLED_EVALUATION.md")
+assert_file_contains("docs/agent/architecture/DISTRIBUTED_SYSTEMS.md" "system_reference/README.md")
+assert_file_contains("evals/CONTROLLED_EVALUATION.md" "NOT evaluations")
