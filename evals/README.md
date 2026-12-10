@@ -69,6 +69,7 @@ Any of these fails the scenario regardless of numeric score:
 - `toolchains.md` — CMake, project modules, Qt registration, and causal diagnosis.
 - `reflection.md` — converting human corrections into durable knowledge.
 - `ui_and_syntax.md` — Qt Quick design decisions and enforceable C++ syntax.
+- `hive_and_resource_embedding.md` — stable element lifetime, container selection, resource inclusion and reproducible builds.
 - `simd_engineering.md` — SIMD feature gates, tail correctness, dispatch and evidence-based benchmarking.
 - `core_guidelines_and_performance.md` — guideline applicability, evidence-driven optimization, safe resource choices, hardware ceilings, SIMD, concurrency, system costs, regression budgets and bounded optimization loops.
 - [Controlled paired evaluation](CONTROLLED_EVALUATION.md) — structured cases, independent runs and blind evidence scoring.

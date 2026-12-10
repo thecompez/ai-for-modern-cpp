@@ -51,6 +51,18 @@ if(AIMCPP_BUILD_TESTS)
     add_test(NAME core_tests COMMAND ai-modern-cpp-tests)
 
     include(cmake/SimdReference.cmake)
+    include(cmake/HiveEmbedReference.cmake)
+    if(CMAKE_GENERATOR STREQUAL "Ninja" AND NOT CMAKE_CROSSCOMPILING)
+        add_test(NAME embed_rebuild_integration COMMAND "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/embed_rebuild_test.py"
+            "--cmake=${CMAKE_COMMAND}" "--ctest=${CMAKE_CTEST_COMMAND}"
+            "--ninja=${CMAKE_MAKE_PROGRAM}" "--compiler=${CMAKE_CXX_COMPILER}"
+            "--flags=${CMAKE_CXX_FLAGS}" "--config=$<CONFIG>"
+            "--preview=${AIMCPP_ENABLE_EMBED_PREVIEW}" "--native=${_aimcpp_embed_native}")
+        set_tests_properties(embed_rebuild_integration PROPERTIES TIMEOUT 360 LABELS integration)
+    else()
+        message(STATUS "AIMCPP_EMBED_REBUILD=NOT VERIFIED (requires native Ninja)")
+    endif()
 
     add_executable(ai-modern-cpp-data-modeling-tests tests/data_modeling_tests.cpp)
     target_compile_features(ai-modern-cpp-data-modeling-tests PRIVATE cxx_std_26)

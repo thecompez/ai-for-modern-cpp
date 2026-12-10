@@ -1387,3 +1387,24 @@ assert_file_contains("CMakeLists.txt" "include(cmake/SimdReference.cmake)")
 assert_file_contains("cmake/SimdReference.cmake" "AIMCPP_REQUIRE_STANDARD_SIMD")
 assert_file_contains("cmake/SimdReference.cmake" "check_cxx_source_runs")
 assert_file_contains("cmake/SimdReference.cmake" "__cpp_lib_simd")
+
+# Hive and embedded resources.
+foreach(rule IN ITEMS FEAT-018 FEAT-019 FEAT-020)
+    assert_file_contains("docs/policy/CPP_ENGINEERING.md" "${rule}")
+    assert_file_contains("docs/REVIEW.md" "${rule}")
+endforeach()
+foreach(required IN ITEMS docs/agent/containers/HIVE.md docs/agent/RESOURCE_EMBEDDING.md
+    cmake/HiveEmbedReference.cmake tests/fixtures/hive/hive_tests.cpp tests/fixtures/hive/README.md
+    tests/fixtures/embed/embed_tests.cpp tests/fixtures/embed/resource.bin
+    tests/fixtures/embed/generate_bytes.py tests/fixtures/embed/README.md
+    tests/embed_generator_tests.py tests/embed_rebuild_test.py evals/hive_and_resource_embedding.md)
+    assert_file_exists("${required}")
+endforeach()
+assert_file_contains("AGENTS.md" "docs/agent/containers/HIVE.md")
+assert_file_contains("AGENTS.md" "docs/agent/RESOURCE_EMBEDDING.md")
+assert_file_contains("docs/agent/containers/HIVE.md" "https://cppreference.com/cpp/container/hive")
+assert_file_contains("docs/agent/RESOURCE_EMBEDDING.md" "https://cppreference.com/cpp/preprocessor/embed")
+assert_file_contains("CMakeLists.txt" "include(cmake/HiveEmbedReference.cmake)")
+assert_file_contains("cmake/HiveEmbedReference.cmake" "__cpp_lib_hive")
+assert_file_contains("cmake/HiveEmbedReference.cmake" "__cpp_pp_embed")
+assert_file_contains("cmake/HiveEmbedReference.cmake" "OBJECT_DEPENDS")

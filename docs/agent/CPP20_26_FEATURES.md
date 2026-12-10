@@ -134,6 +134,8 @@ Do not choose a new abstraction just to avoid a short, readable function.
 | `std::copyable_function` | Owning type-erased callable with qualified signatures | Copying/allocating is always efficient |
 | `std::dynamic_format` (formerly `runtime_format`) | Explicitly permitted runtime formatting | User input is an inherently trusted format string |
 | `<hazard_pointer>` and `<rcu>` | Advanced audited lock-free reclamation | They eliminate synchronization, reclamation, or ABA responsibilities |
+| `<hive>` | Churn-heavy stable-element storage; [Hive guide](containers/HIVE.md) | Contiguity, insertion order or permanent handle validity |
+| `#embed` | Bounded immutable resources; [resource embedding](RESOURCE_EMBEDDING.md) | Runtime resource management, automatic integrity or secrecy |
 | `<simd>` and `<linalg>` | Measured vector/matrix work on supported platforms; for SIMD read [SIMD](performance/SIMD.md) and PERF-036–040 | Performance, portability, alignment or numeric stability is automatic |
 | `<text_encoding>` | Identify encoding information | Arbitrary input is validated or transcoded by naming encoding |
 | `<meta>` (reflection) | Reduced manually duplicated metadata | Availability, generated code safety or ABI compatibility is universal |

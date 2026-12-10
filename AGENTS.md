@@ -49,6 +49,8 @@ After reading this file, load the applicable canonical policy files listed above
 | Add or audit C++ attributes, annotations, or attribute portability | `docs/agent/ATTRIBUTES.md` and `docs/agent/SYNTAX_AND_STYLE.md` |
 | Add ownership, handles, files, sockets, or threads | `docs/agent/ERRORS_AND_RESOURCES.md` and `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Process untrusted data, binary packets, ranges, coroutines, integer sizes or concurrent state | `docs/agent/SAFETY_AND_LIFETIME.md` |
+| Select or migrate std::hive, stable element storage or churn-heavy containers | `docs/agent/containers/HIVE.md` and applicable safety/performance guides |
+| Embed binary resources, #embed or generated initializer fallback | `docs/agent/RESOURCE_EMBEDDING.md` and applicable build/security guides |
 | Write or review containers, indexing, iterator stability, arithmetic, object lifetime or UB-prone operations | `docs/agent/SAFETY_AND_LIFETIME.md` and `docs/agent/PATTERNS.md` |
 | Select a C++20/23/26 language or library feature | `docs/agent/CPP20_26_FEATURES.md`, `docs/agent/MODERN_LANGUAGE.md`, and applicable safety/attribute guides |
 | Design or review declaration ownership, I/O, time, string literals, deleted operations, diagnostics or assembly | `docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md` and the applicable module, safety, attribute or platform guides |

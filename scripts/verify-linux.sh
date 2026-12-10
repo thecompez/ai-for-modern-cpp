@@ -37,5 +37,5 @@ ninja --version
     --output-on-failure \
     --no-tests=error
 
-# Keep the actual SIMD backend visible even when the portable test passes.
-"${ctestExecutable}" --test-dir "${buildDirectory}" -V -R '^simd_' --no-tests=error
+# Keep the actual feature backends visible even when portable tests pass.
+"${ctestExecutable}" --test-dir "${buildDirectory}" -V -R '^(simd|hive|embed)_.*_tests$' --no-tests=error

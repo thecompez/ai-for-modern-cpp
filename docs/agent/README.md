@@ -25,6 +25,10 @@ and update the guide in the same change when authorized.
 
 ## Routing Map
 
+Stable element storage and std::hive: [Hive](containers/HIVE.md) (FEAT-018).
+Binary resources and #embed: [Resource embedding](RESOURCE_EMBEDDING.md)
+(FEAT-019–020).
+
 SIMD, vectorization, CPU dispatch, data layout and cache work: load
 [SIMD](performance/SIMD.md) and the relevant linked guides (PERF-036–040).
 

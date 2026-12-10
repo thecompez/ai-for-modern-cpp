@@ -501,6 +501,13 @@ structured errors, coroutines, diagnostics, and concurrency.
   optimization is the motivation. asm volatile is not a C++ synchronization
   primitive.
 
+- **FEAT-018** — Select std::hive only for workloads that benefit from stable surviving-element storage, unspecified insertion position and noncontiguous bidirectional traversal. Verify exact feature/operations, invalidation, allocator and identity contracts; compare alternatives with measured evidence. Do not mistake erased addresses or cached end iterators for valid handles.
+- **FEAT-019** — Use C++26 #embed only for controlled, bounded immutable build resources. Probe __cpp_pp_embed and the exact directive/parameters; distinguish missing and empty resources, preserve bytes and explicit length, and gate post-C++26 or vendor extensions.
+- **FEAT-020** — Declare resource/generator/consumer build dependencies, enforce deterministic bounded fallback, provenance and binary footprint. Never embed secrets or untrusted paths; verify artifact bytes and rebuild behavior, and retain platform resource systems where their semantics are required.
+
+Read `docs/agent/containers/HIVE.md` and `docs/agent/RESOURCE_EMBEDDING.md`
+for FEAT-018–FEAT-020.
+
 See `docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md` for FEAT-012–FEAT-017
 and the related module and attribute rules.
 

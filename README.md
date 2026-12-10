@@ -420,6 +420,13 @@ bash scripts/verify-linux.sh
 
 MIT
 
+## C++26 container and resource engineering
+
+See [std::hive](docs/agent/containers/HIVE.md) and
+[#embed](docs/agent/RESOURCE_EMBEDDING.md) for FEAT-018–020, exact feature
+probes, portable fallback fixtures and resource dependency tracking.
+Native support is distinct from passing fallback tests.
+
 ## System architecture and production engineering
 
 The executable [system reference slices](tests/fixtures/system_reference/README.md)

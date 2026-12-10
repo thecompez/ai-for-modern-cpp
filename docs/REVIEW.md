@@ -256,6 +256,9 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
 - [ ] `PERF-032`: Real-time and tail latency was assessed where relevant; Measure p50/p95/p99/p99.9 with adequate samples, overload and cancellation; avoid coordinated omission. Analyze worst-case blocking, allocation, scheduling and page faults; a benchmark alone cannot prove a hard deadline.
 - [ ] `PERF-033`: Serialization and numerical contracts was assessed where relevant; Preserve format compatibility, endianness, alignment, hostile-input validation, overflow and error bounds. Compare meaningful accuracy and throughput; do not silently reduce precision or use unsafe bit reinterpretation.
 - [ ] `PERF-034`: Dependency and build cost was assessed where relevant; Measure clean/incremental build time and memory separately from runtime; preserve module architecture, feature support and reproducibility. Do not trade correctness or maintainability for unsupported claims.
+- [ ] `FEAT-018`: Hive selection, survivor/erased-handle lifetime, ordering, capacity and allocator contracts are verified.
+- [ ] `FEAT-019`: Embedded resources use verified standard parameters, explicit bytes/length and required-resource detection.
+- [ ] `FEAT-020`: Resource provenance, size limits, deterministic fallback, dependency tracking and secret exclusion are verified.
 - [ ] `PERF-036`: SIMD uses the current API, exact compile/link/runtime evidence and explicitly gated preview if applicable.
 - [ ] `PERF-037`: CPU/OS feature and ABI boundaries, portable fallback and deployment tests are explicit.
 - [ ] `PERF-038`: Extents, aliasing, alignment, tails and data layout/cache tradeoffs are proved.
