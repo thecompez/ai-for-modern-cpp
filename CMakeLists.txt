@@ -50,6 +50,8 @@ if(AIMCPP_BUILD_TESTS)
 
     add_test(NAME core_tests COMMAND ai-modern-cpp-tests)
 
+    include(cmake/SimdReference.cmake)
+
     add_executable(ai-modern-cpp-data-modeling-tests tests/data_modeling_tests.cpp)
     target_compile_features(ai-modern-cpp-data-modeling-tests PRIVATE cxx_std_26)
     set_property(TARGET ai-modern-cpp-data-modeling-tests PROPERTY CXX_SCAN_FOR_MODULES OFF)

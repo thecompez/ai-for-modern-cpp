@@ -54,6 +54,7 @@ After reading this file, load the applicable canonical policy files listed above
 | Design or review declaration ownership, I/O, time, string literals, deleted operations, diagnostics or assembly | `docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md` and the applicable module, safety, attribute or platform guides |
 | Audit obsolete APIs, compatibility or migrate a C++ standard | `docs/agent/COMPATIBILITY_AND_MIGRATION.md`, `docs/agent/MODERN_LANGUAGE.md`, and `docs/agent/CPP20_26_FEATURES.md` |
 | Any C++ design, implementation, refactor or review | `docs/agent/CORE_GUIDELINES.md` and applicable routed guides |
+| SIMD, vectorization, CPU dispatch, data layout or cache-sensitive optimization | `docs/agent/performance/SIMD.md` and applicable linked guides, `docs/agent/PERFORMANCE.md` |
 | Investigate performance, optimize a hot path, or change performance-sensitive code | `docs/agent/PERFORMANCE.md`, `docs/agent/CORE_GUIDELINES.md`, and applicable safety/verification guides |
 | Add OS-specific behavior | `docs/agent/PLATFORM_BOUNDARIES.md` |
 | Create, replace, package, or verify application icons or in-application brand marks | `docs/agent/APP_ICONS_AND_BRANDING.md`, `docs/agent/PLATFORM_BOUNDARIES.md`, and `docs/agent/QT_QUICK_UI.md` when the mark appears in the interface |

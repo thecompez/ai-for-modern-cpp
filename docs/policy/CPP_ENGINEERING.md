@@ -595,6 +595,15 @@ techniques are conditional on the workload, not mandatory implementations.
 - **PERF-034** — Dependency and build cost: Audit dependencies, compilation scalability and link-time/resource costs where relevant; avoid unnecessary libraries, instantiation and rebuild work.
 - **PERF-035** — Continuous optimization and portability: For explicit performance work iterate baseline, profile, hypothesis, scoped change, correctness verification and comparable measurements until the target is met, gains saturate or a stated resource/verification constraint is reached.
 
+- **PERF-036** — For measured data-parallel hot paths prefer optimized scalar source/auto-vectorization before explicit C++26 SIMD. Use current std::simd API; require advertised feature macro and exact compile/link and runtime probes, never fake conformance. Explicit preview experiments stay opt-in, scoped and reported.
+- **PERF-037** — Keep target-dependent SIMD types and instructions behind stable module/platform boundaries. Verify CPU and OS capabilities, compile variants separately when required, preserve portable fallback and test deployment ISA/ABI. Native vector width is not runtime dispatch.
+- **PERF-038** — Prove live extents, overlap contract, element/over-alignment, tail and inactive-lane behavior. Choose AoS/SoA/AoSoA and cache strategy from observed access patterns; no unsafe reinterpretation or speculative alignment assumptions.
+- **PERF-039** — Preserve integer overflow/shift and floating-point semantics, masking, reduction order/identity, conversions, NaN and signed zero as required by the domain. Validate gather/scatter indices and write conflicts; never weaken security, financial or reproducibility contracts.
+- **PERF-040** — Compare scalar baseline, normal optimized source and explicit SIMD under equivalent conditions; verify each against a correctness oracle including tails, misalignment, exact aliasing where permitted and edge values. Record target, flags, raw/summarized samples and limits; unsupported or failing operations remain NOT VERIFIED.
+
+For SIMD, data layout, CPU dispatch and vectorization, read
+`docs/agent/performance/SIMD.md` and the relevant linked specialized guides.
+
 Read `docs/agent/PERFORMANCE.md` for performance-sensitive work, explicit
 optimization or regression investigation. Ordinary changes apply the
 lightweight PERF-001 review without requiring a benchmark for every edit.

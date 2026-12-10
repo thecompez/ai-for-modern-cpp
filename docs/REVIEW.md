@@ -256,6 +256,11 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
 - [ ] `PERF-032`: Real-time and tail latency was assessed where relevant; Measure p50/p95/p99/p99.9 with adequate samples, overload and cancellation; avoid coordinated omission. Analyze worst-case blocking, allocation, scheduling and page faults; a benchmark alone cannot prove a hard deadline.
 - [ ] `PERF-033`: Serialization and numerical contracts was assessed where relevant; Preserve format compatibility, endianness, alignment, hostile-input validation, overflow and error bounds. Compare meaningful accuracy and throughput; do not silently reduce precision or use unsafe bit reinterpretation.
 - [ ] `PERF-034`: Dependency and build cost was assessed where relevant; Measure clean/incremental build time and memory separately from runtime; preserve module architecture, feature support and reproducibility. Do not trade correctness or maintainability for unsupported claims.
+- [ ] `PERF-036`: SIMD uses the current API, exact compile/link/runtime evidence and explicitly gated preview if applicable.
+- [ ] `PERF-037`: CPU/OS feature and ABI boundaries, portable fallback and deployment tests are explicit.
+- [ ] `PERF-038`: Extents, aliasing, alignment, tails and data layout/cache tradeoffs are proved.
+- [ ] `PERF-039`: Numeric contracts, masked operations, reductions and gather/scatter safety are preserved.
+- [ ] `PERF-040`: Equivalent scalar/auto/SIMD workloads, correctness oracles and reproducible samples support performance claims.
 - [ ] `PERF-035`: Continuous optimization and portability was assessed where relevant; Revalidate affected target configurations, maintainability, API/ABI and trade-offs. Revert or reject changes without justified benefit; report remaining bottlenecks and NOT VERIFIED surfaces. No unbounded optimization loop.
 
 - [ ] Performance teaching figures preserve correct geometry, continuous

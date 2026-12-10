@@ -52,7 +52,9 @@ jobs:
         run: cmake --build build --parallel
 
       - name: Test
-        run: ctest --test-dir build --output-on-failure --no-tests=error
+        run: |
+          ctest --test-dir build --output-on-failure --no-tests=error
+          ctest --test-dir build -V -R '^simd_' --no-tests=error
 
   linux-fedora:
     name: Fedora 43 GCC project modules

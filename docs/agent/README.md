@@ -25,6 +25,9 @@ and update the guide in the same change when authorized.
 
 ## Routing Map
 
+SIMD, vectorization, CPU dispatch, data layout and cache work: load
+[SIMD](performance/SIMD.md) and the relevant linked guides (PERF-036–040).
+
 | Question | Read |
 |---|---|
 | May I start creating this new project yet? | `START_PROJECT.md` before every other guide |

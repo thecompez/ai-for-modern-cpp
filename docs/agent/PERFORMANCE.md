@@ -485,6 +485,11 @@ workload sizes or parallel scaling.
 
 ### PERF-018 — Vectorization
 
+For current C++26 SIMD and operation-specific feature/runtime gates, apply
+PERF-036–040 and [SIMD](performance/SIMD.md), [vectorization](performance/VECTORIZATION.md),
+[CPU dispatch](performance/CPU_DISPATCH.md), [data layout](performance/DATA_LAYOUT.md),
+and [cache optimization](performance/CACHE_OPTIMIZATION.md).
+
 Investigate compiler auto-vectorization first; consider portable SIMD, then ISA-specific intrinsics or assembly only when justified.
 
 **Validation and trade-offs:** Inspect optimization reports and assembly; verify aliasing, alignment, tails, feature detection, floating-point behavior and scalar equivalence. Check supported C++/STL versions and compare across target CPUs.

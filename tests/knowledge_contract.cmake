@@ -1366,3 +1366,24 @@ assert_file_contains("docs/agent/architecture/ARCHITECTURE_DECISIONS.md" "check-
 assert_file_contains("docs/agent/production/PRODUCTION_ENGINEERING.md" "CONTROLLED_EVALUATION.md")
 assert_file_contains("docs/agent/architecture/DISTRIBUTED_SYSTEMS.md" "system_reference/README.md")
 assert_file_contains("evals/CONTROLLED_EVALUATION.md" "NOT evaluations")
+
+# SIMD adoption and operation-specific verification.
+foreach(rule IN ITEMS PERF-036 PERF-037 PERF-038 PERF-039 PERF-040)
+    assert_file_contains("docs/policy/CPP_ENGINEERING.md" "${rule}")
+    assert_file_contains("docs/REVIEW.md" "${rule}")
+endforeach()
+foreach(guide IN ITEMS SIMD VECTORIZATION CPU_DISPATCH DATA_LAYOUT CACHE_OPTIMIZATION)
+    assert_file_exists("docs/agent/performance/${guide}.md")
+endforeach()
+foreach(required IN ITEMS cmake/SimdReference.cmake tests/simd_tests.cpp
+    tests/fixtures/simd/kernels.hpp tests/fixtures/simd/scalar.cpp tests/fixtures/simd/vector.cpp
+    tests/fixtures/simd/partial.cpp tests/fixtures/simd/masks.cpp tests/fixtures/simd/benchmark.cpp
+    tests/fixtures/simd/README.md evals/simd_engineering.md)
+    assert_file_exists("${required}")
+endforeach()
+assert_file_contains("AGENTS.md" "docs/agent/performance/SIMD.md")
+assert_file_contains("docs/agent/performance/SIMD.md" "https://cppreference.com/cpp/numeric/simd")
+assert_file_contains("CMakeLists.txt" "include(cmake/SimdReference.cmake)")
+assert_file_contains("cmake/SimdReference.cmake" "AIMCPP_REQUIRE_STANDARD_SIMD")
+assert_file_contains("cmake/SimdReference.cmake" "check_cxx_source_runs")
+assert_file_contains("cmake/SimdReference.cmake" "__cpp_lib_simd")

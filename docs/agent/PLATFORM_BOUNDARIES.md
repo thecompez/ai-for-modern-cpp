@@ -39,7 +39,7 @@ main domain API.
 
 ## ISA-Specific Code And Assembly
 
-Apply FEAT-017 and PERF-018: prefer portable C++, compiler vectorization,
+Apply FEAT-017, PERF-018 and PERF-037 ([CPU dispatch](performance/CPU_DISPATCH.md)): prefer portable C++, compiler vectorization,
 standard facilities and intrinsics before assembly. Isolate necessary
 architecture/compiler-specific code in implementation units, with feature
 dispatch, verified ABI/clobbers, a supported fallback and tests. See
