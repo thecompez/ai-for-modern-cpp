@@ -30,12 +30,13 @@ features or become an application product. The goal is to make high-quality
 modern C++ engineering behavior legible and repeatable for AI agents.
 
 > [!IMPORTANT]
-> **C++26 standardization and Contracts — status as of 27 October 2026.**
+> **C++26 standardization and Contracts — status as of 10 December 2026.**
 > The C++26 Draft International Standard ballot was [reported as
 > disapproved](https://train-it.eu/blog/cpp26-contracts-the-ballot-result/).
-> Final ISO wording and the publication schedule remain unresolved;
-> national-body comments are not public yet, so the precise reasons for
-> every vote are not established. This **does not invalidate** existing
+> At the November 16–21 Búzios meeting, WG21 retained Contracts and
+> [approved a revised DIS for a new ballot](https://cppalliance.org/newsmedia/news/b%C3%BAzios-trip-report-what-the-c26-ballot-taught-us/),
+> including an always-enforced assertion option. Final publication is not
+> established. This **does not invalidate** existing
 > working C++26 builds or project modules. Keep the C++26 reference
 > target, and verify each draft-only facility against the actual compiler,
 > standard library and Qt kit instead of rolling back automatically.
@@ -316,6 +317,11 @@ bounds, ownership, parsing, integer overflow, concurrency, contracts and
 foreign APIs in [`SAFETY_AND_LIFETIME.md`](docs/agent/SAFETY_AND_LIFETIME.md).
 The broader, **use only when justified** feature matrix is in
 [`CPP20_26_FEATURES.md`](docs/agent/CPP20_26_FEATURES.md).
+The language decision matrix and edition-specific legacy migration catalogue
+are in [`MODERN_LANGUAGE.md`](docs/agent/MODERN_LANGUAGE.md) and
+[`COMPATIBILITY_AND_MIGRATION.md`](docs/agent/COMPATIBILITY_AND_MIGRATION.md).
+They distinguish standard requirements, draft features, and engineering
+preferences (FEAT-005, FEAT-007–FEAT-011).
 The copy-ready CMake shape for generated Qt Quick projects is documented in
 [`docs/agent/PROJECT_CMAKE_BASELINE.md`](docs/agent/PROJECT_CMAKE_BASELINE.md).
 

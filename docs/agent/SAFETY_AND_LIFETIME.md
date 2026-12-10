@@ -320,8 +320,11 @@ contract predicates. Do not rely on contracts for hostile network
 requests, auth, persistence integrity or security checks.
 
 **Standardization caution (2026-10-27):** C++26's DIS ballot was
-reported disapproved in October 2026. The national-body comments and
-final ISO wording remain unresolved. FEAT-006 forbids default adoption
+reported disapproved in October 2026. **Update (2026-12-10):** WG21
+retained Contracts and approved a revised DIS in November, adding an
+always-enforced option. Final publication is not established; probe the
+actual revised syntax and implementation. See the status update in
+[CPP20_26_FEATURES.md](CPP20_26_FEATURES.md). FEAT-006 forbids default adoption
 of draft Contracts in production/public APIs. A specifically approved
 experiment must document toolchain version/flags and evaluation
 semantics, isolate the feature behind opt-in, preserve a non-Contracts

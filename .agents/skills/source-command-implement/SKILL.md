@@ -19,6 +19,8 @@ Use this skill for a feature, bug fix, or refactor.
    Apply ARC-008 before creating reusable behavior: search existing semantic
    rules and owners; reuse the canonical contract or record the distinction.
    Apply API-009 to intrinsic value invariants and meaningful generic policies.
+   Apply FEAT-005 and FEAT-007–FEAT-011; consult `docs/agent/MODERN_LANGUAGE.md`
+   and `docs/agent/COMPATIBILITY_AND_MIGRATION.md` for relevant alternatives.
    Apply SYN-024–SYN-030 in `docs/agent/SOURCE_LAYOUT.md` to C++ sources;
    run the layout gate before delivery.
    For data models and static architectural contracts, read

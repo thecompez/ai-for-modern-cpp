@@ -5,6 +5,12 @@ features into every codebase. Consult the higher-priority `AGENTS.md` rules,
 `SAFETY_AND_LIFETIME.md` for high-risk work, `ATTRIBUTES.md` for attributes,
 and the exact selected compiler/standard library capability tables.
 
+For the detailed language decision matrix, including all requested reference
+topics, see [MODERN_LANGUAGE.md](MODERN_LANGUAGE.md) (FEAT-007–FEAT-010).
+For edition-specific removals, deprecations and semantic changes, see
+[COMPATIBILITY_AND_MIGRATION.md](COMPATIBILITY_AND_MIGRATION.md) (FEAT-005,
+FEAT-011).
+
 ## FEAT-001 — Capability And Release Gate
 
 Target language level does not guarantee corresponding **library** support.
@@ -25,7 +31,7 @@ a newer feature is available.
 
 The C++26 Draft International Standard ballot was **reported disapproved**
 in October 2026. The final ISO text, schedule and Contracts design remain
-unsettled. National-body comments are not yet public: do not claim
+unsettled. At the time of that report, national-body comments were not yet public: do not claim
 Contracts are confirmed as the cause of every negative vote. A failed
 ballot does not invalidate working compiler implementations, remove
 other C++26 features or require reverting to C++23. Continue probing
@@ -34,6 +40,15 @@ draft-only features on each supported toolchain.
 Sources: [ballot report](https://train-it.eu/blog/cpp26-contracts-the-ballot-result/)
 and [WG21 P4433R0](https://wg21.link/P4433R0). Recheck the status when
 WG21/ISO publishes its subsequent decision.
+
+**Update (2026-12-10):** The November 16–21 Búzios meeting retained Contracts
+and approved a revised draft for a second DIS ballot, adding an explicit
+always-enforced assertion option. See the
+[November meeting report](https://cppalliance.org/newsmedia/news/b%C3%BAzios-trip-report-what-the-c26-ballot-taught-us/)
+and [Contracts report](https://train-it.eu/blog/cpp26-contracts-after-buzios/).
+This is not evidence of final ISO publication. FEAT-006 remains the repository
+production gate. Probe the revised syntax and semantics; do not assume
+earlier implementations support the new option.
 
 ## C++20: New Tools And Meaningful Use
 
@@ -167,7 +182,9 @@ from the disputed C++26 runtime Contracts proposal.
 The draft currently has `pre`, `post`, `contract_assert` and four
 evaluation semantics: `ignore`, `observe`, `enforce` and
 `quick-enforce`. Implementations may select whether a check runs.
-These cannot replace required runtime authorization, bounds checks,
+The revised draft also adds an always-enforced option; ordinary assertions
+may still be ignored depending on evaluation policy. These cannot replace
+required runtime authorization, bounds checks,
 validation, persistence integrity or error reporting; do not put side
 effects into a predicate (SAFE-010).
 
@@ -227,8 +244,10 @@ trade-offs.
 
 ## FEAT-005 — Removed And Deprecated Facilities
 
-C++26 removes or changes certain legacy surfaces, including `<codecvt>`,
-`<strstream>`, and legacy `std::string::reserve()` overloads.
+The C++26 draft removes certain legacy surfaces, including `<codecvt>`,
+`<strstream>`, and the no-argument `std::string::reserve()` overload.
+See [COMPATIBILITY_AND_MIGRATION.md](COMPATIBILITY_AND_MIGRATION.md) for the
+maintained catalogue and precise edition/status distinctions.
 Do not propagate removed APIs into newly generated code. Where existing
 compatibility boundaries need migration, identify the precise API,
 supported toolchains, correct replacement and tests.

@@ -71,6 +71,10 @@ set(requiredSurfaces
     docs/agent/PERFORMANCE_EXAMPLES.md
     docs/agent/SAFETY_AND_LIFETIME.md
     docs/agent/CPP20_26_FEATURES.md
+    docs/agent/MODERN_LANGUAGE.md
+    docs/agent/COMPATIBILITY_AND_MIGRATION.md
+    evals/modern_language.md
+    tests/modern_language_tests.cpp
     docs/agent/START_PROJECT.md
     docs/agent/MODULES.md
     docs/agent/CMAKE_AND_TOOLCHAINS.md
@@ -1254,3 +1258,36 @@ assert_file_contains(".clang-format" "IndentWidth: 4")
 assert_file_contains(".clang-format" "SeparateDefinitionBlocks: Always")
 assert_file_contains(".github/workflows/ci.yml" "python3 scripts/check-format.py")
 assert_file_contains(".github/workflows/ci.yml" "python3 -B tests/source_layout_tests.py")
+
+# Modern language adoption and compatibility catalogue remain routed.
+foreach(modernRule IN ITEMS FEAT-007 FEAT-008 FEAT-009 FEAT-010 FEAT-011)
+    assert_file_contains("AGENTS.md" "${modernRule}")
+    assert_file_contains("docs/REVIEW.md" "${modernRule}")
+endforeach()
+foreach(surface IN ITEMS AGENTS.md README.md docs/agent/README.md
+    docs/agent/CPP20_26_FEATURES.md .agents/skills/source-command-implement/SKILL.md
+    .claude/commands/implement.md)
+    assert_file_contains("${surface}" "MODERN_LANGUAGE.md")
+    assert_file_contains("${surface}" "COMPATIBILITY_AND_MIGRATION.md")
+endforeach()
+foreach(topic IN ITEMS language/classes language/aggregate_initialization
+    language/enum language/using_declaration language/attributes language/tu_local
+    language/variable_template language/except_spec language/requires concepts ranges
+    language/consteval language/constexpr language/constinit language/coroutines
+    language/operator_reflection language/default_comparisons language/template_for
+    language/structured_binding language/contract_assert language/pack_indexing
+    language/splice_specifiers preprocessor preprocessor/error)
+    assert_file_contains("docs/agent/MODERN_LANGUAGE.md" "https://cppreference.com/cpp/${topic}")
+endforeach()
+foreach(legacy IN ITEMS "std::result_of" "std::aligned_storage" "std::rel_ops"
+    "std::shared_ptr::unique" "std::wstring_convert" "std::memory_order::consume"
+    "std::filesystem::u8path" "std::pmr::polymorphic_allocator::destroy"
+    "Annex D" "diff.cpp17" "diff.cpp20" "diff.cpp23")
+    assert_file_contains("docs/agent/COMPATIBILITY_AND_MIGRATION.md" "${legacy}")
+endforeach()
+foreach(evalId IN ITEMS EVAL-FEAT-007 EVAL-FEAT-008 EVAL-FEAT-009 EVAL-FEAT-010
+    EVAL-FEAT-011 EVAL-FEAT-012 EVAL-FEAT-013)
+    assert_file_contains("evals/modern_language.md" "${evalId}")
+endforeach()
+assert_file_contains("evals/README.md" "modern_language.md")
+assert_file_contains("CMakeLists.txt" "NAME modern_language_tests")

@@ -102,7 +102,8 @@ After reading this file, read only the guides required for the task.
 | Add ownership, handles, files, sockets, or threads | `docs/agent/ERRORS_AND_RESOURCES.md` and `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Process untrusted data, binary packets, ranges, coroutines, integer sizes or concurrent state | `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Write or review containers, indexing, iterator stability, arithmetic, object lifetime or UB-prone operations | `docs/agent/SAFETY_AND_LIFETIME.md` and `docs/agent/PATTERNS.md` |
-| Select a C++20/23/26 language or library feature | `docs/agent/CPP20_26_FEATURES.md` and its applicable safety/attribute guide |
+| Select a C++20/23/26 language or library feature | `docs/agent/CPP20_26_FEATURES.md`, `docs/agent/MODERN_LANGUAGE.md`, and applicable safety/attribute guides |
+| Audit obsolete APIs, compatibility or migrate a C++ standard | `docs/agent/COMPATIBILITY_AND_MIGRATION.md`, `docs/agent/MODERN_LANGUAGE.md`, and `docs/agent/CPP20_26_FEATURES.md` |
 | Any C++ design, implementation, refactor or review | `docs/agent/CORE_GUIDELINES.md` and applicable routed guides |
 | Investigate performance, optimize a hot path, or change performance-sensitive code | `docs/agent/PERFORMANCE.md`, `docs/agent/CORE_GUIDELINES.md`, and applicable safety/verification guides |
 | Add OS-specific behavior | `docs/agent/PLATFORM_BOUNDARIES.md` |
@@ -847,11 +848,16 @@ structured errors, coroutines, diagnostics, and concurrency.
 - **FEAT-004** — New optimization-oriented tools, SIMD, containers or
   algorithms SHOULD be selected by maintainability and workload evidence;
   speculative adoption or unmeasured speed/space claims are forbidden.
-- **FEAT-005** — Removed/deprecated standard-library facilities MUST NOT
-  be copied into new projects; migration MUST verify precise replacements,
-  affected targets and build evidence.
+- **FEAT-005** — Removed/deprecated language and standard-library facilities
+  MUST NOT be introduced into new project-owned code. Audit touched legacy
+  code against the selected language revision and
+  `docs/agent/COMPATIBILITY_AND_MIGRATION.md`. Distinguish deprecated,
+  removed, changed, undeprecated and merely discouraged facilities; preserve
+  required compatibility boundaries and verify semantic replacements.
 - **FEAT-006** — The C++26 ISO DIS ballot was reported disapproved in
-  October 2026. This repository MAY retain its working C++26 reference
+  October 2026; WG21 approved a revised draft for a new DIS ballot in
+  November 2026, retaining Contracts with an always-enforced option.
+  This repository MAY retain its working C++26 reference
   toolchain, but MUST NOT describe the draft as a published ISO standard.
   Agents MUST NOT introduce C++26 Contracts (`pre`, `post`,
   `contract_assert`, `<contracts>`) into production code or public
@@ -861,6 +867,32 @@ structured errors, coroutines, diagnostics, and concurrency.
   fallback, and tests with checks enabled and disabled. Existing
   unrelated C++26 use MUST NOT be downgraded solely because of the
   ballot. SAFE-010 unconditional runtime validation remains mandatory.
+- **FEAT-007** — For each relevant C++ change, evaluate the modern language
+  decision matrix in `docs/agent/MODERN_LANGUAGE.md`. Prefer the simpler
+  supported facility when its semantic contract fits; do not perpetuate
+  legacy idioms merely from habit or mechanically insert newer syntax.
+- **FEAT-008** — Use constraints, constant evaluation, structural comparison,
+  decomposition and range facilities when they materially improve correctness,
+  clarity or compile-time checking. Preserve domain semantics, ownership,
+  overload behavior and error handling; prove relevant negative cases.
+- **FEAT-009** — Keep TU-local entities out of non-local exposures, especially
+  importable module interfaces. Use scoped aliases, deliberate using
+  declarations, truthful exception specifications and precise attributes.
+  Restrict preprocessing to actual translation/build boundaries; use
+  typed language facilities for logic and feature-test/probe for support.
+- **FEAT-010** — C++26 reflection, splicing, expansion statements, pack
+  indexing and other newer compile-time facilities SHOULD replace repetitive
+  metaprogramming only if the target implements the required semantics and
+  the change improves maintainability. Require feature-specific probes,
+  portable alternatives where needed and compile-time positive/negative
+  evidence; Contracts additionally follow FEAT-006.
+- **FEAT-011** — For modernization reviews, consult the edition-specific
+  compatibility annexes, Annex D and current feature/support references.
+  Record the standard revision, paper/section, status, semantic difference,
+  affected source, replacement and test evidence. Recheck newly adopted
+  draft features instead of treating a moving working draft as ISO-final.
+  Do not claim a whole-codebase migration or exhaustive reference audit
+  from a partial scan.
 
 ---
 

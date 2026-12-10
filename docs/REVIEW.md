@@ -174,6 +174,16 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
 - [ ] `FEAT-001`–`FEAT-005`: The selected feature exists in the actual
   language/STL/Qt toolchain, and container lifetime/invalidation,
   performance claims, portability and removed API usage are reviewed.
+- [ ] `FEAT-007`: Applicable modern alternatives were evaluated using
+  `MODERN_LANGUAGE.md`; no feature is forced without a semantic benefit.
+- [ ] `FEAT-008`: Constraints, constant evaluation, ranges, comparison and
+  decomposition preserve actual semantics and have relevant negative tests.
+- [ ] `FEAT-009`: No TU-local exposures, unsafe using declarations, dishonest
+  exception specifications or unnecessary preprocessor logic.
+- [ ] `FEAT-010`: Reflection, expansion, splicing and pack indexing have
+  actual toolchain probes and required fallback; Contracts obey FEAT-006.
+- [ ] `FEAT-011`: Migration status and replacements are checked against
+  `COMPATIBILITY_AND_MIGRATION.md`, Annex C/D and target evidence.
 - [ ] `FEAT-006`: C++26 is not described as ISO-final or downgraded
   solely because the DIS ballot failed. Draft Contracts are not added
   to production/public APIs by default. Approved experiments have
