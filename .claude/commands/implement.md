@@ -40,3 +40,7 @@ the next eligible increment after checkpointing and authorized delivery.
 Do not create new project-owned `.h` files or classic header/source architecture.
 Do not claim a production surface passed unless the required evidence actually
 ran.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

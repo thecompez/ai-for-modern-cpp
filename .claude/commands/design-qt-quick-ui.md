@@ -41,3 +41,7 @@ Critical Qt invariants when those surfaces are touched: run
 `aimcpp_reject_final_qml_creatable_types`; a QML-creatable QObject must not be `final`; reject binding loops and a timer-only smoke flow; for a final polished
 claim inspect minimum, standard, and wide states and record accidental dead space
 as a visual defect when present.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

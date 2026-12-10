@@ -41,3 +41,7 @@ and context discipline never weakens the final release gate.
 Do not create tags or publish artifacts without explicit approval.
 
 When application icons or in-application brand marks are in scope, apply `docs/agent/APP_ICONS_AND_BRANDING.md`; any required unverified packaging/icon surface remains `NOT VERIFIED`.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

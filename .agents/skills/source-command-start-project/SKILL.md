@@ -32,3 +32,7 @@ Before implementation, state the approved project name and the repository
 revision used as engineering authority. If the name is missing, the only final
 result of this workflow is the blocking name question; implementation has not
 started.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

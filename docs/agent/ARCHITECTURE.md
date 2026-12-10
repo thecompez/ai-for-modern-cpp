@@ -1,7 +1,9 @@
 # Architecture Decisions For Agents
 
 Use this guide when locating behavior, adding a subsystem, or changing
-dependencies. Canonical rules: `ARC-*`, `MOD-*`, and `PLT-*` in `AGENTS.md`.
+dependencies. Canonical rules: `ARC-*`, `MOD-*`, and `PLT-*` in the canonical policy families under `docs/policy/`.
+
+For material architecture decisions apply ARC-009–018 in docs/policy/SYSTEM_DESIGN.md and the [architecture selection guide](architecture/ARCHITECTURE_SELECTION.md), [ADR and fitness](architecture/ARCHITECTURE_DECISIONS.md), [design patterns](architecture/DESIGN_PATTERNS.md) and applicable system guides.
 
 ## First Question: Who Owns The Behavior?
 

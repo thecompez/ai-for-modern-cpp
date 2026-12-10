@@ -1,6 +1,6 @@
 # C++ Core Guidelines Applicability Map
 
-The canonical local rules are CORE-001–CORE-003 in [AGENTS.md](../../AGENTS.md).
+The canonical local rules are CORE-001–CORE-003 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
 Use the [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 (edited by Bjarne Stroustrup and Herb Sutter) and its
 [upstream source](https://github.com/isocpp/CppCoreGuidelines). This map covers

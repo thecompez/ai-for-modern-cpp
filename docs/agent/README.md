@@ -1,6 +1,6 @@
 # Agent Knowledge Map
 
-This directory turns the canonical rules in `AGENTS.md` into task-specific
+This directory turns the canonical rules in `docs/policy/` (routed by `AGENTS.md`) into task-specific
 engineering guidance. It exists to improve agent decisions, not to duplicate
 policy.
 
@@ -9,7 +9,9 @@ policy.
 ```text
 Higher-priority human and platform instructions
     ↓
-AGENTS.md — canonical repository policy
+AGENTS.md — mandatory routing
+    ↓
+docs/policy/ — canonical normative rules
     ↓
 docs/agent/* — task-specific interpretation and decision support
     ↓
@@ -18,7 +20,7 @@ docs/agent/PATTERNS.md and executable source — examples and proof
 evals/* — behavior assessment
 ```
 
-If a guide conflicts with `AGENTS.md`, follow `AGENTS.md`, report the conflict,
+If a guide conflicts with a canonical policy file, follow the policy, report the conflict,
 and update the guide in the same change when authorized.
 
 ## Routing Map
@@ -26,6 +28,10 @@ and update the guide in the same change when authorized.
 | Question | Read |
 |---|---|
 | May I start creating this new project yet? | `START_PROJECT.md` before every other guide |
+| Choose architecture, requirements, ADR and fitness | `architecture/ARCHITECTURE_SELECTION.md`, `architecture/ARCHITECTURE_DECISIONS.md` |
+| Design patterns and DDD | `architecture/DESIGN_PATTERNS.md` |
+| Distributed / local-first / plugins / data-oriented | `architecture/DISTRIBUTED_SYSTEMS.md` |
+| Production / API / security / operations | `production/PRODUCTION_ENGINEERING.md` |
 | Where should this behavior live? | `ARCHITECTURE.md` |
 | Is this declaration or implementation? | `MODULES.md` and `SOURCE_LAYOUT.md` |
 | What should this symbol be called? | `NAMING.md` |
@@ -89,7 +95,7 @@ A durable correction belongs in one or more of these surfaces:
 
 | Correction type | Durable destination |
 |---|---|
-| Repository-wide invariant | `AGENTS.md` |
+| Repository-wide invariant | Owning normative file in `docs/policy/`; route via `AGENTS.md` |
 | Task-specific reasoning | Relevant guide in this directory |
 | Reviewable condition | `docs/REVIEW.md` |
 | Common good/bad shape | `PATTERNS.md` |

@@ -1,0 +1,17 @@
+{
+  "prefix": "example.",
+  "sources": [
+    "*.cppm",
+    "*.cpp"
+  ],
+  "modules": {
+    "example.domain": [],
+    "example.application": [
+      "example.domain"
+    ],
+    "example.adapter": [
+      "example.application",
+      "example.domain"
+    ]
+  }
+}

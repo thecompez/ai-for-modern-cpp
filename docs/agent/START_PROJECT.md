@@ -54,16 +54,24 @@ They MUST NOT silently become the identity of a generated deliverable.
 
 ## Using This Repository As External Authority
 
-Before implementation, load the current `AGENTS.md`, this guide, and every
+Before implementation, load the current `AGENTS.md`, its applicable canonical policy families, this guide, and every
 guide selected by the task-routing table. Record the exact commit SHA or other
 immutable revision that was read. If the environment can only cite the
 repository URL but cannot read the required files or identify the revision,
 report the project as blocked rather than claiming compliance.
 
+## Establish architecture before implementation
+
+Apply ARC-009–011 in `docs/policy/SYSTEM_DESIGN.md` and the guides
+`architecture/ARCHITECTURE_SELECTION.md` and `architecture/ARCHITECTURE_DECISIONS.md`.
+Capture requirements, quality scenarios, decisions, data authority, dependency
+constraints and acceptance in the consumer project. Scale documentation to
+complexity; do not invent requirements or force ceremonial layers.
+
 ## Initialize Continuous Engineering
 
 After the project-name gate and approved implementation scope are established,
-apply EXE-001 through EXE-008 in `AGENTS.md` and the continuous mission section
+apply EXE-001 through EXE-008 in `docs/policy/FOUNDATIONS.md` and the continuous mission section
 of `EXECUTION_DISCIPLINE.md`. Establish or reuse the product's canonical
 roadmap, persistent protocol and checkpoint, and link them from its agent
 instructions. Record scope, stable tasks/dependencies, acceptance and explicit
@@ -83,4 +91,5 @@ acceptance evidence, and derive progress from canonical task states. A standalon
   `README.md`.
 
 Every entry point implements the same gate. Agent-specific commands are
-adapters; `INI-001` through `INI-004` in `AGENTS.md` remain authoritative.
+adapters; `INI-001` through `INI-004` in `docs/policy/FOUNDATIONS.md`,
+routed by `AGENTS.md`, remain authoritative.

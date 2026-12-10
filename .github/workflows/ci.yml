@@ -23,6 +23,12 @@ jobs:
       - name: Verify C++ source formatting
         run: python3 scripts/check-format.py
 
+      - name: Verify architecture boundary and policy inventory
+        run: |
+          python3 -B tests/architecture_fitness_tests.py
+          python3 scripts/check-architecture.py tests/fixtures/architecture/architecture.json
+          python3 scripts/check-policy.py
+
   macos:
     name: macOS Clang project modules
     runs-on: macos-15

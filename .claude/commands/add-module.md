@@ -15,3 +15,7 @@ module scanning. Do not use experimental standard-library modules. Add
 public-behavior tests, then treat the module-topology change as `V3`:
 configure as required, build every affected production surface, run relevant
 tests, and report exact evidence without unrelated full-project work.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

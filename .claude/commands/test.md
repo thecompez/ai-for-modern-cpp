@@ -25,3 +25,7 @@ linked runtime plus `qmldir`/`.qmltypes` output evidence.
 After a failure, resume from the earliest stage invalidated by the fix instead
 of restarting everything. Report exact commands/results, selected level,
 per-surface `PASS`/`FAIL`/`NOT VERIFIED`, and all unavailable layers.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

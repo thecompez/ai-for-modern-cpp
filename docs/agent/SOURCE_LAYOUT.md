@@ -1,6 +1,6 @@
 # Structured Source Layout And Declaration Formatting
 
-Canonical rules: SYN-024 through SYN-030 in [AGENTS.md](../../AGENTS.md).
+Canonical rules: SYN-024 through SYN-030 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
 Applies to project-owned `.cppm`, `.cpp`, `.hpp`, and `.h` files. Module
 interfaces are public contracts, not compressed transport formats. Formatting
 is a review and delivery requirement, not an ISO C++ language requirement.

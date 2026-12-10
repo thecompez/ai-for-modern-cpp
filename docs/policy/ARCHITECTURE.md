@@ -1,0 +1,141 @@
+# Canonical Policy — Architecture
+
+## 6. Architecture Rules
+
+- **ARC-001** — Each behavior MUST have a clear owning subsystem.
+- **ARC-002** — Dependencies SHOULD point from composition and adapters toward
+  stable domain abstractions, not the reverse.
+- **ARC-003** — Public interfaces MUST expose the smallest useful surface.
+- **ARC-004** — Platform code, third-party adaptation, and low-level operations
+  MUST remain at explicit boundaries.
+- **ARC-005** — Vague dumping grounds such as `utils`, `helpers`, `common`, and
+  `misc` MUST NOT be introduced without an existing domain-specific reason.
+- **ARC-006** — New abstractions MUST solve a demonstrated design pressure; do
+  not add speculative layers.
+- **ARC-007** — Repository layout MUST communicate responsibility. New
+  user-facing applications SHOULD separate domain, application, presentation,
+  adapter, composition, and UI assets when those responsibilities exist; empty
+  ceremonial layers and technology-named dumping grounds are forbidden.
+
+- **ARC-008** — Before adding or changing a reusable rule, validation policy,
+  arithmetic operation, identity/value contract or cross-cutting mechanism,
+  agents MUST search existing owners and consumers for semantic equivalents.
+  One rule MUST have one canonical implementation at the narrowest stable
+  owner; consume it instead of copying it. Share primitives and compose
+  explicitly distinct policies rather than merging superficially similar
+  semantics. Do not create a generic dumping ground or erase necessary
+  domain boundaries. Independent trust-boundary enforcement (including
+  database constraints) remains mandatory where applicable; test semantic
+  parity rather than treating defense in depth as redundant duplication.
+
+See `docs/agent/ARCHITECTURE.md`.
+
+---
+
+## 6A. Persistence And Database Rules
+
+Apply these rules whenever a task introduces or changes persistent storage.
+Do not introduce a database, ORM, metadata engine, or generic abstraction without
+an actual persistence requirement and evidence of its suitability.
+
+- **DB-001** — Externalize connection target, driver, credentials and physical
+  namespace selection into explicit trusted deployment configuration. Never
+  scatter database or schema names in executable domain or repository code.
+  Credentials and privileged migration identities must remain separate.
+- **DB-002** — Keep stable logical entities and fields distinct from physical
+  names. One versioned data dictionary/mapping and explicit naming convention
+  own physical identifiers. Validate completeness, uniqueness, length and
+  compatibility; configuration alone must never rename existing data.
+- **DB-003** — Domain/application contracts are persistence-ignorant; adapters
+  and data mappers own SQL, serialization and engine-specific behavior.
+- **DB-004** — Prefer constrained typed mappings and query composition when
+  actual consumers share the contract. Preserve complex native SQL when useful;
+  do not build an ORM or decorative concept by default.
+- **DB-005** — Bind values with the engine's parameter API. SQL identifiers
+  cannot be value-bound: resolve only trusted logical IDs and use correct
+  engine escaping or a stricter validated alphabet plus quoting. Never
+  interpolate untrusted fragments or perform blind SQL string replacement.
+- **DB-006** — Reuse canonical mapping and repository/unit-of-work mechanisms.
+  Keep physical details out of callers and do not duplicate business rules.
+- **DB-007** — Version migrations and independently qualify constraints,
+  triggers, functions, indexes, references and naming-sensitive dispatch.
+  Never rewrite applied migrations; changes to physical layout need a reviewed,
+  versioned migration or fresh installation. Fail on stale or incompatible maps.
+- **DB-008** — Preserve atomicity, transaction isolation, durable replay,
+  rollback and unknown-commit semantics across persistence refactors.
+- **DB-009** — Check the actual connected target and privileges before mutation.
+  Qualification must use an explicitly isolated database/role; configurable
+  names must not weaken production safety. Restrict search paths and privileges.
+- **DB-010** — Verify alternate layouts with real integration tests, invalid
+  configuration and identifier injection rejection, migration history and
+  affected transaction regressions. Disclose untested engines and deployment
+  paths. Lexical guards alone are not proof of persistence correctness.
+
+See `docs/agent/PERSISTENCE.md`.
+
+## 7. Language And Module Rules
+
+This repository targets C++20 or newer and uses C++26 for its executable
+reference path. Prefer C++26, then C++23, with C++20 as the minimum family for
+derived repositories.
+
+- **MOD-001** — New internal production code MUST use C++ modules by default.
+- **MOD-002** — Exported declarations MUST live in `.cppm` files.
+- **MOD-003** — Non-trivial implementations MUST live in `.cpp` implementation
+  units.
+- **MOD-004** — Large algorithms, filesystem mutation, networking, database
+  logic, UI behavior, and platform branches MUST NOT live in exported module
+  interfaces.
+- **MOD-005** — Lightweight templates, concepts, compile-time constants, small
+  value types, and small `constexpr` functions MAY remain in `.cppm` when
+  visibility is required.
+- **MOD-006** — New `.h` files are forbidden unless an external tool or ABI
+  requires that exact extension.
+- **MOD-007** — `.hpp` is reserved for third-party, ABI, C API, or textual
+  compatibility boundaries; it is not the default project architecture.
+- **MOD-008** — Any header boundary MUST be isolated, documented, and kept out
+  of domain logic.
+- **MOD-009** — Project-owned production boundaries MUST use C++ modules.
+  Standard-library integration MUST NOT cause a fallback to project headers or
+  classic header/source architecture.
+- **MOD-010** — The repository proof and default generated projects MUST use
+  minimal owning standard headers. An explicitly approved CMake 4.5+ project
+  MAY use non-experimental `import std;` after full compiler, standard-library,
+  generator, clean-build, and test verification per
+  `docs/agent/IMPORT_STD_CMAKE45.md`. Project-owned `.cppm` modules remain mandatory.
+- **MOD-011** — In a module unit, standard-library headers MUST appear
+  in the global module fragment after `module;` and before the named module
+  declaration. They MUST NOT be textually included inside the named module
+  purview.
+- **MOD-012** — Standard-library headers do not authorize new project-owned
+  `.h` or `.hpp` files. Standard headers and project headers are distinct
+  architectural concerns.
+- **MOD-013** — Every project-owned entity MUST have one canonical
+  declaration owner. Reuse the owning module's declaration by import;
+  do not redeclare or forward-declare an entity owned by a different
+  named module. Definitions MUST attach to the same module as their
+  declarations, subject to the standard's exact attachment exceptions.
+  Namespaces do not establish module ownership.
+- **MOD-014** — Multiple declarations of one entity MUST agree in type,
+  constraints, exception specification and other required properties.
+  Respect scope, linkage, reachability, overload and ODR rules; an alias
+  of a parameter type does not create a new overload. Do not rely on
+  a successful link to rule out ill-formed-no-diagnostic-required cases.
+  Review cross-unit declarations and verify importers on supported targets.
+
+Preferred layout:
+
+```text
+src/
+  project/
+    project.cppm
+    project.cpp
+    project_platform.cppm
+    project_platform_macos.cpp
+    project_platform_windows.cpp
+    project_platform_linux.cpp
+```
+
+See `docs/agent/MODULES.md`.
+
+---

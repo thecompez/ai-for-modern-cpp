@@ -1,7 +1,7 @@
 # Performance Engineering: Worked Examples
 
 Companion to [Performance Engineering](PERFORMANCE.md) and the canonical
-[PERF-001–PERF-035 rules](../../AGENTS.md). This chapter is for human engineers
+[PERF-001–PERF-035 rules](../policy/CPP_ENGINEERING.md). This chapter is for human engineers
 and AI coding agents. Its organization follows the engineering textbook pattern:
 problem definition, cost model, reference implementation, candidate, assumptions,
 validation, limitations, and exercises. It does not claim measured speedups.

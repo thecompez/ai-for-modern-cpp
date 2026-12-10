@@ -1,6 +1,6 @@
 # Persistence And Database Engineering
 
-Normative rule family: DB-001–DB-010 in AGENTS.md.
+Normative rule family: DB-001–DB-010 in [ARCHITECTURE.md](../policy/ARCHITECTURE.md).
 
 ## Discovery before implementation
 

@@ -1,7 +1,8 @@
 # Choosing Modern C++20, C++23, and C++26 Features
 
 This is a **decision catalogue**, not a checklist that forces all language
-features into every codebase. Consult the higher-priority `AGENTS.md` rules,
+features into every codebase. Consult the higher-priority canonical policy
+in `docs/policy/CPP_ENGINEERING.md`, routed by `AGENTS.md`,
 `SAFETY_AND_LIFETIME.md` for high-risk work, `ATTRIBUTES.md` for attributes,
 and the exact selected compiler/standard library capability tables.
 

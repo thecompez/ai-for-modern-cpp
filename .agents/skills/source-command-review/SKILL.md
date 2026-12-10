@@ -21,3 +21,7 @@ Use this skill for code review, pre-commit review, or policy conformance review.
 8. State explicitly when there are no actionable findings, then stop.
 
 Do not modify code unless the user also asks to address findings.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

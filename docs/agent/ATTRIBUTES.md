@@ -1,7 +1,8 @@
 # Standard C++ Attributes: Contract, Scope, and Exceptions
 
 Use this guide whenever adding, removing, or reviewing an attribute in project-owned
-C++ code. `AGENTS.md` contains the binding `ATTR-*` rules; this guide supplies
+C++ code. `docs/policy/CPP_ENGINEERING.md` contains the binding `ATTR-*` rules,
+routed by `AGENTS.md`; this guide supplies
 the per-attribute decision procedure. Apply the language rules for the **actual
 selected C++ standard and compiler**, not just the language version of this
 repository's C++26 executable reference. Derived projects may target C++20+.

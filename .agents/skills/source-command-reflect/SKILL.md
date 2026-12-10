@@ -18,7 +18,7 @@ Use this after the human corrected AI-generated work.
 1. Read the current diff.
 2. Identify what the human changed.
 3. Decide whether the correction is local or a general repository rule.
-4. If it is general, update `AGENTS.md` with a short stable rule.
+4. If it is general, update the owning `docs/policy/` file with a short stable rule.
 5. Route the lesson to any affected task guide under `docs/agent/`.
 6. If it is reviewable, update `docs/REVIEW.md`.
 7. Add or update a pattern and eval scenario when they make the behavior clearer.
@@ -36,3 +36,7 @@ Summarize:
 - Which file was updated.
 - Why the rule is general enough to keep.
 - Which guide, review check, pattern, eval, or contract test was synchronized.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

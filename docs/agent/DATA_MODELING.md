@@ -1,6 +1,6 @@
 # Modern Data Modeling And Compile-Time Architectural Enforcement
 
-Canonical rules: MDL-001 through MDL-008 in [AGENTS.md](../../AGENTS.md).
+Canonical rules: MDL-001 through MDL-008 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
 Apply API-009, SYN-002, SYN-016, SAFE-002 and the feature gates as well.
 
 ## MDL-001 / MDL-002 — Aggregates, Defaults And Designated Initialization

@@ -50,3 +50,7 @@ Report:
 - Qt version/style/warning counts and lazy components when Qt verification ran;
 - linked runtime, `qmldir`, and `.qmltypes` paths for final generated-Qt gates;
 - every skipped or unavailable layer as `NOT VERIFIED`.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

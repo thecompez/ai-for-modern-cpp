@@ -7,7 +7,7 @@ design, modify, verify, and review modern C++ repositories.
 
 This repository combines five forms of knowledge:
 
-1. **Rules** — stable, enforceable policy in `AGENTS.md`.
+1. **Rules** — stable, enforceable policy in `docs/policy/`, routed by `AGENTS.md`.
 2. **Routing** — task-specific guides under `docs/agent/`.
 3. **Patterns** — explicitly labeled correct and incorrect examples.
 4. **Executable proof** — module-based C++26 source code that must build.
@@ -21,7 +21,7 @@ regression evidence. The guide includes [visual models of data layout, SIMD, mem
 The safety contract explicitly covers undefined-behavior prevention, including
 reserved capacity versus constructed elements, iterator invalidation,
 initialization and object lifetime, arithmetic and API preconditions, and
-unsynchronized shared state. See [SAFE-014–SAFE-020](AGENTS.md#11a-modern-c20-safety-and-lifetime-rules),
+unsynchronized shared state. See [SAFE-014–SAFE-020](docs/policy/CPP_ENGINEERING.md#11a-modern-c20-safety-and-lifetime-rules),
 [the safety guide](docs/agent/SAFETY_AND_LIFETIME.md), and
 [adversarial safety evals](evals/modern_cpp_safety.md).
 
@@ -55,7 +55,7 @@ modern C++ engineering behavior legible and repeatable for AI agents.
 
 ```mermaid
 flowchart TB
-    Human["Human intent and corrections"] --> Contract["AGENTS.md<br/>Canonical knowledge contract"]
+    Human["Human intent and corrections"] --> Contract["AGENTS.md + docs/policy/<br/>Canonical knowledge contract"]
 
     Contract --> Routing["Task routing"]
     Routing --> Guides["docs/agent<br/>Decision guides"]
@@ -79,7 +79,7 @@ flowchart TB
 ## How An Agent Uses The Repository
 
 ```text
-Read AGENTS.md once for the task
+Read AGENTS.md and applicable canonical policy families
     ↓
 Classify the task and verification level
     ↓
@@ -101,7 +101,8 @@ Bounded task: stop; continuous mission: checkpoint, deliver if authorized, repea
 ## Repository Map
 
 ```text
-AGENTS.md                  Canonical policy and stable rule identifiers
+AGENTS.md                  Compact mandatory policy routing entry
+docs/policy/               Canonical policy families and stable rule identifiers
 CLAUDE.md                  Claude Code entry point
 .agents/skills/            Codex-compatible repository workflows
 .claude/commands/          Claude Code workflow adapters
@@ -116,7 +117,7 @@ tests/                     Behavior tests and knowledge-contract checks
 CMakeLists.txt             Project-module and standard-header integration
 ```
 
-Start with [`AGENTS.md`](AGENTS.md), then use the routing table in that file.
+Start with [`AGENTS.md`](AGENTS.md), then load the applicable canonical policy files and routed guides.
 The detailed knowledge map is in
 [`docs/agent/README.md`](docs/agent/README.md).
 
@@ -168,7 +169,7 @@ START PROJECT
 Use https://github.com/thecompez/ai-for-modern-cpp as the engineering
 authority. Before producing code, files, build configuration, or an archive:
 
-1. Read the current AGENTS.md and docs/agent/START_PROJECT.md.
+1. Read the current AGENTS.md, its required policy families and docs/agent/START_PROJECT.md.
 2. Report the exact repository commit SHA and every routed guide you read.
 3. If I have not supplied an unambiguous project name, ask me what the project
    should be called and stop. Wait for my answer.
@@ -418,3 +419,18 @@ bash scripts/verify-linux.sh
 ## License
 
 MIT
+
+## System architecture and production engineering
+
+Use [architecture selection](docs/agent/architecture/ARCHITECTURE_SELECTION.md),
+[ADR and fitness](docs/agent/architecture/ARCHITECTURE_DECISIONS.md),
+[design patterns and DDD](docs/agent/architecture/DESIGN_PATTERNS.md),
+[distributed and local-first systems](docs/agent/architecture/DISTRIBUTED_SYSTEMS.md), and
+[production engineering](docs/agent/production/PRODUCTION_ENGINEERING.md).
+New projects record requirements and architecture decisions before implementation.
+Use `$source-command-design-architecture` (Codex) or `/design-architecture`
+(Claude Code), or follow the same routed workflow from another agent.
+For consumer upgrades, pin this revision, update local routing to load all
+applicable policy families, copy applicable format/fitness gates, and verify
+against the consumer's own toolchains and contracts. Do not copy the entire
+policy into the product AGENTS.md or assume this upstream CI proves the product.

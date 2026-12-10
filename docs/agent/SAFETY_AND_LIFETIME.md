@@ -4,7 +4,7 @@ This guide is mandatory for **new or changed** untrusted-input processing,
 container growth/indexing, iterator invalidation, object lifetime, arithmetic,
 pointer/view lifetimes, binary parsing, thread/coroutine tasks, foreign APIs,
 and security-sensitive numerical operations. The canonical `SAFE-*` rules are
-in `AGENTS.md`; this guide gives executable reasoning and positive/negative
+in `docs/policy/CPP_ENGINEERING.md`; this guide gives executable reasoning and positive/negative
 examples. Do not retroactively rewrite unrelated working code.
 
 **Reference basis:** cppreference's [C++20](https://en.cppreference.com/cpp/20),

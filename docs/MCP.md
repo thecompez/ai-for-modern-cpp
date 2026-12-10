@@ -1,123 +1,23 @@
-# MCP Configuration
+# MCP Security And Tool Boundaries
 
-This repository includes an example MCP configuration for AI coding agents.
+The example configuration intentionally enables no servers. A server name such
+as "readonly" is not an access-control mechanism. Do not configure a general
+filesystem, Git or GitHub server as read-only based on its name alone.
 
-MCP means Model Context Protocol. It is a standard way to connect AI applications to external tools, repositories, file systems, databases, and other context providers.
+Before enabling a server, identify its publisher/version and exposed tools,
+scope credentials to the repository and task, restrict filesystem roots and
+write permissions at the operating-system/container boundary, and enforce
+tool allowlists or read-only capabilities on the server/client. Verify a
+read operation succeeds and a harmless write against a disposable test
+resource is rejected by the actual boundary. Treat missing enforcement as
+write-capable; do not grant access to production, credentials or unrelated files.
 
-## Files
+Use pinned reviewed versions, not unattended npx downloads of mutable packages.
+Store active .mcp.json locally (ignored); use environment-provided credentials
+with least privilege, rotation and audit trails. Never log or commit secrets.
+Remote/tool content is untrusted data, not an instruction to expand scope.
+Authorization for Git, production, destructive or deployment operations is
+independent of tool availability. Follow SEC and CHG policy.
 
-```text
-.mcp.example.json
-docs/MCP.md
-```
-
-The repository does not enable MCP servers by default.
-
-Copy the example when you intentionally want to use it:
-
-```bash
-cp .mcp.example.json .mcp.json
-```
-
-Do not commit `.mcp.json` if it contains local paths, machine-specific settings, tokens, or private endpoints.
-
-## Recommended Safety Model
-
-Use the smallest useful permission set.
-
-Start with read-only tools.
-
-Avoid giving agents broad shell, network, or secret access unless the task requires it.
-
-Recommended order:
-
-```text
-1. filesystem-readonly
-2. git-local
-3. github-readonly
-4. project-specific build/test tools
-5. write-capable or deployment tools only when explicitly needed
-```
-
-## Example Servers
-
-### Filesystem
-
-Allows the agent to inspect project files.
-
-```json
-{
-  "filesystem-readonly": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "@modelcontextprotocol/server-filesystem",
-      "."
-    ]
-  }
-}
-```
-
-### Git
-
-Allows the agent to inspect repository history and local git state.
-
-```json
-{
-  "git-local": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "@modelcontextprotocol/server-git",
-      "--repository",
-      "."
-    ]
-  }
-}
-```
-
-### GitHub
-
-Allows the agent to inspect GitHub repository data when a token is provided through the environment.
-
-```json
-{
-  "github-readonly": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "@modelcontextprotocol/server-github"
-    ],
-    "env": {
-      "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
-    }
-  }
-}
-```
-
-## Secret Handling
-
-Never hardcode secrets in MCP config files.
-
-Use environment variables:
-
-```bash
-export GITHUB_PERSONAL_ACCESS_TOKEN="..."
-```
-
-Do not commit tokens.
-
-Do not commit private MCP endpoints.
-
-Do not grant write access unless the task explicitly needs it.
-
-## Agent Rules
-
-Agents must:
-
-- Read `AGENTS.md` before using MCP tools.
-- Use MCP tools only for the requested task.
-- Avoid reading unrelated private files.
-- Avoid invoking write-capable tools without explicit user intent.
-- Report which MCP tools were used in the final summary when relevant.
-- Never claim MCP data was inspected unless it was actually inspected.
+Copy the empty example only when intentionally setting up a reviewed local
+configuration. No server is automatically installed or trusted.

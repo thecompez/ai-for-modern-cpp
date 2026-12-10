@@ -22,18 +22,34 @@ set(fixtureBuildDirectory
 
 file(REMOVE_RECURSE "${fixtureBuildDirectory}")
 
+if(NOT DEFINED AIMCPP_QT_BUILD_JOBS)
+    set(AIMCPP_QT_BUILD_JOBS 2)
+endif()
+if(NOT DEFINED AIMCPP_QT_STEP_TIMEOUT)
+    set(AIMCPP_QT_STEP_TIMEOUT 600)
+endif()
+if(NOT AIMCPP_QT_BUILD_JOBS MATCHES "^[1-9][0-9]*$" OR
+   NOT AIMCPP_QT_STEP_TIMEOUT MATCHES "^[1-9][0-9]*$")
+    message(FATAL_ERROR "Qt build jobs and step timeout must be positive integers")
+endif()
+
 function(run_required_step stepName)
+    string(MAKE_C_IDENTIFIER "${stepName}" stepId)
+    set(logPath "${AIMCPP_BINARY_DIR}/${stepId}.log")
+    message(STATUS "${stepName}: START (log: ${logPath})")
     execute_process(
         COMMAND ${ARGN}
         RESULT_VARIABLE stepResult
-        OUTPUT_VARIABLE stepOutput
-        ERROR_VARIABLE stepError
+        OUTPUT_FILE "${logPath}"
+        ERROR_FILE "${logPath}"
+        TIMEOUT "${AIMCPP_QT_STEP_TIMEOUT}"
     )
 
-    if(NOT stepResult EQUAL 0)
+    if(NOT "${stepResult}" STREQUAL "0")
+        file(READ "${logPath}" stepOutput)
         message(FATAL_ERROR
-            "${stepName} failed with exit code ${stepResult}:\n"
-            "${stepOutput}${stepError}"
+            "${stepName} failed: ${stepResult}\n"
+            "${stepOutput}"
         )
     endif()
 
@@ -57,7 +73,7 @@ run_required_step(
     "Qt baseline full build"
     "${CMAKE_COMMAND}"
     --build "${fixtureBuildDirectory}"
-    --parallel
+    --parallel "${AIMCPP_QT_BUILD_JOBS}"
     --target all
 )
 
@@ -65,7 +81,7 @@ run_required_step(
     "Qt baseline strict QML lint"
     "${CMAKE_COMMAND}"
     --build "${fixtureBuildDirectory}"
-    --parallel
+    --parallel "${AIMCPP_QT_BUILD_JOBS}"
     --target MyApp_qmllint_strict
 )
 

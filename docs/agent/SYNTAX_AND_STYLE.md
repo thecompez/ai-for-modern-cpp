@@ -1,7 +1,7 @@
 # Modern C++ Syntax And Style
 
 Use this guide whenever writing or reviewing C++ syntax. Canonical rules:
-`SYN-*` and `NAM-*` in `AGENTS.md`.
+`SYN-*` and `NAM-*` in `docs/policy/CPP_ENGINEERING.md`.
 
 The purpose of a style rule is to make ownership, type, control flow, and intent
 immediately legible to both humans and agents. Do not trade clarity for novelty.

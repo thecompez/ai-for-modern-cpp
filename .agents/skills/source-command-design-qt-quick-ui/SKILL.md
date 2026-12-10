@@ -99,3 +99,7 @@ After implementation, report the standard `REP-*` evidence. When Qt lint/smoke
 ran, include the minimum Qt version, effective Controls style, warning counts,
 and lazy components exercised. Include a visual acceptance matrix only to the
 depth required by the selected level and claimed UI quality.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

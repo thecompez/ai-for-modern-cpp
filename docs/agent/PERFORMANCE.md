@@ -1,6 +1,6 @@
 # Performance Engineering
 
-Canonical rules: PERF-001–PERF-035 in [AGENTS.md](../../AGENTS.md).
+Canonical rules: PERF-001–PERF-035 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
 Upstream: [C++ Core Guidelines — Performance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines?#s-performance).
 See [CORE_GUIDELINES.md](CORE_GUIDELINES.md) for other rule families.
 Each rule below includes an in-place worked example or engineering scenario,

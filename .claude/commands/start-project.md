@@ -20,3 +20,7 @@ appropriate workflow. For approved product implementation, establish or reuse
 continuous governance and checkpoint under EXE-001 through EXE-008; honor
 explicit design-only scope. When this repository is an external authority, state the
 exact revision and routed guides actually read.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

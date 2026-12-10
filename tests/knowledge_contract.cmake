@@ -16,9 +16,22 @@ function(assert_file_absent relativePath)
     endif()
 endfunction()
 
+# Legacy assertions against AGENTS.md check the complete canonical contract.
+# Routing/size assertions below separately check the physical bootstrap.
+function(read_contract_text relativePath output)
+    file(READ "${AIMCPP_SOURCE_DIR}/${relativePath}" content)
+    if(relativePath STREQUAL "AGENTS.md")
+        foreach(policy IN ITEMS FOUNDATIONS ARCHITECTURE CPP_ENGINEERING PLATFORM_AND_BUILD VERIFICATION_AND_DELIVERY SYSTEM_DESIGN)
+            file(READ "${AIMCPP_SOURCE_DIR}/docs/policy/${policy}.md" policyText)
+            string(APPEND content "\n${policyText}")
+        endforeach()
+    endif()
+    set(${output} "${content}" PARENT_SCOPE)
+endfunction()
+
 function(assert_file_contains relativePath expectedText)
     assert_file_exists("${relativePath}")
-    file(READ "${AIMCPP_SOURCE_DIR}/${relativePath}" content)
+    read_contract_text("${relativePath}" content)
     string(FIND "${content}" "${expectedText}" position)
     if(position EQUAL -1)
         message(FATAL_ERROR
@@ -29,7 +42,7 @@ endfunction()
 
 function(assert_file_not_contains relativePath forbiddenText)
     assert_file_exists("${relativePath}")
-    file(READ "${AIMCPP_SOURCE_DIR}/${relativePath}" content)
+    read_contract_text("${relativePath}" content)
     string(FIND "${content}" "${forbiddenText}" position)
     if(NOT position EQUAL -1)
         message(FATAL_ERROR
@@ -40,7 +53,7 @@ endfunction()
 
 function(assert_text_before relativePath firstText secondText)
     assert_file_exists("${relativePath}")
-    file(READ "${AIMCPP_SOURCE_DIR}/${relativePath}" content)
+    read_contract_text("${relativePath}" content)
     string(FIND "${content}" "${firstText}" firstPosition)
     string(FIND "${content}" "${secondText}" secondPosition)
     if(firstPosition EQUAL -1 OR secondPosition EQUAL -1 OR
@@ -1318,3 +1331,16 @@ foreach(boundaryEval IN ITEMS EVAL-BOUNDARY-001 EVAL-BOUNDARY-002 EVAL-BOUNDARY-
 endforeach()
 assert_file_contains("evals/README.md" "language_and_system_boundaries.md")
 assert_file_contains("CMakeLists.txt" "NAME system_boundaries_tests")
+
+# System architecture and production additions.
+foreach(rule IN ITEMS ARC-009 ARC-010 ARC-011 ARC-012 ARC-013 ARC-014 ARC-015 ARC-016 ARC-017 ARC-018 PRD-001 PRD-002 PRD-003 PRD-004 PRD-005 PRD-006 PRD-007)
+    assert_file_contains("docs/policy/SYSTEM_DESIGN.md" "${rule}")
+    assert_file_contains("docs/REVIEW.md" "${rule}")
+endforeach()
+foreach(required IN ITEMS docs/policy/BASELINE_RULE_IDS.txt scripts/check-policy.py scripts/check-architecture.py tests/architecture_fitness_tests.py tests/architecture_reference_tests.cpp tests/fixtures/architecture/architecture.json docs/agent/architecture/ARCHITECTURE_SELECTION.md docs/agent/architecture/ARCHITECTURE_DECISIONS.md docs/agent/architecture/DESIGN_PATTERNS.md docs/agent/architecture/DISTRIBUTED_SYSTEMS.md docs/agent/production/PRODUCTION_ENGINEERING.md evals/architecture_and_production.md)
+    assert_file_exists("${required}")
+endforeach()
+assert_file_contains("CMakeLists.txt" "NAME architecture_reference_tests")
+assert_file_contains("CMakeLists.txt" "NAME modern_language_fallback_tests")
+assert_file_contains(".github/workflows/ci.yml" "python3 scripts/check-policy.py")
+assert_file_contains(".github/workflows/ci.yml" "python3 scripts/check-architecture.py")

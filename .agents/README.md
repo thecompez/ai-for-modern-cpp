@@ -1,11 +1,12 @@
 # Repository Agent Workflows
 
-The skills in this directory are adapters around the canonical contract in
-`AGENTS.md`. They do not redefine repository policy.
+The skills in this directory are adapters around the canonical policy in
+`docs/policy/`, routed by `AGENTS.md`. They do not redefine repository policy.
 
 | Skill | Purpose |
 |---|---|
 | `source-command-implement` | Implement the smallest verified change |
+| `source-command-design-architecture` | Select architecture, quality scenarios, ADRs and fitness checks |
 | `source-command-add-module` | Add a documented module boundary |
 | `source-command-design-qt-quick-ui` | Select and implement a Qt Quick primary UI with a clean C++ boundary |
 | `source-command-test` | Run adaptive or full verification honestly |

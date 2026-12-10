@@ -30,3 +30,7 @@ Use this skill when introducing a new project-owned C++ module.
 
 Do not create `.h` files or add a module named `utils`, `helpers`, `common`, or
 `misc` without a repository-established domain reason.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.

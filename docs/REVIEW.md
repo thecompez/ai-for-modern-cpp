@@ -467,3 +467,14 @@ smallest useful remediation. Keep the line range tight.
 
 Do not manufacture findings to fill categories. A clean review may have no
 actionable comments.
+
+## System architecture and production readiness
+- [ ] ARC-009: Approved requirements, quality scenarios, constraints and style tradeoffs are recorded.
+- [ ] ARC-010: Significant decisions have ADRs, consequences and evidence; diagrams match implementation.
+- [ ] ARC-011: Module/target dependency fitness includes negative checks and actual build evidence.
+- [ ] ARC-012 / ARC-013 / ARC-014: SOLID, domain ownership, patterns and invariants solve actual design pressures.
+- [ ] ARC-015 / ARC-016: Distributed/offline behavior handles failures, retries, duplicate delivery, conflict and recovery.
+- [ ] ARC-017 / ARC-018: Plugin ABI/lifecycle and data-oriented choices have appropriate safety and evidence.
+- [ ] PRD-001 / PRD-002 / PRD-003: Observability, API contracts and security boundaries are explicit.
+- [ ] PRD-004 / PRD-005 / PRD-006: Dependency provenance, deployment, migration, rollback and recovery are verified as applicable.
+- [ ] PRD-007: Agent evaluation claims cite actual controlled runs, not scenario counts.

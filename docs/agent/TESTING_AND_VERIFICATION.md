@@ -109,6 +109,16 @@ Required:
 A required primary surface that cannot run is `NOT VERIFIED` and blocks a final
 verified artifact.
 
+## Qt baseline resource limits
+
+The root Qt fixture runs with bounded build jobs (`AIMCPP_QT_BUILD_JOBS`,
+default 2) and per-step timeout (`AIMCPP_QT_STEP_TIMEOUT`, default 600 seconds).
+Logs are written to the outer build directory for configure, build, lint and
+CTest independently. A timed-out clean build is not a passed integration test;
+inspect its stage log and resume only when the verification scope permits.
+Increase budgets based on actual constrained-runner evidence, not to hide a
+compiler error. Do not run duplicate builds in the same tree.
+
 ## Incremental Verification
 
 During implementation, use the smallest gate that can falsify the current

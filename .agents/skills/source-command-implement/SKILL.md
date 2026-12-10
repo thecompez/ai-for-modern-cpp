@@ -70,3 +70,7 @@ Do not use classic header/source architecture for new internal code.
 
 Do not claim success for a production surface that was not actually built or
 otherwise verified at the required layer.
+
+Load the applicable canonical policy families from `docs/policy/` via
+`AGENTS.md` before applying this workflow. For material architecture decisions
+and production work, apply SYSTEM_DESIGN and its routed guides.
