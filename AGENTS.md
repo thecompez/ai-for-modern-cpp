@@ -30,6 +30,15 @@ For a C++ task read CPP_ENGINEERING and applicable architecture/build rules
 even when the change is small. Use the relevant guides below. If a required
 policy cannot be loaded, report the limitation and stop affected work.
 
+## Repository maintenance
+
+For this knowledge repository itself, keep executable tooling and reference
+implementations in C++ and CMake/CTest. Do not introduce Python scripts,
+runtime dependencies, or unrelated sample applications. Retain relevant
+Qt/QML fixtures, documentation, configuration and thin platform/CI launchers.
+The standalone host source audit may use C++20 to bootstrap older toolchains;
+the main reference project retains its C++26 configuration.
+
 ## 3. Task Routing
 
 After reading this file, load the applicable canonical policy files listed above, then the guides required for the task.

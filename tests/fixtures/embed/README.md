@@ -5,7 +5,7 @@ bytes are verified at compile time and runtime. A generated empty resource
 and an explicitly missing path test detection; limit, prefix, suffix and
 if_empty are checked by compile-time oracles.
 
-The bounded Python generator reads the same resource and writes a deterministic
+The bounded CMake generator reads the same resource and writes a deterministic
 initializer fragment in the build directory. The consuming object declares
 explicit resource dependencies. The forced fallback is tested separately.
 The native-Ninja incremental integration test copies the fixture to an

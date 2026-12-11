@@ -44,7 +44,7 @@ explicit authorized delivery. Test exact artifact in target environment.
 Store task, model/version, revision, prompt, observed tools/diff, rubric,
 critical failures and reproducible test results. Compare same task and
 environment with/without policy; no scores for hypothetical outcomes.
-Do not confuse text presence checks with agent behavior execution. Use the [controlled evaluation protocol](../../../evals/CONTROLLED_EVALUATION.md) and paired harness; synthetic harness tests are not model results.
+Do not confuse text presence checks with agent behavior execution. Use the [controlled evaluation protocol](../../../evals/CONTROLLED_EVALUATION.md) and paired rubric; scenario definitions are not model results.
 
 References: [OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/),
 [Google SRE](https://sre.google/books/), [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/),

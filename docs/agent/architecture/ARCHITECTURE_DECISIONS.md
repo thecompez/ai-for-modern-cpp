@@ -29,13 +29,15 @@ where measurable. Architecture diagrams must reflect actual dependencies.
 
 The scoped reference runs with:
 ```sh
-python3 scripts/check-architecture.py tests/fixtures/architecture/architecture.json
-python3 -B tests/architecture_fitness_tests.py
+cmake -S tools/source_audit -B build/source-audit -G Ninja
+cmake --build build/source-audit
+cmake -DAUDIT=build/source-audit/aimcpp_source_audit -DMANIFEST=tests/fixtures/architecture/architecture.json -P scripts/check-architecture.cmake
+cmake -DAUDIT=build/source-audit/aimcpp_source_audit -P tests/architecture_fitness_tests.cmake
 ```
 The lexical tool checks the explicitly listed source set and namespace prefix.
 After building, run the stronger scoped gate:
 ```sh
-python3 scripts/check-build-architecture.py tests/fixtures/architecture/architecture.json build --config Debug
+cmake -DMANIFEST=tests/fixtures/architecture/architecture.json -DBUILD=build -DCONFIG=Debug -P scripts/check-build-architecture.cmake
 ```
 CMake File API codemodel v2 exposes actual configured target dependencies
 (including transitive/order dependencies); P1689 scanner JSON from CMake/Ninja

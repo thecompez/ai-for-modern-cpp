@@ -75,8 +75,9 @@ set(requiredSurfaces
     docs/agent/SOURCE_LAYOUT.md
     evals/source_layout.md
     .clang-format
-    scripts/check-format.py
-    tests/source_layout_tests.py
+    scripts/check-format.cmake
+    tools/source_audit/CMakeLists.txt
+    tools/source_audit/main.cpp
     evals/data_modeling.md
     tests/data_modeling_tests.cpp
     docs/agent/CORE_GUIDELINES.md
@@ -1272,8 +1273,8 @@ endforeach()
 assert_file_contains("evals/README.md" "source_layout.md")
 assert_file_contains(".clang-format" "IndentWidth: 4")
 assert_file_contains(".clang-format" "SeparateDefinitionBlocks: Always")
-assert_file_contains(".github/workflows/ci.yml" "python3 scripts/check-format.py")
-assert_file_contains(".github/workflows/ci.yml" "python3 -B tests/source_layout_tests.py")
+assert_file_contains(".github/workflows/ci.yml" "scripts/check-format.cmake")
+assert_file_contains(".github/workflows/ci.yml" "ctest --test-dir build/source-audit")
 
 # Modern language adoption and compatibility catalogue remain routed.
 foreach(modernRule IN ITEMS FEAT-007 FEAT-008 FEAT-009 FEAT-010 FEAT-011)
@@ -1337,32 +1338,32 @@ foreach(rule IN ITEMS ARC-009 ARC-010 ARC-011 ARC-012 ARC-013 ARC-014 ARC-015 AR
     assert_file_contains("docs/policy/SYSTEM_DESIGN.md" "${rule}")
     assert_file_contains("docs/REVIEW.md" "${rule}")
 endforeach()
-foreach(required IN ITEMS docs/policy/BASELINE_RULE_IDS.txt scripts/check-policy.py scripts/check-architecture.py tests/architecture_fitness_tests.py tests/architecture_reference_tests.cpp tests/fixtures/architecture/architecture.json docs/agent/architecture/ARCHITECTURE_SELECTION.md docs/agent/architecture/ARCHITECTURE_DECISIONS.md docs/agent/architecture/DESIGN_PATTERNS.md docs/agent/architecture/DISTRIBUTED_SYSTEMS.md docs/agent/production/PRODUCTION_ENGINEERING.md evals/architecture_and_production.md)
+foreach(required IN ITEMS docs/policy/BASELINE_RULE_IDS.txt scripts/check-policy.cmake scripts/check-architecture.cmake tests/architecture_fitness_tests.cmake tests/architecture_reference_tests.cpp tests/fixtures/architecture/architecture.json docs/agent/architecture/ARCHITECTURE_SELECTION.md docs/agent/architecture/ARCHITECTURE_DECISIONS.md docs/agent/architecture/DESIGN_PATTERNS.md docs/agent/architecture/DISTRIBUTED_SYSTEMS.md docs/agent/production/PRODUCTION_ENGINEERING.md evals/architecture_and_production.md)
     assert_file_exists("${required}")
 endforeach()
 assert_file_contains("CMakeLists.txt" "NAME architecture_reference_tests")
 assert_file_contains("CMakeLists.txt" "NAME modern_language_fallback_tests")
-assert_file_contains(".github/workflows/ci.yml" "python3 scripts/check-policy.py")
-assert_file_contains(".github/workflows/ci.yml" "python3 scripts/check-architecture.py")
+assert_file_contains(".github/workflows/ci.yml" "scripts/check-policy.cmake")
+assert_file_contains(".github/workflows/ci.yml" "scripts/check-architecture.cmake")
 
 # Executable architecture and independent evaluation evidence.
 foreach(required IN ITEMS
-    scripts/check-build-architecture.py tests/build_architecture_tests.py
-    tests/build_architecture_negative.py tests/system_reference_tests.py
+    scripts/check-build-architecture.cmake tests/build_architecture_tests.cmake
+    tests/build_architecture_negative.cmake tests/system_reference_tests.cmake
+    tests/fixtures/system_reference/query_oracle.cpp
     tests/fixtures/system_reference/README.md tests/fixtures/system_reference/distributed.cpp
     tests/fixtures/system_reference/local_first.cpp tests/fixtures/system_reference/sqlite_store.hpp
     tests/fixtures/system_reference/plugin_api.h tests/fixtures/system_reference/plugin.cpp
     tests/fixtures/system_reference/plugin_host.cpp
-    scripts/agent-eval.py tests/agent_eval_tests.py
     evals/controlled_cases.json evals/CONTROLLED_EVALUATION.md)
     assert_file_exists("${required}")
 endforeach()
 foreach(testName IN ITEMS system_reference_tests plugin_reference_tests architecture_build_graph
-    architecture_build_graph_negative build_architecture_parser_tests agent_eval_harness_tests)
+    architecture_build_graph_negative build_architecture_parser_tests architecture_source_graph)
     assert_file_contains("CMakeLists.txt" "NAME ${testName}")
 endforeach()
 assert_file_contains("CMakeLists.txt" "cmake_file_api(QUERY API_VERSION 1 CODEMODEL 2)")
-assert_file_contains("docs/agent/architecture/ARCHITECTURE_DECISIONS.md" "check-build-architecture.py")
+assert_file_contains("docs/agent/architecture/ARCHITECTURE_DECISIONS.md" "check-build-architecture.cmake")
 assert_file_contains("docs/agent/production/PRODUCTION_ENGINEERING.md" "CONTROLLED_EVALUATION.md")
 assert_file_contains("docs/agent/architecture/DISTRIBUTED_SYSTEMS.md" "system_reference/README.md")
 assert_file_contains("evals/CONTROLLED_EVALUATION.md" "NOT evaluations")
@@ -1396,8 +1397,8 @@ endforeach()
 foreach(required IN ITEMS docs/agent/containers/HIVE.md docs/agent/RESOURCE_EMBEDDING.md
     cmake/HiveEmbedReference.cmake tests/fixtures/hive/hive_tests.cpp tests/fixtures/hive/README.md
     tests/fixtures/embed/embed_tests.cpp tests/fixtures/embed/resource.bin
-    tests/fixtures/embed/generate_bytes.py tests/fixtures/embed/README.md
-    tests/embed_generator_tests.py tests/embed_rebuild_test.py evals/hive_and_resource_embedding.md)
+    tests/fixtures/embed/generate_bytes.cmake tests/fixtures/embed/README.md
+    tests/embed_generator_tests.cmake tests/embed_rebuild_test.cmake evals/hive_and_resource_embedding.md)
     assert_file_exists("${required}")
 endforeach()
 assert_file_contains("AGENTS.md" "docs/agent/containers/HIVE.md")

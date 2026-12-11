@@ -305,7 +305,7 @@ The complete C++ syntax and identifier contract is documented in
 Structured source layout, declaration spacing, module section layout and
 Doxygen formatting are required by
 [`docs/agent/SOURCE_LAYOUT.md`](docs/agent/SOURCE_LAYOUT.md) (SYN-024–SYN-030).
-Run `python3 scripts/check-format.py` for the formatting gate.
+Build `tools/source_audit` and run `cmake -DAUDIT=build/source-audit/aimcpp_source_audit -P scripts/check-format.cmake` for the formatting gate.
 Modern aggregate and domain modeling, meaningful defaults, designated
 initialization, semantic composition, lifetime and compile-time architectural
 enforcement are covered in
@@ -431,7 +431,7 @@ Native support is distinct from passing fallback tests.
 
 The executable [system reference slices](tests/fixtures/system_reference/README.md)
 cover durable distributed replay, offline replication and versioned shared-library
-plugins. Test builds require Python 3.9+ and SQLite 3.24+ development libraries.
+plugins. Test builds require CMake, a supported C++ toolchain and SQLite 3.24+ development libraries; no Python runtime is needed. The host-only source audit utility uses portable C++20 so it can run before the C++26 project is configured.
 The [actual build-graph gate](docs/agent/architecture/ARCHITECTURE_DECISIONS.md)
 checks CMake codemodel and compiler scan evidence in a single-config Ninja build.
 The [controlled agent evaluation protocol](evals/CONTROLLED_EVALUATION.md)

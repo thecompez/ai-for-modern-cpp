@@ -34,7 +34,6 @@ set_property(TARGET ai-modern-cpp PROPERTY CXX_SCAN_FOR_MODULES ON)
 
 if(AIMCPP_BUILD_TESTS)
     enable_testing()
-    find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
     find_package(SQLite3 3.24 REQUIRED)
     if(TARGET SQLite3::SQLite3)
         set(AIMCPP_SQLITE_TARGET SQLite3::SQLite3)
@@ -53,12 +52,11 @@ if(AIMCPP_BUILD_TESTS)
     include(cmake/SimdReference.cmake)
     include(cmake/HiveEmbedReference.cmake)
     if(CMAKE_GENERATOR STREQUAL "Ninja" AND NOT CMAKE_CROSSCOMPILING)
-        add_test(NAME embed_rebuild_integration COMMAND "${Python3_EXECUTABLE}" -B
-            "${CMAKE_CURRENT_SOURCE_DIR}/tests/embed_rebuild_test.py"
-            "--cmake=${CMAKE_COMMAND}" "--ctest=${CMAKE_CTEST_COMMAND}"
-            "--ninja=${CMAKE_MAKE_PROGRAM}" "--compiler=${CMAKE_CXX_COMPILER}"
-            "--flags=${CMAKE_CXX_FLAGS}" "--config=$<CONFIG>"
-            "--preview=${AIMCPP_ENABLE_EMBED_PREVIEW}" "--native=${_aimcpp_embed_native}")
+        add_test(NAME embed_rebuild_integration COMMAND "${CMAKE_COMMAND}"
+            "-DCTEST=${CMAKE_CTEST_COMMAND}" "-DNINJA=${CMAKE_MAKE_PROGRAM}"
+            "-DCOMPILER=${CMAKE_CXX_COMPILER}" "-DFLAGS=${CMAKE_CXX_FLAGS}" "-DCONFIG=$<CONFIG>"
+            "-DPREVIEW=${AIMCPP_ENABLE_EMBED_PREVIEW}" "-DNATIVE=${_aimcpp_embed_native}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/embed_rebuild_test.cmake")
         set_tests_properties(embed_rebuild_integration PROPERTIES TIMEOUT 360 LABELS integration)
     else()
         message(STATUS "AIMCPP_EMBED_REBUILD=NOT VERIFIED (requires native Ninja)")
@@ -157,9 +155,14 @@ if(AIMCPP_BUILD_TESTS)
         target_link_libraries(aimcpp_reference_${reference} PRIVATE ${AIMCPP_SQLITE_TARGET})
         set_property(TARGET aimcpp_reference_${reference} PROPERTY CXX_SCAN_FOR_MODULES OFF)
     endforeach()
-    add_test(NAME system_reference_tests COMMAND "${Python3_EXECUTABLE}"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tests/system_reference_tests.py"
-        "$<TARGET_FILE:aimcpp_reference_distributed>" "$<TARGET_FILE:aimcpp_reference_local_first>")
+    add_executable(aimcpp_reference_query_oracle tests/fixtures/system_reference/query_oracle.cpp)
+    target_link_libraries(aimcpp_reference_query_oracle PRIVATE ${AIMCPP_SQLITE_TARGET})
+    set_property(TARGET aimcpp_reference_query_oracle PROPERTY CXX_SCAN_FOR_MODULES OFF)
+    add_test(NAME system_reference_tests COMMAND "${CMAKE_COMMAND}"
+        "-DDISTRIBUTED=$<TARGET_FILE:aimcpp_reference_distributed>"
+        "-DLOCAL_FIRST=$<TARGET_FILE:aimcpp_reference_local_first>"
+        "-DORACLE=$<TARGET_FILE:aimcpp_reference_query_oracle>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/system_reference_tests.cmake")
     set_tests_properties(system_reference_tests PROPERTIES TIMEOUT 120)
 
     add_library(aimcpp_reference_plugin SHARED tests/fixtures/system_reference/plugin.cpp)
@@ -172,21 +175,24 @@ if(AIMCPP_BUILD_TESTS)
     add_test(NAME plugin_reference_tests COMMAND aimcpp_reference_plugin_host
         "$<TARGET_FILE:aimcpp_reference_plugin>")
 
-    add_test(NAME architecture_fitness_tests COMMAND "${Python3_EXECUTABLE}" -B
-        "${CMAKE_CURRENT_SOURCE_DIR}/tests/architecture_fitness_tests.py")
-    add_test(NAME architecture_build_graph COMMAND "${Python3_EXECUTABLE}"
-        "${CMAKE_CURRENT_SOURCE_DIR}/scripts/check-build-architecture.py"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/architecture/architecture.json"
-        "${CMAKE_BINARY_DIR}" --config "$<CONFIG>")
+    add_subdirectory(tools/source_audit)
+    add_test(NAME architecture_fitness_tests COMMAND "${CMAKE_COMMAND}"
+        "-DAUDIT=$<TARGET_FILE:aimcpp_source_audit>" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/architecture_fitness_tests.cmake")
+    add_test(NAME architecture_source_graph COMMAND "${CMAKE_COMMAND}"
+        "-DAUDIT=$<TARGET_FILE:aimcpp_source_audit>"
+        "-DMANIFEST=${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/architecture/architecture.json"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/scripts/check-architecture.cmake")
+    add_test(NAME architecture_build_graph COMMAND "${CMAKE_COMMAND}"
+        "-DMANIFEST=${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/architecture/architecture.json"
+        "-DBUILD=${CMAKE_BINARY_DIR}" "-DCONFIG=$<CONFIG>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/scripts/check-build-architecture.cmake")
     set_tests_properties(architecture_build_graph PROPERTIES LABELS architecture)
-    add_test(NAME build_architecture_parser_tests COMMAND "${Python3_EXECUTABLE}" -B
-        "${CMAKE_CURRENT_SOURCE_DIR}/tests/build_architecture_tests.py")
-    add_test(NAME architecture_build_graph_negative COMMAND "${Python3_EXECUTABLE}"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tests/build_architecture_negative.py"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/architecture/architecture.json"
-        "${CMAKE_BINARY_DIR}" "$<CONFIG>")
-    add_test(NAME agent_eval_harness_tests COMMAND "${Python3_EXECUTABLE}" -B
-        "${CMAKE_CURRENT_SOURCE_DIR}/tests/agent_eval_tests.py")
+    add_test(NAME build_architecture_parser_tests COMMAND "${CMAKE_COMMAND}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/build_architecture_tests.cmake")
+    add_test(NAME architecture_build_graph_negative COMMAND "${CMAKE_COMMAND}"
+        "-DMANIFEST=${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/architecture/architecture.json"
+        "-DBUILD=${CMAKE_BINARY_DIR}" "-DCONFIG=$<CONFIG>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/build_architecture_negative.cmake")
 
     add_executable(ai-modern-cpp-system-boundaries-tests tests/system_boundaries_tests.cpp)
     target_compile_features(ai-modern-cpp-system-boundaries-tests PRIVATE cxx_std_26)

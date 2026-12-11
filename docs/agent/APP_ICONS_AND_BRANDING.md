@@ -81,8 +81,8 @@ ui/
       app-mark-256.png
       app-mark-512.png
 tools/
-  generate_app_icons.py
-  verify_app_icons.py
+  generate_app_icons.cpp
+  verify_app_icons.cpp
 ```
 
 Projects may use a smaller structure when fewer surfaces exist, but they must

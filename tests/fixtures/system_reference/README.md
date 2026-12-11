@@ -2,9 +2,9 @@
 
 These are small, intentionally bounded reference systems, not deployable
 production products. C++26 implements state transitions and transactional
-persistence; Python drives isolated temporary SQLite databases, subprocesses
-and loopback HTTP. No production credentials or external network are used.
-Requires Python 3.9+ and SQLite 3.24+ development headers/library when tests are ON.
+persistence; CTest/CMake drives isolated temporary SQLite databases and
+subprocesses, with a C++ query oracle. No production credentials or network
+are used. Requires SQLite 3.24+ development headers/library when tests are ON.
 
 ## ADR-001 — Scope and architecture
 
@@ -25,14 +25,15 @@ same payload succeeds without duplication; a different payload is rejected.
 A relay reads committed pending rows, delivers at least once, and acknowledges
 only after consumer commit. Consumer inbox and effect commit atomically.
 Process exit before commit proves SQLite rollback/recovery; exit after consumer
-commit and lost HTTP producer response prove duplicate replay and unknown
-outcome reconciliation. Repeated acknowledgement is safe; unknown ID fails.
+commit and repeated producer submission prove duplicate replay and unknown
+outcome reconciliation at the process boundary. Repeated acknowledgement
+is safe; unknown ID fails.
 
-The Python test relay is intentionally single-message, manual and bounded.
-The loopback HTTP adapter is a fault-injection harness around C++ subprocesses,
-not an independently hardened HTTP server. It does not claim a complete
-broker, TLS/auth, concurrent relay leases, distributed transaction, retries
-with jitter, or end-to-end exactly-once delivery. Production design must add
+The test relay is intentionally single-message, manual and bounded. The
+former scripting-language loopback adapter is no longer part of the fixture;
+HTTP transport failure is not exercised. It does not claim a complete broker,
+TLS/auth, concurrent relay leases, distributed transaction, retries with
+jitter, or end-to-end exactly-once delivery. Production design must add
 those applicable contracts, resource limits, schema versions, recovery and
 observability. See ARC-015 and PRD-002/006.
 

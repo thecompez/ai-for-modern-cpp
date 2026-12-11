@@ -9,4 +9,6 @@ database, desktop, distributed service, or a complete DDD implementation.
 
 Run the root CMake build and CTest architecture_reference_tests.
 The manifest scopes the lexical fitness check to these module sources:
-python3 scripts/check-architecture.py tests/fixtures/architecture/architecture.json
+cmake -S tools/source_audit -B build/source-audit -G Ninja
+cmake --build build/source-audit
+cmake -DAUDIT=build/source-audit/aimcpp_source_audit -DMANIFEST=tests/fixtures/architecture/architecture.json -P scripts/check-architecture.cmake

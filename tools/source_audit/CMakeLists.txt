@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(aimcpp_source_audit LANGUAGES CXX)
+add_executable(aimcpp_source_audit main.cpp)
+target_compile_features(aimcpp_source_audit PRIVATE cxx_std_20)
+set_target_properties(aimcpp_source_audit PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF CXX_SCAN_FOR_MODULES OFF)
+enable_testing()
+add_test(NAME source_layout_tests COMMAND aimcpp_source_audit self-test)

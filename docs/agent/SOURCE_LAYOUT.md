@@ -140,22 +140,26 @@ The versioned root [`.clang-format`](../../.clang-format) uses clang-format
 18.x as the tested baseline. Install that version and run from the root:
 
 ```sh
-python3 scripts/check-format.py
-python3 -B tests/source_layout_tests.py
+cmake -S tools/source_audit -B build/source-audit -G Ninja
+cmake --build build/source-audit
+ctest --test-dir build/source-audit --output-on-failure --no-tests=error
+cmake -DAUDIT=build/source-audit/aimcpp_source_audit -P scripts/check-format.cmake
 ```
 
 To format only the changed files, use:
 
 ```sh
-python3 scripts/check-format.py --apply src/example.cppm src/example.cpp
+cmake -DAUDIT=build/source-audit/aimcpp_source_audit -DAPPLY=ON \
+  '-DSOURCES=src/example.cppm;src/example.cpp' -P scripts/check-format.cmake
 ```
 
-To use a nondefault executable path, pass `--clang-format /path/to/clang-format-18`.
+The standalone native host checker uses C++20 for bootstrap compatibility.
+To use a nondefault formatter executable, pass `-Dformatter=/path/to/clang-format-18`.
 The default scope is tracked project-owned C++ files, including tracked fixtures;
 vendor, third-party, external, generated and build directories are excluded.
-Pass explicit paths for new untracked files before staging. `--apply` runs
+Pass explicit paths for new untracked files before staging. `-DAPPLY=ON` runs
 clang-format and then checks layout; manually repair remaining diagnostics.
-Always inspect the diff, rerun the gate without `--apply`, and build/test any
+Always inspect the diff, rerun the gate without `-DAPPLY=ON`, and build/test any
 changed C++ translation units. Do not use repository-wide formatting in an
 unrelated implementation task; keep formatting-only changes separate.
 

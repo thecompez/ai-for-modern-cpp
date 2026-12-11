@@ -67,9 +67,9 @@ check_cxx_source_compiles([=[
 cmake_pop_check_state()
 
 add_custom_command(OUTPUT "${_embed_include}"
-    COMMAND "${Python3_EXECUTABLE}" "${_embed_dir}/generate_bytes.py"
-        "${_embed_resource}" "${_embed_include}"
-    DEPENDS "${_embed_resource}" "${_embed_dir}/generate_bytes.py"
+    COMMAND "${CMAKE_COMMAND}" "-DINPUT=${_embed_resource}" "-DOUTPUT=${_embed_include}"
+        -P "${_embed_dir}/generate_bytes.cmake"
+    DEPENDS "${_embed_resource}" "${_embed_dir}/generate_bytes.cmake"
     VERBATIM)
 add_custom_target(aimcpp_embed_generated DEPENDS "${_embed_include}")
 # Explicit dependencies cover compilers which do not emit embed depfile entries.
@@ -97,5 +97,5 @@ elseif(AIMCPP_EMBED_API_AVAILABLE AND AIMCPP_ENABLE_EMBED_PREVIEW)
 else()
     message(STATUS "AIMCPP_EMBED=FALLBACK (native embed NOT VERIFIED or preview disabled)")
 endif()
-add_test(NAME embed_generator_tests COMMAND "${Python3_EXECUTABLE}" -B
-    "${CMAKE_CURRENT_SOURCE_DIR}/tests/embed_generator_tests.py")
+add_test(NAME embed_generator_tests COMMAND "${CMAKE_COMMAND}"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/embed_generator_tests.cmake")
