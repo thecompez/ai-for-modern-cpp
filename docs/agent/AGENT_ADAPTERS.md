@@ -14,6 +14,15 @@ not be given write credentials. Verify discovery, one bounded task and
 one negative authority case per client/version. Until actual runs, adapter
 compatibility is structural only, NOT VERIFIED for agent behavior.
 
+## Structural regression gate
+
+Run `cmake -P scripts/check-agent-adapters.cmake` from the knowledge checkout.
+The gate validates the repository-specific Skill front matter subset, names,
+canonical entrypoint routing, one-to-one Claude command coverage and inventory.
+CTest exercises invalid names, missing and orphan commands. This is not a
+general YAML parser, installed-client discovery test, or semantic authority
+test. Client-specific positive and negative trials remain required.
+
 References:
 https://developers.openai.com/api/docs/guides/tools-skills
 https://code.claude.com/docs/en/how-claude-code-works

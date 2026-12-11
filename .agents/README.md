@@ -5,6 +5,7 @@ The skills in this directory are adapters around the canonical policy in
 
 | Skill | Purpose |
 |---|---|
+| `source-command-start-project` | Confirm the approved project identity before creation |
 | `source-command-implement` | Implement the smallest verified change |
 | `source-command-design-architecture` | Select architecture, quality scenarios, ADRs and fitness checks |
 | `source-command-add-module` | Add a documented module boundary |

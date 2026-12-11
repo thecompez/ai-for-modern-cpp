@@ -1474,3 +1474,12 @@ assert_file_contains("CMakeLists.txt" "policy_cli_tests")
 assert_file_contains("CMakeLists.txt" "policy_record_tests")
 assert_file_contains("CMakeLists.txt" "agent_eval_harness_tests")
 assert_file_contains("CMakeLists.txt" "AIMCPP_REQUIRE_QT_BASELINE")
+
+# Adapter and independent evaluation integrity gates.
+foreach(required IN ITEMS scripts/check-agent-adapters.cmake tests/agent_adapter_tests.cmake)
+    assert_file_exists("${required}")
+endforeach()
+assert_file_contains("CMakeLists.txt" "agent_adapter_tests")
+assert_file_contains(".github/workflows/ci.yml" "scripts/check-agent-adapters.cmake")
+assert_file_contains("scripts/agent-eval.cmake" "MANIFEST_SHA256")
+assert_file_contains("scripts/agent-eval.cmake" "DISQUALIFIED PAIR")

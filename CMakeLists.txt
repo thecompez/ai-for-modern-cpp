@@ -74,6 +74,8 @@ if(AIMCPP_BUILD_TESTS)
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/policy_migration_tests.cmake")
     add_test(NAME agent_eval_harness_tests COMMAND "${CMAKE_COMMAND}"
         "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/agent_eval_tests.cmake")
+    add_test(NAME agent_adapter_tests COMMAND "${CMAKE_COMMAND}"
+        "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/agent_adapter_tests.cmake")
 
     include(cmake/SimdReference.cmake)
     include(cmake/HiveEmbedReference.cmake)

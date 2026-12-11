@@ -37,6 +37,9 @@ jobs:
           cmake -DAUDIT=build/source-audit/aimcpp_source_audit -DMANIFEST=tests/fixtures/architecture/architecture.json -P scripts/check-architecture.cmake
           cmake -P scripts/check-policy.cmake
           cmake -P tests/build_architecture_tests.cmake
+          cmake -P scripts/check-agent-adapters.cmake
+          cmake -DROOT="${{ github.workspace }}" -P tests/agent_adapter_tests.cmake
+          cmake -DROOT="${{ github.workspace }}" -P tests/agent_eval_tests.cmake
 
   macos:
     name: macOS Clang project modules
