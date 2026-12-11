@@ -124,6 +124,7 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `SYN-027`: Global fragment, includes, module, imports and namespace are visually separated without altering dependency order.
 - [ ] `SYN-028`: English Doxygen accurately describes public contracts and stays attached; file metadata is factual.
 - [ ] `SYN-029`: Four spaces, no indentation tabs or trailing whitespace, consistent braces and sensible wrapping.
+- [ ] `SYN-013`: Namespace directives are scoped and justified in implementation-only units; no namespace-scope directives in headers/interfaces, no broad std/vendor directives, and lookup/ADL/ownership/API semantics are preserved.
 - [ ] `SYN-030`: Formatter and supplemental layout gate passed or limitations are explicitly recorded; semantic documentation is reviewed.
 
 See [SOURCE_LAYOUT.md](agent/SOURCE_LAYOUT.md).

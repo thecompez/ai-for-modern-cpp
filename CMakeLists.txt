@@ -69,7 +69,46 @@ if(AIMCPP_BUILD_TESTS)
     set_property(TARGET ai-modern-cpp-data-modeling-tests PROPERTY CXX_SCAN_FOR_MODULES OFF)
     add_test(NAME data_modeling_tests COMMAND ai-modern-cpp-data-modeling-tests)
 
+    add_library(aimcpp_namespace_reference)
+    target_sources(aimcpp_namespace_reference
+        PUBLIC FILE_SET CXX_MODULES FILES tests/fixtures/namespace_usage/core.cppm
+        PRIVATE tests/fixtures/namespace_usage/core.cpp)
+    set_property(TARGET aimcpp_namespace_reference PROPERTY CXX_SCAN_FOR_MODULES ON)
+    foreach(scope IN ITEMS consumer file_scope)
+        add_executable(aimcpp_namespace_${scope}_tests
+            tests/fixtures/namespace_usage/${scope}.cpp)
+        target_link_libraries(aimcpp_namespace_${scope}_tests PRIVATE aimcpp_namespace_reference)
+        set_property(TARGET aimcpp_namespace_${scope}_tests PROPERTY CXX_SCAN_FOR_MODULES ON)
+        add_test(NAME namespace_${scope}_tests COMMAND aimcpp_namespace_${scope}_tests)
+    endforeach()
+
     include(CheckCXXSourceCompiles)
+    # Paired lookup probes: qualified calls work; competing directives are ambiguous.
+    check_cxx_source_compiles([=[
+        namespace one { int read() { return 1; } }
+        namespace two { int read() { return 2; } }
+        int main() {
+            using namespace one;
+            using namespace two;
+            return one::read() + two::read() != 3;
+        }
+    ]=] AIMCPP_NAMESPACE_QUALIFIED_CONTROL)
+    if(NOT AIMCPP_NAMESPACE_QUALIFIED_CONTROL)
+        message(FATAL_ERROR "Namespace lookup positive control failed")
+    endif()
+    check_cxx_source_compiles([=[
+        namespace one { int read() { return 1; } }
+        namespace two { int read() { return 2; } }
+        int main() {
+            using namespace one;
+            using namespace two;
+            return read();
+        }
+    ]=] AIMCPP_NAMESPACE_AMBIGUOUS_COMPILES)
+    if(AIMCPP_NAMESPACE_AMBIGUOUS_COMPILES)
+        message(FATAL_ERROR "Ambiguous namespace lookup unexpectedly compiled")
+    endif()
+
     check_cxx_source_compiles([=[
         #include <atomic>
         #include <memory>

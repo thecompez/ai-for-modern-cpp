@@ -43,6 +43,7 @@ After reading this file, load the applicable canonical policy files listed above
 | API, production security, reliability, observability, dependencies, packaging or deployment | `docs/agent/production/PRODUCTION_ENGINEERING.md` |
 | Understand repository structure or introduce a subsystem | `docs/agent/ARCHITECTURE.md` |
 | Add or change a C++ module | `docs/agent/MODULES.md`, `docs/agent/NAMING.md`, `docs/agent/SYNTAX_AND_STYLE.md`, and `docs/agent/SOURCE_LAYOUT.md` |
+| Audit namespace usage, using-directives, aliases or name lookup | `docs/agent/NAMESPACE_USAGE.md`, `docs/agent/MODULES.md`, and `docs/agent/MODERN_LANGUAGE.md` |
 | Write or review C++ syntax, identifiers, or formatting | `docs/agent/SOURCE_LAYOUT.md`, `docs/agent/SYNTAX_AND_STYLE.md` and `docs/agent/NAMING.md`; also `docs/agent/ATTRIBUTES.md` when attributes are involved |
 | Design or review aggregates, domain values, metadata, or static architectural contracts | `docs/agent/DATA_MODELING.md`, `docs/agent/API_DESIGN.md`, and applicable safety/performance guides |
 | Design or review a public API | `docs/agent/API_DESIGN.md`, `docs/agent/ERRORS_AND_RESOURCES.md`, and `docs/agent/ATTRIBUTES.md` for attribute contracts; `docs/agent/SAFETY_AND_LIFETIME.md` when borrowing or concurrency applies |

@@ -95,8 +95,21 @@ Modern syntax is a correctness and readability contract, not optional polish.
   business logic when a language feature can express the same intent.
 - **SYN-012** — Declare one logical object per statement and avoid hidden
   mutation, comma expressions, and dense clever expressions.
-- **SYN-013** — `using namespace` is forbidden at namespace scope in project
-  code; narrow function-local usage MAY be accepted when unambiguous.
+- **SYN-013** — Scoped namespace usage and name lookup: define members in
+  their owning namespace; prefer qualified names, a meaningful namespace
+  alias or a selective using-declaration when appropriate. Using-directives
+  MUST NOT appear at namespace scope in headers or module interface units
+  (including exported and non-exported sections). In non-interface
+  implementation units, entry points, tests and benchmarks, a narrow
+  project-owned namespace MAY be nominated at function/block scope; a
+  namespace-scope directive MAY be used in a cohesive implementation-only
+  translation unit when its broader lookup effects are reviewed and justified.
+  Prefer the smallest useful scope. Broad `using namespace std;` and
+  third-party namespace directives MUST NOT be introduced; narrowly scoped
+  literal namespaces are permitted when required. Do not use directives to
+  change declaration ownership or public exports. Preserve overload resolution,
+  ADL, hiding, linkage and API/ABI; never shorten names mechanically. Read
+  `docs/agent/NAMESPACE_USAGE.md` for the decision and verification rules.
 - **SYN-014** — Use `noexcept` only when the contract can be upheld; destructors
   and move operations SHOULD state the guarantee when it affects generic code.
 - **SYN-015** — Braces are required for control-flow bodies, including

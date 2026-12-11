@@ -46,7 +46,9 @@ Move code to `.cpp` when it:
 
 ## Canonical Shape
 
-Apply [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) (SYN-024–SYN-030) to both interface
+Apply [NAMESPACE_USAGE.md](NAMESPACE_USAGE.md) (SYN-013) to ownership, imports,
+interface and implementation lookup. Import does not introduce a namespace into
+unqualified lookup. Apply [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) (SYN-024–SYN-030) to both interface
 and implementation units: separate module sections and independent declarations;
 keep attached documentation and template prefixes with their declaration.
 

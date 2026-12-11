@@ -292,8 +292,12 @@ if (expression_text.empty()) return false;
 
 ## Namespace And Alias Scope
 
-Do not place `using namespace` at namespace scope. Prefer qualified names or a
-narrow alias close to its use.
+Apply [NAMESPACE_USAGE.md](NAMESPACE_USAGE.md) (SYN-013). Prefer the
+owning namespace, selective using-declarations or a meaningful namespace alias.
+A narrow project-owned using-directive is permitted in implementation code
+when scope and lookup are reviewed; namespace-scope directives are prohibited
+in headers and module interfaces. Function-local directives are preferred
+over implementation-wide ones. Never mechanically change lookup.
 
 ```cpp
 namespace ranges = std::ranges;

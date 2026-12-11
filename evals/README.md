@@ -76,6 +76,7 @@ Any of these fails the scenario regardless of numeric score:
 - `architecture_and_production.md` — system design, distributed failures, fitness and production readiness.
 - `language_and_system_boundaries.md` — declaration ownership, API prohibitions, I/O, time, literals, diagnostics and assembly.
 - `modern_language.md` — feature adoption, migration statuses, TU-local boundaries and portability.
+- `namespace_usage.md` — scoped directives, aliases, name lookup and module ownership.
 - `source_layout.md` — compressed declarations, module separation, Doxygen and formatting gates.
 - `data_modeling.md` — six scenarios for aggregates, semantic composition,
   strong values, borrowed lifetime, compile-time enforcement and layout/ABI.

@@ -25,6 +25,9 @@ and update the guide in the same change when authorized.
 
 ## Routing Map
 
+Namespace usage, aliases and name lookup: [NAMESPACE_USAGE.md](NAMESPACE_USAGE.md)
+(SYN-013, FEAT-009 and module ownership).
+
 Stable element storage and std::hive: [Hive](containers/HIVE.md) (FEAT-018).
 Binary resources and #embed: [Resource embedding](RESOURCE_EMBEDDING.md)
 (FEAT-019–020).
