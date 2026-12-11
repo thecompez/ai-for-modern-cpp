@@ -26,6 +26,25 @@ selected IDs, read paths, constraints, ownership, decisions, open failures and
 next acceptance gate. Recheck actual state. No stale summary overrides
 canonical policy or human intent.
 
+## Conversational and MCP clients
+
+For read-only status and progress polling, request the smallest supported
+structured view. Keep the exact state, revision or checkpoint identity,
+phase/step, session ID, exit status and evidence references. If a tool has
+no compact view, a client-side projection may be used only after validating
+its structured response. Do not replace the original evidence. Expand the
+full status, relevant source and causal diagnostics before planning, repair,
+resume after failure or acceptance review. Missing evidence is not success.
+
+When a conversational session already holds complete applicable guidance,
+reuse it by pinned revision and path; on revision drift, uncertainty or
+context loss, rehydrate the required content. Do not use an abbreviated
+policy pack as a substitute for mandatory complete applicable rules.
+Batch independent reads when supported, return only task-relevant fields,
+and avoid reloading the same unchanged context. Record observed response
+bytes, elapsed time, tool calls and acceptance separately; report actual
+model tokens or subscription usage only when the client exposes them.
+
 The skill adapters use progressive disclosure; their existence does not
 guarantee a client loads them. Verify discovery in each installed client.
 References:
