@@ -90,6 +90,7 @@ run_required_step(
     "Qt baseline CTest"
     "${AIMCPP_CTEST_COMMAND}"
     --test-dir "${fixtureBuildDirectory}"
+    --verbose
     --output-on-failure
     --no-tests=error
 )
