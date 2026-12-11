@@ -178,7 +178,11 @@ jobs:
       - name: Configure with Qt required
         run: cmake -S . -B build/qt -G Ninja -DCMAKE_BUILD_TYPE=Debug -DAIMCPP_VERIFY_QT_BASELINE=ON -DAIMCPP_REQUIRE_QT_BASELINE=ON
       - name: Clean Qt fixture build, lint and runtime smoke
+        env:
+          LANG: C.UTF-8
+          LC_ALL: C.UTF-8
         run: |
+          test "$(locale charmap)" = UTF-8
           export XDG_RUNTIME_DIR="$(mktemp -d)"
           chmod 700 "$XDG_RUNTIME_DIR"
           fc-match sans-serif

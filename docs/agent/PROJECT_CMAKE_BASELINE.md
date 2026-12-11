@@ -286,7 +286,14 @@ The smoke contract is part of the generated application: `--smoke-test` must
 fail on root-component creation failure, reach an explicit application-ready
 state, and instantiate the primary path's lazy dialogs, popups, delegates, and
 editors. Exiting successfully after a fixed timer is not sufficient. The
-`QT_FATAL_WARNINGS=1` test environment makes project-caused Qt/QML warnings
+On Linux headless CI, provision a supported UTF-8 locale and verify it (for
+Fedora/glibc, `LANG=C.UTF-8 LC_ALL=C.UTF-8` and `locale charmap`). Qt can
+emit a fatal-warning-triggering locale diagnostic before loading QML. Set
+`QT_FORCE_STDERR_LOGGING=1` in smoke tests to capture messages on builds
+with system logging backends. Do not suppress warnings or change global
+application locale just to pass CI.
+
+The `QT_FATAL_WARNINGS=1` test environment makes project-caused Qt/QML warnings
 fatal; a narrowly documented platform warning may be handled by an exact test
 allowlist, never by disabling warning checks globally.
 
