@@ -60,13 +60,19 @@ function(_aimcpp_safety_hardening target)
         #endif
         int main() { return 0; }
     " AIMCPP_SAFETY_LIBCPP)
+    # <version> need not expose MSVC's yvals.h hardening controls.
+    # Probe a container header and the actual per-container setting.
+    set(CMAKE_REQUIRED_DEFINITIONS "-D_MSVC_STL_HARDENING=1")
     check_cxx_source_compiles("
-        #include <version>
-        #if !defined(_MSVC_STL_VERSION) || !defined(_MSVC_STL_HARDENING)
-        #error Unsupported MSVC STL hardening
+        #include <vector>
+        #if !defined(_MSVC_STL_VERSION) || !defined(_MSVC_STL_UPDATE) || _MSVC_STL_UPDATE < 202503L
+        #error Unsupported MSVC STL version
         #endif
-        int main() { return 0; }
-    " AIMCPP_SAFETY_MSVC_STL)
+        #if !defined(_MSVC_STL_HARDENING_VECTOR) || _MSVC_STL_HARDENING_VECTOR != 1
+        #error Unsupported MSVC vector hardening
+        #endif
+        int main() { std::vector<int> values{42}; return values[0] != 42; }
+    " AIMCPP_SAFETY_MSVC_STL_VECTOR)
     cmake_pop_check_state()
     get_target_property(importStd ${target} CXX_MODULE_STD)
     if(importStd OR CMAKE_CXX_MODULE_STD)
@@ -78,7 +84,7 @@ function(_aimcpp_safety_hardening target)
     elseif(AIMCPP_SAFETY_LIBCPP)
         set(definition "_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE")
         set(backend "libc++ extensive")
-    elseif(AIMCPP_SAFETY_MSVC_STL)
+    elseif(AIMCPP_SAFETY_MSVC_STL_VECTOR)
         set(definition "_MSVC_STL_HARDENING=1")
         set(backend "MSVC STL")
     else()

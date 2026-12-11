@@ -1455,6 +1455,7 @@ foreach(required IN ITEMS docs/FRAMEWORK_ROADMAP.md docs/agent/AGENT_GOVERNANCE.
     policy/routes.tsv schemas/policy-lock.schema.json schemas/checkpoint.schema.json schemas/evidence.schema.json
     src/policy/policy.cppm src/policy/policy.cpp src/cli/main.cpp
     scripts/RecordValidation.cmake scripts/verify-record.cmake scripts/agent-eval.cmake
+    scripts/AuthorityRevision.cmake scripts/plan-policy-migration.cmake tests/policy_migration_tests.cmake
     tests/policy_cli_tests.cmake tests/record_tests.cmake tests/agent_eval_tests.cmake
     cmake/AdvancedReference.cmake tests/advanced_engineering_tests.cpp
     .github/copilot-instructions.md .cursor/rules/aimcpp.mdc GEMINI.md

@@ -256,6 +256,32 @@ auto registryJson(const Rules& rules, const Selection& selected) -> string
     return result + "\n]}\n";
 }
 
+auto contextJson(const Rules& rules, const Selection& selected, const fs::path& root) -> string
+{
+    std::set<string> guides{"AGENTS.md"};
+    std::set<string> sources;
+    std::size_t ruleBytes{};
+    for (const auto& id : selected) {
+        const auto& rule = rules.at(id);
+        ruleBytes += rule.text.size();
+        sources.insert(rule.source);
+        guides.insert(rule.guides.begin(), rule.guides.end());
+    }
+
+    std::size_t guideBytes{};
+    for (const auto& path : guides) {
+        guideBytes += read(root, path).size();
+    }
+    auto registry = registryJson(rules, selected);
+    return "{\"schema\":1,\"status\":\"NOT VERIFIED\",\"purpose\":\"routing plan only\","
+           "\"selected_rule_count\":" +
+           std::to_string(selected.size()) +
+           ",\"selected_rule_text_bytes\":" + std::to_string(ruleBytes) +
+           ",\"guide_bytes\":" + std::to_string(guideBytes) +
+           ",\"required_guides\":" + array(guides) + ",\"canonical_sources\":" + array(sources) +
+           ",\"registry\":" + registry + "}\n";
+}
+
 auto difference(const Rules& before, const Rules& after) -> string
 {
     string result;

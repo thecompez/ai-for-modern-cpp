@@ -14,6 +14,12 @@ cmake -DKIND=checkpoint -DRECORD=checkpoint.json -DEXPECTED_REVISION=<authority-
   -P scripts/verify-record.cmake
 ```
 
+For actual Git authority binding, additionally pass
+`-DVERIFY_AUTHORITY_GIT=ON -DEXPECTED_REPOSITORY=thecompez/ai-for-modern-cpp`.
+This checks exact HEAD and scoped clean authority paths, including ignored
+and untracked files. The repository label is compared with the lock, not
+authenticated by a network call. Supply independently reviewed revisions.
+
 This is a limited structural/integrity validator, not a general JSON Schema
 engine, trusted signature service or independent test executor. It cannot
 authenticate the approver, establish that a log is genuine or prove a command

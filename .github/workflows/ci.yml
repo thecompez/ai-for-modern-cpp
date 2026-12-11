@@ -171,11 +171,15 @@ jobs:
     container: fedora:43
     steps:
       - name: Install toolchain and Qt
-        run: dnf install --assumeyes gcc-c++ cmake ninja-build git sqlite-devel qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtbase-gui
+        run: dnf install --assumeyes gcc-c++ cmake ninja-build git sqlite-devel qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtbase-gui fontconfig dejavu-sans-fonts
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Configure with Qt required
         run: cmake -S . -B build/qt -G Ninja -DCMAKE_BUILD_TYPE=Debug -DAIMCPP_VERIFY_QT_BASELINE=ON -DAIMCPP_REQUIRE_QT_BASELINE=ON
       - name: Clean Qt fixture build, lint and runtime smoke
-        run: ctest --test-dir build/qt -V -R '^qt_quick_baseline_integration$' --no-tests=error
+        run: |
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          fc-match sans-serif
+          ctest --test-dir build/qt -V -R '^qt_quick_baseline_integration$' --no-tests=error

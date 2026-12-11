@@ -34,6 +34,12 @@ using Selection = std::set<std::string>;
 /** @brief Render the selected canonical rules as JSON without duplicating stored policy text. */
 [[nodiscard]] auto registryJson(const Rules& rules, const Selection& selected) -> std::string;
 
+/** @brief Render a machine-readable context plan and deduplicated input byte counts. */
+[[nodiscard]] auto contextJson(
+    const Rules& rules,
+    const Selection& selected,
+    const std::filesystem::path& root) -> std::string;
+
 /** @brief Compare rule text and routing metadata between independently reviewed checkouts. */
 [[nodiscard]] auto difference(const Rules& before, const Rules& after) -> std::string;
 

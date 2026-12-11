@@ -136,7 +136,7 @@ if(MY_APP_BUILD_TESTS)
         add_test(NAME app.qml.smoke COMMAND MyApp --smoke-test)
         set_tests_properties(app.qml.smoke PROPERTIES
             ENVIRONMENT
-                "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Basic;QT_FATAL_WARNINGS=1"
+                "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Basic;QT_QUICK_BACKEND=software;QT_FATAL_WARNINGS=1"
             TIMEOUT 30
         )
     endif()

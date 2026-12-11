@@ -69,6 +69,9 @@ if(AIMCPP_BUILD_TESTS)
     add_test(NAME policy_record_tests COMMAND "${CMAKE_COMMAND}"
         "-DCLI=$<TARGET_FILE:aimcpp>" "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/record_tests.cmake")
+    add_test(NAME policy_migration_tests COMMAND "${CMAKE_COMMAND}"
+        "-DCLI=$<TARGET_FILE:aimcpp>" "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/policy_migration_tests.cmake")
     add_test(NAME agent_eval_harness_tests COMMAND "${CMAKE_COMMAND}"
         "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/agent_eval_tests.cmake")
 

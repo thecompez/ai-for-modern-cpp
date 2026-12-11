@@ -41,15 +41,16 @@ function(run_required_step stepName)
         COMMAND ${ARGN}
         RESULT_VARIABLE stepResult
         OUTPUT_FILE "${logPath}"
-        ERROR_FILE "${logPath}"
+        ERROR_FILE "${logPath}.stderr"
         TIMEOUT "${AIMCPP_QT_STEP_TIMEOUT}"
     )
 
     if(NOT "${stepResult}" STREQUAL "0")
         file(READ "${logPath}" stepOutput)
+        file(READ "${logPath}.stderr" stepError)
         message(FATAL_ERROR
             "${stepName} failed: ${stepResult}\n"
-            "${stepOutput}"
+            "${stepOutput}\n${stepError}"
         )
     endif()
 

@@ -37,6 +37,13 @@ executable and core test, plus the native policy CLI and its module, not unrelat
 | AUDIT | adds experimental C++ -fanalyzer | adds clang-tidy for Ninja/Makefiles | adds /analyze; optional explicitly supplied ruleset |
 | EXPERIMENTAL | same analyzer; no WG21 profile implementation | adds experimental invalidation warnings | no experimental backend; explicit unavailable result |
 
+The MSVC hardening probe uses the actual vector header, the STL update
+version (VS 2022 17.14 or newer) and the enabled vector hardening control.
+A version header alone need not expose the hardening macros. See
+https://github.com/microsoft/STL/wiki/VS-2022-Changelog#vs-2022-1714 and
+https://github.com/microsoft/STL/wiki/STL-Hardening.
+A successful probe establishes compilation, not Windows runtime rejection.
+
 The profiles are not equivalent detection guarantees. Some GCC diagnostics
 depend on optimization; test Debug and optimized configurations. Clang's
 lifetime analysis is incomplete. MSVC /analyze is not automatic activation of

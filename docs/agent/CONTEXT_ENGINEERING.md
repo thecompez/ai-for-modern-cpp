@@ -15,7 +15,11 @@ and includes canonical source paths; a human/agent must resolve applicability
 and read coupled guides. Unknown selectors or malformed metadata fail closed.
 Do not rely on keyword filtering to decide that an applicable rule is absent.
 Use the full routed families if task classification is uncertain.
-Measure bytes loaded, not assumed token counts. Do not reread unchanged
+The context/audit JSON plan reports selected rule-text bytes and the deduplicated
+required-guide bytes (including AGENTS.md). These are input-size estimates,
+not measured client token counts or proof of actual model ingestion.
+Read the listed complete applicable guides; canonical source paths provide
+provenance. Measure bytes loaded, not assumed token counts. Do not reread unchanged
 content gratuitously; use the exact revision/hash when reusing.
 After context compaction or handoff, rehydrate task intent, authority revision,
 selected IDs, read paths, constraints, ownership, decisions, open failures and

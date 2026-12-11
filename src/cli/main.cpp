@@ -100,9 +100,7 @@ auto run(std::filesystem::path root, std::vector<std::string> args) -> int
              "CHG",
              "REP",
              "GOV"});
-        std::println(
-            "Routing plan only; source compliance NOT VERIFIED. Read complete applicable guides.");
-        std::print("{}", registryJson(rules, select(rules, root, requested)));
+        std::print("{}", contextJson(rules, select(rules, root, requested), root));
         return 0;
     }
 

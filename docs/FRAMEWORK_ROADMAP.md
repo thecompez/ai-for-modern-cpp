@@ -13,7 +13,7 @@ model runtime. Each status below distinguishes implementation from acceptance.
 | P05 | Specs, records and handoffs | JSON schemas + CMake structure/hash checks; independent acceptance required |
 | P06 | Paired agent evaluation | Offline collector, blind export and scoring; real model trials NOT VERIFIED |
 | P07 | Multi-agent coordination | Ownership/handoff protocol; actual parallel client integration NOT VERIFIED |
-| P08 | Distribution and migration | Local revision diff and lock validation; no automatic network fetch or migration |
+| P08 | Distribution and migration | Exact Git revision/clean authority checks, lock and selection diff tested with isolated Git history; no automatic network fetch or consumer mutation |
 | P09 | Advanced C++ | Runtime reference and feature probes; unsupported and platform-specific features explicitly NOT VERIFIED |
 | P10 | Agent adapters and CI | Codex/Claude/Copilot/Cursor/Gemini adapters; actual client discovery/behavior and hosted CI require separate evidence |
 
