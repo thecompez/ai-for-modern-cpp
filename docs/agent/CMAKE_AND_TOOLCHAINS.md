@@ -71,6 +71,13 @@ toolchain matrix, Ubuntu caveat, a working-shaped standalone probe, and
 required clean build and tests. Do not alter the portable baseline without
 explicit approval.
 
+## Optional Pre-Safety
+
+For compiler-assisted safety without changing the language standard, use
+[Pre-Safety](PRE_SAFETY.md) (BLD-018–BLD-019). The copy-ready module is
+`cmake/AimcppPreSafety.cmake`. Apply it explicitly to owned targets and
+qualify the selected compiler, frontend, STL and module configuration.
+
 ## Target-Based CMake
 
 ```cmake

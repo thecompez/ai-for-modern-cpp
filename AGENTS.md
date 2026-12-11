@@ -4,7 +4,8 @@ Read this file before any task. The canonical normative rules have moved to
 `docs/policy/`; this bootstrap is the authoritative routing contract.
 Read [FOUNDATIONS](docs/policy/FOUNDATIONS.md) and
 [VERIFICATION_AND_DELIVERY](docs/policy/VERIFICATION_AND_DELIVERY.md) for
-every task. Read the complete applicable policy families below before
+every task, along with [AGENT_GOVERNANCE](docs/policy/AGENT_GOVERNANCE.md).
+Read the complete applicable policy families below before
 planning or editing; do not rely on summaries or rule names alone.
 
 | Policy | Applicability |
@@ -15,6 +16,7 @@ planning or editing; do not rely on summaries or rule names alone.
 | [PLATFORM_AND_BUILD](docs/policy/PLATFORM_AND_BUILD.md) | Platform, Qt, packaging, CMake and toolchain changes |
 | [VERIFICATION_AND_DELIVERY](docs/policy/VERIFICATION_AND_DELIVERY.md) | Every task: verification, security, documentation, delivery and reporting |
 | [SYSTEM_DESIGN](docs/policy/SYSTEM_DESIGN.md) | New systems, architecture decisions, distributed or production changes |
+| [AGENT_GOVERNANCE](docs/policy/AGENT_GOVERNANCE.md) | Every task: trust, scope, authority, context and evidence |
 
 MUST/MUST NOT are binding; SHOULD deviations need rationale; MAY is
 conditional. Human/platform authority takes precedence. Detailed guides
@@ -58,6 +60,7 @@ After reading this file, load the applicable canonical policy files listed above
 | Design or review a public API | `docs/agent/API_DESIGN.md`, `docs/agent/ERRORS_AND_RESOURCES.md`, and `docs/agent/ATTRIBUTES.md` for attribute contracts; `docs/agent/SAFETY_AND_LIFETIME.md` when borrowing or concurrency applies |
 | Add or audit C++ attributes, annotations, or attribute portability | `docs/agent/ATTRIBUTES.md` and `docs/agent/SYNTAX_AND_STYLE.md` |
 | Add ownership, handles, files, sockets, or threads | `docs/agent/ERRORS_AND_RESOURCES.md` and `docs/agent/SAFETY_AND_LIFETIME.md` |
+| Async/concurrency, PMR, mdspan/linalg, compile-time reflection, ABI or FFI | `docs/agent/ADVANCED_ENGINEERING.md` and applicable safety/build guides |
 | Process untrusted data, binary packets, ranges, coroutines, integer sizes or concurrent state | `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Select or migrate std::hive, stable element storage or churn-heavy containers | `docs/agent/containers/HIVE.md` and applicable safety/performance guides |
 | Embed binary resources, #embed or generated initializer fallback | `docs/agent/RESOURCE_EMBEDDING.md` and applicable build/security guides |
@@ -74,6 +77,7 @@ After reading this file, load the applicable canonical policy files listed above
 | Design or implement a Qt graphical interface | `docs/agent/QT_QUICK_UI.md`, `docs/agent/ARCHITECTURE.md`, and `docs/agent/NAMING.md` |
 | Generate a new Qt Quick/C++ project baseline | `docs/agent/PROJECT_CMAKE_BASELINE.md`, `docs/agent/QT_QUICK_UI.md`, and `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
 | Change CMake, compilers, modules, or standard-library integration | `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
+| Enable or audit compiler-assisted Pre-Safety | `docs/agent/PRE_SAFETY.md`, `docs/agent/CMAKE_AND_TOOLCHAINS.md`, and `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Add or change behavior | `docs/agent/TESTING_AND_VERIFICATION.md` |
 | Start or resume a continuous project/roadmap mission (`execute`, `resume`) | `docs/agent/EXECUTION_DISCIPLINE.md`, `docs/agent/ROADMAP_AND_STATUS.md`, and the project's canonical roadmap/checkpoint |
 | Create, update, audit or display a roadmap, phase status or project progress (`status`) | `docs/agent/ROADMAP_AND_STATUS.md` and canonical project evidence |
@@ -81,7 +85,12 @@ After reading this file, load the applicable canonical policy files listed above
 | Diagnose a known build or module failure | `docs/agent/COMMON_FAILURES.md` |
 | Learn approved and forbidden code shapes | `docs/agent/PATTERNS.md` |
 | Review a change | `docs/REVIEW.md` and all guides touched by the diff |
-| Evaluate agent behavior | `evals/README.md` and the relevant scenario suite |
+| Evaluate agent behavior | `evals/README.md`, `evals/CONTROLLED_EVALUATION.md` and the relevant scenario suite |
+| Select, audit or migrate policy | `docs/agent/POLICY_MIGRATION.md`, `docs/agent/CONTEXT_ENGINEERING.md` |
+| Resolve agent authority, approvals, tool access or exceptions | `docs/agent/AGENT_GOVERNANCE.md` |
+| Specify requirements and acceptance traceability | `docs/agent/SPEC_DRIVEN_DEVELOPMENT.md`, `docs/agent/RECORD_VALIDATION.md` |
+| Delegate independent work or recover shared state | `docs/agent/MULTI_AGENT_ENGINEERING.md` |
+| Adapt to a coding-agent client | `docs/agent/AGENT_ADAPTERS.md` |
 
 Do not load every detailed guide by default. Route by task, then read each
 selected guide completely.

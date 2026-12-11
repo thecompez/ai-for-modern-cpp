@@ -11,6 +11,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+include(cmake/AimcppPreSafety.cmake)
+
 add_library(ai_modern_cpp_core)
 
 target_compile_features(ai_modern_cpp_core PUBLIC cxx_std_26)
@@ -31,6 +33,18 @@ add_executable(ai-modern-cpp src/main.cpp)
 target_link_libraries(ai-modern-cpp PRIVATE ai_modern_cpp_core)
 target_compile_features(ai-modern-cpp PRIVATE cxx_std_26)
 set_property(TARGET ai-modern-cpp PROPERTY CXX_SCAN_FOR_MODULES ON)
+aimcpp_enable_pre_safety(ai_modern_cpp_core)
+aimcpp_enable_pre_safety(ai-modern-cpp)
+
+add_library(aimcpp_policy)
+target_sources(aimcpp_policy PUBLIC FILE_SET CXX_MODULES FILES src/policy/policy.cppm
+    PRIVATE src/policy/policy.cpp)
+set_property(TARGET aimcpp_policy PROPERTY CXX_SCAN_FOR_MODULES ON)
+add_executable(aimcpp src/cli/main.cpp)
+target_link_libraries(aimcpp PRIVATE aimcpp_policy)
+set_property(TARGET aimcpp PROPERTY CXX_SCAN_FOR_MODULES ON)
+aimcpp_enable_pre_safety(aimcpp_policy)
+aimcpp_enable_pre_safety(aimcpp)
 
 if(AIMCPP_BUILD_TESTS)
     enable_testing()
@@ -47,10 +61,20 @@ if(AIMCPP_BUILD_TESTS)
     target_compile_features(ai-modern-cpp-tests PRIVATE cxx_std_26)
     set_property(TARGET ai-modern-cpp-tests PROPERTY CXX_SCAN_FOR_MODULES ON)
 
+    aimcpp_enable_pre_safety(ai-modern-cpp-tests)
     add_test(NAME core_tests COMMAND ai-modern-cpp-tests)
+    add_test(NAME policy_cli_tests COMMAND "${CMAKE_COMMAND}"
+        "-DCLI=$<TARGET_FILE:aimcpp>" "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/policy_cli_tests.cmake")
+    add_test(NAME policy_record_tests COMMAND "${CMAKE_COMMAND}"
+        "-DCLI=$<TARGET_FILE:aimcpp>" "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/record_tests.cmake")
+    add_test(NAME agent_eval_harness_tests COMMAND "${CMAKE_COMMAND}"
+        "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/agent_eval_tests.cmake")
 
     include(cmake/SimdReference.cmake)
     include(cmake/HiveEmbedReference.cmake)
+    include(cmake/AdvancedReference.cmake)
     if(CMAKE_GENERATOR STREQUAL "Ninja" AND NOT CMAKE_CROSSCOMPILING)
         add_test(NAME embed_rebuild_integration COMMAND "${CMAKE_COMMAND}"
             "-DCTEST=${CMAKE_CTEST_COMMAND}" "-DNINJA=${CMAKE_MAKE_PROGRAM}"
@@ -234,6 +258,10 @@ if(AIMCPP_BUILD_TESTS)
         ON
     )
 
+    option(AIMCPP_REQUIRE_QT_BASELINE "Fail if the requested Qt integration fixture is unavailable" OFF)
+    if(AIMCPP_REQUIRE_QT_BASELINE AND NOT AIMCPP_VERIFY_QT_BASELINE)
+        message(FATAL_ERROR "Required Qt baseline cannot be disabled")
+    endif()
     if(AIMCPP_VERIFY_QT_BASELINE)
         find_package(Qt6 6.6 QUIET COMPONENTS Quick Qml QuickControls2)
 
@@ -263,6 +291,9 @@ if(AIMCPP_BUILD_TESTS)
                 "AIMCPP_QT_BASELINE=ENABLED (Qt ${Qt6_VERSION})"
             )
         else()
+            if(AIMCPP_REQUIRE_QT_BASELINE)
+                message(FATAL_ERROR "Required Qt 6.6+ Quick/Qml/QuickControls2 unavailable")
+            endif()
             message(STATUS
                 "AIMCPP_QT_BASELINE=NOT VERIFIED (Qt 6.6+ Quick/Qml/QuickControls2 unavailable)"
             )

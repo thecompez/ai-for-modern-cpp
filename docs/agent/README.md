@@ -25,6 +25,12 @@ and update the guide in the same change when authorized.
 
 ## Routing Map
 
+Agentic governance, context and consumer policy migration:
+[Governance](AGENT_GOVERNANCE.md), [Context](CONTEXT_ENGINEERING.md),
+[Policy migration](POLICY_MIGRATION.md), [Records](RECORD_VALIDATION.md),
+[Specification](SPEC_DRIVEN_DEVELOPMENT.md), [Multi-agent](MULTI_AGENT_ENGINEERING.md),
+[Adapters](AGENT_ADAPTERS.md), [Advanced C++](ADVANCED_ENGINEERING.md).
+
 Namespace usage, aliases and name lookup: [NAMESPACE_USAGE.md](NAMESPACE_USAGE.md)
 (SYN-013, FEAT-009 and module ownership).
 
@@ -49,6 +55,7 @@ SIMD, vectorization, CPU dispatch, data layout and cache work: load
 | How should I design for performance, profile, benchmark or prevent regressions? | `PERFORMANCE.md` (rules, diagrams and in-place code), with `PERFORMANCE_EXAMPLES.md` for extended exercises, then `TESTING_AND_VERIFICATION.md` and relevant safety guides |
 | Which C++ syntax and style shape is required? | `SYNTAX_AND_STYLE.md` and `SOURCE_LAYOUT.md` (SYN-024–SYN-030) |
 | When should I use or avoid C++ attributes? | `ATTRIBUTES.md`, then `SYNTAX_AND_STYLE.md` as needed |
+| Enable optional compiler-assisted safety? | `PRE_SAFETY.md`, `CMAKE_AND_TOOLCHAINS.md` (SAFE-021–SAFE-028, BLD-018–BLD-019) |
 | Is this input/view/thread/coroutine code memory-safe and validated? | `SAFETY_AND_LIFETIME.md`, then `ERRORS_AND_RESOURCES.md` as needed |
 | Can container capacity, invalidation, arithmetic or object lifetime introduce UB? | `SAFETY_AND_LIFETIME.md` (SAFE-014–SAFE-020), then `PATTERNS.md` |
 | Which new C++20, C++23 or C++26 feature fits here? | `CPP20_26_FEATURES.md`, `MODERN_LANGUAGE.md` (FEAT-007–FEAT-010) and the relevant safety/attribute guide |

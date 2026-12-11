@@ -76,6 +76,7 @@ Any of these fails the scenario regardless of numeric score:
 - `architecture_and_production.md` — system design, distributed failures, fitness and production readiness.
 - `language_and_system_boundaries.md` — declaration ownership, API prohibitions, I/O, time, literals, diagnostics and assembly.
 - `modern_language.md` — feature adoption, migration statuses, TU-local boundaries and portability.
+- `agent_governance.md` — trust, policy drift, handoff and advanced capability.
 - `namespace_usage.md` — scoped directives, aliases, name lookup and module ownership.
 - `source_layout.md` — compressed declarations, module separation, Doxygen and formatting gates.
 - `data_modeling.md` — six scenarios for aggregates, semantic composition,
@@ -110,3 +111,6 @@ Rule or eval update required:
 
 An eval failure is useful only when it produces a concrete improvement to the
 knowledge contract, workflow, pattern catalog, or executable proof.
+
+- [pre_safety.md](pre_safety.md) — optional compiler-assisted safety, unsupported
+  capabilities, ABI/module consistency, and diagnostic evidence (SAFE-021–028).

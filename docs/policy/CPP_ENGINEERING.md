@@ -61,12 +61,16 @@ See `docs/agent/NAMING.md`.
 
 Modern syntax is a correctness and readability contract, not optional polish.
 
-- **SYN-001** — Function return syntax MUST optimize readability rather than
-  enforce one mechanical form. Leading return types SHOULD be used for simple,
-  immediately recognizable results such as `void`, `bool`, numeric types, and
-  short domain types. Trailing return types SHOULD be used when required by the
-  language or when they materially improve a dependent, complex, or multiline
-  declaration.
+- **SYN-001** — Prefer uniform explicit trailing return types (`auto f() -> R`)
+  in new project-owned declarations and definitions, including `void` and
+  simple scalar results. This is a readability convention, not deduced auto
+  or a performance feature. Constructors, destructors, conversion functions
+  and other declarations without an explicit return type follow their language
+  grammar. Preserve intentional deduced returns, external/generated interfaces
+  and established compatible project style when justified. An explicit scoped
+  style migration MAY normalize existing declarations and definitions together;
+  MUST preserve type, qualifiers, overloads, constraints, lookup, ABI and behavior.
+  Do not mechanically rewrite unrelated functions during functional changes.
 - **SYN-002** — Variables MUST be initialized at declaration; default member
   initializers SHOULD establish safe object state.
 - **SYN-003** — Use `const`, `constexpr`, `consteval`, and `constinit` whenever
@@ -420,6 +424,25 @@ examples, feature gates, and failure modes: `docs/agent/SAFETY_AND_LIFETIME.md`.
   apply the smallest justified repair and verify relevant negative cases.
   Passing sanitizer tests MUST NOT be reported as proof of no UB.
 
+- **SAFE-021** — Optional compiler-assisted Pre-Safety MUST preserve the
+  selected ISO language level and all ordinary safety rules when disabled.
+- **SAFE-022** — Selected diagnostics MUST be capability-probed for the actual
+  compiler, frontend, STL and configuration; unsupported required checks fail.
+- **SAFE-023** — Experimental safety mechanisms MUST be explicitly opted into,
+  isolated from portable APIs and assessed for false positives and fallback.
+- **SAFE-024** — Hardening and instrumentation MUST preserve consistent
+  producer/consumer settings, module BMIs and ABI/ODR boundaries.
+- **SAFE-025** — Static diagnostics and runtime sanitizers MUST be reported
+  separately; incompatible sanitizers require separate builds.
+- **SAFE-026** — Compiler checks MUST NOT be claimed as formal UB-free or
+  memory-safe language guarantees or as WG21 adoption.
+- **SAFE-027** — Safety claims MUST cite positive and diagnostic-specific
+  negative tests; missing coverage is NOT VERIFIED.
+- **SAFE-028** — Replace vendor facilities with standardized equivalents only
+  after verifying status, semantics, compatibility and regression evidence.
+
+See `docs/agent/PRE_SAFETY.md`.
+
 ## 11B. C++20/23/26 Feature Adoption Rules
 
 The feature guide `docs/agent/CPP20_26_FEATURES.md` explains preferred
@@ -518,8 +541,14 @@ structured errors, coroutines, diagnostics, and concurrency.
 - **FEAT-019** — Use C++26 #embed only for controlled, bounded immutable build resources. Probe __cpp_pp_embed and the exact directive/parameters; distinguish missing and empty resources, preserve bytes and explicit length, and gate post-C++26 or vendor extensions.
 - **FEAT-020** — Declare resource/generator/consumer build dependencies, enforce deterministic bounded fallback, provenance and binary footprint. Never embed secrets or untrusted paths; verify artifact bytes and rebuild behavior, and retain platform resource systems where their semantics are required.
 
+- **FEAT-021** — Model concurrency with explicit task ownership, synchronization, bounded backpressure, cancellation and completion semantics. Use exact sender/receiver probes before C++26 adoption; verify shutdown and lifetime, never detach borrowed state.
+- **FEAT-022** — For PMR and arena allocation, establish resource ownership, destruction order, allocation failure and propagation/equality contracts. Measure real allocation and memory costs.
+- **FEAT-023** — Validate multidimensional extents, required span size, layout, accessors, aliasing and numerical contracts before mdspan/linalg use. Probe each facility and compare an independent oracle; later-standard operations are not assumed.
+- **FEAT-024** — Qualify reflection and compile-time generation by exact language/library probes, bounded compile-time cost and explicit generated API/ABI and serialization contracts. Retain reviewed constexpr fallbacks.
+- **FEAT-025** — Design stable interoperability with versioned ABI, explicit calling convention, resource ownership and representation; verify independently built consumers and platform/FFI boundaries without assuming STL layouts are portable.
+
 Read `docs/agent/containers/HIVE.md` and `docs/agent/RESOURCE_EMBEDDING.md`
-for FEAT-018–FEAT-020.
+for FEAT-018–FEAT-020; read `docs/agent/ADVANCED_ENGINEERING.md` for FEAT-021–025.
 
 See `docs/agent/LANGUAGE_AND_SYSTEM_BOUNDARIES.md` for FEAT-012–FEAT-017
 and the related module and attribute rules.

@@ -4,13 +4,18 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   source-layout:
     name: C++ source layout and formatter
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Install formatter
         run: |
@@ -39,7 +44,9 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Install toolchain
         run: brew install cmake llvm ninja sqlite
@@ -74,7 +81,9 @@ jobs:
             ninja-build
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Configure, build, and test
         env:
@@ -99,10 +108,74 @@ jobs:
             ninja-build
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Configure, build, and test
         env:
           AIMCPP_BUILD_DIRECTORY: ${{ github.workspace }}/build/ubuntu
           AIMCPP_CMAKE: /usr/bin/cmake
         run: bash scripts/verify-linux.sh
+
+
+  pre-safety:
+    name: Pre-Safety fixture (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: GCC
+            os: ubuntu-24.04
+            compiler: g++
+          - name: Clang
+            os: ubuntu-24.04
+            compiler: clang++
+          - name: MSVC
+            os: windows-2022
+            compiler: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Configure fixture (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          cmake -S tests/fixtures/pre_safety -B build/pre-safety -G Ninja -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=Debug -DENABLE_PRE_SAFETY=ON -DAIMCPP_PRE_SAFETY_PROFILE=BASIC
+      - name: Configure fixture (MSVC)
+        if: runner.os == 'Windows'
+        run: cmake -S tests/fixtures/pre_safety -B build/pre-safety -G "Visual Studio 17 2022" -DENABLE_PRE_SAFETY=ON -DAIMCPP_PRE_SAFETY_PROFILE=BASIC
+      - name: Build safe fixture
+        run: cmake --build build/pre-safety --config Debug
+      - name: Test valid code and expected rejection
+        run: ctest --test-dir build/pre-safety -C Debug --output-on-failure --no-tests=error
+
+  sanitizer:
+    name: Pre-Safety ASan and UBSan runtime fixture
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Configure isolated sanitizer fixture
+        run: cmake -S tests/fixtures/pre_safety -B build/sanitizer -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Debug -DENABLE_PRE_SAFETY=ON -DAIMCPP_PRE_SAFETY_PROFILE=BASIC -DAIMCPP_PRE_SAFETY_SANITIZER=ADDRESS_UNDEFINED
+      - name: Build and test
+        run: |
+          cmake --build build/sanitizer --parallel 2
+          ctest --test-dir build/sanitizer --output-on-failure --no-tests=error
+
+  qt:
+    name: Fedora 43 Qt Quick integration (required)
+    runs-on: ubuntu-latest
+    container: fedora:43
+    steps:
+      - name: Install toolchain and Qt
+        run: dnf install --assumeyes gcc-c++ cmake ninja-build git sqlite-devel qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtbase-gui
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Configure with Qt required
+        run: cmake -S . -B build/qt -G Ninja -DCMAKE_BUILD_TYPE=Debug -DAIMCPP_VERIFY_QT_BASELINE=ON -DAIMCPP_REQUIRE_QT_BASELINE=ON
+      - name: Clean Qt fixture build, lint and runtime smoke
+        run: ctest --test-dir build/qt -V -R '^qt_quick_baseline_integration$' --no-tests=error

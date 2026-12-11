@@ -162,6 +162,9 @@ rename from `std::runtime_format` to `std::dynamic_format`. Do not hardcode
 either spelling without checking the actual toolchain and feature test
 macro. Static literal format templates remain the preferred default.
 
+For advanced numeric layouts, memory resources, asynchronous operation states,
+reflection and ABI qualification, apply FEAT-021–025 and [Advanced engineering](ADVANCED_ENGINEERING.md).
+
 **Async execution caution:** C++26 `std::execution` in `<execution>` includes
 sender/receiver operation states. A started operation state's address must
 remain stable and it must stay alive until completion. Handle all three

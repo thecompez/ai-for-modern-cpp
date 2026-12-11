@@ -506,10 +506,10 @@ auto AppSession::inputDecimalPoint() -> void
 
 **Expected finding**
 
-`SYN-001`: `void AppSession::inputDecimalPoint()` is clearer for this simple
-result. Do not require or mechanically rewrite trailing return syntax. Retain a
-trailing return type when the language requires it or a complex/dependent
-signature materially benefits.
+The explicit trailing void is valid and preferred for new project-owned
+functions under the revised SYN-001. Do not change it to a deduced return.
+Review whether migration is in scope and whether type, lookup, ABI and
+behavior are unchanged; preserve legitimate exceptions.
 
 ## EVAL-SYN-006 — Legacy Formatted Console Output
 

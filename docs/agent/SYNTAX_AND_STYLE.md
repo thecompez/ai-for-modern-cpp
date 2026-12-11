@@ -98,26 +98,27 @@ not become acceptable because another framework or style guide uses it.
 
 ## Functions And Results
 
-Return syntax is selected for readability, not enforced mechanically. Use a
-leading return type when it is short and immediately understandable. Use a
-trailing return type when the language requires it or when it makes a complex,
-dependent, or multiline declaration easier to scan.
+Prefer uniform explicit trailing return types for new project-owned functions
+under SYN-001. The return type after -> is explicit, not deduced auto.
+Preserve constructor/destructor/conversion grammar, intentional deduced returns,
+external/generated interfaces and justified established project style. Do not
+rewrite unrelated definitions merely to satisfy formatting.
 
 **Correct**
 
 ```cpp
-void inputDecimalPoint();
+auto inputDecimalPoint() -> void;
 
-[[nodiscard]] bool isReady() const noexcept;
+[[nodiscard]] auto isReady() const noexcept -> bool;
 
 [[nodiscard]] auto loadExpression(std::filesystem::path path)
     -> std::expected<Expression, LoadError>;
 ```
 
-The first two signatures are clearer without `auto ... -> void` or
-`auto ... -> bool`. The final signature benefits from aligning a longer result
-contract on its own line. Do not rewrite between the two forms without a
-readability or language reason.
+All signatures place the function name and parameters before the explicit
+return contract; longer result types may wrap. Match declarations and definitions.
+During a scoped migration, check actual type and lookup equivalence rather than
+blindly converting a leading return into deduced auto.
 
 **Incorrect for naming and failure modeling**
 
@@ -126,7 +127,7 @@ Expression load_expression(std::filesystem::path path);
 ```
 
 The incorrect form hides the failure contract and violates the naming rules;
-its leading return type is not the problem.
+the return spelling alone is not the semantic problem.
 
 ## Discarded Results (`SYN-008`)
 

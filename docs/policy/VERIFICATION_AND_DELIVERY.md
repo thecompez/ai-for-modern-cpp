@@ -33,6 +33,10 @@
   lint, load `Main` through `loadFromModule`, run a warning-fatal readiness
   smoke, and verify distinct runtime and QML output paths. Without Qt the GUI
   fixture is `NOT VERIFIED`, not a core-test success.
+- **TST-011** — For risk-relevant contracts, add deterministic property/differential
+  tests and bounded fuzz or mutation checks where practical. Use an independent
+  oracle, reproducible seeds and expected failure evidence; isolate unsafe
+  negative fixtures. No finding is proof only of the exercised input space.
 - **VER-001** — Configure, build, and test are separate results and MUST be
   reported separately.
 - **VER-002** — Agents MUST stop a command chain after configure failure; later
@@ -273,8 +277,8 @@ Agents MUST NOT:
 - Add non-English source comments.
 - Introduce lowercase or snake_case enum-class enumerators.
 - Introduce trailing-underscore or unprefixed private data members.
-- Mechanically rewrite every function into trailing-return syntax when a
-  leading return type is clearer.
+- Mechanically rewrite unrelated functions into trailing-return syntax, or
+  replace an explicit result with deduced auto during a style migration.
 - Use iostream insertion for ordinary formatted console output when
   `std::print` or `std::println` expresses the operation.
 - Choose Qt Widgets for a new Qt UI without an explicit, documented exception.

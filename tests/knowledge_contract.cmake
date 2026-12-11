@@ -1422,3 +1422,54 @@ assert_file_contains("CMakeLists.txt" "AIMCPP_NAMESPACE_AMBIGUOUS_COMPILES")
 foreach(unit IN ITEMS core.cppm core.cpp consumer.cpp file_scope.cpp)
     assert_file_exists("tests/fixtures/namespace_usage/${unit}")
 endforeach()
+
+# Optional compiler-assisted safety must remain discoverable and opt-in.
+foreach(rule IN ITEMS SAFE-021 SAFE-022 SAFE-023 SAFE-024 SAFE-025 SAFE-026 SAFE-027 SAFE-028)
+    assert_file_contains("docs/policy/CPP_ENGINEERING.md" "${rule}")
+    assert_file_contains("evals/pre_safety.md" "${rule}")
+endforeach()
+foreach(rule IN ITEMS BLD-018 BLD-019)
+    assert_file_contains("docs/policy/PLATFORM_AND_BUILD.md" "${rule}")
+endforeach()
+assert_file_contains("AGENTS.md" "docs/agent/PRE_SAFETY.md")
+assert_file_contains("docs/agent/PROJECT_CMAKE_BASELINE.md" "aimcpp_enable_pre_safety")
+assert_file_contains("CMakeLists.txt" "include(cmake/AimcppPreSafety.cmake)")
+assert_file_contains("cmake/AimcppPreSafety.cmake" "option(ENABLE_PRE_SAFETY")
+assert_file_contains("cmake/AimcppPreSafety.cmake" "check_cxx_compiler_flag")
+assert_file_contains("cmake/AimcppPreSafety.cmake" "formal memory safety NOT ESTABLISHED")
+assert_file_contains("tests/fixtures/pre_safety/CMakeLists.txt" "pre_safety_rejects_dangling")
+assert_file_contains("docs/agent/PRE_SAFETY.md" "NOT VERIFIED")
+
+# Framework integration and governance.
+foreach(rule IN ITEMS GOV-001 GOV-002 GOV-003 GOV-004 GOV-005 GOV-006 GOV-007 GOV-008 GOV-009 GOV-010)
+    assert_file_contains("docs/policy/AGENT_GOVERNANCE.md" "${rule}")
+endforeach()
+foreach(rule IN ITEMS FEAT-021 FEAT-022 FEAT-023 FEAT-024 FEAT-025)
+    assert_file_contains("docs/policy/CPP_ENGINEERING.md" "${rule}")
+endforeach()
+assert_file_contains("docs/policy/VERIFICATION_AND_DELIVERY.md" "TST-011")
+foreach(required IN ITEMS docs/FRAMEWORK_ROADMAP.md docs/agent/AGENT_GOVERNANCE.md
+    docs/agent/CONTEXT_ENGINEERING.md docs/agent/POLICY_MIGRATION.md
+    docs/agent/SPEC_DRIVEN_DEVELOPMENT.md docs/agent/MULTI_AGENT_ENGINEERING.md
+    docs/agent/RECORD_VALIDATION.md docs/agent/AGENT_ADAPTERS.md docs/agent/ADVANCED_ENGINEERING.md
+    policy/routes.tsv schemas/policy-lock.schema.json schemas/checkpoint.schema.json schemas/evidence.schema.json
+    src/policy/policy.cppm src/policy/policy.cpp src/cli/main.cpp
+    scripts/RecordValidation.cmake scripts/verify-record.cmake scripts/agent-eval.cmake
+    tests/policy_cli_tests.cmake tests/record_tests.cmake tests/agent_eval_tests.cmake
+    cmake/AdvancedReference.cmake tests/advanced_engineering_tests.cpp
+    .github/copilot-instructions.md .cursor/rules/aimcpp.mdc GEMINI.md
+    evals/agent_governance.md)
+    assert_file_exists("${required}")
+endforeach()
+foreach(profile IN ITEMS Minimal ModernCpp HighPerformance MemorySafe QtQuick Embedded Production SafetyCritical)
+    assert_file_exists("profiles/${profile}.profile")
+endforeach()
+foreach(workflow IN ITEMS audit-policy enforce-policy upgrade-policy)
+    assert_file_exists(".agents/skills/source-command-${workflow}/SKILL.md")
+    assert_file_exists(".claude/commands/${workflow}.md")
+endforeach()
+assert_file_contains("AGENTS.md" "docs/policy/AGENT_GOVERNANCE.md")
+assert_file_contains("CMakeLists.txt" "policy_cli_tests")
+assert_file_contains("CMakeLists.txt" "policy_record_tests")
+assert_file_contains("CMakeLists.txt" "agent_eval_harness_tests")
+assert_file_contains("CMakeLists.txt" "AIMCPP_REQUIRE_QT_BASELINE")

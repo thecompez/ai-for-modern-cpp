@@ -1,0 +1,35 @@
+# Policy Selection, Distribution And Migration
+
+GOV-005/006/009. Pin the approved upstream revision, validate the fetched
+source through trusted Git provenance, and record selected profiles, rule
+IDs and exceptions in a consumer policy lock (schemas/policy-lock.schema.json).
+Do not copy all policy text into the consumer or treat "latest" as an
+immutable reference. Keep original product rules and owner authority.
+
+Build the native tool with the repository's normal CMake configuration,
+then use `aimcpp --root /path/to/knowledge` followed by:
+```text
+doctor
+policy list
+policy explain SYN-013
+policy select SYN-024:SYN-030
+policy select @Production
+context SYN-013
+audit @ModernCpp
+policy diff /path/to/approved-old-checkout
+```
+Explicit selection is additive; context includes mandatory governance.
+Audit emits a review plan, not a source compliance verdict. Diff compares
+canonical rule content (added, removed, changed) and available routing metadata,
+not Git authenticity or consumer behavior. Legacy canonical checkouts without
+routes are compared by rule content and source path; routed context, bootstrap
+and profile file changes are listed separately. The CLI never updates a lock or edits a consumer.
+Use CMake/CTest and semantic compiler checks to execute actual gates.
+
+Migration: identify both exact revisions, inspect changes and newly required
+guides, map to consumer surfaces, review exceptions and dependencies, obtain
+authority for affected changes, apply the smallest changes, verify, and
+only then update the lock. Report stale, unsupported and unknown scope.
+For lock, evidence and checkpoint checks, see [Record Validation](RECORD_VALIDATION.md).
+The native registry has no network or dynamic execution. File paths supplied
+by a caller must refer to reviewed local authority checkouts.

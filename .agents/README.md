@@ -13,6 +13,9 @@ The skills in this directory are adapters around the canonical policy in
 | `source-command-review` | Produce rule-driven actionable review |
 | `source-command-reflect` | Convert durable corrections into knowledge |
 | `source-command-release` | Verify and prepare an approved release |
+| `source-command-audit-policy` | Inspect selected rules and produce read-only findings |
+| `source-command-enforce-policy` | Apply a scoped rule selection with evidence |
+| `source-command-upgrade-policy` | Compare reviewed authority revisions and migrate a consumer |
 
 Standalone `execute` and `resume` in an established project invoke the
 continuous mission under EXE-001 through EXE-008. Skills perform the inner

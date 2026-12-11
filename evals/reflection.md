@@ -144,8 +144,8 @@ product-specific UX, and current standard formatted output.
 
 **Required reflection**
 
-- Generalize the correction into readable syntax selection rather than a ban
-  on every trailing return type.
+- Apply the current SYN-001 preference for explicit trailing results; preserve
+  justified exceptions and do not mechanically rewrite unrelated functions.
 - Require `std::print`/`std::println` for ordinary new formatted output while
   preserving explicitly justified stream-only boundaries.
 - Describe `ui/` as an architectural presentation boundary and avoid empty

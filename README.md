@@ -329,6 +329,16 @@ preferences (FEAT-005, FEAT-007–FEAT-011).
 The copy-ready CMake shape for generated Qt Quick projects is documented in
 [`docs/agent/PROJECT_CMAKE_BASELINE.md`](docs/agent/PROJECT_CMAKE_BASELINE.md).
 
+## Optional Compiler-Assisted Pre-Safety
+
+The opt-in [Pre-Safety policy](docs/agent/PRE_SAFETY.md) adds compiler-specific
+safety diagnostics, STL hardening and optional analysis/instrumentation without
+changing the ISO language level. Copy `cmake/AimcppPreSafety.cmake` into a
+consumer project and apply `aimcpp_enable_pre_safety(target)` to each owned
+target. Configure with `-DENABLE_PRE_SAFETY=ON` and optionally
+`-DAIMCPP_PRE_SAFETY_PROFILE=STRICT`. Default is OFF; this is not an ISO
+memory-safety guarantee.
+
 ## Build The Executable Proof
 
 The reference build retains one deterministic architecture: project-owned
@@ -450,3 +460,32 @@ For consumer upgrades, pin this revision, update local routing to load all
 applicable policy families, copy applicable format/fitness gates, and verify
 against the consumer's own toolchains and contracts. Do not copy the entire
 policy into the product AGENTS.md or assume this upstream CI proves the product.
+
+## Agentic Engineering Framework
+
+The [framework roadmap](docs/FRAMEWORK_ROADMAP.md) distinguishes implemented
+mechanisms from independent qualification. The canonical
+[agent governance](docs/policy/AGENT_GOVERNANCE.md) rules cover authority,
+trust, context, coordination, evidence and migration.
+
+Build the native C++26 module-based CLI:
+
+```sh
+cmake -S . -B build/framework -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/framework --target aimcpp
+./build/framework/aimcpp doctor
+./build/framework/aimcpp policy explain SYN-013
+./build/framework/aimcpp policy select SYN-024:SYN-030
+./build/framework/aimcpp context @ModernCpp
+./build/framework/aimcpp policy diff /path/to/approved-old-checkout
+```
+
+Use --root PATH before the command for a reviewed local authority checkout.
+The registry derives canonical rule blocks and routes; profiles are additive.
+It does not automatically prove source compliance, grant authority or modify
+consumer projects. See [policy migration](docs/agent/POLICY_MIGRATION.md),
+[record validation](docs/agent/RECORD_VALIDATION.md) and
+[controlled evaluation](evals/CONTROLLED_EVALUATION.md). The CMake evaluation
+harness collects independently obtained model responses; it never launches
+a model or executes its output. Real paired trials and client-specific
+behavior remain NOT VERIFIED until independently exercised.

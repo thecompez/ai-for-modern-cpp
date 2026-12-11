@@ -628,6 +628,13 @@ Sanitizers have blind spots; passing tests is evidence for covered
 executions, not a proof that the codebase contains no UB. A documentation
 example or agent eval is not an executed sanitizer test.
 
+## Optional Compiler-Assisted Pre-Safety (SAFE-021–SAFE-028)
+
+Use [Pre-Safety](PRE_SAFETY.md) for opt-in compiler diagnostics, analysis,
+STL hardening and separate runtime instrumentation. All SAFE-001–SAFE-020
+obligations remain mandatory. Compiler checks are defense in depth, not an
+ISO safety subset or proof of memory safety.
+
 ## Reference Links
 
 - [C++20 features](https://en.cppreference.com/cpp/20)

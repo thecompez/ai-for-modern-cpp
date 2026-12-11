@@ -282,6 +282,13 @@ standard-library headers in global module fragments
   Strict QML lint MUST import the actual configured QML output root and use
   only options supported by the declared minimum Qt version.
 
+- **BLD-018** — Pre-Safety MUST be opt-in and target-local. Copy the pinned
+  `cmake/AimcppPreSafety.cmake` module and apply it explicitly to relevant
+  project-owned targets after declaration; preserve the selected C++ standard.
+- **BLD-019** — Required capabilities MUST fail configuration when unsupported;
+  explicitly permitted degradation MUST identify each unavailable check.
+  Test compiler/STL selection, module compatibility and final linking.
+
 Do not use `std::views::enumerate` in portable examples unless the active
 standard library has been verified to provide it.
 

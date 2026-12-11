@@ -17,6 +17,9 @@ project(MyApp VERSION 0.1.0 LANGUAGES CXX)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(AimcppProjectChecks)
 
+# Optional: copy and include AimcppPreSafety for compiler-assisted safety.
+# See the integration section below; OFF remains the default.
+
 option(MY_APP_BUILD_GUI "Build the Qt Quick application" ON)
 option(MY_APP_BUILD_TESTS "Build tests" ON)
 
@@ -172,6 +175,16 @@ adds it only when supported; Qt 6.6 and 6.7 already return failure for emitted
 warnings. Keep the strict target in the final gate. When a project needs
 additional QML import paths, add them explicitly rather than disabling a lint
 category.
+
+## Optional Pre-Safety Integration
+
+Copy `cmake/AimcppPreSafety.cmake` from the pinned knowledge revision and
+include it after `AimcppProjectChecks` if the project adopts this option.
+After target creation, call `aimcpp_enable_pre_safety(my_app_core)` and,
+inside the respective enabled branches, `aimcpp_enable_pre_safety(MyApp)`
+and `aimcpp_enable_pre_safety(my_app_tests)`. Keep it OFF by default.
+See [Pre-Safety](PRE_SAFETY.md) for supported profiles, consistent module
+and STL settings, and separate CI builds. Do not apply it to imported Qt targets.
 
 ## QML Source, Resource, And Output Paths
 

@@ -87,9 +87,12 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `NAM-005`: Private/protected data members use `m_`.
 - [ ] `NAM-006`: Project-owned data members do not use a trailing underscore.
 - [ ] `NAM-009`: Multiword names preserve lowerCamelCase/PascalCase boundaries.
-- [ ] `SYN-001`: Leading or trailing return syntax was selected for readability,
-  not mechanical uniformity.
+- [ ] `SYN-001`: New project-owned functions prefer explicit trailing return
+  syntax, with justified exceptions; type/lookup/ABI remain unchanged by migration.
 - [ ] `SYN-002`: Variables and members have deliberate initial state.
+- [ ] `GOV-001`–`GOV-010`: authority, tool limits, exceptions, context, handoffs, policy revision, evidence and evaluation are independently reviewed.
+- [ ] `FEAT-021`–`FEAT-025`: concurrency, PMR, numeric views, reflection and ABI contracts are verified where applicable.
+- [ ] `TST-011`: independent oracle, deterministic seeds, bounded negative/fuzz/mutation coverage where relevant.
 - [ ] `SYN-004`: Enumerations are scoped and every enumerator is PascalCase.
 - [ ] `SYN-005`: Null pointers use `nullptr`.
 - [ ] `SYN-006`: No C-style cast was introduced.
@@ -209,6 +212,12 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
   validation remains always-on.
 - [ ] `SAFETY_AND_LIFETIME.md` and `CPP20_26_FEATURES.md` were consulted
   for changes involving the relevant risks.
+
+- [ ] `SAFE-021`–`SAFE-028`, `BLD-018`–`BLD-019`: Pre-Safety is explicit,
+  target-local, capability-probed and consistent across participating units;
+  diagnostic-specific negative tests distinguish configured checks from
+  verified coverage. No unsupported or experimental check is silently enabled
+  or disabled. No UB-free claim follows from a clean build.
 
 ## Core Guidelines And Performance
 
