@@ -80,6 +80,7 @@ if(AIMCPP_BUILD_TESTS)
     include(cmake/SimdReference.cmake)
     include(cmake/HiveEmbedReference.cmake)
     include(cmake/AdvancedReference.cmake)
+    include(cmake/ContainerReference.cmake)
     if(CMAKE_GENERATOR STREQUAL "Ninja" AND NOT CMAKE_CROSSCOMPILING)
         add_test(NAME embed_rebuild_integration COMMAND "${CMAKE_COMMAND}"
             "-DCTEST=${CMAKE_CTEST_COMMAND}" "-DNINJA=${CMAKE_MAKE_PROGRAM}"

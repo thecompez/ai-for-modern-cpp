@@ -62,6 +62,7 @@ After reading this file, load the applicable canonical policy files listed above
 | Add ownership, handles, files, sockets, or threads | `docs/agent/ERRORS_AND_RESOURCES.md` and `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Async/concurrency, PMR, mdspan/linalg, compile-time reflection, ABI or FFI | `docs/agent/ADVANCED_ENGINEERING.md` and applicable safety/build guides |
 | Process untrusted data, binary packets, ranges, coroutines, integer sizes or concurrent state | `docs/agent/SAFETY_AND_LIFETIME.md` |
+| Select, review or migrate any C++ container, adaptor, view or allocator-aware storage | `docs/agent/containers/README.md` and the relevant family guide (SEQUENCE, INPLACE_VECTOR, ASSOCIATIVE, ADAPTORS, VIEWS_AND_RESOURCES, HIVE); applicable safety/performance guides |
 | Select or migrate std::hive, stable element storage or churn-heavy containers | `docs/agent/containers/HIVE.md` and applicable safety/performance guides |
 | Embed binary resources, #embed or generated initializer fallback | `docs/agent/RESOURCE_EMBEDDING.md` and applicable build/security guides |
 | Write or review containers, indexing, iterator stability, arithmetic, object lifetime or UB-prone operations | `docs/agent/SAFETY_AND_LIFETIME.md` and `docs/agent/PATTERNS.md` |

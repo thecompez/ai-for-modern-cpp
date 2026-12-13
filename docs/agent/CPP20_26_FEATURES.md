@@ -220,6 +220,11 @@ annotate all functions.
 
 ## FEAT-002 — Containers And Iterator Stability
 
+For engineering selection, use [Container Engineering](containers/README.md)
+and the relevant family guide (FEAT-026–033). In particular, read
+[inplace_vector](containers/INPLACE_VECTOR.md) before bounded-container
+adoption; evaluate rather than mechanically replace vector.
+
 Choose `std::vector`, `std::deque`, node-based containers,
 `std::flat_map`, `std::inplace_vector` or `std::hive` according to:
 owning lifetime, insertion patterns, iterator/reference invalidation,

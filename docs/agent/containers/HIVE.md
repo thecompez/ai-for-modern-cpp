@@ -1,6 +1,8 @@
 # C++26 Hive — Stable Element Storage
 
-Apply FEAT-018, PERF-004/011/025/027, SAFE and MDL. Sources:
+Apply FEAT-018, FEAT-026, PERF-004/011/025/027, SAFE and MDL.
+Start with [Container Engineering](README.md) and compare other applicable
+families. Sources:
 https://cppreference.com/cpp/container/hive
 https://wg21.link/P0447R28
 https://eel.is/c++draft/hive

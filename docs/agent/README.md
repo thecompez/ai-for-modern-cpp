@@ -34,7 +34,9 @@ Agentic governance, context and consumer policy migration:
 Namespace usage, aliases and name lookup: [NAMESPACE_USAGE.md](NAMESPACE_USAGE.md)
 (SYN-013, FEAT-009 and module ownership).
 
-Stable element storage and std::hive: [Hive](containers/HIVE.md) (FEAT-018).
+Container engineering: [decision entry point](containers/README.md) (FEAT-026–033),
+with family guides for sequence, inplace_vector, associative, adaptors,
+views/resources and [Hive](containers/HIVE.md) (FEAT-018).
 Binary resources and #embed: [Resource embedding](RESOURCE_EMBEDDING.md)
 (FEAT-019–020).
 

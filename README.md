@@ -430,7 +430,14 @@ bash scripts/verify-linux.sh
 
 MIT
 
-## C++26 container and resource engineering
+## Container and resource engineering
+
+Start with [Container Engineering](docs/agent/containers/README.md) (FEAT-026–033).
+All standard sequence, ordered/hash/flat associative, adaptor and array-view
+families have engineering decision guidance, including
+[std::inplace_vector](docs/agent/containers/INPLACE_VECTOR.md), storage and
+lifetime tradeoffs, resource policies and verification. Select by proven
+semantics and workload, not novelty; never mechanically replace vector.
 
 See [std::hive](docs/agent/containers/HIVE.md) and
 [#embed](docs/agent/RESOURCE_EMBEDDING.md) for FEAT-018–020, exact feature

@@ -428,6 +428,9 @@ C++26 `std::inplace_vector<T, N>` stores bounded capacity inline, but a
 default-constructed instance still has `size() == 0`. Check remaining
 capacity before appending; do not treat its capacity as constructed objects.
 Feature-gate C++23/26 facilities using FEAT-001.
+For full capacity, revision-specific try APIs and unchecked insertion, read
+[Inplace vector](containers/INPLACE_VECTOR.md) (FEAT-028). For container
+selection and invalidation read the [family guides](containers/README.md).
 
 ## SAFE-015: Invalidation Across Mutation
 
