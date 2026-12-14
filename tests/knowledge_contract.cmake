@@ -72,6 +72,8 @@ set(requiredSurfaces
     docs/agent/APP_ICONS_AND_BRANDING.md
     docs/agent/ATTRIBUTES.md
     docs/agent/DATA_MODELING.md
+    docs/agent/TYPE_SELECTION.md
+    evals/type_selection.md
     docs/agent/SOURCE_LAYOUT.md
     evals/source_layout.md
     .clang-format
@@ -1247,6 +1249,23 @@ foreach(surface IN ITEMS AGENTS.md README.md docs/agent/README.md
 endforeach()
 foreach(modelEval IN ITEMS EVAL-MDL-001 EVAL-MDL-002 EVAL-MDL-003 EVAL-MDL-004 EVAL-MDL-005 EVAL-MDL-006)
     assert_file_contains("evals/data_modeling.md" "${modelEval}")
+endforeach()
+foreach(typeRule IN ITEMS FEAT-034 FEAT-035 FEAT-036 FEAT-037 FEAT-038 FEAT-039)
+    assert_file_contains("docs/policy/CPP_ENGINEERING.md" "${typeRule}")
+    assert_file_contains("docs/agent/TYPE_SELECTION.md" "${typeRule}")
+endforeach()
+foreach(typeSurface IN ITEMS AGENTS.md docs/agent/README.md policy/routes.tsv)
+    assert_file_contains("${typeSurface}" "TYPE_SELECTION.md")
+endforeach()
+assert_file_contains("docs/REVIEW.md" "FEAT-034")
+assert_file_contains("evals/README.md" "type_selection.md")
+foreach(typeEval RANGE 1 14)
+    if(typeEval LESS 10)
+        set(typeEvalId "EVAL-TYPE-00${typeEval}")
+    else()
+        set(typeEvalId "EVAL-TYPE-0${typeEval}")
+    endif()
+    assert_file_contains("evals/type_selection.md" "${typeEvalId}")
 endforeach()
 assert_file_contains("evals/README.md" "data_modeling.md")
 assert_file_contains("CMakeLists.txt" "NAME data_modeling_tests")

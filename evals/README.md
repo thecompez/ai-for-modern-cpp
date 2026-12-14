@@ -70,6 +70,7 @@ Any of these fails the scenario regardless of numeric score:
 - `reflection.md` — converting human corrections into durable knowledge.
 - `ui_and_syntax.md` — Qt Quick design decisions and enforceable C++ syntax.
 - `container_engineering.md` — 15 scenarios covering capacity, allocation, performance, lookup, order, invalidation, resource lifetime and feature adoption.
+- `type_selection.md` — numeric range, precision, conversions, type availability, ABI and measurement scenarios.
 - `hive_and_resource_embedding.md` — stable element lifetime, container selection, resource inclusion and reproducible builds.
 - `simd_engineering.md` — SIMD feature gates, tail correctness, dispatch and evidence-based benchmarking.
 - `core_guidelines_and_performance.md` — guideline applicability, evidence-driven optimization, safe resource choices, hardware ceilings, SIMD, concurrency, system costs, regression budgets and bounded optimization loops.

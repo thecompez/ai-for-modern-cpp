@@ -24,6 +24,7 @@ FEAT-028|docs/agent/containers/INPLACE_VECTOR.md|feature-probe-and-runtime
 FEAT-029:FEAT-030|docs/agent/containers/ASSOCIATIVE.md|contract-and-runtime
 FEAT-031|docs/agent/containers/ADAPTORS.md|contract-and-runtime
 FEAT-032:FEAT-033|docs/agent/containers/VIEWS_AND_RESOURCES.md|lifetime-and-resource-review
+FEAT-034:FEAT-039|docs/agent/TYPE_SELECTION.md|feature-probe-and-numeric-contract
 PERF-004|docs/agent/containers/README.md|container-selection-review
 CORE|docs/agent/CORE_GUIDELINES.md|semantic-review
 PERF|docs/agent/PERFORMANCE.md|measurement-and-review

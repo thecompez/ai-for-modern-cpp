@@ -268,6 +268,7 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
 - [ ] `PERF-034`: Dependency and build cost was assessed where relevant; Measure clean/incremental build time and memory separately from runtime; preserve module architecture, feature support and reproducibility. Do not trade correctness or maintainability for unsupported claims.
 - [ ] `FEAT-018`: Hive selection, survivor/erased-handle lifetime, ordering, capacity and allocator contracts are verified.
 - [ ] `FEAT-026`–`FEAT-033`: Container selection follows the family guides; proven bounds, full/empty behavior, ownership, invalidation, memory/occupancy, allocator and equivalent performance baselines are reviewed. New APIs have exact feature probes; no mechanical vector replacement or unverified native claim.
+- [ ] `FEAT-034`–`FEAT-039`: Scalar type choices preserve domain, width, signedness, intermediate range, precision, conversion safety, layout and ABI. Optional aliases and exact API names are probed on supported toolchains; tests cover numeric boundaries and floating-point special values when applicable. Performance claims use equivalent accuracy and actual target measurements.
 - [ ] `FEAT-019`: Embedded resources use verified standard parameters, explicit bytes/length and required-resource detection.
 - [ ] `FEAT-020`: Resource provenance, size limits, deterministic fallback, dependency tracking and secret exclusion are verified.
 - [ ] `PERF-036`: SIMD uses the current API, exact compile/link/runtime evidence and explicitly gated preview if applicable.

@@ -37,6 +37,7 @@ Namespace usage, aliases and name lookup: [NAMESPACE_USAGE.md](NAMESPACE_USAGE.m
 Container engineering: [decision entry point](containers/README.md) (FEAT-026–033),
 with family guides for sequence, inplace_vector, associative, adaptors,
 views/resources and [Hive](containers/HIVE.md) (FEAT-018).
+Type selection and numeric safety: [Type selection](TYPE_SELECTION.md) (FEAT-034–039).
 Binary resources and #embed: [Resource embedding](RESOURCE_EMBEDDING.md)
 (FEAT-019–020).
 
