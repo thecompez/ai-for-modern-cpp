@@ -5,7 +5,10 @@ MOD|docs/agent/MODULES.md|compiler-and-graph
 NAM|docs/agent/NAMING.md|semantic-review
 SYN|docs/agent/SYNTAX_AND_STYLE.md|semantic-review
 SYN-013|docs/agent/NAMESPACE_USAGE.md|semantic-review
-SYN-024:SYN-030|docs/agent/SOURCE_LAYOUT.md|formatter-and-lexical-review
+SYN-024:SYN-032|docs/agent/SOURCE_LAYOUT.md|formatter-and-documentation-review
+MOD-015:MOD-030|docs/agent/LIBRARY_AND_SDK_DESIGN.md|consumer-and-ownership-review
+BLD-020:BLD-023|docs/agent/LIBRARY_AND_SDK_DESIGN.md|package-and-dependency-review
+VER-020|docs/agent/SOURCE_LAYOUT.md|documentation-evidence
 ATTR|docs/agent/ATTRIBUTES.md|compiler-and-review
 API|docs/agent/API_DESIGN.md|contract-review
 MDL|docs/agent/DATA_MODELING.md|contract-and-runtime

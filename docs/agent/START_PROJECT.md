@@ -60,6 +60,15 @@ immutable revision that was read. If the environment can only cite the
 repository URL but cannot read the required files or identify the revision,
 report the project as blocked rather than claiming compliance.
 
+## Establish source and dependency conventions
+
+Record the approved copyright/license metadata if available; do not infer it
+from the project name. Apply SYN-031–032 to new source units and establish
+formatting and documentation acceptance before growing the API. For SDKs and
+libraries, plan Doxygen generation, header file sets and external dependency
+targets under BLD-021–023 and VER-020. Missing legal metadata blocks release
+qualification, not unrelated authorized local engineering.
+
 ## Establish architecture before implementation
 
 Apply ARC-009–011 in `docs/policy/SYSTEM_DESIGN.md` and the guides

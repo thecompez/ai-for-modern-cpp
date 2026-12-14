@@ -1,6 +1,6 @@
 # Public Library And SDK Design
 
-Canonical: MOD-015–030, BLD-020, VER-019; also MOD-001–014, FEAT-025.
+Canonical: MOD-015–030, BLD-020–023, VER-019–020; also MOD-001–014, FEAT-025.
 
 ## Select the consumer contract
 
@@ -193,6 +193,12 @@ implementation guidance, not a universal normative architecture rule.
   ownership or compiler constraints make mixing invalid.
 - Consider Conan/vcpkg only where the distribution plan calls for them;
   validate recipes and package consumers before making support claims.
+
+Register actual public headers as a `HEADERS` file set under BLD-021. Use
+qualified upstream dependency targets under BLD-022; keep synthetic CMake
+targets untouched (BLD-023). Apply source metadata and Doxygen contracts
+at canonical declarations (SYN-031–032, VER-020). See
+[CMake guidance](CMAKE_AND_TOOLCHAINS.md) and [source layout](SOURCE_LAYOUT.md).
 
 ## Acceptance
 

@@ -1,6 +1,6 @@
 # Structured Source Layout And Declaration Formatting
 
-Canonical rules: SYN-024 through SYN-030 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
+Canonical rules: SYN-024 through SYN-032 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
 Applies to project-owned `.cppm`, `.cpp`, `.hpp`, and `.h` files. Module
 interfaces are public contracts, not compressed transport formats. Formatting
 is a review and delivery requirement, not an ISO C++ language requirement.
@@ -67,6 +67,39 @@ above the declaration or template prefix. Preserve existing `@file`, `@author`,
 `@since`, `@copyright` and licensing facts. Do not generate guessed authors,
 dates or licenses. Use `/*! ... */` or the existing consistent `/** ... */`
 convention; formatter settings preserve documentation text.
+
+## SYN-031 / SYN-032 — File metadata and API contracts
+
+Use a consistent file block in new owned sources, interfaces and headers:
+
+```cpp
+/**
+ * @file client.cppm
+ * @brief Native client interface.
+ */
+
+export module library.core.client;
+```
+
+When established by trusted project metadata, add the factual copyright notice
+and SPDX-License-Identifier. Never infer legal ownership from a product brand,
+Git author or current year. Preserve upstream notices. If undecided, record the
+missing decision in project metadata and do not claim release qualification.
+An import-only header documents its purpose and module/toolchain requirement,
+not copies of the imported declarations. Document aliases, enum values and
+fields with meaningful semantics; document public methods at the owning .cppm,
+including error and exception behavior, side effects and lifetimes where relevant.
+Implementation comments explain non-obvious implementation decisions.
+
+For SDKs/libraries, configure Doxygen to include .cppm and actual public
+headers, with version-appropriate FILE_PATTERNS/EXTENSION_MAPPING as needed,
+WARN_IF_UNDOCUMENTED and WARN_IF_DOC_ERROR enabled, and EXTRACT_ALL disabled
+for the coverage gate. Exclude generated/vendor sources; restrict private
+extraction according to the documented API. Run the docs target and inspect
+warnings and generated entries for representative modules and public methods.
+A successful Doxygen process does not prove semantic accuracy or full parser
+coverage; explicitly report unavailable tooling and review actual contracts.
+See [Doxygen getting started](https://www.doxygen.nl/manual/starting.html).
 
 ## SYN-029 — Indentation And Wrapping
 

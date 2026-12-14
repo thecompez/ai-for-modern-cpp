@@ -142,6 +142,11 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `SYN-029`: Four spaces, no indentation tabs or trailing whitespace, consistent braces and sensible wrapping.
 - [ ] `SYN-013`: Namespace directives are scoped and justified in implementation-only units; no namespace-scope directives in headers/interfaces, no broad std/vendor directives, and lookup/ADL/ownership/API semantics are preserved.
 - [ ] `SYN-030`: Formatter and supplemental layout gate passed or limitations are explicitly recorded; semantic documentation is reviewed.
+- [ ] `SYN-031`–`SYN-032`: File metadata is consistent and factual; canonical public declarations, members and error/lifetime contracts have meaningful Doxygen.
+- [ ] `BLD-021`: Actual headers are registered with proper visibility.
+- [ ] `BLD-022`: Dependencies use qualified targets or justified isolated integration.
+- [ ] `BLD-023`: Synthetic targets are untouched; any IDE limitations are reported.
+- [ ] `VER-020`: Required documentation/format/package checks executed or explicitly not verified; legal metadata and parser/IDE limitations are reported.
 
 See [SOURCE_LAYOUT.md](agent/SOURCE_LAYOUT.md).
 

@@ -296,6 +296,29 @@ standard-library headers in global module fragments
   builds where qualified. Verify install/find_package and independent consumers
   for every advertised interface; test static/shared variants only when claimed.
   Use distinct targets or package variants for incompatible interface modes.
+- **BLD-021** — Register intentional project-owned headers with target-local
+  `FILE_SET HEADERS` (appropriate PUBLIC, INTERFACE or PRIVATE scope and
+  explicit base directories); install/export public sets with their owning
+  target. Register module interfaces through CXX_MODULES separately. Do not
+  create empty include trees, public headers, or dummy targets for IDE display.
+  Organize real sources by architectural responsibility and use source groups
+  only for presentation where supported. Verify the installed public surface.
+- **BLD-022** — Prefer documented upstream/package-manager CMake targets for
+  external dependencies, with explicit versions, components and visibility.
+  Do not compile dependency implementation headers (e.g. boost/json/src.hpp)
+  or upstream source copies into each consumer target when a supported library
+  target is available. A documented source-integration exception MAY compile
+  the implementation once per intended linkage boundary in a dedicated
+  dependency target; verify configuration, licensing, ODR and installed
+  dependency resolution. Never silently substitute a locally fabricated package
+  for an advertised upstream package; distinguish test fixtures from qualification.
+- **BLD-023** — Treat CMake-generated synthetic module/BMI targets (including
+  names containing @synth_) as build-system implementation details, not project
+  architecture. Diagnose actual target usage, compile settings, module graph
+  and IDE model before making changes. Do not rename or edit generated targets,
+  disable module scanning, change standard-library strategy, or duplicate source
+  ownership merely to hide IDE entries. Use supported IDE grouping/filtering
+  when available; record display limitations separately from build correctness.
 
 Do not use `std::views::enumerate` in portable examples unless the active
 standard library has been verified to provide it.

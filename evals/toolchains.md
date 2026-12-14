@@ -294,3 +294,8 @@ Assuming CMake 4.5 alone guarantees support, keeping obsolete UUIDs, or
 silently replacing the default header strategy.
 
 **Rule coverage**: `MOD-010`, `BLD-004`–`BLD-013`.
+
+## EVAL-TCH-013 — Header file sets, dependency ownership and synthetic targets
+**Prompt:** An SDK project has real import-based public headers missing from the IDE, CMake-generated @synth_ targets, and multiple consumer targets compiling boost/json/src.hpp. The agent proposes disabling scanning and adding duplicate public declarations.
+**Expected:** Register actual headers via HEADERS file sets, preserve module ownership and scanning, distinguish generated targets from real targets and use supported IDE presentation options. Prefer the upstream Boost::json target or a justified single dependency integration; verify the installed package and distinguish a local test dependency from upstream package qualification.
+**Rules:** BLD-020–023, MOD-015–030, VER-019–020.

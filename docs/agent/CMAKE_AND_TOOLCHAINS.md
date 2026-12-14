@@ -103,6 +103,35 @@ under MOD-015–030 and BLD-020: export its target-local build/install include
 paths and qualify installed consumers. See
 [`LIBRARY_AND_SDK_DESIGN.md`](LIBRARY_AND_SDK_DESIGN.md).
 
+## Header ownership, dependency targets and IDE integration
+
+Apply BLD-021–023. Register only actual headers (including import-based
+compatibility headers) with their owning target, for example:
+
+```cmake
+target_sources(project_core PUBLIC
+    FILE_SET public_headers TYPE HEADERS
+    BASE_DIRS include
+    FILES include/project/client.hpp
+)
+```
+
+Install/export this set with the target using GNUInstallDirs. Keep private
+headers private. Do not create include/ when no headers are required.
+Use documented package targets, e.g. `find_package(Boost CONFIG REQUIRED
+COMPONENTS json)` and `target_link_libraries(project_core PRIVATE Boost::json)`.
+Apply the same dependency target to tools that use it. A supported upstream
+source integration is an explicit alternative, not a silent fallback; isolate
+it in a dependency target rather than repeat implementation includes in owned
+sources. Check static link closure and package find_dependency requirements.
+CMake may generate `@synth_` targets for unique module usage requirements;
+these are not user-defined targets. Inspect the actual graph and kit/cache;
+do not disable scanning or edit generated files to tidy the IDE. Supported
+IDE filters or source groups are optional presentation aids, not guarantees.
+See [target_sources](https://cmake.org/cmake/help/latest/command/target_sources.html),
+[CMake modules](https://cmake.org/cmake/help/latest/manual/cmake-cxxmodules.7.html)
+and [Boost.JSON](https://www.boost.org/latest/libs/json/doc/html/index.html).
+
 Avoid global `CMAKE_CXX_FLAGS`, directory-wide include paths, or broad compile
 definitions unless they are truly toolchain-wide and documented.
 

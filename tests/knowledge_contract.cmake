@@ -1295,6 +1295,17 @@ assert_file_contains(".clang-format" "SeparateDefinitionBlocks: Always")
 assert_file_contains(".github/workflows/ci.yml" "scripts/check-format.cmake")
 assert_file_contains(".github/workflows/ci.yml" "ctest --test-dir build/source-audit")
 
+# Source and build hygiene policies must remain discoverable.
+foreach(rule IN ITEMS SYN-031 SYN-032 BLD-021 BLD-022 BLD-023 VER-020)
+    assert_file_contains("AGENTS.md" "${rule}")
+    assert_file_contains("docs/REVIEW.md" "${rule}")
+endforeach()
+assert_file_contains("docs/agent/SOURCE_LAYOUT.md" "WARN_IF_UNDOCUMENTED")
+assert_file_contains("docs/agent/CMAKE_AND_TOOLCHAINS.md" "TYPE HEADERS")
+assert_file_contains("docs/agent/CMAKE_AND_TOOLCHAINS.md" "Boost::json")
+assert_file_contains("evals/source_layout.md" "EVAL-LAYOUT-005")
+assert_file_contains("evals/toolchains.md" "EVAL-TCH-013")
+
 # Modern language adoption and compatibility catalogue remain routed.
 foreach(modernRule IN ITEMS FEAT-007 FEAT-008 FEAT-009 FEAT-010 FEAT-011)
     assert_file_contains("AGENTS.md" "${modernRule}")

@@ -98,6 +98,16 @@
   supported mixing/linkage configurations. Review declaration attachment and
   ODR/ABI explicitly; a green link alone is insufficient. Unqualified compiler,
   package-manager or compatibility claims MUST remain `NOT VERIFIED`.
+- **VER-020** — Before accepting new or changed C++ APIs or distributable
+  packages, check SYN-028–032 and API-001–002 against the affected declarations
+  and factual file metadata. Public libraries/SDKs MUST provide a reproducible
+  Doxygen configuration or documentation target covering .cppm and public
+  headers, with warnings for undocumented contracts and invalid documentation.
+  Execute the applicable documentation, formatting and package checks; inspect
+  actual warnings/output and record tool versions. Report unavailable tools,
+  unqualified parser syntax and unresolved legal metadata separately; no
+  documentation, IDE, package-manager or release readiness claim without
+  corresponding evidence. Scope routine checks to affected surfaces.
 
 Verification levels:
 

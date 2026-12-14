@@ -319,7 +319,7 @@ Do not introduce new `typedef` declarations.
 
 ## Class And Source Structure
 
-Apply [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) (SYN-024–SYN-030) for mandatory
+Apply [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) (SYN-024–SYN-032) for mandatory
 vertical/horizontal spacing, declaration formatting, module sections, Doxygen
 and automated layout verification.
 

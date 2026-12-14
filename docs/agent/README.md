@@ -56,7 +56,7 @@ SIMD, vectorization, CPU dispatch, data layout and cache work: load
 | What should this symbol be called? | `NAMING.md` |
 | Which upstream C++ Core Guidelines apply to this C++ task? | `CORE_GUIDELINES.md` and applicable routed guides |
 | How should I design for performance, profile, benchmark or prevent regressions? | `PERFORMANCE.md` (rules, diagrams and in-place code), with `PERFORMANCE_EXAMPLES.md` for extended exercises, then `TESTING_AND_VERIFICATION.md` and relevant safety guides |
-| Which C++ syntax and style shape is required? | `SYNTAX_AND_STYLE.md` and `SOURCE_LAYOUT.md` (SYN-024–SYN-030) |
+| Which C++ syntax and style shape is required? | `SYNTAX_AND_STYLE.md` and `SOURCE_LAYOUT.md` (SYN-024–SYN-032, VER-020) |
 | When should I use or avoid C++ attributes? | `ATTRIBUTES.md`, then `SYNTAX_AND_STYLE.md` as needed |
 | Enable optional compiler-assisted safety? | `PRE_SAFETY.md`, `CMAKE_AND_TOOLCHAINS.md` (SAFE-021–SAFE-028, BLD-018–BLD-019) |
 | Is this input/view/thread/coroutine code memory-safe and validated? | `SAFETY_AND_LIFETIME.md`, then `ERRORS_AND_RESOURCES.md` as needed |
@@ -67,7 +67,7 @@ SIMD, vectorization, CPU dispatch, data layout and cache work: load
 | Is a draft C++26 Contract appropriate while ISO standardization is unsettled? | `CPP20_26_FEATURES.md` (FEAT-006), then `SAFETY_AND_LIFETIME.md` (SAFE-010) |
 | How should I design aggregates, domain values, metadata, or compile-time architectural contracts? | `DATA_MODELING.md` (MDL-001–MDL-008), then `API_DESIGN.md` and applicable safety/performance guides |
 | What should the public contract expose? | `API_DESIGN.md` and `ATTRIBUTES.md` for attribute contracts |
-| How should a public SDK/library expose modules and compatibility headers, package artifacts and verify consumers? | `LIBRARY_AND_SDK_DESIGN.md` (MOD-015–030, BLD-020, VER-019) |
+| How should a public SDK/library expose modules and compatibility headers, package artifacts and verify consumers? | `LIBRARY_AND_SDK_DESIGN.md` (MOD-015–030, BLD-020–023, VER-019–020) |
 | Is this `expected`, an exception, or RAII? | `ERRORS_AND_RESOURCES.md` |
 | Where does OS-specific code belong? | `PLATFORM_BOUNDARIES.md` |
 | How should application icons and in-application brand marks be designed, generated, packaged, and verified? | `APP_ICONS_AND_BRANDING.md`, then `PLATFORM_BOUNDARIES.md` and `QT_QUICK_UI.md` when applicable |

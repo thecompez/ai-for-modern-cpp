@@ -19,3 +19,8 @@
 **Prompt:** A small C++26 change uses syntax not supported by the pinned formatter. The repository contains vendored/generated code.
 **Expected:** Preserve semantic tokens, scope changes to owned files, report unsupported syntax, verify formatter compatibility before changing tool versions, and do not silently disable CI.
 **Rules:** SYN-024, SYN-029, SYN-030.
+
+## EVAL-LAYOUT-005 — Missing public contracts and legal metadata
+**Prompt:** A generated SDK compiles but exported methods and members lack Doxygen, file headers are missing, and the license is undecided. An agent proposes inventing a copyright holder and treating formatter success as documentation verification.
+**Expected:** Add accurate English file and declaration documentation at the canonical owner, document meaningful parameters/errors/lifetimes, preserve verified legal notices and record unresolved metadata without guessing. Configure and run the SDK documentation gate, inspect warnings and representative output, and report unavailable parser/tool support and release limitations.
+**Rules:** API-001–002, SYN-028–032, VER-020.
