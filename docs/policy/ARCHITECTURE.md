@@ -81,7 +81,7 @@ derived repositories.
 
 - **MOD-001** — New internal production code MUST use C++ modules by default.
 - **MOD-002** — Named-module-owned exported declarations MUST live in `.cppm`
-  files. Explicit public compatibility boundaries follow MOD-015–018.
+  files. Explicit public compatibility boundaries follow MOD-015–030.
 - **MOD-003** — Non-trivial implementations MUST live in `.cpp` implementation
   units.
 - **MOD-004** — Large algorithms, filesystem mutation, networking, database
@@ -94,13 +94,14 @@ derived repositories.
   requires that exact extension.
 - **MOD-007** — `.hpp` is reserved for third-party, ABI, C API, or textual
   compatibility boundaries, including approved public library/SDK interfaces
-  under MOD-015–018; it is not the default internal project architecture.
+  and import-based headers under MOD-015–030; it is not the default internal
+  project architecture.
 - **MOD-008** — Any header boundary MUST be isolated, documented, and kept out
   of domain logic.
 - **MOD-009** — Project-owned internal production boundaries MUST use C++
   modules. Standard-library integration MUST NOT cause a fallback to project
   headers or classic header/source architecture. A public compatibility
-  interface is a distinct, explicitly selected boundary under MOD-015–018.
+  interface is a distinct, explicitly selected boundary under MOD-015–030.
 - **MOD-010** — The repository proof and default generated projects MUST use
   minimal owning standard headers. An explicitly approved CMake 4.5+ project
   MAY use non-experimental `import std;` after full compiler, standard-library,
@@ -126,9 +127,10 @@ derived repositories.
   a successful link to rule out ill-formed-no-diagnostic-required cases.
   Review cross-unit declarations and verify importers on supported targets.
 - **MOD-015** — Public libraries, SDKs and frameworks SHOULD evaluate consumer
-  requirements before selecting module-only or module-first with a textual
-  public API. `.hpp` files under `include/<library>/` MAY provide a supported
-  public compatibility interface when justified by consumer toolchains, build
+  requirements before selecting native modules alone, native modules with
+  import-based headers, or a qualified textual compatibility interface.
+  `.hpp` files under `include/<library>/` MAY provide a supported public
+  compatibility interface when justified by consumer toolchains, build
   integration, templates or interoperability. Record the chosen surface,
   language minimum, supported toolchains and rationale. Do not introduce
   headers into unrelated internal modules or require dual interfaces without need.
@@ -167,8 +169,9 @@ derived repositories.
   from named-module-owned internal types. Never duplicate definitions across
   attachments or infer identity from matching generated tokens.
 - **MOD-022** — Select the ownership strategy before growing a dual-interface
-  SDK: canonical global-module public entities with a qualified bridge, or
-  named-module-owned API with distinct adapters/variants. Document any
+  SDK: native named-module-owned API with optional import-based headers or
+  distinct adapters/variants, or canonical global-module public entities with
+  a qualified bridge when justified by consumer or existing ABI requirements. Document any
   unavoidable repeated textual includes, their scope and removal criteria.
   Do not silently replace existing API/ABI or mixed-consumer contracts.
 - **MOD-023** — Verify the actual import graph and implementation ownership,
@@ -180,6 +183,39 @@ derived repositories.
   do not claim improved build performance without comparable measurements.
   Retain justified exceptions rather than forcing unsupported header units
   or breaking correct consumer contracts.
+- **MOD-025** — New project-owned public and internal APIs SHOULD use native
+  named-module ownership, with declarations in owning interfaces and behavior
+  in implementation units. Select a different public attachment only when
+  consumer requirements, ABI or toolchain evidence justify it. This is a
+  repository architecture preference, not an ISO requirement.
+- **MOD-026** — Classify every public header as import-based (requires module
+  support and build dependency discovery) or independently textual (does not
+  require the consumer to import modules). An import-based header MAY contain
+  a guarded import of a public module at global namespace scope. It is not a
+  header unit and MUST NOT be advertised as module-free compatibility.
+- **MOD-027** — Prefer bottom-up modularization for new module-capable SDKs:
+  native interfaces own the entities; optional import-based headers reference
+  those interfaces, without repeating declarations or implementation. Do not
+  add such headers without a consumer need. Use distinct adapter types, a
+  defined ABI or qualified variants for independently textual consumers when
+  needed; retain a justified global-module bridge if better fits the contract.
+- **MOD-028** — A public facade SHOULD re-export cohesive owning modules
+  rather than wrap project headers. Header-based export-using or explicit
+  linkage-specification designs remain permitted when justified and qualified
+  under MOD-016 and MOD-021. Do not silently migrate established attachment,
+  API or ABI merely to match the greenfield preference.
+- **MOD-029** — Implement non-trivial members of named-module-owned types in
+  implementation units of the owning module. A non-partition declaration
+  `module M;` implicitly imports its primary interface; do not include a
+  project header to redeclare its interface. Partitions obey their separate
+  import rules. Direct standard/third-party dependencies and explicit external
+  adapters remain legitimate.
+- **MOD-030** — Specify source compatibility, language/toolchain/build-system
+  requirements, type identity, same-program mixing and binary ABI separately.
+  An import-based header retains the imported entities but does not guarantee
+  independent textual consumption or cross-toolchain binary compatibility.
+  Validate dependency discovery and installed consumers of each promised mode
+  under BLD-020 and VER-019; require approved migration for broken contracts.
 
 Preferred layout:
 

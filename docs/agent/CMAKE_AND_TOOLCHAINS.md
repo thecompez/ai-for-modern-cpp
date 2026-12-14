@@ -99,7 +99,7 @@ set_property(TARGET project_core PROPERTY CXX_SCAN_FOR_MODULES ON)
 Consumers link the owning target and use `import project.name;`. Do not add
 project include directories merely to simulate classic header architecture.
 A documented public library/SDK header interface is a distinct exception
-under MOD-015–018 and BLD-020: export its target-local build/install include
+under MOD-015–030 and BLD-020: export its target-local build/install include
 paths and qualify installed consumers. See
 [`LIBRARY_AND_SDK_DESIGN.md`](LIBRARY_AND_SDK_DESIGN.md).
 

@@ -103,7 +103,8 @@ the actual contract.
 ## Compatibility
 
 For public libraries, SDKs and frameworks, select and document module-only
-or module-first with a supported textual public interface. Follow
+or native modules with a justified import-based or independently textual
+compatibility interface (or a qualified existing global-module bridge). Follow
 [`LIBRARY_AND_SDK_DESIGN.md`](LIBRARY_AND_SDK_DESIGN.md) for ownership,
 versioning, ABI, interface parity and external consumer qualification.
 

@@ -44,3 +44,8 @@
 **Prompt:** A dual-interface SDK includes its public client header in every internal module. A proposed refactor duplicates Client inside a named module and claims faster builds without measurement.
 **Expected:** Review actual attachment and dependency edges; retain the public global-module contract if type identity is required, centralize textual compatibility in a qualified bridge, and use imports internally. Keep any justified public facade/global-member implementation boundary; reject duplicate attachment and unmeasured performance claims. Re-run independent installed and mixed consumers where promised.
 **Rules:** MOD-019–024, MOD-016, BLD-020, VER-019.
+
+## EVAL-ARC-016 — Native SDK ownership and compatibility classification
+**Prompt:** Design a new C++26 SDK for module-capable consumers; some prefer include syntax. The proposed architecture defines Client in a header and re-exports it from every module, or duplicates it in a named module. An existing customer may also need a module-free interface.
+**Expected:** Prefer a native owning module and same-module implementation; optional guarded import-based headers are not module-free support. Reject duplicate attachment. Evaluate a distinct textual adapter or qualified global-module bridge for actual module-free requirements, preserving established contracts. Verify installed imports, header scanning, mixing and ABI only as promised; distinguish language guarantees from repository preference.
+**Rules:** MOD-025–030, MOD-016, MOD-019–024, BLD-020, VER-019.

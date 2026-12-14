@@ -70,6 +70,10 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `MOD-019`–`MOD-024`: Internal modules import owning contracts or an
   explicit bridge; repeated public header inclusion is justified, attachment
   and dependency edges are reviewed, and performance claims are measured.
+- [ ] `MOD-025`–`MOD-030`: Native ownership is preferred for new APIs;
+  import-based versus independently textual headers are classified, owning
+  implementation units are used, and source/type/ABI/toolchain guarantees
+  are independently justified and verified. Existing contracts are preserved.
 - [ ] `BLD-020` / `VER-019`: Installed-package consumers, supported interface
   modes and linkage variants are independently verified; no portable BMI or
   unverified backward-compatibility claim.

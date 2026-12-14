@@ -67,7 +67,7 @@ SIMD, vectorization, CPU dispatch, data layout and cache work: load
 | Is a draft C++26 Contract appropriate while ISO standardization is unsettled? | `CPP20_26_FEATURES.md` (FEAT-006), then `SAFETY_AND_LIFETIME.md` (SAFE-010) |
 | How should I design aggregates, domain values, metadata, or compile-time architectural contracts? | `DATA_MODELING.md` (MDL-001–MDL-008), then `API_DESIGN.md` and applicable safety/performance guides |
 | What should the public contract expose? | `API_DESIGN.md` and `ATTRIBUTES.md` for attribute contracts |
-| How should a public SDK/library expose modules and compatibility headers, package artifacts and verify consumers? | `LIBRARY_AND_SDK_DESIGN.md` (MOD-015–024, BLD-020, VER-019) |
+| How should a public SDK/library expose modules and compatibility headers, package artifacts and verify consumers? | `LIBRARY_AND_SDK_DESIGN.md` (MOD-015–030, BLD-020, VER-019) |
 | Is this `expected`, an exception, or RAII? | `ERRORS_AND_RESOURCES.md` |
 | Where does OS-specific code belong? | `PLATFORM_BOUNDARIES.md` |
 | How should application icons and in-application brand marks be designed, generated, packaged, and verified? | `APP_ICONS_AND_BRANDING.md`, then `PLATFORM_BOUNDARIES.md` and `QT_QUICK_UI.md` when applicable |

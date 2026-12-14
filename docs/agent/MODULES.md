@@ -10,7 +10,7 @@ or module-related review. Canonical rules: `MOD-*` and `BLD-*`.
 | `.cppm` | Exported declarations, concepts, lightweight templates, small compile-time values |
 | `.cpp` module implementation | Non-trivial algorithms, mutation, I/O, private behavior |
 | `.cpp` executable | Composition, startup, top-level error translation |
-| `.hpp` | Explicit third-party, ABI, C API, Qt MOC, or documented public library/SDK compatibility boundary (MOD-015–018) |
+| `.hpp` | Explicit third-party, ABI, C API, Qt MOC, or documented public library/SDK compatibility boundary (MOD-015–030) |
 | `.h` | Forbidden unless required by an external ecosystem |
 
 ## Standard Library Policy
@@ -143,7 +143,7 @@ for worked examples and standard exceptions.
 
 ## Public library and SDK compatibility
 
-For a distributable public interface, apply MOD-015–024 and
+For a distributable public interface, apply MOD-015–030 and
 [`LIBRARY_AND_SDK_DESIGN.md`](LIBRARY_AND_SDK_DESIGN.md). A public header
 boundary is not a replacement for internal modules. Do not duplicate a
 named-module-owned entity in a header; explicitly design declaration
@@ -151,6 +151,13 @@ attachment and any adapter or re-export, and qualify each consumer mode.
 Prefer imports of a cohesive compatibility bridge over repeated public SDK
 header includes in internal module units. A facade exporting existing global
 entities is not their declaration owner.
+
+New APIs prefer native named-module attachment. A non-partition implementation
+unit `module M;` implicitly imports its primary interface; a partition does
+not inherit that rule. Optional guarded import-based headers refer to owning
+public modules at global namespace scope and require qualified module scanning.
+Independently textual headers are a different compatibility contract. See the
+native example and standards references in the SDK guide.
 
 ## Re-exports And Facades
 
