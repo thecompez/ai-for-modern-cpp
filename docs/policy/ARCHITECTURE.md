@@ -80,7 +80,8 @@ reference path. Prefer C++26, then C++23, with C++20 as the minimum family for
 derived repositories.
 
 - **MOD-001** — New internal production code MUST use C++ modules by default.
-- **MOD-002** — Exported declarations MUST live in `.cppm` files.
+- **MOD-002** — Named-module-owned exported declarations MUST live in `.cppm`
+  files. Explicit public compatibility boundaries follow MOD-015–018.
 - **MOD-003** — Non-trivial implementations MUST live in `.cpp` implementation
   units.
 - **MOD-004** — Large algorithms, filesystem mutation, networking, database
@@ -92,12 +93,14 @@ derived repositories.
 - **MOD-006** — New `.h` files are forbidden unless an external tool or ABI
   requires that exact extension.
 - **MOD-007** — `.hpp` is reserved for third-party, ABI, C API, or textual
-  compatibility boundaries; it is not the default project architecture.
+  compatibility boundaries, including approved public library/SDK interfaces
+  under MOD-015–018; it is not the default internal project architecture.
 - **MOD-008** — Any header boundary MUST be isolated, documented, and kept out
   of domain logic.
-- **MOD-009** — Project-owned production boundaries MUST use C++ modules.
-  Standard-library integration MUST NOT cause a fallback to project headers or
-  classic header/source architecture.
+- **MOD-009** — Project-owned internal production boundaries MUST use C++
+  modules. Standard-library integration MUST NOT cause a fallback to project
+  headers or classic header/source architecture. A public compatibility
+  interface is a distinct, explicitly selected boundary under MOD-015–018.
 - **MOD-010** — The repository proof and default generated projects MUST use
   minimal owning standard headers. An explicitly approved CMake 4.5+ project
   MAY use non-experimental `import std;` after full compiler, standard-library,
@@ -122,6 +125,32 @@ derived repositories.
   of a parameter type does not create a new overload. Do not rely on
   a successful link to rule out ill-formed-no-diagnostic-required cases.
   Review cross-unit declarations and verify importers on supported targets.
+- **MOD-015** — Public libraries, SDKs and frameworks SHOULD evaluate consumer
+  requirements before selecting module-only or module-first with a textual
+  public API. `.hpp` files under `include/<library>/` MAY provide a supported
+  public compatibility interface when justified by consumer toolchains, build
+  integration, templates or interoperability. Record the chosen surface,
+  language minimum, supported toolchains and rationale. Do not introduce
+  headers into unrelated internal modules or require dual interfaces without need.
+- **MOD-016** — Dual interfaces MUST have one canonical public contract and
+  one owner per C++ entity. Never copy a named-module-owned declaration into
+  a global-module header, or assume identical spelling or generated source
+  establishes identity. Choose an explicit, standards-conforming bridge or
+  separately documented adapter types; preserve ODR, linkage, lifetime and
+  ABI. Shared implementation MUST NOT be duplicated; any necessary inline
+  templates or definitions must follow the applicable ODR rules. Generation
+  is optional and must be deterministic and validated when used.
+- **MOD-017** — Public headers MUST be self-contained, minimally dependent,
+  installed intentionally, and limited to the documented consumer contract.
+  Keep private implementation and internal module interfaces private. Header
+  compatibility does not imply support for an older ISO C++ revision or a
+  stable cross-compiler ABI; declare each promise independently.
+- **MOD-018** — Document supported import/include modes, mixing restrictions,
+  symbol ownership and compatibility/version policy. Verify independently
+  built installed-package consumers for every advertised mode and supported
+  configuration; if mixing modes is supported, verify a multi-TU linked
+  consumer and review ownership/ODR beyond successful linking. Follow
+  BLD-020 and VER-019. See `docs/agent/LIBRARY_AND_SDK_DESIGN.md`.
 
 Preferred layout:
 

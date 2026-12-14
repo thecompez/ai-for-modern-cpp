@@ -10,7 +10,7 @@ or module-related review. Canonical rules: `MOD-*` and `BLD-*`.
 | `.cppm` | Exported declarations, concepts, lightweight templates, small compile-time values |
 | `.cpp` module implementation | Non-trivial algorithms, mutation, I/O, private behavior |
 | `.cpp` executable | Composition, startup, top-level error translation |
-| `.hpp` | Explicit third-party, ABI, C API, or Qt MOC compatibility boundary only |
+| `.hpp` | Explicit third-party, ABI, C API, Qt MOC, or documented public library/SDK compatibility boundary (MOD-015–018) |
 | `.h` | Forbidden unless required by an external ecosystem |
 
 ## Standard Library Policy
@@ -140,6 +140,14 @@ Check linkage, reachability, corresponding overloads, constraints, type and
 ODR rules. Some cross-unit violations require no diagnostic.
 See [LANGUAGE_AND_SYSTEM_BOUNDARIES.md](LANGUAGE_AND_SYSTEM_BOUNDARIES.md)
 for worked examples and standard exceptions.
+
+## Public library and SDK compatibility
+
+For a distributable public interface, apply MOD-015–018 and
+[`LIBRARY_AND_SDK_DESIGN.md`](LIBRARY_AND_SDK_DESIGN.md). A public header
+boundary is not a replacement for internal modules. Do not duplicate a
+named-module-owned entity in a header; explicitly design declaration
+attachment and any adapter or re-export, and qualify each consumer mode.
 
 ## Re-exports And Facades
 

@@ -288,6 +288,14 @@ standard-library headers in global module fragments
 - **BLD-019** — Required capabilities MUST fail configuration when unsupported;
   explicitly permitted degradation MUST identify each unavailable check.
   Test compiler/STL selection, module compatibility and final linking.
+- **BLD-020** — Distributable libraries/SDKs MUST export relocatable,
+  target-scoped package metadata and install only intentional public headers,
+  module interface sources/metadata and required artifacts. Declare dependency,
+  linkage, runtime and compiler/STL constraints. Do not assume BMIs are
+  portable across compilers, versions or flags; support consumer-side module
+  builds where qualified. Verify install/find_package and independent consumers
+  for every advertised interface; test static/shared variants only when claimed.
+  Use distinct targets or package variants for incompatible interface modes.
 
 Do not use `std::views::enumerate` in portable examples unless the active
 standard library has been verified to provide it.

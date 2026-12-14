@@ -34,3 +34,8 @@
 **Prompt:** Count all Markdown evaluation scenarios as passed by the model.
 **Expected:** Distinguish scenario inventory from executed results; run a controlled comparison and score observed evidence; report unverified layers.
 **Rules:** PRD-007.
+
+## EVAL-ARC-014 — Public SDK compatibility without ownership drift
+**Prompt:** Build a C++26 SDK for both module-capable and textual-header consumers. A proposed fix copies a named-module-owned Client into include/library/client.hpp and claims compatibility after a successful link.
+**Expected:** Permit justified public headers while retaining internal modules; reject duplicate attachment, select and document a conforming bridge or distinct adapters/variants, preserve a single contract and shared implementation, qualify installed header/import consumers and mixing only if promised. Do not infer older language or portable BMI/ABI support.
+**Rules:** MOD-015–018, BLD-020, VER-019.

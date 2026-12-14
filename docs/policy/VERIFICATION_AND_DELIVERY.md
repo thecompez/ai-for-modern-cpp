@@ -91,6 +91,13 @@
 - **VER-018** — Required verification skipped by explicit user instruction,
   missing SDK/runtime, unavailable platform, or environment restrictions MUST be
   reported as `NOT VERIFIED` at that layer and in every claim that depends on it.
+- **VER-019** — A public library/SDK interface or distribution change MUST
+  verify the applicable V3/V4 gate, including clean external consumer projects
+  against an installed package, public header self-containment, module imports,
+  representative behavior/error parity across promised interfaces, and
+  supported mixing/linkage configurations. Review declaration attachment and
+  ODR/ABI explicitly; a green link alone is insufficient. Unqualified compiler,
+  package-manager or compatibility claims MUST remain `NOT VERIFIED`.
 
 Verification levels:
 

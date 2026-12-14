@@ -63,7 +63,13 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `MOD-003`: Non-trivial implementation is in `.cpp`.
 - [ ] `MOD-004`: No I/O, platform branch, or large algorithm leaked into an exported interface.
 - [ ] `MOD-006`: No unjustified `.h` file was introduced.
-- [ ] `MOD-009`: Project-owned boundaries remain `.cppm` modules.
+- [ ] `MOD-009`: Project-owned internal boundaries remain `.cppm` modules.
+- [ ] `MOD-015`–`MOD-018`: Public SDK/library headers are justified, isolated,
+  self-contained and limited to the documented API; canonical entity ownership,
+  ODR/ABI, interface parity and supported mixing have been reviewed.
+- [ ] `BLD-020` / `VER-019`: Installed-package consumers, supported interface
+  modes and linkage variants are independently verified; no portable BMI or
+  unverified backward-compatibility claim.
 - [ ] `MOD-010`: Default projects use minimal standard headers; any CMake
   4.5+ `import std;` project has explicit approval and clean toolchain
   configure/build/test evidence.

@@ -102,6 +102,11 @@ the actual contract.
 
 ## Compatibility
 
+For public libraries, SDKs and frameworks, select and document module-only
+or module-first with a supported textual public interface. Follow
+[`LIBRARY_AND_SDK_DESIGN.md`](LIBRARY_AND_SDK_DESIGN.md) for ownership,
+versioning, ABI, interface parity and external consumer qualification.
+
 Treat public API changes as repository-level decisions. Prefer additive or
 migration-friendly changes when compatibility matters. Do not preserve a bad
 API blindly when the repository is still explicitly experimental; document the
