@@ -1,6 +1,6 @@
 # Public Library And SDK Design
 
-Canonical: MOD-015–030, BLD-020–023, VER-019–020; also MOD-001–014, FEAT-025.
+Canonical: MOD-015–030, BLD-020–026, VER-019–021; also MOD-001–014, FEAT-025.
 
 ## Select the consumer contract
 

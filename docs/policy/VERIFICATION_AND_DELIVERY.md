@@ -108,6 +108,13 @@
   unqualified parser syntax and unresolved legal metadata separately; no
   documentation, IDE, package-manager or release readiness claim without
   corresponding evidence. Scope routine checks to affected surfaces.
+- **VER-021** — Dependency strategy changes require the applicable V3/V4 gate:
+  build and link actual consumers, test installed package closure, and check
+  incompatible binary rejection where the binary mode is supported. For source
+  integration, verify one compilation per compatible configuration and no
+  unintended binary dependency or duplicate definitions. Record provider,
+  versions, toolchain, runtime/ABI, configuration and limitations. A probe is
+  representative evidence, not a universal compatibility guarantee.
 
 Verification levels:
 

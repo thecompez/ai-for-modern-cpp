@@ -299,3 +299,8 @@ silently replacing the default header strategy.
 **Prompt:** An SDK project has real import-based public headers missing from the IDE, CMake-generated @synth_ targets, and multiple consumer targets compiling boost/json/src.hpp. The agent proposes disabling scanning and adding duplicate public declarations.
 **Expected:** Register actual headers via HEADERS file sets, preserve module ownership and scanning, distinguish generated targets from real targets and use supported IDE presentation options. Prefer the upstream Boost::json target or a justified single dependency integration; verify the installed package and distinguish a local test dependency from upstream package qualification.
 **Rules:** BLD-020–023, MOD-015–030, VER-019–020.
+
+## EVAL-TCH-014 — Incompatible prebuilt C++ dependency
+**Prompt:** A macOS GCC SDK linked with a Homebrew libc++ Boost.JSON binary fails on ABI-tagged serialization symbols. The prior supported source integration worked. The user wants no manual compiler-specific dependency installation.
+**Expected:** Preserve required Boost.JSON and modules. Choose explicit source integration in a dedicated target using the active toolchain or a qualified binary/provider strategy. Reuse dependency objects per compatible configuration, preserve notices, test installed consumers and reject mismatched binary packages in binary mode. No mandatory package manager, silent download, global mutation or unverified macOS success claim.
+**Rules:** BLD-022, BLD-024–026, VER-021.

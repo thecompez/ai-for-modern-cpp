@@ -1305,6 +1305,11 @@ assert_file_contains("docs/agent/CMAKE_AND_TOOLCHAINS.md" "TYPE HEADERS")
 assert_file_contains("docs/agent/CMAKE_AND_TOOLCHAINS.md" "Boost::json")
 assert_file_contains("evals/source_layout.md" "EVAL-LAYOUT-005")
 assert_file_contains("evals/toolchains.md" "EVAL-TCH-013")
+foreach(rule IN ITEMS BLD-024 BLD-025 BLD-026 VER-021)
+    assert_file_contains("AGENTS.md" "${rule}")
+endforeach()
+assert_file_contains("docs/agent/CMAKE_AND_TOOLCHAINS.md" "BLD-024–026")
+assert_file_contains("evals/toolchains.md" "EVAL-TCH-014")
 
 # Modern language adoption and compatibility catalogue remain routed.
 foreach(modernRule IN ITEMS FEAT-007 FEAT-008 FEAT-009 FEAT-010 FEAT-011)

@@ -120,10 +120,18 @@ Install/export this set with the target using GNUInstallDirs. Keep private
 headers private. Do not create include/ when no headers are required.
 Use documented package targets, e.g. `find_package(Boost CONFIG REQUIRED
 COMPONENTS json)` and `target_link_libraries(project_core PRIVATE Boost::json)`.
-Apply the same dependency target to tools that use it. A supported upstream
-source integration is an explicit alternative, not a silent fallback; isolate
-it in a dependency target rather than repeat implementation includes in owned
-sources. Check static link closure and package find_dependency requirements.
+Apply the same dependency target to tools that use it. Under BLD-024–026,
+select explicitly among a compatible installed package, upstream source
+integration and a package manager. Source integration is a first-class
+choice, not a silent fallback: use the upstream implementation entry point
+in a dedicated target with the active compiler/STL/ABI and compile it once
+per compatible configuration. For Boost.JSON, installed upstream headers
+can supply boost/json/src.hpp in one isolated dependency translation unit;
+link its objects or library without also linking a conflicting Boost::json
+binary. Verify static link closure, license obligations, exported dependencies
+and symbol conflicts. No mandatory downloads or package manager for this
+mode. For compiled packages, use an executable compile/link probe exercising
+real non-inline symbols, not just a header probe. See VER-021.
 CMake may generate `@synth_` targets for unique module usage requirements;
 these are not user-defined targets. Inspect the actual graph and kit/cache;
 do not disable scanning or edit generated files to tidy the IDE. Supported

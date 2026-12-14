@@ -306,12 +306,13 @@ standard-library headers in global module fragments
 - **BLD-022** — Prefer documented upstream/package-manager CMake targets for
   external dependencies, with explicit versions, components and visibility.
   Do not compile dependency implementation headers (e.g. boost/json/src.hpp)
-  or upstream source copies into each consumer target when a supported library
-  target is available. A documented source-integration exception MAY compile
-  the implementation once per intended linkage boundary in a dedicated
-  dependency target; verify configuration, licensing, ODR and installed
-  dependency resolution. Never silently substitute a locally fabricated package
-  for an advertised upstream package; distinguish test fixtures from qualification.
+  or upstream source copies repeatedly into consumer targets. A supported
+  upstream source-integration method is a first-class choice when it simplifies
+  reproducibility or avoids incompatible prebuilt binaries. Compile it once
+  per compatible build configuration in a dedicated dependency target; verify
+  configuration, licensing, ODR and installed dependency resolution. Prefer
+  compatible upstream targets, not merely discoverable binaries. Never silently
+  substitute a fabricated package; distinguish test fixtures from qualification.
 - **BLD-023** — Treat CMake-generated synthetic module/BMI targets (including
   names containing @synth_) as build-system implementation details, not project
   architecture. Diagnose actual target usage, compile settings, module graph
@@ -319,6 +320,26 @@ standard-library headers in global module fragments
   disable module scanning, change standard-library strategy, or duplicate source
   ownership merely to hide IDE entries. Use supported IDE grouping/filtering
   when available; record display limitations separately from build correctness.
+- **BLD-024** — Select an explicit dependency provisioning strategy per external
+  dependency: compatible installed package, upstream source integration, or
+  package manager. Prefer the simplest qualified strategy for actual requirements;
+  never remove a necessary dependency or introduce a package manager solely to
+  mask an ABI mismatch. Record versions, provenance, linkage and chosen mode.
+- **BLD-025** — For source integration, use the supported upstream build or
+  implementation entry point in a dedicated target, compiled by the active
+  toolchain with compatible architecture, runtime, ABI and configuration.
+  Share the target across consumers; do not attach its declarations to project
+  named modules. Preserve license notices and avoid duplicate implementations
+  in a linkage unit. Verify installed static/shared dependency closure; do not
+  export build-only headers or machine-specific paths. Pin fetched sources and
+  integrity checks; network access must be explicit, never a silent fallback.
+- **BLD-026** — For external compiled C++ packages, qualify representative
+  non-inline symbols with executable compile/link probes using the active
+  compiler, STL, target architecture, ABI flags and advertised configuration.
+  Reject incompatible packages early with actionable diagnostics. Do not assume
+  find_package, header compilation or matching architecture proves ABI safety.
+  Use toolchain-specific prefixes/cache identities where needed; never mutate
+  global system libraries or silently switch dependency providers.
 
 Do not use `std::views::enumerate` in portable examples unless the active
 standard library has been verified to provide it.
