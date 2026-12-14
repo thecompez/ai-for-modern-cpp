@@ -1,6 +1,6 @@
 # Public Library And SDK Design
 
-Canonical: MOD-015–018, BLD-020, VER-019; also MOD-001–014, FEAT-025.
+Canonical: MOD-015–024, BLD-020, VER-019; also MOD-001–014, FEAT-025.
 
 ## Select the consumer contract
 
@@ -67,6 +67,29 @@ proof against ODR violations requiring no diagnostic.
 Keep shared behavior in the owning implementation. Deterministic generation
 of surface declarations, schemas or adapters is optional; inspect generated
 ownership and test drift rather than treating generation as proof of parity.
+
+## Keep compatibility at the boundary
+
+For a canonical global-module API, centralize textual inclusion in a cohesive
+bridge and import that bridge from internal named modules. A separately built
+public facade may also include the canonical header when consumer packaging
+requires it; an ordinary implementation unit defining global-module public
+members may need the header as well. Document these distinct boundaries.
+Do not repeat the public SDK header in every protocol, transport or resource
+module. Keep new internal types and algorithms owned by their named modules.
+If public types do not need shared identity, evaluate native module ownership
+with explicit adapter types rather than copying definitions across attachments.
+Do not change an existing ABI or remove a qualified consumer mode solely to
+reduce includes. Inspect actual dependency edges and record any necessary
+compiler-specific exceptions; measure comparable builds before performance
+claims. Standard/third-party includes in global module fragments are not
+project-owned textual API dependencies.
+
+References: [module.unit](https://eel.is/c++draft/module.unit),
+[basic.def.odr](https://eel.is/c++draft/basic.def.odr),
+[Clang standard modules guidance](https://clang.llvm.org/docs/StandardCPlusPlusModules.html#reduce-duplications).
+The working draft defines language semantics; compiler documentation supplies
+implementation guidance, not a universal normative architecture rule.
 
 ## Public interface and package
 

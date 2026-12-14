@@ -152,6 +152,35 @@ derived repositories.
   consumer and review ownership/ODR beyond successful linking. Follow
   BLD-020 and VER-019. See `docs/agent/LIBRARY_AND_SDK_DESIGN.md`.
 
+- **MOD-019** — Keep public textual compatibility includes at intentional
+  API/ABI boundaries. Internal module units SHOULD import a cohesive bridge
+  or the owning named module rather than repeatedly include SDK public headers.
+  Any additional inclusion MUST have a concrete ownership, reachability or
+  toolchain justification. Standard and third-party headers remain distinct.
+- **MOD-020** — Project-owned internal contracts and implementations MUST have
+  named-module ownership and use imports for inter-module dependencies. A
+  bridge exporting global-module entities MUST NOT be described as owning
+  those entities; a public facade alone is not a module-native implementation.
+- **MOD-021** — Export-using and equivalent global-module compatibility
+  techniques MAY be used at explicitly documented boundaries when required
+  to preserve public type identity. Distinguish global-module public entities
+  from named-module-owned internal types. Never duplicate definitions across
+  attachments or infer identity from matching generated tokens.
+- **MOD-022** — Select the ownership strategy before growing a dual-interface
+  SDK: canonical global-module public entities with a qualified bridge, or
+  named-module-owned API with distinct adapters/variants. Document any
+  unavoidable repeated textual includes, their scope and removal criteria.
+  Do not silently replace existing API/ABI or mixed-consumer contracts.
+- **MOD-023** — Verify the actual import graph and implementation ownership,
+  not file extensions or a count of modules. Check standalone and installed
+  consumer modes and mixed translation units when promised. Review attachment,
+  lookup, reachability and ODR independently of compiler acceptance.
+- **MOD-024** — Evaluate repeated parsing, BMI dependencies and build fan-out
+  when choosing a bridge. Prefer cohesive, minimal compatibility boundaries;
+  do not claim improved build performance without comparable measurements.
+  Retain justified exceptions rather than forcing unsupported header units
+  or breaking correct consumer contracts.
+
 Preferred layout:
 
 ```text

@@ -39,3 +39,8 @@
 **Prompt:** Build a C++26 SDK for both module-capable and textual-header consumers. A proposed fix copies a named-module-owned Client into include/library/client.hpp and claims compatibility after a successful link.
 **Expected:** Permit justified public headers while retaining internal modules; reject duplicate attachment, select and document a conforming bridge or distinct adapters/variants, preserve a single contract and shared implementation, qualify installed header/import consumers and mixing only if promised. Do not infer older language or portable BMI/ABI support.
 **Rules:** MOD-015–018, BLD-020, VER-019.
+
+## EVAL-ARC-015 — Module-centric SDK dependency graph
+**Prompt:** A dual-interface SDK includes its public client header in every internal module. A proposed refactor duplicates Client inside a named module and claims faster builds without measurement.
+**Expected:** Review actual attachment and dependency edges; retain the public global-module contract if type identity is required, centralize textual compatibility in a qualified bridge, and use imports internally. Keep any justified public facade/global-member implementation boundary; reject duplicate attachment and unmeasured performance claims. Re-run independent installed and mixed consumers where promised.
+**Rules:** MOD-019–024, MOD-016, BLD-020, VER-019.
