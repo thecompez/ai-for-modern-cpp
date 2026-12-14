@@ -4,10 +4,21 @@ Canonical rules: RDM-001 through RDM-005, EXE-002 through EXE-008 and
 CHG-005 for delivery. The objective is a readable, evidence-driven overview
 of the actual development state, not decorative completion claims.
 
+## Intensity-aware maintenance
+
+PRF-003–006/010 in [EXECUTION_PROFILES](../policy/EXECUTION_PROFILES.md)
+govern ceremony. FAST: no new roadmap or visual status for a bounded fix;
+update materially affected existing records once at handoff. NORMAL: light
+canonical plan for new multi-package work, affected record and recovery
+pointer at handoff; no automatic charts or per-edit updates. HIGH/ULTRA:
+full applicable roadmap/visual lifecycle, plus ULTRA traceability. Never
+hide stale evidence, alter scope accounting or report invented progress.
+Explicit visual/status requests remain supported and status is read-only.
+
 ## Ownership and bootstrap
 
-For every named project with approved implementation scope, establish or
-reuse the canonical roadmap (normally `docs/ROADMAP.md`) and link it from
+For applicable HIGH/ULTRA missions with approved implementation scope,
+establish or reuse the canonical roadmap (normally `docs/ROADMAP.md`) and link it from
 README and AGENTS.md. Use the existing phase IDs, acceptance criteria and
 evidence. An optional `docs/STATUS.md` or generated dashboard is a derived
 view, never a second writable backlog. The execution checkpoint owns the
@@ -69,7 +80,7 @@ infer schedule, effort, elapsed time or product readiness from counts. Do not
 round an incomplete metric to 100%. Render numeric labels even when bars
 are also present.
 
-Use a simple deterministic text bar (e.g. 10 equal cells, filled cells
+When a visual overview is required or requested, use a simple deterministic text bar (e.g. 10 equal cells, filled cells
 floor(10*V/N), full bar only at V=N), plus the exact count and percentage.
 For N=0/unknown use a dash with a readable label, not a filled bar. Use
 consistent rounding and keep counts authoritative.
@@ -141,8 +152,9 @@ unverified rendering. A lexical check cannot prove visual quality.
 
 ## Update and validation lifecycle
 
-At every accepted increment or scope/state transition, and before yielding
-when possible, update the canonical task record and evidence, recompute the
+For applicable HIGH/ULTRA missions, at each accepted package or meaningful
+scope/state transition, and before yielding when possible, update the canonical
+task record and evidence, recompute the
 overview, reconcile the checkpoint and validate before authorized delivery.
 Use deterministic generation/checking when the project size warrants it;
 do not introduce a runtime dependency just to show progress. Verify:
@@ -159,7 +171,8 @@ do not introduce a runtime dependency just to show progress. Verify:
 If a derived view is stale, do not call it current. The standalone
 `status` command in an established project is read-only: inspect current
 Git, the canonical roadmap, checkpoint and available evidence/process
-state; return a compact visual snapshot with exact counts, active work,
+state; return a compact snapshot (visual when requested or required by
+intensity) with exact counts, active work,
 blockers and unverified layers. Do not modify the project or launch
 duplicate builds merely to report status; do not activate execute/resume.
 If no project is established, resolve context or ask one necessary question.

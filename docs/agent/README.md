@@ -76,6 +76,7 @@ SIMD, vectorization, CPU dispatch, data layout and cache work: load
 | When may an approved CMake 4.5+ project use `import std;`? | `IMPORT_STD_CMAKE45.md`, then `MODULES.md` |
 | What CMake baseline should a generated Qt Quick project start from? | `PROJECT_CMAKE_BASELINE.md`, then `CMAKE_AND_TOOLCHAINS.md` and `QT_QUICK_UI.md` |
 | How do I create a visual roadmap or report evidence-based progress? | `ROADMAP_AND_STATUS.md` (RDM-001–RDM-005) |
+| Which execution intensity, verification ceiling and stop condition apply? | `../policy/EXECUTION_PROFILES.md` (PRF-001–010), `EXECUTION_DISCIPLINE.md` |
 | How do I execute or resume a multi-package mission? | `EXECUTION_DISCIPLINE.md` (EXE-001–EXE-008), canonical product roadmap and checkpoint |
 | How much should I inspect, delegate, build, or retest? | `EXECUTION_DISCIPLINE.md` |
 | What and how should I test? | `TESTING_AND_VERIFICATION.md` |
@@ -107,7 +108,7 @@ After editing:
 7. Inspect the final diff and `git diff --check` when git metadata is available.
 8. Record exact evidence, selected verification level, and limitations. Stop a
    bounded request; in continuous mode checkpoint and deliver if authorized,
-   then select the next eligible increment under EXE-004.
+   then select the next eligible increment under EXE-004 only while PRF permits.
 
 ## Knowledge Maintenance
 

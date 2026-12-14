@@ -100,6 +100,10 @@ auto run(std::filesystem::path root, std::vector<std::string> args) -> int
              "CHG",
              "REP",
              "GOV"});
+        // Older pinned authorities predate execution intensity.
+        if (rules.contains("PRF-001")) {
+            requested.emplace_back("PRF");
+        }
         std::print("{}", contextJson(rules, select(rules, root, requested), root));
         return 0;
     }

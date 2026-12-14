@@ -46,6 +46,9 @@ DOC|docs/agent/README.md|documentation-review
 SEC|docs/MCP.md|host-control-review
 CHG|docs/agent/EXECUTION_DISCIPLINE.md|authority-and-git-review
 REP|docs/agent/TESTING_AND_VERIFICATION.md|evidence-review
+PRF|docs/agent/EXECUTION_DISCIPLINE.md|execution-trace-review
+PRF-007|docs/agent/TESTING_AND_VERIFICATION.md|verification-ceiling-review
+PRF-010|docs/agent/ROADMAP_AND_STATUS.md|stop-and-status-review
 GOV|docs/agent/AGENT_GOVERNANCE.md|host-control-and-trace-review
 GOV-006|docs/agent/CONTEXT_ENGINEERING.md|trace-review
 GOV-007|docs/agent/MULTI_AGENT_ENGINEERING.md|handoff-review

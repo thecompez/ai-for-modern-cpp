@@ -32,21 +32,21 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `EFF-005`: Discovery and reading were targeted rather than repetitive.
 - [ ] `EFF-007`: Discovery stopped once ownership, contract, and verification path were known.
 - [ ] `EFF-009`: Compatible incremental build state was reused when appropriate.
-- [ ] `EFF-010`: Bounded work stopped at the requested scope; continuous work
-  transitioned at a verified increment rather than stopping early.
+- [ ] `PRF-001`–`PRF-010`: Active level declared, default NORMAL, explicit switches honored; mandatory rules and verification floors preserved; discovery, retry, package and stop limits enforced.
+- [ ] `EFF-010`: Bounded work stopped at requested scope; authorized missions transitioned only while PRF permits.
 - [ ] `EXE-001`: Bounded and continuous scopes were correctly distinguished.
 - [ ] `EXE-002`: Canonical roadmap, protocol and checkpoint were reused without duplicate progress tracking.
 - [ ] `EXE-003`: `execute`/`resume` reconciled Git and observed evidence without resetting completed work.
-- [ ] `EXE-004`: Each accepted increment transitioned to eligible work without routine confirmation.
+- [ ] `EXE-004`: Authorized continuous work transitioned only within PRF limits without routine confirmation.
 - [ ] `EXE-005`: The checkpoint records actual evidence, ownership, blockers and exact next action.
 - [ ] `EXE-006`: Recovery was bounded; blocked dependencies, verification and Git/security permissions were preserved.
 - [ ] `EXE-007`: Mission termination had a genuine reason; recovery state was preserved where possible.
 - [ ] `EXE-008`: Progress reports did not substitute for execution or claim unsupported background work.
-- [ ] `RDM-001`: Canonical roadmap and visual status are linked, with no competing tracker.
+- [ ] `RDM-001`: Intensity-appropriate roadmap/status, with no competing tracker.
 - [ ] `RDM-002`: Stable IDs, state, scope changes, dependencies and acceptance evidence are recorded.
-- [ ] `RDM-003`: Counts, bars, diagram, current work and blockers are readable without color and have a text fallback.
+- [ ] `RDM-003`: When applicable, counts, bars, diagram, current work and blockers are readable without color and have a text fallback.
 - [ ] `RDM-004`: Percentages use a declared denominator; partial/unverified/deferred work and release gates are represented honestly.
-- [ ] `RDM-005`: Derived status matches canonical evidence and checkpoint; `status` remains read-only.
+- [ ] `RDM-005`: Required records are updated at intensity-appropriate boundaries; derived status is honest and `status` remains read-only.
 - [ ] `CHG-005`: Effective author/committer were checked before commit, actual metadata verified before push, and any published rewrite was explicitly authorized and leased.
 
 ## Architecture And Modules

@@ -17,7 +17,8 @@ or branding identifiers before the human answers.
 After the name is approved, record it, derive technical identifiers using
 `docs/agent/NAMING.md`, read the other routed task guides, and continue with the
 appropriate workflow. For approved product implementation, establish or reuse
-continuous governance and checkpoint under EXE-001 through EXE-008; honor
+intensity-appropriate governance and checkpoint under PRF-003–010 and
+EXE-001 through EXE-008; honor
 explicit design-only scope. When this repository is an external authority, state the
 exact revision and routed guides actually read.
 

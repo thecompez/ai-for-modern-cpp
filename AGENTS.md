@@ -10,6 +10,7 @@ planning or editing; do not rely on summaries or rule names alone.
 
 | Policy | Applicability |
 |---|---|
+| [EXECUTION_PROFILES](docs/policy/EXECUTION_PROFILES.md) | Every task: active intensity, limits, mission and stop conditions |
 | [FOUNDATIONS](docs/policy/FOUNDATIONS.md) | Every task: initiation, scope, execution, roadmap and resource discipline |
 | [ARCHITECTURE](docs/policy/ARCHITECTURE.md) | Architecture, module ownership, persistence, subsystem boundaries |
 | [CPP_ENGINEERING](docs/policy/CPP_ENGINEERING.md) | Any C++ change/review: language, style, API, safety, performance, features |
@@ -26,11 +27,25 @@ for external use pin and record the exact knowledge revision and files
 actually read. Do not create files before the name and implementation
 scope are established. A review-only request is read-only.
 For established projects, `execute` and `resume` follow the persisted
-mission contract; `status` is read-only. Git/deployment authorization is
+mission contract subject to PRF-003–006; `status` is read-only. Git/deployment authorization is
 independent. Never fabricate verification or progress.
 For a C++ task read CPP_ENGINEERING and applicable architecture/build rules
 even when the change is small. Use the relevant guides below. If a required
 policy cannot be loaded, report the limitation and stop affected work.
+
+## Execution Intensity
+
+Read [EXECUTION_PROFILES](docs/policy/EXECUTION_PROFILES.md) before discovery.
+Begin every response with exactly one of `Execution Level: FAST`,
+`Execution Level: NORMAL`, `Execution Level: HIGH`, or `Execution Level: ULTRA`.
+Default to NORMAL unless the user specifies another level; honor switches
+immediately (e.g. "switch to FAST", "go ultra"). Preserve active scope.
+FAST: bounded/V2 maximum. NORMAL: bounded by default/V3 maximum; explicitly
+authorized mission batch at most two coherent packages. HIGH/ULTRA: V4
+maximum and authorized continuous missions. PRF-001–010 govern conflicting
+execution defaults, never waive required safety, verification or permissions.
+If required verification exceeds the ceiling, report the conflict; do not
+downgrade the gate or silently change level.
 
 ## Repository maintenance
 
@@ -81,7 +96,8 @@ After reading this file, load the applicable canonical policy files listed above
 | Change CMake, compilers, modules, or standard-library integration | `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
 | Enable or audit compiler-assisted Pre-Safety | `docs/agent/PRE_SAFETY.md`, `docs/agent/CMAKE_AND_TOOLCHAINS.md`, and `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Add or change behavior | `docs/agent/TESTING_AND_VERIFICATION.md` |
-| Start or resume a continuous project/roadmap mission (`execute`, `resume`) | `docs/agent/EXECUTION_DISCIPLINE.md`, `docs/agent/ROADMAP_AND_STATUS.md`, and the project's canonical roadmap/checkpoint |
+| Select or switch execution intensity, bound discovery or decide when to stop | `docs/policy/EXECUTION_PROFILES.md`, `docs/agent/EXECUTION_DISCIPLINE.md` |
+| Start or resume a project/roadmap mission (`execute`, `resume`) | `docs/agent/EXECUTION_DISCIPLINE.md`, `docs/agent/ROADMAP_AND_STATUS.md`, and the project's existing roadmap/checkpoint when applicable under PRF |
 | Create, update, audit or display a roadmap, phase status or project progress (`status`) | `docs/agent/ROADMAP_AND_STATUS.md` and canonical project evidence |
 | Control exploration, tool usage, subagents, or verification cost | `docs/agent/EXECUTION_DISCIPLINE.md` |
 | Diagnose a known build or module failure | `docs/agent/COMMON_FAILURES.md` |

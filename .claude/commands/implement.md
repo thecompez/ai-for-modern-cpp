@@ -35,7 +35,8 @@ invalidated by that fix; do not repeat the complete verification loop by
 habit. Inspect the final diff, run `git diff --check` when available, report the
 verification level, exact evidence and every `NOT VERIFIED` layer. Stop a
 bounded task; in continuous mode apply EXE-004 and immediately transition to
-the next eligible increment after checkpointing and authorized delivery.
+the next eligible increment after checkpointing and authorized delivery
+only while PRF-003–010 permits it.
 
 Do not create new project-owned `.h` files or classic header/source architecture.
 Do not claim a production surface passed unless the required evidence actually

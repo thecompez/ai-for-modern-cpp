@@ -18,9 +18,10 @@ The skills in this directory are adapters around the canonical policy in
 | `source-command-enforce-policy` | Apply a scoped rule selection with evidence |
 | `source-command-upgrade-policy` | Compare reviewed authority revisions and migrate a consumer |
 
-Standalone `execute` and `resume` in an established project invoke the
-continuous mission under EXE-001 through EXE-008. Skills perform the inner
-increment; returning from a skill does not end the authorized mission.
+Apply `docs/policy/EXECUTION_PROFILES.md` (PRF-001–010) first and declare the active level.
+Standalone `execute` and `resume` select one approved package in FAST/NORMAL;
+HIGH/ULTRA retain authorized continuous execution under EXE-001 through EXE-008.
+Skills perform the inner increment; chaining follows the active profile.
 
 Every skill must route through `AGENTS.md` and the task-specific guides under
 `docs/agent/`. Routine workflows preserve the single-agent default, bounded

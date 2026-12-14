@@ -73,14 +73,17 @@ complexity; do not invent requirements or force ceremonial layers.
 After the project-name gate and approved implementation scope are established,
 apply EXE-001 through EXE-008 in `docs/policy/FOUNDATIONS.md` and the continuous mission section
 of `EXECUTION_DISCIPLINE.md`. Establish or reuse the product's canonical
-roadmap, persistent protocol and checkpoint, and link them from its agent
-instructions. Record scope, stable tasks/dependencies, acceptance and explicit
+roadmap, persistent protocol and checkpoint for applicable HIGH/ULTRA
+missions, and link them from its agent instructions. NORMAL uses a light
+canonical plan and recovery pointer for multi-package products; FAST is
+bounded. Follow PRF-003–010; do not invent trackers. Record scope, stable tasks/dependencies, acceptance and explicit
 Git delivery authorization (if any). Do not create a parallel backlog. A
 design-only request does not authorize implementation. Future standalone
 `execute` and `resume` messages in that project use the persistent contract.
 Apply RDM-001 through RDM-005 and [ROADMAP_AND_STATUS.md](ROADMAP_AND_STATUS.md)
-from project inception: link a visual overview from README, track phases and
-acceptance evidence, and derive progress from canonical task states. A standalone
+as applicable under PRF: maintain full visual overview in HIGH/ULTRA missions,
+lightweight tracked state in NORMAL, and existing changed records in FAST.
+Derive any progress from canonical task states. A standalone
 `status` reads that evidence without starting development.
 
 ## Cross-Agent Entry Points

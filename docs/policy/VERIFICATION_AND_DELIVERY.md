@@ -72,7 +72,8 @@
   generation before a failed final link is not a successful GUI build.
 - **VER-013** — Every change MUST be classified as verification level `V0`
   through `V4` before final verification. The level is determined by the
-  changed surface and claim scope, not by agent preference.
+  changed surface and claim scope, not by agent preference. PRF-007 limits
+  execution ceiling, never reduces the required verification level.
 - **VER-014** — Production C++ changes MUST compile the smallest affected
   production target. Qt/QML changes MUST build the affected Qt target when QML
   compilation/resource integration is part of that target, then run applicable

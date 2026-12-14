@@ -95,7 +95,7 @@ Escalate to clean/full verification only when the change or final claim requires
     ↓
 Report exact evidence and NOT VERIFIED layers
     ↓
-Bounded task: stop; continuous mission: checkpoint, deliver if authorized, repeat
+Bounded task: stop; authorized mission: checkpoint and chain only within PRF limits
 ```
 
 ## Repository Map
@@ -128,8 +128,10 @@ For an established project using this knowledge contract, send one word:
 - `execute` — activate the approved roadmap mission without resetting progress.
 - `resume` — recover the persistent checkpoint and continue from actual evidence.
 
-The agent automatically transitions between eligible tasks, packages and phases
-until an actual termination condition, without routine confirmation. Narrow
+The active [execution intensity](docs/policy/EXECUTION_PROFILES.md) controls
+continuation: FAST is bounded; NORMAL (default) selects one coherent package
+for execute/resume and at most two for an explicit mission. HIGH/ULTRA chain
+eligible packages within the approved mission without routine confirmation. Narrow
 fixes and review-only requests retain their original scope. The project owns
 its roadmap, acceptance criteria, execution checkpoint and explicit Git policy;
 this knowledge base supplies the reusable engineering lifecycle (`EXE-001`
@@ -138,10 +140,21 @@ The commands do not grant production/deployment or Git permissions and do not
 extend session limits or start background execution. New sessions can recover
 via `resume` when project context and files are available.
 
+## Execution Intensity
+
+Declare `Execution Level: NORMAL` (or FAST, HIGH, ULTRA) at the start of
+all responses. Use `switch to FAST`, `switch to HIGH`, or `go ultra` to
+change levels immediately. The four levels control execution breadth,
+verification ceilings (V2, V3, V4, V4), discovery/retry budgets, and
+roadmap ceremony, not mandatory correctness or permissions. See the
+[canonical policy](docs/policy/EXECUTION_PROFILES.md). Select a higher level
+explicitly if the required verification gate exceeds the active ceiling.
+
 ## Visual Roadmap And Development Status
 
-Every approved project implementation owns a canonical visual roadmap linked
-from its README. It shows phase dependencies, active work, per-phase and
+Applicable HIGH/ULTRA product missions own a canonical visual roadmap linked
+from README. NORMAL uses a lightweight plan/recovery pointer for multi-package
+work; FAST needs no new roadmap for a bounded fix. It shows phase dependencies, active work, per-phase and
 aggregate verified/total counts, progress bars, blockers, next action and
 revision-bound acceptance evidence. A separate status view, if useful, is
 derived from the same task records. See [Roadmap and Status](docs/agent/ROADMAP_AND_STATUS.md)
@@ -176,10 +189,10 @@ authority. Before producing code, files, build configuration, or an archive:
 4. Do not invent CMake, target, module, namespace, QML URI, package, bundle,
    directory, or branding identifiers before the name is approved.
 5. After I approve the name, follow the remaining routed guides. For approved
-   product implementation, establish the canonical roadmap, persistent
-   execution protocol and checkpoint under EXE-001 through EXE-008, and the
-   visual roadmap under RDM-001 through RDM-005; execute
-   the approved mission continuously and report only observed verification.
+   product implementation, declare execution intensity (default NORMAL), apply
+   PRF-001–010 and maintain the intensity-appropriate plan/checkpoint under
+   EXE-001 through EXE-008 and RDM-001 through RDM-005. Continue only within
+   the active profile and report only observed verification.
    Subsequent standalone execute or resume commands reuse that state.
 ```
 

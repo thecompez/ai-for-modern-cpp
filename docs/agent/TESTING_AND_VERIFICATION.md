@@ -24,7 +24,11 @@ layer which did not run also passed.
 
 ## Verification Levels
 
-Classify every change before final verification.
+Classify every change before final verification. Apply PRF-007: FAST caps at
+V2, NORMAL at V3, HIGH/ULTRA at V4. The required gate is determined by the
+actual surface and claim, not the ceiling. If it exceeds the active level,
+request an explicit switch or report the affected scope NOT VERIFIED; never
+silently lower the gate. PRF-009 bounds causal retries at every level.
 
 ### V0 — Non-Executable Change
 

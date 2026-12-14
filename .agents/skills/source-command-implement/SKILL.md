@@ -60,7 +60,7 @@ Use this skill for a feature, bug fix, or refactor.
 15. Report the selected verification level, exact evidence, files changed,
     limitations, and every `NOT VERIFIED` layer. For bounded work, stop.
     For a continuous mission, apply EXE-004: checkpoint, deliver if authorized,
-    and immediately begin the next eligible increment.
+    and begin the next eligible increment only if PRF-003–010 permits it.
 
 ## Rules
 

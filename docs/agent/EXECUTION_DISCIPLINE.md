@@ -7,6 +7,19 @@ The objective is not to minimize verification. It is to spend investigation,
 context, commands, and parallelism only where they increase confidence in the
 requested change.
 
+## Execution Intensity
+
+Apply [EXECUTION_PROFILES](../policy/EXECUTION_PROFILES.md) (PRF-001–010)
+before discovery. Declare the active level at the beginning of every response.
+FAST is bounded (V2 ceiling); NORMAL defaults to bounded (V3 ceiling),
+standalone execute/resume selects one coherent package, and an explicitly
+requested mission permits at most two packages per activation. HIGH/ULTRA
+allow authorized continuous missions and V4. Required verification above the
+ceiling blocks affected work until the user explicitly switches; never fake
+acceptance. Honor switches without resetting evidence or scope. Use PRF-008
+optional discovery budgets and PRF-009 causal retry limits; stop earlier
+when enough evidence exists. Do not fragment packages to meet caps.
+
 ## Default Execution Shape
 
 ```text
@@ -18,7 +31,7 @@ One agent
   -> adaptive verification
   -> final diff
   -> exact evidence
-  -> stop bounded task / transition to next continuous increment
+  -> stop bounded task / transition only if profile permits
 ```
 
 A routine bug fix, UI adjustment, focused refactor, or build diagnosis should not
@@ -116,19 +129,20 @@ habit.
 | Release/final artifact | clean `V4` gate |
 
 If a later failure reveals that the assumed scope was too narrow, escalate the
-verification level and record why.
+required verification level and record why. If it exceeds the active
+intensity ceiling, follow PRF-007 rather than switching silently.
 
 ## Continuous Mission Mode
 
-The unit of delivery is an increment. The unit of execution is the approved
-mission. This is an outer loop around the bounded implementation/verification
-loop above, not a reason to relax verification or expand a narrow request.
+The unit of delivery is a coherent acceptance package. The unit of execution
+is bounded work or an approved mission limited by PRF-003–010. A mission is
+an outer loop around the bounded implementation/verification loop above, not a reason to relax verification or expand a narrow request.
 
 | Input in an established project context | Meaning |
 |---|---|
-| `execute` | Activate the approved mission and reconcile existing progress. |
-| `resume` | Recover the last checkpoint, reconcile and continue. |
-| Explicit broad roadmap implementation | Continuous mission within approved scope. |
+| `execute` | Reconcile progress; one package at FAST/NORMAL, authorized mission at HIGH/ULTRA. |
+| `resume` | Recover existing state; same profile limits as execute. |
+| Explicit broad roadmap implementation | FAST one package; NORMAL max two; HIGH/ULTRA continuous within approved scope. |
 | Explicit bounded fix, review, or test | Scoped work; stop at that scope. |
 | Quoted command or explanation | No activation. |
 
@@ -139,8 +153,8 @@ engineering rules is the pinned knowledge revision, not the product roadmap.
 
 ### Bootstrap and persistent state
 
-For new named, approved product implementation, create or reuse a canonical
-roadmap, execution protocol, and execution checkpoint in the product
+For authorized HIGH/ULTRA missions with new named, approved product
+implementation, create or reuse a canonical roadmap, execution protocol, and execution checkpoint in the product
 repository. Use `docs/ROADMAP.md`, `docs/EXECUTION_PROTOCOL.md` and
 `docs/EXECUTION_STATE.md` only when equivalent documents do not exist.
 The product's AGENTS.md (and agent-specific adapters if applicable) routes to
@@ -169,6 +183,11 @@ flowchart TD
     B -->|None| J
 ```
 
+FAST/NORMAL reuse existing records; NORMAL new multi-package products need
+only a lightweight canonical plan and recovery pointer. No new tracker or
+visual regeneration for a bounded fix. The diagram above applies only while
+PRF permits chaining.
+
 ### Dependency selection and recovery
 
 1. Reconcile the checkpoint with Git revision, dirty changes, current
@@ -176,23 +195,25 @@ flowchart TD
    only when its source and inputs remain compatible. Do not claim a
    historical test qualified new code.
 2. Pick the highest-priority eligible task with satisfied dependencies and
-   explicit acceptance criteria. Split large packages into independently
-   verifiable vertical increments. Do not mark the parent accepted until all
-   its required evidence exists.
+   explicit acceptance criteria. Split only when an independently valuable
+   acceptance boundary requires it; coalesce tightly coupled edits/tests.
+   Do not mark the parent accepted until all required evidence exists.
 3. Apply the inner loop and its V0–V4 verification level. Fix the first causal
    failure, rerun from the earliest invalidated stage, and bound retries.
-4. Update the persistent pointer, canonical evidence and derived visual
-   roadmap under RDM-005 before delivery. If Git delivery is authorized,
+4. Update affected canonical evidence and recovery state under RDM-005
+   and PRF-010; full visual maintenance is for HIGH/ULTRA applicable missions.
+   If Git delivery is authorized,
    verify effective Git identity under CHG-005 before committing the coherent
    accepted increment, then verify resulting metadata before push. Otherwise
    preserve local changes and honestly record that delivery was not authorized.
    No routine force-push, unrelated staging, or artificial checkpoint-only commits.
-5. Immediately choose the next eligible increment. If a dependency is blocked,
-   record why, which tasks depend on it, and continue independent work.
-   A progress message, successful test, commit, push, or phase boundary does
-   not end the mission.
+5. Check PRF stop conditions before choosing the next eligible increment.
+   HIGH/ULTRA authorized missions continue immediately; NORMAL stops at its
+   package/batch cap and FAST never chains. Record blocked dependencies and
+   continue independent work only within the active profile. A progress
+   message or successful gate alone does not end an authorized strict mission.
 
-Example: task A (persistence) depends on a missing authorized test database;
+Example (authorized HIGH/ULTRA mission): task A (persistence) depends on a missing authorized test database;
 task B (pure domain behavior) is independent; task C depends on A. Mark A
 blocked with the exact missing prerequisite, keep C blocked, and implement
 and verify B. Do not invent database credentials, bypass A, or stop while B
@@ -226,8 +247,8 @@ edits to the same files or build tree. A stale pointer never overrides facts.
 
 ### Mission termination
 
-Terminate only when the approved mission is complete, the owner explicitly
-pauses/stops, the bounded request is complete, all remaining eligible work is
+Terminate when the active profile's limit is reached, the approved mission
+is complete, the owner explicitly pauses/stops, the bounded request is complete, all remaining eligible work is
 blocked, or an actual platform, resource, permission, safety, or explicit
 budget constraint prevents useful progress. Before yielding, checkpoint if
 possible and report exact observed evidence, limitations and next action.
@@ -250,4 +271,5 @@ local verification/review when all are true:
 Do not continue into unrelated cleanup, redesign, benchmarking, documentation,
 web research, or additional review merely because time or tool access remains.
 In continuous mode, these conditions finish the increment, not the approved
-mission; select the next eligible task under EXE-004.
+mission only while PRF permits; select the next eligible task under EXE-004
+within that limit.

@@ -83,7 +83,7 @@ Do not load all guides merely because the task is graphical.
     unavailable surface is `NOT VERIFIED`.
 15. Stop a bounded UI request when its change and verification are complete.
     In a continuous mission apply EXE-004, checkpoint, deliver if authorized,
-    and transition to the next eligible increment.
+    and transition to the next eligible increment only if PRF-003–010 permits it.
 
 Critical Qt invariants when those surfaces are touched: run
 `aimcpp_reject_final_qml_creatable_types`; a QML-creatable QObject must not be `final`; reject binding loops and a timer-only smoke flow; for a final polished
