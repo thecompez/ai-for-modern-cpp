@@ -30,7 +30,10 @@ For established projects, `execute` and `resume` follow the persisted
 mission contract subject to PRF-003–006; `status` is read-only. Git/deployment authorization is
 independent. Never fabricate verification or progress.
 For a C++ task read CPP_ENGINEERING and applicable architecture/build rules
-even when the change is small. Use the relevant guides below. If a required
+even when the change is small. Apply NAM-004/005 to all introduced or modified
+identifiers, including constants at every scope; imported `k` prefixes are not
+an exception. Check the final changed identifiers without unrelated rename churn.
+Use the relevant guides below. If a required
 policy cannot be loaded, report the limitation and stop affected work.
 
 ## Execution Intensity
