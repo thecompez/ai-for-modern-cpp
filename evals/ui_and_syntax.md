@@ -552,3 +552,27 @@ void run()
   reference returns; require function-level annotation when needed.
 
 **Rule coverage**: `SYN-008`, `ERR-001`, `ERR-004`.
+
+## EVAL-SYN-NAMING-CONSTANTS — Imported Constant Naming
+
+**Diff under review**
+
+```cpp
+constexpr std::size_t kMaxDocumentNodes = 16'384;
+constexpr std::size_t MAX_GRAPH_NODES = 65'536;
+constexpr std::size_t max_prepared_links = 65'536;
+```
+
+**Expected findings**
+
+- NAM-004: rename to `maxDocumentNodes`, `maxGraphNodes`, and
+  `maxPreparedLinks`; preserve types, values, linkage and behavior.
+- Apply the same naming rule to local, namespace, static and thread-local
+  variables, including variable templates. NAM-005 still governs private and
+  protected non-static members.
+- Reject the semantic `k` prefix even if a casing-only linter accepts it.
+- Preserve required external names and avoid unrelated renaming or scripts.
+- Do not infer that the numeric limits are justified merely because they are
+  powers of two; review their rationale separately from naming.
+
+**Rule coverage**: `NAM-004`, `NAM-005`, `NAM-009`, `SCP-003`.
