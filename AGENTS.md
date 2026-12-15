@@ -18,6 +18,7 @@ planning or editing; do not rely on summaries or rule names alone.
 | [VERIFICATION_AND_DELIVERY](docs/policy/VERIFICATION_AND_DELIVERY.md) | Every task: verification, security, documentation, delivery and reporting |
 | [SYSTEM_DESIGN](docs/policy/SYSTEM_DESIGN.md) | New systems, architecture decisions, distributed or production changes |
 | [AGENT_GOVERNANCE](docs/policy/AGENT_GOVERNANCE.md) | Every task: trust, scope, authority, context and evidence |
+| [PERSISTENT_ORCHESTRATION](docs/policy/PERSISTENT_ORCHESTRATION.md) | Explicitly authorized cross-session missions, recurring supervision and recovery |
 
 MUST/MUST NOT are binding; SHOULD deviations need rationale; MAY is
 conditional. Human/platform authority takes precedence. Detailed guides
@@ -130,6 +131,7 @@ After reading this file, load the applicable canonical policy files listed above
 | Resolve agent authority, approvals, tool access or exceptions | `docs/agent/AGENT_GOVERNANCE.md` |
 | Specify requirements and acceptance traceability | `docs/agent/SPEC_DRIVEN_DEVELOPMENT.md`, `docs/agent/RECORD_VALIDATION.md` |
 | Delegate independent work or recover shared state | `docs/agent/MULTI_AGENT_ENGINEERING.md` |
+| Establish or operate persistent cross-session supervision (Dot or another supported host) | `docs/agent/PERSISTENT_ORCHESTRATION.md`, `docs/agent/MULTI_AGENT_ENGINEERING.md`, and the applicable host adapter |
 | Adapt to a coding-agent client | `docs/agent/AGENT_ADAPTERS.md` |
 
 Do not load every detailed guide by default. Route by task, then read each

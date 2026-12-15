@@ -284,6 +284,10 @@ possible and report exact observed evidence, limitations and next action.
 A repository rule cannot keep an unavailable model executing, launch another
 session by itself or authorize background work. A later `resume` recovers
 the same mission without the long prompt.
+For an explicitly authorized cross-session mission, a supported host may
+reactivate this loop under [ORC](../policy/PERSISTENT_ORCHESTRATION.md) and
+[Persistent Engineering Orchestration](PERSISTENT_ORCHESTRATION.md). A session
+termination is not a mission cancellation; no rule grants background authority.
 
 ## Stop Conditions
 

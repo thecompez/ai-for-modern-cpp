@@ -59,3 +59,4 @@ GOV-007|docs/agent/MULTI_AGENT_ENGINEERING.md|handoff-review
 GOV-008|docs/agent/SPEC_DRIVEN_DEVELOPMENT.md|evidence-review
 GOV-009|docs/agent/POLICY_MIGRATION.md|migration-review
 GOV-010|evals/CONTROLLED_EVALUATION.md|paired-evaluation
+ORC|docs/agent/PERSISTENT_ORCHESTRATION.md|cross-session-trace-and-host-evidence

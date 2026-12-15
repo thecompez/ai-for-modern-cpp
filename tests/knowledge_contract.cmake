@@ -1584,3 +1584,16 @@ assert_file_contains("docs/policy/CPP_ENGINEERING.md" "Ordinary .cpp implementat
 assert_file_contains("docs/policy/CPP_ENGINEERING.md" "Do not add a standalone SPDX-License-Identifier")
 assert_file_contains("docs/agent/SOURCE_LAYOUT.md" "@file        client.cppm")
 assert_file_contains("docs/agent/SOURCE_LAYOUT.md" "ALIASES += license=")
+
+# Persistent orchestration is opt-in and routed; these are structural checks,
+# not proof of scheduling or agent behavior.
+foreach(id IN ITEMS 001 002 003 004 005 006 007 008 009 010 011 012)
+    assert_file_contains("docs/policy/PERSISTENT_ORCHESTRATION.md" "**ORC-${id}**")
+    assert_file_contains("evals/persistent_orchestration.md" "EVAL-ORC-${id}")
+endforeach()
+assert_file_contains("AGENTS.md" "docs/policy/PERSISTENT_ORCHESTRATION.md")
+assert_file_contains("AGENTS.md" "docs/agent/PERSISTENT_ORCHESTRATION.md")
+assert_file_contains("policy/routes.tsv" "ORC|docs/agent/PERSISTENT_ORCHESTRATION.md")
+assert_file_contains("README.md" "docs/agent/orchestration/OPENAI_DOT.md")
+assert_file_contains("docs/agent/AGENT_ADAPTERS.md" "orchestration/OPENAI_DOT.md")
+assert_file_contains("evals/README.md" "persistent_orchestration.md")

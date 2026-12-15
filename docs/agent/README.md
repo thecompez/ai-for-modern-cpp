@@ -30,6 +30,7 @@ Agentic governance, context and consumer policy migration:
 [Policy migration](POLICY_MIGRATION.md), [Records](RECORD_VALIDATION.md),
 [Specification](SPEC_DRIVEN_DEVELOPMENT.md), [Multi-agent](MULTI_AGENT_ENGINEERING.md),
 [Adapters](AGENT_ADAPTERS.md), [Advanced C++](ADVANCED_ENGINEERING.md).
+[Persistent orchestration](PERSISTENT_ORCHESTRATION.md) and [OpenAI Dot adapter](orchestration/OPENAI_DOT.md) apply only to authorized cross-session missions.
 
 Namespace usage, aliases and name lookup: [NAMESPACE_USAGE.md](NAMESPACE_USAGE.md)
 (SYN-013, FEAT-009 and module ownership).

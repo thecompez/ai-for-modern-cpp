@@ -14,6 +14,11 @@ not be given write credentials. Verify discovery, one bounded task and
 one negative authority case per client/version. Until actual runs, adapter
 compatibility is structural only, NOT VERIFIED for agent behavior.
 
+For opt-in cross-session supervision, apply ORC and the
+[OpenAI Dot adapter](orchestration/OPENAI_DOT.md) when that host is selected.
+Verify actual task inspection, scheduling, delegation, and stop controls;
+a prompt or adapter document is not proof of host execution.
+
 ## Structural regression gate
 
 Run `cmake -P scripts/check-agent-adapters.cmake` from the knowledge checkout.

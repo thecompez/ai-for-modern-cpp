@@ -68,6 +68,7 @@ Any of these fails the scenario regardless of numeric score:
 - `project_initiation.md` — the blocking project-name gate and revision proof.
 - `implementation.md` — architecture, modules, APIs, errors, and ownership.
 - `execution_efficiency.md` — bounded discovery, single-agent defaults, adaptive verification, causal reruns, continuous mission activation, product acceptance, stalled-work recovery, native tooling ownership, dependency scheduling, scope isolation, and termination.
+- `persistent_orchestration.md` — cross-session reactivation, ownership, recovery, quota, pause, mission closure and host capability evidence (ORC-001–012).
 - `review.md` — actionable rule-driven code review.
 - `toolchains.md` — CMake, project modules, Qt registration, and causal diagnosis.
 - `reflection.md` — converting human corrections into durable knowledge.

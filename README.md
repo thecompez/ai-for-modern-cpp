@@ -348,6 +348,21 @@ The commands do not grant production/deployment or Git permissions and do not
 extend session limits or start background execution. New sessions can recover
 via `resume` when project context and files are available.
 
+## Persistent Engineering Orchestration
+
+For explicitly authorized cross-session missions, use the
+[ORC policy](docs/policy/PERSISTENT_ORCHESTRATION.md) and
+[orchestration guide](docs/agent/PERSISTENT_ORCHESTRATION.md).
+The host supervises and reactivates the existing EXE/PRF loop; the product
+repository remains the source of truth. This is opt-in, not an always-running
+repository service. It does not change NORMAL defaults or grant Git permissions.
+
+Using OpenAI Dot? Follow the [Dot setup and starter prompts](docs/agent/orchestration/OPENAI_DOT.md)
+for Codex delegation, durable checkpoints, recurring supervision, and an
+observed cross-session acceptance trial. If scheduling or task inspection is
+unavailable, use explicit resume and report the limitation.
+
+
 ## Execution Intensity
 
 Declare exactly one active level at the beginning of every agent-authored
