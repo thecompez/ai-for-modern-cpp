@@ -16,7 +16,10 @@ immediately legible to both humans and agents. Do not trade clarity for novelty.
 | Parameter or local | lowerCamelCase | `expressionText` | `expression_text` |
 | Private/protected member | `m_` + lowerCamelCase | `m_expressionText` | `my_member`, `mymember_` |
 | Boolean | lowerCamelCase predicate | `isReady`, `hasError` | `readyFlag`, `error_bool` |
-| Constant | lowerCamelCase with type guarantees | `maximumDepth` | `MAX_DEPTH` |
+| Namespace/global, static, thread-local variable | lowerCamelCase | `instanceCount` | `instance_count` |
+| Public or static data member | lowerCamelCase | `maxCapacity` | `kMaxCapacity` |
+| Constant or variable template | lowerCamelCase (NAM-005 for private/protected non-static members) | `maximumDepth` | `kMaximumDepth`, `MAX_DEPTH`, `maximum_depth`, `MaximumDepth` |
+| Necessary macro | UPPER_SNAKE_CASE | `GENY_EXPORT` | `genyExport` |
 | QML type/file | PascalCase | `PrimaryActionButton.qml` | `primary_action_button.qml` |
 | QML id/property/signal | lowerCamelCase | `resultDisplay` | `result_display` |
 
@@ -93,7 +96,7 @@ private:
 };
 ```
 
-Private members are always `m_` plus lowerCamelCase. A trailing underscore does
+Private/protected non-static data members are always `m_` plus lowerCamelCase. A trailing underscore does
 not become acceptable because another framework or style guide uses it.
 
 ## Functions And Results
