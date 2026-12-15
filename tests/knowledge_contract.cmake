@@ -1573,3 +1573,8 @@ assert_file_contains("docs/agent/TESTING_AND_VERIFICATION.md" "EFF-011/012")
 assert_file_contains("docs/agent/CMAKE_AND_TOOLCHAINS.md" "EFF-011/012")
 assert_file_contains("README.md" "Recover a stalled development mission")
 assert_file_contains("evals/execution_efficiency.md" "EVAL-EXE-011")
+
+# SDK source directories are organizational, not declaration ownership.
+assert_file_contains("docs/policy/ARCHITECTURE.md" "This is not a mandatory repository-name directory.")
+assert_file_contains("docs/agent/LIBRARY_AND_SDK_DESIGN.md" "repeat that directory under `src/`")
+assert_file_contains("docs/agent/MODULES.md" "Directory hierarchy is independent of named-module identity.")

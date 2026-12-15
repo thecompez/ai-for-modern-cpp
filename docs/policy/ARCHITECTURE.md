@@ -217,7 +217,8 @@ derived repositories.
   Validate dependency discovery and installed consumers of each promised mode
   under BLD-020 and VER-019; require approved migration for broken contracts.
 
-Preferred layout:
+Illustrative layout for a project with a cohesive source subtree (for example,
+platform-specific implementations):
 
 ```text
 src/
@@ -230,6 +231,16 @@ src/
     project_platform_linux.cpp
 ```
 
-See `docs/agent/MODULES.md`.
+This is not a mandatory repository-name directory. Under ARC-007, group
+sources by responsibility; a single-library SDK may place its public entry
+module directly under `src/` and its owning modules in responsibility
+subdirectories. A project-name subtree is justified when it separates
+multiple components or platform implementations. Keep the documented
+`include/<library>/` public prefix when headers are provided. Physical paths
+do not determine named-module ownership. Do not rename existing public
+modules or header include paths solely to match a directory example.
+
+See `docs/agent/MODULES.md` and
+`docs/agent/LIBRARY_AND_SDK_DESIGN.md`.
 
 ---
