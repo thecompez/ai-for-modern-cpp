@@ -93,7 +93,8 @@ Authorized mission: checkpoint, deliver if authorized, chain only within PRF/EXE
 - **SCP-002** — Agents MUST preserve unrelated human changes in a dirty working
   tree.
 - **SCP-003** — Agents MUST make the smallest coherent change that fully solves
-  the request, coalescing related edits into a coherent acceptance package
+  the request, prioritizing actual product behavior under EXE-009/010 and
+  coalescing related edits into a coherent acceptance package
   under PRF-009; no artificial micro-phases.
 - **SCP-004** — Broad rewrites, dependency additions, API renames, and formatting
   churn require explicit justification.
@@ -150,6 +151,30 @@ profile boundary. Do not silently switch level or downgrade a required gate.
   mission this is an increment boundary, not a termination condition only
   while PRF permits chaining; apply EXE-001 through EXE-008 within the
   active profile's package, retry and stop limits.
+
+- **EFF-011** — In C++ consumer projects as well as this knowledge repository,
+  use the existing native C++ test/tool targets and CMake/CTest integration.
+  Agents MUST NOT introduce, generate, extend or invoke agent-authored Python
+  scripts, inline Python programs, pytest suites, Python-based generators,
+  or new Python runtime dependencies for C++ implementation, verification,
+  code generation, diagnostics, migration or housekeeping, including temporary
+  helpers outside scripts/. Use existing commands, CMake/CTest, native C++
+  (Qt Test/QML Test where applicable), or an existing approved thin platform
+  launcher. Do not disguise substantial tooling as shell or CMake scripts.
+  A new reusable native tool is justified only by a concrete requirement
+  not met by existing facilities; avoid creating a tool for a one-off check.
+  A separately approved Python product/component or a specifically approved
+  exception is outside this prohibition only within its documented scope.
+  Existing third-party tooling and approved external tool runtimes may be
+  used as supplied; this rule governs agent-authored project tooling.
+- **EFF-012** — When unauthorized agent-generated scripts already exist,
+  identify affected consumers and actual responsibilities from the current
+  diff/ownership. Do not expand or depend on them for new work. Reuse an
+  existing native equivalent, or replace only the necessary owned behavior
+  within authorized scope and verify parity before removing obsolete files.
+  Preserve unrelated human work, required legacy integrations and approved
+  third-party dependencies. Do not initiate a repository-wide script rewrite
+  instead of the current product mission; report remaining migration needs.
 
 ### Continuous Mission Execution
 
@@ -208,6 +233,40 @@ profile boundary. Do not silently switch level or downgrade a required gate.
   observed accepted increments, revision/delivery status, verification and
   unverified gates, blockers and exact next action. Never promise background
   execution or autonomous restart without a supported mechanism.
+
+- **EXE-009** — Product progress takes priority over support activity in
+  every implementation mission and at every intensity. Select the next
+  approved dependency-ready acceptance package from the canonical roadmap,
+  not a new administrative, testing or tooling backlog. Identify its
+  outstanding product behavior/contract and the concrete implementation
+  change needed before starting. Implement the missing product behavior
+  first (or use the directly necessary failing regression test first);
+  verification, documentation and tools exist to establish that package's
+  acceptance, not replace it. Close the package/phase only when its original
+  criteria actually pass. A test-only, documentation-only, tooling-only
+  or infrastructure package counts as product progress only if explicitly
+  approved as a deliverable or if it demonstrably removes a named dependency
+  or acceptance blocker; the latter does not by itself close the dependent
+  product package. Never count commands, commits, files, test counts,
+  checkpoints, synthetic subphases or regenerated evidence as phase progress.
+  After the required gate passes, immediately advance eligible product work
+  within PRF limits instead of expanding verification or documentation.
+- **EXE-010** — On each package selection, resume and handoff compare the
+  outstanding acceptance criteria, observed product/evidence delta, previous
+  blocker and next action against the existing checkpoint. If the last
+  increment/activation changed only support artifacts without satisfying an
+  approved deliverable, removing a concrete blocker or making a necessary
+  implementation change, classify it as STALLED (not progress). Reconcile
+  once, select a concrete missing implementation action or the next
+  dependency-ready approved product package, and proceed within PRF limits.
+  If work is genuinely blocked, record the exact prerequisite and affected
+  criteria. Do not repeat an unchanged blocked action across resumes without
+  new evidence, changed inputs or authorization; do not reset PRF-009 retry
+  history by reopening the same blocker. Continue independent eligible work
+  when authorized; if none exists, stop with the real blocker. Keep the
+  existing checkpoint concise; no additional tracker, tool, metric or
+  checkpoint-only commit is required. Explicit review, testing, documentation
+  or tooling tasks remain valid bounded deliverables in their own right.
 
 ### Roadmap and Visual Development Status
 

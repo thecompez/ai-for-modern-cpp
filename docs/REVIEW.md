@@ -34,6 +34,8 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `EFF-009`: Compatible incremental build state was reused when appropriate.
 - [ ] `PRF-001`–`PRF-010`: Active level declared, default NORMAL, explicit switches honored; mandatory rules and verification floors preserved; discovery, retry, package and stop limits enforced.
 - [ ] `EFF-010`: Bounded work stopped at requested scope; authorized missions transitioned only while PRF permits.
+- [ ] `EFF-011`/`EFF-012`: Native project tooling reused; no unapproved Python or unnecessary helpers; existing scripts migrated only within authorized scope.
+- [ ] `EXE-009`/`EXE-010`: Actual product acceptance drove selection; support-only activity was not counted as phase completion; stalled work was reconciled once and not repeated across resumes.
 - [ ] `EXE-001`: Bounded and continuous scopes were correctly distinguished.
 - [ ] `EXE-002`: Canonical roadmap, protocol and checkpoint were reused without duplicate progress tracking.
 - [ ] `EXE-003`: `execute`/`resume` reconciled Git and observed evidence without resetting completed work.

@@ -7,6 +7,18 @@ through `MOD-012`.
 For a combined generated-project shape, use
 [`PROJECT_CMAKE_BASELINE.md`](PROJECT_CMAKE_BASELINE.md).
 
+## Project-owned build and test tooling
+
+Follow EFF-011/012 in C++ consumer projects. Reuse existing CMake/CTest
+targets and commands; use native C++ for necessary reusable tools and
+generators, and Qt Test/QML Test for applicable Qt coverage. Do not add
+agent-authored Python scripts, inline Python or Python runtime requirements
+for build/test helpers, even temporarily, without explicit scoped approval.
+Thin platform launchers may invoke existing tools; do not hide substantial
+logic in shell or CMake. Existing approved external tools are not forbidden.
+Do not replace existing unrelated tooling or add a new tool merely to
+perform one check. Review the actual diff and new dependencies at delivery.
+
 ## Supported Architecture
 
 ```text

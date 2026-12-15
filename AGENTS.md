@@ -47,6 +47,23 @@ execution defaults, never waive required safety, verification or permissions.
 If required verification exceeds the ceiling, report the conflict; do not
 downgrade the gate or silently change level.
 
+## Product delivery and native tooling
+
+Product implementation is the mission; tests, tools, checkpoints and docs
+support its approved acceptance criteria. Apply EXE-009/010: select the next
+dependency-ready product package, implement its missing behavior, verify the
+required gate, record actual progress and advance within PRF. No invented
+support backlog or repeated stalled work on resume. A support-only change is
+not product progress unless it fulfills an approved deliverable or removes a
+specific blocker; never count it as acceptance of the dependent product task.
+
+EFF-011/012 apply to **all C++ consumer projects**, not just this repository.
+Do not create Python scripts, inline Python helpers or Python test/generator
+dependencies for C++ project work. Prefer existing C++ targets and CMake/CTest
+(Qt Test/QML Test where applicable). Do not create a new tool if an existing
+command suffices. Explicitly approved exceptions and existing third-party
+tooling retain their scope; do not delete unrelated existing scripts.
+
 ## Repository maintenance
 
 For this knowledge repository itself, keep executable tooling and reference
@@ -100,7 +117,8 @@ After reading this file, load the applicable canonical policy files listed above
 | Select or switch execution intensity, bound discovery or decide when to stop | `docs/policy/EXECUTION_PROFILES.md`, `docs/agent/EXECUTION_DISCIPLINE.md` |
 | Start or resume a project/roadmap mission (`execute`, `resume`) | `docs/agent/EXECUTION_DISCIPLINE.md`, `docs/agent/ROADMAP_AND_STATUS.md`, and the project's existing roadmap/checkpoint when applicable under PRF |
 | Create, update, audit or display a roadmap, phase status or project progress (`status`) | `docs/agent/ROADMAP_AND_STATUS.md` and canonical project evidence |
-| Control exploration, tool usage, subagents, or verification cost | `docs/agent/EXECUTION_DISCIPLINE.md` |
+| Control exploration, tool usage, subagents, verification cost or stalled product execution | `docs/agent/EXECUTION_DISCIPLINE.md` |
+| Create or change project tests, generators, scripts or native tooling | `docs/agent/TESTING_AND_VERIFICATION.md`, `docs/agent/CMAKE_AND_TOOLCHAINS.md` as applicable; EFF-011/012 |
 | Diagnose a known build or module failure | `docs/agent/COMMON_FAILURES.md` |
 | Learn approved and forbidden code shapes | `docs/agent/PATTERNS.md` |
 | Review a change | `docs/REVIEW.md` and all guides touched by the diff |

@@ -38,6 +38,35 @@ A routine bug fix, UI adjustment, focused refactor, or build diagnosis should no
 become a repository-wide audit merely because the agent has permission to read
 or run more tools.
 
+## Product progress before support work
+
+EXE-009/010 apply at all intensities. At selection and resume identify the
+current approved package, missing behavior, directly necessary change and
+acceptance gate. Implement that behavior; a failing regression test may
+precede the fix. After the required gate passes, advance to the next eligible
+product package within PRF. Do not create testing, backup, documentation or
+tooling workstreams simply because they are easier to finish.
+
+If only support artifacts changed without an approved deliverable, a named
+blocker removed or necessary implementation progress, report STALLED. Reconcile
+once against current source and acceptance evidence, choose a concrete missing
+implementation action, or record the blocker and select independent approved
+work. Repeated resume must not restart an unchanged blocked action. Reuse the
+existing checkpoint and its blocker/next-action record; do not create another
+tracker or log for this check. Test-only or documentation-only user requests
+remain valid bounded work. An approved backup/restore qualification can be
+necessary once; unchanged successful qualification is not a new deliverable.
+
+## Native tooling
+
+EFF-011/012 also bind C++ consumer projects. Reuse existing commands and native
+C++ targets, CMake/CTest, or Qt Test/QML Test. Do not generate Python files or
+inline Python helpers for C++ product tasks, even temporarily; do not replace
+Python proliferation with large shell/CMake helpers. A new reusable native
+tool requires a concrete unmet requirement. Existing approved Python
+components or third-party tools remain scoped exceptions. Do not stop product
+development for a speculative bulk script migration.
+
 ## Single-Agent Default
 
 Use one agent unless the task contains genuinely independent workstreams.

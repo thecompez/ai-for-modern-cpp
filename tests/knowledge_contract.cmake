@@ -1558,3 +1558,18 @@ assert_file_contains("docs/policy/EXECUTION_PROFILES.md" "two corrective retries
 assert_file_contains("docs/policy/EXECUTION_PROFILES.md" "No continuous mission or automatic chaining")
 assert_file_contains("policy/routes.tsv" "PRF|docs/agent/EXECUTION_DISCIPLINE.md")
 assert_file_contains("src/cli/main.cpp" "requested.emplace_back(\"PRF\")")
+
+# Product delivery and native tooling are required for consumer projects.
+foreach(id IN ITEMS EFF-011 EFF-012 EXE-009 EXE-010)
+    assert_file_contains("docs/policy/FOUNDATIONS.md" "**${id}**")
+    assert_file_contains("evals/execution_efficiency.md" "EVAL-${id}")
+endforeach()
+assert_file_contains("AGENTS.md" "all C++ consumer projects")
+assert_file_contains("AGENTS.md" "inline Python helpers")
+assert_file_contains("docs/policy/EXECUTION_PROFILES.md" "EFF-011/012 and EXE-009/010")
+assert_file_contains("docs/agent/EXECUTION_DISCIPLINE.md" "STALLED")
+assert_file_contains("docs/agent/ROADMAP_AND_STATUS.md" "EXE-009/010")
+assert_file_contains("docs/agent/TESTING_AND_VERIFICATION.md" "EFF-011/012")
+assert_file_contains("docs/agent/CMAKE_AND_TOOLCHAINS.md" "EFF-011/012")
+assert_file_contains("README.md" "Recover a stalled development mission")
+assert_file_contains("evals/execution_efficiency.md" "EVAL-EXE-011")

@@ -376,6 +376,22 @@ evidence are not optional context. PRF-009 allows at most two corrective
 retries after the initial failure for the same causal blocker per activation,
 with new evidence or a concrete correction each time.
 
+**Product progress, not activity.** EXE-009/010 require an implementation
+mission to advance the approved product acceptance packages, not invent
+new testing, documentation or tooling phases. On resume, reconcile the
+existing checkpoint; if only support work changed without an approved
+deliverable or concrete blocker removed, treat it as STALLED and move to
+the missing implementation or independent eligible package. Do not repeat
+an unchanged blocked action. Required acceptance gates still apply.
+
+**Native tooling in consumer projects.** EFF-011/012 forbid agent-authored
+Python scripts and inline Python helpers for C++ project work by default,
+including temporary testing/generation tools. Reuse existing native C++
+targets and CMake/CTest (Qt Test/QML Test as applicable). New tools require
+a concrete unmet requirement; approved exceptions and third-party tools
+retain their scope. Do not delete unrelated legacy tooling or launch a
+bulk migration in place of product development.
+
 **Three independent dimensions:**
 
 | Dimension | Determines |
@@ -437,6 +453,22 @@ Preserve public contracts and verify the affected surface. Stop at acceptance.
 ```text
 switch to HIGH
 resume
+```
+
+**Recover a stalled development mission**
+
+```text
+switch to HIGH
+
+Apply the current approved authority, including EFF-011/012 and EXE-009/010.
+Reconcile the existing roadmap/checkpoint against actual product acceptance.
+Do not restart completed work or create new administrative phases.
+Identify the next missing product behavior or concrete blocker.
+Stop generating Python helpers, new test tooling and redundant evidence.
+Reuse native C++ and CMake/CTest. Preserve existing unrelated files.
+Implement the next eligible approved product package, verify its actual
+acceptance and continue within the existing authorized mission and PRF limits.
+Report real progress, remaining blockers and NOT VERIFIED layers.
 ```
 
 **Audit or qualify a final release**

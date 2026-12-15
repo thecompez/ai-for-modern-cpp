@@ -27,7 +27,8 @@ with this policy.
   families, speculative reviews, repeated unchanged reads and unused guides
   are forbidden at every level. Security, correctness, ownership, user
   authorization, initiation, required product acceptance and evidence never
-  become optional because of intensity. PRF controls conflicting execution
+  become optional because of intensity. EFF-011/012 and EXE-009/010 apply
+  at every intensity, including HIGH and ULTRA. PRF controls conflicting execution
   defaults in SCP, EFF, EXE and RDM, not these invariants.
 - **PRF-003** — FAST is strictly bounded. Maximum verification V2; select
   the actual minimum required V0–V2, reuse compatible evidence and build

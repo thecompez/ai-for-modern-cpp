@@ -47,8 +47,10 @@
   accurately and not caused by project code.
 - **VER-006** — `git diff --check` and final-diff inspection are required before
   completion.
-- **VER-007** — Documentation and agent-rule changes MUST run the knowledge
-  contract test in addition to the normal build and tests.
+- **VER-007** — Documentation and agent-rule changes MUST run the applicable
+  knowledge contract test. For V0-only changes, do not build or run unrelated
+  suites; executable changes additionally require their actual affected gates
+  under VER-013–018.
 - **VER-008** — Verification claims MUST match the exact configured feature set
   and targets that ran. Disabled, dependency-skipped, unavailable, or unbuilt
   deliverables MUST be reported as `NOT VERIFIED`, never inferred from another

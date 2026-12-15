@@ -7,6 +7,18 @@ Verification is mandatory when a claim depends on executable behavior, but the
 verification depth is adaptive. Passing one evidence layer never implies that a
 layer which did not run also passed.
 
+## Native test and tool ownership
+
+Apply EFF-011/012 in consumer C++ projects as well as this repository:
+use existing test targets, CTest and native C++ (Qt Test/QML Test where
+appropriate). Use CMake for build/test orchestration, not as a general
+replacement for a missing application. Do not add Python scripts, pytest,
+inline Python, generators or temporary helpers for C++ verification without
+an explicit scoped exception. A new native tool needs a concrete unmet
+requirement. Reuse valid evidence, run the required changed-surface gate
+and stop; do not turn tests into a separate unapproved mission.
+EXE-009/010 require that verification serves original product acceptance.
+
 ## Evidence Layers
 
 | Layer | Question |

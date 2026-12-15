@@ -27,6 +27,17 @@ Keep the authoritative roadmap in the consuming project, not this knowledge
 repository. A design-only request or unresolved project-name gate does
 not authorize project creation.
 
+## Product acceptance and stalled work
+
+Under EXE-009/010, compare the observed implementation and evidence delta with
+the original package acceptance. Distinguish implemented behavior, newly
+verified acceptance, concrete dependency removal and support-only activity.
+A passing duplicate test, more scripts, updated documentation or commits
+alone do not increase product coverage. Report STALLED when support-only work
+does not meet the approved deliverable or remove a named blocker; reuse the
+existing next-action/blocker fields, not a new status register. Preserve
+accepted baseline IDs and evidence. Reopen only on actual invalidation.
+
 ## Canonical task model
 
 A Markdown table or a structured source may be used. Each phase and tracked
