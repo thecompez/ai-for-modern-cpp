@@ -65,31 +65,47 @@ block is fine for a small type; use multiline documentation for nontrivial
 functions, ownership, lifetimes, errors and parameters. Attach it directly
 above the declaration or template prefix. Preserve existing `@file`, `@author`,
 `@since`, `@copyright` and licensing facts. Do not generate guessed authors,
-dates or licenses. Use `/*! ... */` or the existing consistent `/** ... */`
-convention; formatter settings preserve documentation text.
+dates or licenses. Use `/*! ... */` with @ commands and aligned values in multiline blocks.
+Concise single-line or trailing member documentation is permitted; formatter
+settings preserve documentation text.
 
 ## SYN-031 / SYN-032 — File metadata and API contracts
 
-Use a consistent file block in new owned sources, interfaces and headers:
+Use the file block only in declaration files (.hpp, .h, .cppm), including
+private module interfaces. Ordinary .cpp implementation units, executable
+entry points and test sources start with their actual code (or required legal
+notice), not a repeated Doxygen file header. Public API contracts belong at
+canonical declarations; implementation comments explain non-obvious decisions.
 
 ```cpp
-/**
- * @file client.cppm
- * @brief Native client interface.
+/*!
+ * @file        client.cppm
+ * @brief       This file is part of Example SDK.
+ * @details     Owns the client contract and defines its public operations.
+ *              Transport implementation remains in its owning module.
  */
 
-export module library.core.client;
+export module example.client;
 ```
 
-When established by trusted project metadata, add the factual copyright notice
-and SPDX-License-Identifier. Never infer legal ownership from a product brand,
-Git author or current year. Preserve upstream notices. If undecided, record the
-missing decision in project metadata and do not claim release qualification.
-An import-only header documents its purpose and module/toolchain requirement,
-not copies of the imported declarations. Document aliases, enum values and
-fields with meaningful semantics; document public methods at the owning .cppm,
-including error and exception behavior, side effects and lifetimes where relevant.
-Implementation comments explain non-obvious implementation decisions.
+Use an unambiguous filename; include a relative path only if necessary to
+distinguish files. A verified owner may add aligned @author, @since,
+@copyright and @license fields. @author may link to a verified author profile;
+@since is the actual introduction version or date. @license references the
+official license, not guessed terms. Define the custom command in Doxyfile:
+
+```ini
+ALIASES += license="\\par License:^^"
+```
+
+Do not add a standalone SPDX-License-Identifier comment as repeated project
+boilerplate. Preserve existing required legal and third-party notices and any
+owner-mandated SPDX convention. The owner may approve centralizing project
+notices in a LICENSE distributed with the software. Never infer attribution
+from Git authorship, brand or the current year. Unverified fields are omitted,
+with unresolved legal metadata reported before release. An import-only header
+describes its purpose and module/toolchain requirements, not duplicated API
+declarations. Public members and operations use the same block convention.
 
 For SDKs/libraries, configure Doxygen to include .cppm and actual public
 headers, with version-appropriate FILE_PATTERNS/EXTENSION_MAPPING as needed,
@@ -154,9 +170,9 @@ struct Query final {
 using Request = Query;
 
 /*!
- * @brief Execute one scoped request.
- * @param request Request whose backing text must remain valid during the call.
- * @return Whether execution succeeded.
+ * @brief       Execute one scoped request.
+ * @param       request Request whose backing text must remain valid during the call.
+ * @return      Whether execution succeeded.
  */
 [[nodiscard]] bool execute(const Request& request);
 

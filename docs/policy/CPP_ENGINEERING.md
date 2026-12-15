@@ -170,20 +170,27 @@ Modern syntax is a correctness and readability contract, not optional polish.
   Exclude generated/vendor sources; report unsupported formatter syntax or
   legitimate local exceptions rather than rewriting semantics. Read
   `docs/agent/SOURCE_LAYOUT.md` for the check commands and limitations.
-- **SYN-031** — Every new project-owned C++ source/interface/header MUST begin
-  with a consistent English file documentation block containing accurate @file
-  and @brief. Preserve existing notices; include verified copyright holder,
-  year/range and SPDX license identifier only when established by the owner or
-  trusted project metadata. Resolve conflicting or missing legal metadata before
-  claiming release readiness; do not invent authors, dates, rights or licenses.
-  Do not rewrite vendor/generated notices or add redundant per-file boilerplate
-  contrary to an approved existing repository notice convention.
+- **SYN-031** — Project-owned declaration files (.hpp, .h and .cppm) MUST
+  begin with an English Doxygen block using `/*! ... */`, @ commands and
+  aligned command values. Include accurate @file (basename when unambiguous),
+  @brief (project identity and/or purpose), and meaningful @details describing
+  responsibility and boundaries. Add @author, @since, @copyright and @license
+  only from verified project metadata; use the official license URL and a
+  configured Doxygen alias for @license. Ordinary .cpp implementation,
+  executable and test files MUST NOT receive boilerplate file documentation.
+  Do not add a standalone SPDX-License-Identifier comment as boilerplate.
+  Preserve legally required, third-party and owner-mandated notices; centralize
+  project-owned copyright and license terms in the distribution's LICENSE when
+  the owner has approved that convention. Do not erase required attribution or
+  invent author, date, copyright or license facts. Existing projects migrate
+  when authorized, not through unrelated repository-wide churn.
 - **SYN-032** — Document public declarations at their canonical owner, including
   aliases, public members, enum values and exported types where needed to explain
   meaning and constraints. Nontrivial operations MUST document parameters,
   results, expected failures, exceptions, ownership/lifetime and concurrency
-  or side effects when applicable. Use consistent English Doxygen, not comments
-  that restate syntax; no duplicate API documentation in implementation units
+  or side effects when applicable. Use English Doxygen with the `/*! ... */` convention, @ commands and aligned
+  values in multiline blocks; concise single-line and trailing member comments
+  are permitted. Do not restate syntax; no duplicate API documentation in implementation units
   or import-only compatibility headers. Review new/changed documentation with
   the corresponding code; formatting alone is not evidence of completeness.
 

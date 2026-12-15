@@ -1578,3 +1578,9 @@ assert_file_contains("evals/execution_efficiency.md" "EVAL-EXE-011")
 assert_file_contains("docs/policy/ARCHITECTURE.md" "This is not a mandatory repository-name directory.")
 assert_file_contains("docs/agent/LIBRARY_AND_SDK_DESIGN.md" "repeat that directory under `src/`")
 assert_file_contains("docs/agent/MODULES.md" "Directory hierarchy is independent of named-module identity.")
+
+# Declaration-only documentation convention and legal metadata.
+assert_file_contains("docs/policy/CPP_ENGINEERING.md" "Ordinary .cpp implementation,")
+assert_file_contains("docs/policy/CPP_ENGINEERING.md" "Do not add a standalone SPDX-License-Identifier")
+assert_file_contains("docs/agent/SOURCE_LAYOUT.md" "@file        client.cppm")
+assert_file_contains("docs/agent/SOURCE_LAYOUT.md" "ALIASES += license=")
