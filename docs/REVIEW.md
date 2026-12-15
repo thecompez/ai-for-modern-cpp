@@ -99,7 +99,12 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `NAM-001`: Module names are dotted, lowercase, and domain-oriented.
 - [ ] `NAM-002`: Namespaces mirror module identities.
 - [ ] `NAM-003`: Types, concepts, and enum enumerators use PascalCase.
-- [ ] `NAM-005`: Private/protected data members use `m_`.
+- [ ] `NAM-004`: Introduced/modified functions, parameters, variables and constants
+  at all scopes use lowerCamelCase (subject to NAM-005); no semantic `k`
+  prefix or imported naming style. Required external names remain intact.
+  Existing compatible lint is used when available; manually check semantic
+  prefixes and record limitations without unrelated rename churn.
+- [ ] `NAM-005`: Private/protected non-static data members use `m_`.
 - [ ] `NAM-006`: Project-owned data members do not use a trailing underscore.
 - [ ] `NAM-009`: Multiword names preserve lowerCamelCase/PascalCase boundaries.
 - [ ] `SYN-001`: New project-owned functions prefer explicit trailing return
