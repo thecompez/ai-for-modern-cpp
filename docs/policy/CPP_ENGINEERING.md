@@ -7,8 +7,20 @@
 - **NAM-002** — Namespaces MUST mirror module identity.
 - **NAM-003** — Types, classes, concepts, and enum-class enumerators MUST use
   PascalCase.
-- **NAM-004** — Functions, parameters, and local variables MUST use
-  lowerCamelCase.
+- **NAM-004** — Project-owned functions, parameters, variables (local,
+  namespace/global, static and thread-local), public data members, static
+  data members and variable templates MUST use lowerCamelCase, including
+  `const`, `constexpr`, `constinit` and `inline` variables. NAM-005 governs
+  private/protected non-static data members. Do not encode constness or
+  storage in names: `kMaxDocumentNodes`, `MAX_DOCUMENT_NODES`,
+  `max_document_nodes` and `MaxDocumentNodes` are forbidden for constants;
+  use `maxDocumentNodes`. Required external ABI/API, generated and language
+  mandated names are preserved at their boundary. New project-owned macros,
+  when justified by SYN-011, use UPPER_SNAKE_CASE. Before delivery, check
+  introduced/modified identifiers against NAM rules, including semantic
+  prefixes not detected by casing tools. Use existing compatible lint tooling
+  where available; do not broaden the task to unrelated renames or introduce
+  new scripts. Record unavailable checks honestly.
 - **NAM-005** — Private and protected non-static data members MUST use the
   `m_` prefix followed by lowerCamelCase.
 - **NAM-006** — Identifiers ending in `_` are forbidden for project-owned data
