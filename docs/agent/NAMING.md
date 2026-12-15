@@ -12,7 +12,12 @@ it belongs. Canonical rules: `NAM-*`.
 | Type or concept | PascalCase | `RepositoryName`, `TextRenderable` |
 | Function | lowerCamelCase | `makePolicySummary` |
 | Parameter/local | lowerCamelCase | `repositoryName` |
-| Private member | `m_` + lowerCamelCase | `m_repositoryName` |
+| Namespace/global, static, thread-local variable | lowerCamelCase | `instanceCount` |
+| Constant (`const`, `constexpr`, `constinit` variable) | lowerCamelCase, subject to NAM-005 | `maxDocumentNodes` |
+| Variable template | lowerCamelCase | `defaultCapacity` |
+| Public non-static or any static data member | lowerCamelCase | `maxCapacity` |
+| Necessary project-owned macro | UPPER_SNAKE_CASE | `GENY_EXPORT` |
+| Private/protected non-static member | `m_` + lowerCamelCase | `m_repositoryName` |
 | `enum class` enumerator | PascalCase | `Configure`, `Build`, `Test` |
 | File | filesystem-friendly | `project_identity.cppm` |
 | Boolean | predicate-style lowerCamelCase | `isReady`, `hasValue` |
@@ -21,6 +26,15 @@ it belongs. Canonical rules: `NAM-*`.
 
 Multiword identifiers preserve their word boundaries. Acronyms are treated as
 words: `HttpClient`, `UserId`, and `parseJson`.
+
+Constness and storage duration do not change the naming convention. Do not
+import Google-style `k` prefixes or Hungarian-style storage/type prefixes.
+Use `maxGraphNodes`, not `kMaxGraphNodes`, `MAX_GRAPH_NODES`,
+`max_graph_nodes` or `MaxGraphNodes`. Preserve required external/generated
+names at their boundary. Review introduced and modified identifiers once
+before delivery; use compatible existing lint tooling where available.
+A casing check alone cannot reject a semantic `k` prefix. Do not rename
+unrelated public APIs or generate extra scripts for this check.
 
 ## Module Naming Test
 
