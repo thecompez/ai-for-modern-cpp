@@ -161,6 +161,10 @@ native example and standards references in the SDK guide.
 
 ## Re-exports And Facades
 
+Directory hierarchy is independent of named-module identity. For a single SDK,
+see the responsibility-based `src/` layout in `LIBRARY_AND_SDK_DESIGN.md`;
+retain the public `include/<library>/` prefix and existing import names.
+
 A facade module may re-export cohesive public modules when it provides a stable
 entry point. Do not create a facade merely to hide unclear dependency design.
 

@@ -30,6 +30,13 @@ build system. Evaluate actual consumers before adding any compatibility layer.
 
 ## Suggested layout
 
+For a single-library repository, prefer a shallow responsibility-based source
+layout. The library-name directory under `include/` is a public include-path
+prefix that avoids collisions in a shared installation; it is not a reason to
+repeat that directory under `src/`. Use a project-name source subtree only when
+it communicates an actual component boundary. These paths are examples, not
+an ISO requirement or a mandate to reorganize an existing working project.
+
 ```text
 include/
   library/
@@ -48,6 +55,12 @@ tests/
     modules/
     mixed/            # only if mixed consumption is supported
 ```
+
+A root entry module may re-export the existing public owning module without
+moving its declarations or changing established import names. Keep existing
+module names and include paths when reorganizing files unless a reviewed
+compatibility migration explicitly changes them. Requalify CMake source sets,
+installed public closure and independent consumers after moving module units.
 
 Install only the intentional public surface. A private module interface is
 not automatically a public API. A public template may legitimately require
