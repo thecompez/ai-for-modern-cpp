@@ -3,7 +3,22 @@
 ## 8. Naming Rules
 
 - **NAM-001** — Module names MUST be dotted, lowercase, stable,
-  domain-oriented, and contain no underscore.
+  domain-oriented, and contain no underscore. Every component of a module name
+  or partition MUST be a valid identifier for the selected C++ standard:
+  ordinary keywords and the exact contextual identifiers `module` and
+  `import` are forbidden, even after a dot or colon. Project module names
+  MUST NOT use implementation-reserved identifiers or begin with a component
+  matching `std[0-9]*` (including `std` itself); use a project-owned prefix.
+  See [`[module.unit]`](https://eel.is/c++draft/module.unit),
+  [`[lex.key]`](https://eel.is/c++draft/lex.key), and
+  [`[lex.name]`](https://eel.is/c++draft/lex.name).
+  For example, rename `project.module` to `project.feature.registry`, not
+  `project.module_registry`: the latter is valid C++ but violates this
+  repository's no-underscore convention. Update declarations, partitions,
+  imports, re-exports, and affected build metadata together. Check the affected
+  module graph with supported compiler scanners where available; one
+  compiler's acceptance does not establish conformance. Record untested
+  toolchains.
 - **NAM-002** — Namespaces MUST mirror module identity.
 - **NAM-003** — Types, classes, concepts, and enum-class enumerators MUST use
   PascalCase.
