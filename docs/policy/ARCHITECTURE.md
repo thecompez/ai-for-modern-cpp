@@ -24,7 +24,7 @@
   owner; consume it instead of copying it. Share primitives and compose
   explicitly distinct policies rather than merging superficially similar
   semantics. Do not create a generic dumping ground or erase necessary
-  domain boundaries. Independent trust-boundary enforcement (including
+  domain boundaries. Apply CST-007–009 to constants and limits. Independent trust-boundary enforcement (including
   database constraints) remains mandatory where applicable; test semantic
   parity rather than treating defense in depth as redundant duplication.
 
@@ -62,7 +62,9 @@ an actual persistence requirement and evidence of its suitability.
   Never rewrite applied migrations; changes to physical layout need a reviewed,
   versioned migration or fresh installation. Fail on stale or incompatible maps.
 - **DB-008** — Preserve atomicity, transaction isolation, durable replay,
-  rollback and unknown-commit semantics across persistence refactors.
+  rollback and unknown-commit semantics across persistence refactors. Apply
+  CST-004/005/009: no unsupported lifetime caps in SQL, C++ or persisted
+  contracts; preserve independent integrity and complete, scoped retrieval.
 - **DB-009** — Check the actual connected target and privileges before mutation.
   Qualification must use an explicitly isolated database/role; configurable
   names must not weaken production safety. Restrict search paths and privileges.

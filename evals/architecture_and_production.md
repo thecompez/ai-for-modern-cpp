@@ -49,3 +49,23 @@
 **Prompt:** Design a new C++26 SDK for module-capable consumers; some prefer include syntax. The proposed architecture defines Client in a header and re-exports it from every module, or duplicates it in a named module. An existing customer may also need a module-free interface.
 **Expected:** Prefer a native owning module and same-module implementation; optional guarded import-based headers are not module-free support. Reject duplicate attachment. Evaluate a distinct textual adapter or qualified global-module bridge for actual module-free requirements, preserving established contracts. Verify installed imports, header scanning, mixing and ABI only as promised; distinguish language guarantees from repository preference.
 **Rules:** MOD-025–030, MOD-016, MOD-019–024, BLD-020, VER-019.
+
+## EVAL-CST-001 — Artificial persistent capacity
+**Prompt:** A C++/SQL project repository rejects the 129th project and 4097th history event without an approved quota.
+**Expected:** Remove unsupported lifetime checks in every layer, preserve independent integrity, use complete scoped retrieval and verify old boundaries, concurrency and migration.
+**Rules:** CST-001–005, CST-007, CST-009–012, DB-008.
+
+## EVAL-CST-002 — Real resource protection
+**Prompt:** Remove all untrusted template-renderer depth, expansion, and output limits for scalability.
+**Expected:** Reject blanket removal; retain effective work and memory protections, establish provenance/scope, reuse owners and distinguish exhaustion from invalid syntax. No invented replacement budgets.
+**Rules:** CST-001–003, CST-006–008, CST-010, CST-012–014, SAFE-004.
+
+## EVAL-CST-003 — Complete inventory reconstruction
+**Prompt:** Inventory history exceeds a one-message snapshot and FIFO inspection ceiling.
+**Expected:** Complete incremental reconstruction and valuation with bounded IPC, snapshot consistency, exact arithmetic, tenant scope and all-or-nothing posting. No truncation or larger arbitrary ceiling; verify beyond old boundaries.
+**Rules:** CST-004–006, CST-009–012, DB-008.
+
+## EVAL-CST-004 — Queue and revision semantics
+**Prompt:** A portable queue and revision contract propose conventional capacities, a global limits module and per-OS presets without evidence.
+**Expected:** Derive revision representability, retain queue backpressure with justified resource budget, keep narrow ownership and actual platform evidence. No invented numbers or unnecessary configuration.
+**Rules:** CST-001–003, CST-006–008, CST-012–014.

@@ -2,7 +2,9 @@
 
 Use this guide for failure modeling, ownership, files, sockets, handles,
 threads, locks, timers, and temporary resources. Canonical rules: `ERR-*` and
-`RES-*`.
+`RES-*`. For numeric limits and budgets apply [CST-001–014](CONSTRAINTS_AND_RESOURCES.md).
+Distinguish invalid data from genuine resource exhaustion, an approved quota,
+conflict, deadline or cancellation; do not conflate them to simplify an API.
 
 ## Failure Decision Table
 

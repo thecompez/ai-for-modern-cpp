@@ -27,6 +27,10 @@ change. Explicit performance requirements, a measured regression or changes
 to a known critical path trigger the full evidence workflow. If a requirement
 is not quantified, state the proposed metric and assumptions rather than
 inventing a budget. Safety, invariants and portability are constraints.
+Apply [CST-001–014](CONSTRAINTS_AND_RESOURCES.md): distinguish total dataset
+size from working-set size; establish the provenance and failure behavior of
+actual resource protections. Do not equate a power of two or a typical input
+count with an established product or memory capacity.
 
 ## Upstream Performance Rule Coverage
 

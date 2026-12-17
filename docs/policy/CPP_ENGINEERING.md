@@ -27,9 +27,9 @@
   data members and variable templates MUST use lowerCamelCase, including
   `const`, `constexpr`, `constinit` and `inline` variables. NAM-005 governs
   private/protected non-static data members. Do not encode constness or
-  storage in names: `kMaxDocumentNodes`, `MAX_DOCUMENT_NODES`,
-  `max_document_nodes` and `MaxDocumentNodes` are forbidden for constants;
-  use `maxDocumentNodes`. Required external ABI/API, generated and language
+  storage in names: `kSha256DigestBytes`, `SHA256_DIGEST_BYTES`,
+  `sha256_digest_bytes` and `Sha256DigestBytes` are forbidden for constants;
+  use `sha256DigestBytes`. Required external ABI/API, generated and language
   mandated names are preserved at their boundary. New project-owned macros,
   when justified by SYN-011, use UPPER_SNAKE_CASE. Before delivery, check
   introduced/modified identifiers against NAM rules, including semantic
@@ -393,6 +393,84 @@ See `docs/agent/DATA_MODELING.md`.
 
 See `docs/agent/ERRORS_AND_RESOURCES.md`.
 
+## Constants, Constraints And Resource Governance
+
+CST applies across all languages and product surfaces, including SQL, schemas,
+configuration, APIs, storage, jobs and platform adapters. It is mandatory at
+every execution intensity. Bound resource consumption, not legitimate product
+capabilities. These rules complement, not weaken, SAFE, RES, DB, ARC and PERF.
+
+- **CST-001** — Introduce a numeric constraint only for an established intrinsic,
+  algorithmic, protocol, domain or statutory invariant, approved quota, or
+  necessary security/resource protection. Distinguish validity from capacity.
+  A named constant is not evidence that the constraint is necessary.
+- **CST-002** — Give material limits defensible provenance: specification, type
+  range, proven bound, approved requirement, workload/capacity evidence or a
+  documented conservative threat-model-based safety default. Powers of two,
+  typical counts and convenient tests are not sufficient. Mark unqualified
+  operational defaults as provisional, define their scope and review trigger;
+  never present them as measured or permanent product ceilings.
+- **CST-003** — Derive values from authoritative types, formats, input extents
+  or existing contracts where possible; use checked size arithmetic and
+  `std::numeric_limits` for the actual shared representation. Preserve genuine
+  constants in the narrowest useful scope; do not create symbolic names for
+  self-evident literals solely to satisfy a style rule.
+- **CST-004** — MUST NOT impose unsupported lifetime ceilings on valid business
+  entities, transactions, histories, revisions, documents, contacts or events
+  in C++, SQL, API or storage. Approved quotas and finite domain/state-machine
+  constraints retain their actual semantics. Do not silently truncate or erase
+  authoritative data to satisfy a capacity limit.
+- **CST-005** — Distinguish batch/page size, initial reservation, queue capacity,
+  request admission, operation budget and total logical dataset. Prefer
+  indexed pagination, streaming, incremental aggregation or checkpoints for
+  large valid datasets when required. Preserve deterministic ordering, complete
+  results, authorization, consistency, cancellation and transactional atomicity.
+- **CST-006** — Protect the actual resource and trust boundary: allocation,
+  encoded/decoded bytes, recursion, computational work, time, concurrency,
+  storage, or I/O. Retain effective bounds, admission controls, deadlines and
+  backpressure for hostile input and overload; cardinality is a valid proxy
+  only with a defensible cost model. Do not remove protection before an
+  equivalent or stronger mechanism is in place.
+- **CST-007** — Keep each invariant or budget with its narrowest semantic owner;
+  reuse existing policies and distinguish unrelated limits. Avoid duplicate
+  literals, global limits dumping grounds and unnecessary public dependencies.
+  Independent trust-boundary enforcement is required where appropriate.
+- **CST-008** — Configure only genuine deployment/customer variability through
+  validated existing configuration ownership and safe defaults. Keep stable
+  internal constants private; never expose arbitrary tuning knobs or allow
+  untrusted configuration to bypass required security controls.
+- **CST-009** — Trace changes through C++ domain/application contracts, SQL
+  constraints/triggers/functions, serialization, APIs, clients and tests.
+  Preserve independent database invariants and compatible migration/recovery;
+  distinguish pagination and overflow witnesses from lifetime rejection.
+  Remove unsupported global COUNT/SUM admission caps, not legitimate integrity.
+- **CST-010** — Distinguish invalid data, violated domain invariant, genuine
+  resource exhaustion, quota, conflict, timeout and cancellation in existing
+  error contracts; use appropriate typed failures and boundary mappings.
+  Never report valid data as intrinsically invalid merely due to resource cost.
+- **CST-011** — Scope prototype/reference-provider/qualification limits explicitly;
+  do not leak them into intended production capabilities or durable schemas.
+  Record a production exit criterion and preserve fail-closed behavior until
+  the replacement is qualified.
+- **CST-012** — For material changes verify previous boundary minus/at/plus one
+  where representable, larger valid workloads, malformed/over-budget input,
+  overflow, concurrency, completeness and applicable recovery/rollback.
+  Use existing gates and representative measurements; no fabricated performance
+  claims, blanket benchmark requirement or tests that merely encode new numbers.
+- **CST-013** — Derive operational budgets from actual execution capabilities,
+  workload, deployment requirements and supported resource controls; keep
+  shared contracts portable and qualify platform-specific enforcement. Do not
+  manufacture platform-name presets or claim untested platform equivalence.
+- **CST-014** — Remediate at the cause: eliminate unnecessary constraints,
+  derive intrinsic limits, encapsulate real internal bounds, configure only
+  demonstrated variability, or redesign processing. MUST NOT merely raise
+  arbitrary numbers, relocate them into a global module, add a policy class
+  per constant, or perform blanket removal of safety checks. Apply proportionate
+  review within authorized scope; no unrelated refactor or documentation-only
+  substitute for required implementation.
+
+See `docs/agent/CONSTRAINTS_AND_RESOURCES.md`.
+
 ---
 
 ## 11A. Modern C++20+ Safety And Lifetime Rules
@@ -411,7 +489,8 @@ examples, feature gates, and failure modes: `docs/agent/SAFETY_AND_LIFETIME.md`.
   MUST be checked **before** overflow or conversion. C++26 `ckd_*` results
   MUST be checked (`true` means overflow); use safe C++20/23 fallbacks.
 - **SAFE-004** — Untrusted input parsers MUST validate domain, encoding,
-  bounds and required full consumption; binary serialization MUST explicitly
+  bounds and required full consumption under CST-001–006; parser protection
+  MUST NOT become an unsupported lifetime business ceiling. Binary serialization MUST explicitly
   handle endianness, representation, alignment and size.
 - **SAFE-005** — Every recoverable failure MUST be observed, recovered or
   propagated using an appropriate result/error contract. A default value
@@ -597,7 +676,7 @@ structured errors, coroutines, diagnostics, and concurrency.
 - **FEAT-024** — Qualify reflection and compile-time generation by exact language/library probes, bounded compile-time cost and explicit generated API/ABI and serialization contracts. Retain reviewed constexpr fallbacks.
 - **FEAT-025** — Design stable interoperability with versioned ABI, explicit calling convention, resource ownership and representation; verify independently built consumers and platform/FFI boundaries without assuming STL layouts are portable.
 
-- **FEAT-026** — Select containers by the required ownership, order, uniqueness, access/mutation patterns, live-count distribution, proven capacity bounds, handle stability, resource limits and failure contract. For material decisions document alternatives and tradeoffs using docs/agent/containers/README.md. Do not mechanically replace containers or invent bounds from typical counts.
+- **FEAT-026** — Select containers by the required ownership, order, uniqueness, access/mutation patterns, live-count distribution, proven capacity bounds, handle stability, resource limits and failure contract. For material decisions document alternatives and tradeoffs using docs/agent/containers/README.md. Do not mechanically replace containers or invent bounds from typical counts (CST-001–005).
 - **FEAT-027** — For sequence containers distinguish live size from capacity, contiguous from segmented/node storage, and element transfer from owner transfer. Account for position-specific invalidation, allocator/lifetime constraints and actual traversal/mutation cost; choose array, vector, deque, list or forward_list only when the required semantics justify them.
 - **FEAT-028** — Actively evaluate std::inplace_vector for variable live count with a proven, affordable fixed maximum and valuable elimination of element-buffer allocation. Compare reserved/reused vector and array where appropriate. Define full-capacity behavior; never silently truncate or index unused capacity. Probe the actual API revision; unchecked insertion MUST have a local capacity proof and measured justification. Verify occupancy, owner footprint, element construction, exception and move/swap costs.
 - **FEAT-029** — Ordered and unordered associative selection MUST preserve comparator/hash equivalence, uniqueness/multiplicity, ordering, lookup semantics and handle contracts. Never use insertion-producing operator[] for read-only membership. Evaluate collision worst cases, rehash, load factor, key cost and deterministic output requirements.
@@ -665,7 +744,8 @@ refactor and review; do not mechanically apply every rule to every file.
   Keep hot data compact and access predictable when justified. Do not alter
   ABI/layout, aliasing, alignment or object lifetime for speculative speed.
 - **PERF-006** — Critical paths MUST respect established latency, memory,
-  allocation and blocking budgets. Consider batching, bounded queues,
+  allocation and blocking budgets (CST-001–006, CST-012–013). Do not invent
+  product ceilings to satisfy a resource budget. Consider batching, bounded queues,
   contention, false sharing, context switches and cancellation where relevant;
   avoid allocation or blocking on paths that explicitly prohibit them.
 - **PERF-007** — Intrusive optimization (SIMD, custom allocators, pooling,

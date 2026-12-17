@@ -39,6 +39,8 @@
   label cardinality or block critical paths.
 - **PRD-002** — External APIs specify schema/version compatibility, authn/authz,
   limits, errors, cancellation, deadlines, idempotency and contract tests.
+  Apply CST-001–010: request admission and resource budgets are not product
+  lifetime capacity; approved quotas must have explicit semantics.
 - **PRD-003** — Establish threat model, trust boundaries, least privilege,
   secret/key lifecycle, dependency provenance and security verification.
 - **PRD-004** — Declare direct dependencies, resolved versions/lockfiles where
@@ -46,7 +48,8 @@
   reproducible build inputs, update/rollback strategy and SBOM when required.
 - **PRD-005** — For deployable systems, define immutable artifacts, configuration
   and secrets, health/readiness, schema migration, backup/restore, rollout and
-  rollback, resource budgets and platform-specific verification. Containers are
+  rollback, resource budgets and platform-specific verification (CST-002/006/008/012/013).
+  Containers are
   optional and do not automatically provide a security boundary.
 - **PRD-006** — Document reliability targets, failure budgets, recovery time/data
   loss objectives and restore evidence appropriate to the product. Test faults

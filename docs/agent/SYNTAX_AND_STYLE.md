@@ -17,8 +17,8 @@ immediately legible to both humans and agents. Do not trade clarity for novelty.
 | Private/protected member | `m_` + lowerCamelCase | `m_expressionText` | `my_member`, `mymember_` |
 | Boolean | lowerCamelCase predicate | `isReady`, `hasError` | `readyFlag`, `error_bool` |
 | Namespace/global, static, thread-local variable | lowerCamelCase | `instanceCount` | `instance_count` |
-| Public or static data member | lowerCamelCase | `maxCapacity` | `kMaxCapacity` |
-| Constant or variable template | lowerCamelCase (NAM-005 for private/protected non-static members) | `maximumDepth` | `kMaximumDepth`, `MAX_DEPTH`, `maximum_depth`, `MaximumDepth` |
+| Public or static data member | lowerCamelCase | `elementCount` | `kElementCount` |
+| Constant or variable template | lowerCamelCase (NAM-005 for private/protected non-static members) | `sha256DigestBytes` | `kSha256DigestBytes`, `SHA256_DIGEST_BYTES`, `sha256_digest_bytes`, `Sha256DigestBytes` |
 | Necessary macro | UPPER_SNAKE_CASE | `GENY_EXPORT` | `genyExport` |
 | QML type/file | PascalCase | `PrimaryActionButton.qml` | `primary_action_button.qml` |
 | QML id/property/signal | lowerCamelCase | `resultDisplay` | `result_display` |
@@ -377,13 +377,14 @@ Macros are limited to unavoidable preprocessing and external compatibility.
 Use language constructs for project-owned constants and behavior.
 
 ```cpp
-inline constexpr auto maximumDepth = std::size_t {64};
+// SHA-256 produces a 256-bit (32-octet) digest.
+inline constexpr auto sha256DigestBytes = std::size_t {32};
 ```
 
 Do not write:
 
 ```cpp
-#define MAX_DEPTH 64
+#define SHA256_DIGEST_BYTES 32
 #define RETURN_IF_ERROR(value) /* hidden control flow */
 ```
 

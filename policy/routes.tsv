@@ -15,6 +15,7 @@ API|docs/agent/API_DESIGN.md|contract-review
 MDL|docs/agent/DATA_MODELING.md|contract-and-runtime
 ERR|docs/agent/ERRORS_AND_RESOURCES.md|negative-runtime
 RES|docs/agent/ERRORS_AND_RESOURCES.md|lifetime-review
+CST|docs/agent/CONSTRAINTS_AND_RESOURCES.md|constraint-provenance-and-boundary-review
 SAFE|docs/agent/SAFETY_AND_LIFETIME.md|safety-review
 SAFE-021:SAFE-028|docs/agent/PRE_SAFETY.md|compiler-and-runtime
 FEAT|docs/agent/MODERN_LANGUAGE.md|feature-probe-and-review

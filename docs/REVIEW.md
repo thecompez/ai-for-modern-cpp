@@ -92,6 +92,7 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `DB-001`, `DB-002`, `DB-003`: Connection and physical naming are externally configured, versioned and centralized; domain contracts contain no SQL.
 - [ ] `DB-004`, `DB-005`, `DB-006`: Mapping/composition is meaningful, reusable, value-bound and correctly quoted.
 - [ ] `DB-007`, `DB-008`: Applied migrations remain unchanged; constraints, functions, triggers, references and transaction/replay semantics survive naming changes.
+- [ ] `CST-009`: SQL and C++ enforce genuine invariants consistently; no unsupported lifetime count/revision/history cap, silent truncation or unsafe migration.
 - [ ] `DB-009`, `DB-010`: Actual target and least privilege are verified; alternate naming and failure paths receive live integration evidence or explicit NOT VERIFIED status.
 
 ## Naming And API
@@ -259,6 +260,7 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
   repeatable measurements, or are explicitly NOT VERIFIED.
 - [ ] `PERF-004` / `PERF-005`: Algorithms, containers, copying, allocation,
   locality and compile-time choices preserve semantics, lifetime and ABI.
+- [ ] `CST-001`–`CST-014`: Material limits have a real purpose, provenance, scope and owner; distinguish intrinsic constraints, admission, batch sizes, quotas and resource budgets from lifetime product capacity. Preserve security, complete results, typed failure and transaction semantics. No arbitrary increases, global limits module, speculative policies or platform presets; applicable boundary, scale and recovery evidence is recorded.
 - [ ] `PERF-006`: Critical path budgets, contention, blocking, cancellation
   and resource bounds are respected where applicable.
 - [ ] `PERF-007`: Intrusive techniques have evidence, support checks and

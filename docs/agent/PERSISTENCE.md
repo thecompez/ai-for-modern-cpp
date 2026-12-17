@@ -2,6 +2,12 @@
 
 Normative rule family: DB-001–DB-010 in [ARCHITECTURE.md](../policy/ARCHITECTURE.md).
 
+Apply [CST-004/005/009/012](CONSTRAINTS_AND_RESOURCES.md) to persistent cardinality.
+Do not enforce unsupported lifetime count or revision ceilings in triggers,
+constraints or stored procedures. Preserve independent integrity checks;
+use complete scoped traversal and verified schema evolution. Distinguish a
+page size or overflow witness from permanent admission failure.
+
 ## Discovery before implementation
 
 Identify the authoritative data owner, logical model, actual storage engine,

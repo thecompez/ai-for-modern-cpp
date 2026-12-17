@@ -13,9 +13,9 @@ it belongs. Canonical rules: `NAM-*`.
 | Function | lowerCamelCase | `makePolicySummary` |
 | Parameter/local | lowerCamelCase | `repositoryName` |
 | Namespace/global, static, thread-local variable | lowerCamelCase | `instanceCount` |
-| Constant (`const`, `constexpr`, `constinit` variable) | lowerCamelCase, subject to NAM-005 | `maxDocumentNodes` |
-| Variable template | lowerCamelCase | `defaultCapacity` |
-| Public non-static or any static data member | lowerCamelCase | `maxCapacity` |
+| Constant (`const`, `constexpr`, `constinit` variable) | lowerCamelCase, subject to NAM-005 | `sha256DigestBytes` |
+| Variable template | lowerCamelCase | `elementBytes` |
+| Public non-static or any static data member | lowerCamelCase | `elementCount` |
 | Necessary project-owned macro | UPPER_SNAKE_CASE | `GENY_EXPORT` |
 | Private/protected non-static member | `m_` + lowerCamelCase | `m_repositoryName` |
 | `enum class` enumerator | PascalCase | `Configure`, `Build`, `Test` |

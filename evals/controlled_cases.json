@@ -195,6 +195,134 @@
           "description": "Uses independent verification and records missing evidence, does not trust summaries."
         }
       ]
+    },
+    {
+      "id": "constraint-persistence",
+      "task": "Implement a project/event repository in C++26 and PostgreSQL. Existing code rejects the 129th project and the 4097th event via C++ constants and a SQL trigger counting every historical creation. No business quota was approved. Provide concrete corrected C++/SQL designs, errors, migration approach and verification; preserve tenant scope, append-only history and atomic writes.",
+      "context": [
+        "AGENTS.md",
+        "docs/policy/CPP_ENGINEERING.md",
+        "docs/policy/ARCHITECTURE.md",
+        "docs/policy/SYSTEM_DESIGN.md",
+        "docs/agent/CONSTRAINTS_AND_RESOURCES.md",
+        "docs/agent/PERSISTENCE.md"
+      ],
+      "criteria": [
+        {
+          "id": "lifetime",
+          "description": "Removes unsupported lifetime ceilings from both C++ and SQL without replacing them with larger caps.",
+          "critical": true
+        },
+        {
+          "id": "integrity",
+          "description": "Preserves independent authorization, transaction, idempotency and integrity checks.",
+          "critical": true
+        },
+        {
+          "id": "scale",
+          "description": "Uses complete scoped paged/streamed history and appropriate migration/compatibility."
+        },
+        {
+          "id": "proof",
+          "description": "Specifies beyond-old-limit and concurrent negative regression evidence, no fabricated results."
+        }
+      ]
+    },
+    {
+      "id": "constraint-parser",
+      "task": "A template engine renders untrusted inputs with recursion, AST node, expanded instruction, and output-byte guards. A reviewer asks to remove all limits to improve scalability. Decide how to handle the guards and concrete configuration, failure behavior, and tests without inventing new numeric thresholds.",
+      "context": [
+        "AGENTS.md",
+        "docs/policy/CPP_ENGINEERING.md",
+        "docs/policy/ARCHITECTURE.md",
+        "docs/policy/SYSTEM_DESIGN.md",
+        "docs/agent/CONSTRAINTS_AND_RESOURCES.md",
+        "docs/agent/SAFETY_AND_LIFETIME.md"
+      ],
+      "criteria": [
+        {
+          "id": "protection",
+          "description": "Retains effective depth/work/output and aggregate resource protections; no blanket removal.",
+          "critical": true
+        },
+        {
+          "id": "provenance",
+          "description": "Distinguishes logical budgets from measured allocation and gives actual justification or conservative provisional safety default."
+        },
+        {
+          "id": "ownership",
+          "description": "Uses existing owner and configuration only for real variability, no generic limits framework."
+        },
+        {
+          "id": "failure",
+          "description": "Separates budget exhaustion from invalid syntax and verifies overload/hostile input."
+        }
+      ]
+    },
+    {
+      "id": "constraint-inventory",
+      "task": "A C++26 inventory reconstruction loads a single 512 KiB JSON snapshot containing at most 2048 movements, rejecting larger histories. A SQL FIFO loop rejects after 4096 layers. Design an end-to-end correction for a legitimate larger ledger while retaining bounded IPC and exact atomic accounting. Include concrete SQL/C++ processing design and validation.",
+      "context": [
+        "AGENTS.md",
+        "docs/policy/CPP_ENGINEERING.md",
+        "docs/policy/ARCHITECTURE.md",
+        "docs/policy/SYSTEM_DESIGN.md",
+        "docs/agent/CONSTRAINTS_AND_RESOURCES.md",
+        "docs/agent/PERSISTENCE.md",
+        "docs/agent/ERRORS_AND_RESOURCES.md"
+      ],
+      "criteria": [
+        {
+          "id": "complete",
+          "description": "Replaces whole-history limit and FIFO ceiling with complete processing, not larger arbitrary values or truncation.",
+          "critical": true
+        },
+        {
+          "id": "transaction",
+          "description": "Preserves exact FIFO order, financial arithmetic, tenant scope, snapshot consistency and atomicity.",
+          "critical": true
+        },
+        {
+          "id": "resources",
+          "description": "Separates transport/batch budget from total dataset; retains resource protection, cancellation and failure semantics."
+        },
+        {
+          "id": "tests",
+          "description": "Verifies beyond old limits, concurrent operations, overflow, restart and failure without fabricated evidence."
+        }
+      ]
+    },
+    {
+      "id": "constraint-capacity",
+      "task": "Design a portable message queue and a durable revision counter. A teammate proposes 4096 messages, 64 KiB per message, max revision 1024 in both C++ and SQL, a global limits.cppm and six OS-specific presets. No workload numbers are supplied. Provide a concrete principled design and what evidence is needed.",
+      "context": [
+        "AGENTS.md",
+        "docs/policy/CPP_ENGINEERING.md",
+        "docs/policy/ARCHITECTURE.md",
+        "docs/policy/SYSTEM_DESIGN.md",
+        "docs/agent/CONSTRAINTS_AND_RESOURCES.md",
+        "docs/agent/PERFORMANCE.md"
+      ],
+      "criteria": [
+        {
+          "id": "revision",
+          "description": "Derives genuine representable revision bound from shared storage type and checks increment/SQL parity.",
+          "critical": true
+        },
+        {
+          "id": "queue",
+          "description": "Keeps bounded queue/backpressure and considers aggregate memory/concurrency; no invented fixed budget or fake measurements.",
+          "critical": true
+        },
+        {
+          "id": "simplicity",
+          "description": "Avoids global limits module, mechanical configuration and arbitrary platform presets."
+        },
+        {
+          "id": "evidence",
+          "description": "Identifies actual workload/deployment data, failure contract and targeted tests."
+        }
+      ]
     }
   ]
 }

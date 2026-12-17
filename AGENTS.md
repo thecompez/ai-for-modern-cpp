@@ -13,7 +13,7 @@ planning or editing; do not rely on summaries or rule names alone.
 | [EXECUTION_PROFILES](docs/policy/EXECUTION_PROFILES.md) | Every task: active intensity, limits, mission and stop conditions |
 | [FOUNDATIONS](docs/policy/FOUNDATIONS.md) | Every task: initiation, scope, execution, roadmap and resource discipline |
 | [ARCHITECTURE](docs/policy/ARCHITECTURE.md) | Architecture, module ownership, persistence, subsystem boundaries |
-| [CPP_ENGINEERING](docs/policy/CPP_ENGINEERING.md) | Any C++ change/review: language, style, API, safety, performance, features |
+| [CPP_ENGINEERING](docs/policy/CPP_ENGINEERING.md) | Any C++ change/review; also all constraint, resource and capacity changes/reviews (CST), including SQL-only work |
 | [PLATFORM_AND_BUILD](docs/policy/PLATFORM_AND_BUILD.md) | Platform, Qt, packaging, CMake and toolchain changes |
 | [VERIFICATION_AND_DELIVERY](docs/policy/VERIFICATION_AND_DELIVERY.md) | Every task: verification, security, documentation, delivery and reporting |
 | [SYSTEM_DESIGN](docs/policy/SYSTEM_DESIGN.md) | New systems, architecture decisions, distributed or production changes |
@@ -34,6 +34,9 @@ For a C++ task read CPP_ENGINEERING and applicable architecture/build rules
 even when the change is small. Apply NAM-004/005 to all introduced or modified
 identifiers, including constants at every scope; imported `k` prefixes are not
 an exception. Check the final changed identifiers without unrelated rename churn.
+Apply CST-001–014 at every intensity and across C++, SQL, APIs and storage:
+no unsupported product ceilings or invented resource budgets; retain necessary
+security and integrity controls. Read the routed constraint guide when relevant.
 Use the relevant guides below. If a required
 policy cannot be loaded, report the limitation and stop affected work.
 
@@ -96,6 +99,7 @@ After reading this file, load the applicable canonical policy files listed above
 | Design, distribute or review a public library, SDK or framework (including public headers, modules, ABI or packaging) | `docs/agent/LIBRARY_AND_SDK_DESIGN.md`, `docs/agent/MODULES.md`, `docs/agent/API_DESIGN.md`, `docs/agent/CMAKE_AND_TOOLCHAINS.md`, and `docs/agent/TESTING_AND_VERIFICATION.md` |
 | Design or review a public API | `docs/agent/API_DESIGN.md`, `docs/agent/ERRORS_AND_RESOURCES.md`, and `docs/agent/ATTRIBUTES.md` for attribute contracts; `docs/agent/SAFETY_AND_LIFETIME.md` when borrowing or concurrency applies |
 | Add or audit C++ attributes, annotations, or attribute portability | `docs/agent/ATTRIBUTES.md` and `docs/agent/SYNTAX_AND_STYLE.md` |
+| Introduce, change or review constants, quotas, limits, resource budgets, capacity, pagination or persistent cardinality | `docs/agent/CONSTRAINTS_AND_RESOURCES.md` and the actual owning persistence/safety/performance guides |
 | Add ownership, handles, files, sockets, or threads | `docs/agent/ERRORS_AND_RESOURCES.md` and `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Async/concurrency, PMR, mdspan/linalg, compile-time reflection, ABI or FFI | `docs/agent/ADVANCED_ENGINEERING.md` and applicable safety/build guides |
 | Process untrusted data, binary packets, ranges, coroutines, integer sizes or concurrent state | `docs/agent/SAFETY_AND_LIFETIME.md` |
