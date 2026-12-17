@@ -349,6 +349,18 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
   was changed to chase stale system output.
 - [ ] `APP-012`: Every requested platform icon surface is reported independently
   as `PASS`, `FAIL`, or `NOT VERIFIED`.
+- [ ] `APP-003`: Current official SDK/OS/browser/store requirements, source URLs,
+  review date, supported versions and packaging matrix were recorded.
+- [ ] `APP-004`: Supported native Apple material and appearance variants are
+  authored and compiled; older deployment behavior is verified separately.
+- [ ] `APP-005`: Android API qualifiers, themed/legacy resources and distinct
+  store/notification artwork are validated when applicable.
+- [ ] `APP-006`: MSIX scale/target-size/theme variants, Linux package/window
+  identity and Web/PWA icon purposes, masks and served resources are verified
+  for the claimed packaging models.
+- [ ] `APP-009`/`APP-012`: Static, native compile, package/deployment, installed
+  appearance and store evidence are distinct; unavailable stages are marked
+  NOT VERIFIED without inheriting success.
 
 ## Qt Quick UI
 
