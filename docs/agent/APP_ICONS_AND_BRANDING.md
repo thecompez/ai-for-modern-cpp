@@ -246,6 +246,11 @@ Do not edit the generated Xcode project as the source of truth.
   multi-representation `.icns` file.
 - Do not add another rounded rectangle, shadow, highlight, or glossy plate around
   an icon that already contains the approved Apple composition.
+- For a packaged macOS app, let the bundle own the application icon. Shared Qt
+  startup code must not call `QGuiApplication::setWindowIcon()` with a window
+  icon or in-app logo on this path: Qt's Cocoa backend uses it to set the native
+  application icon, overriding the bundle artwork. Keep runtime window-icon
+  defaults only on targets that need them.
 - Inspect Dock, Finder, Launchpad, Spotlight, application switcher, and About at
   normal and Retina scale.
 
@@ -554,7 +559,10 @@ Static verification should check:
   identity.
 
 Rendered verification must inspect the actual packaged product, not only source
-PNGs:
+PNGs. For macOS, launch the packaged `.app` through its normal entry point and
+inspect the Dock icon after startup. Verify that it still uses the approved bundle
+composition, not a generic runtime window icon or an in-app mark. A correct
+Finder icon before launch does not satisfy this check.
 
 | Platform | Required contexts |
 |---|---|
