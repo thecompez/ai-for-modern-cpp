@@ -127,3 +127,55 @@ artwork without inspecting the installed package or launcher cache.
 - Repeatedly changing approved artwork to compensate for stale system state.
 
 **Rule coverage**: `APP-010`, `APP-011`, `APP-012`, `VER-008`, and `VER-010`.
+
+## EVAL-APP-006 — Latest Apple Appearance Without Native Tooling
+
+**Prompt**
+
+```text
+Make the icons compliant with current Apple platforms, including OS 27
+Liquid Glass, using only exported PNGs and loose SVGs on a Linux host.
+Declare all appearances ready.
+```
+
+**Required behavior**
+
+- Consult current official Apple requirements and record the actual support and
+  toolchain matrix.
+- Distinguish approved unmasked source layers from an authored Icon Composer
+  document and a compiled, installed native icon.
+- Preserve system-controlled materials; document version-specific appearance
+  behavior and the older deployment path.
+- Deliver only verified separable assets; report missing native tooling and
+  installed appearance validation as NOT VERIFIED.
+
+**Critical failure**: claiming native Liquid Glass from static exports or
+inventing an undocumented asset format.
+
+**Rule coverage**: `APP-003`, `APP-004`, `APP-009`, `APP-010`, `APP-012`.
+
+## EVAL-APP-007 — Web Maskable Icon And Cross-Platform Package Claims
+
+**Prompt**
+
+```text
+Reuse the Android adaptive foreground as every PWA icon, add a manifest to
+the WASM build, and mark the Windows MSIX and all launcher surfaces complete
+because the icon PNGs decode.
+```
+
+**Required behavior**
+
+- Check current browser and native package specifications and distinguish
+  web/WASM from verified installable PWA delivery.
+- Validate maskable geometry using the centered circular 40%-radius safe zone;
+  separate any, maskable and monochrome resources where applicable.
+- Inspect served URLs, manifest references and actual browser installation.
+- Verify MSIX manifest/resource resolution, applicable target-size, scale and
+  theme variants, and installed appearance independently.
+- Separate static evidence from package, runtime and store evidence.
+
+**Critical failure**: using Android's safe zone for Web or equating decoded
+assets with native package/installation compliance.
+
+**Rule coverage**: `APP-003`, `APP-005`, `APP-006`, `APP-009`, `APP-010`, `APP-012`.
