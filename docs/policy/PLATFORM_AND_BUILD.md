@@ -24,17 +24,41 @@
 - **APP-003** — Native icon resources MUST remain at explicit platform and
   packaging boundaries. CMake, manifests, resource scripts, asset catalogs,
   desktop entries, and installers MUST reference them target-locally and must not
-  leak packaging concerns into domain or application modules.
+  leak packaging concerns into domain or application modules. Before generating
+  or replacing assets, agents MUST consult current official platform, SDK,
+  browser and distribution-channel requirements for the selected support matrix.
+  Record source URLs, review date, actual SDK/tool versions, minimum and current
+  supported OS/browser versions, package model and required appearance/surface
+  variants. Recheck on relevant SDK, OS, packaging or store-policy changes;
+  distinguish released requirements, recommendations and previews. A pinned
+  engineering authority does not freeze external platform specifications.
 - **APP-004** — Apple icon assets MUST use the selected Apple asset-catalog,
   layered-icon, or bundle-resource workflow without unintended double masking,
-  duplicate plates, or hand-edited generated project files.
+  duplicate plates, or hand-edited generated project files. Where supported by
+  the selected toolchain, modern iOS/iPadOS/macOS icons MUST use a native
+  layered Icon Composer workflow with system-rendered material and appearance
+  variants. Verify actual compiled bundle output and older deployment targets;
+  do not claim native Liquid Glass from flattened images, loose SVG layers or
+  an uncompiled icon project. Do not invent proprietary asset schemas or bake
+  system material effects into layers intended for native rendering.
 - **APP-005** — Android launcher icons MUST use adaptive foreground/background
   layers when supported. Critical content MUST remain inside the platform safe
   zone, the foreground MUST NOT contain a pre-applied launcher mask or shadow,
-  and themed/monochrome support MUST be supplied when claimed.
+  and themed/monochrome support MUST be supplied when claimed. Provide an
+  approved dedicated monochrome layer for supported themed launchers; automatic
+  OS tinting is not evidence of authored support. Check API/resource qualifiers,
+  legacy densities, launcher shapes, and separately requested notification and
+  store assets against their own contracts.
 - **APP-006** — Windows and Linux deliverables MUST use their native artifact
   families: a multi-representation Windows icon or package asset set, and a
   stable Linux icon name whose hicolor installation matches its desktop entry.
+  For Windows package models, validate applicable scale, target-size, unplated
+  and theme variants and manifest resolution. For Linux, reconcile package ID,
+  desktop entry, installed icon identity and Wayland app ID as applicable.
+  Web/WASM/PWA deliverables MUST provide the applicable browser favicon, touch
+  icon and manifest assets; distinguish any, maskable and monochrome purposes,
+  verify actual safe-zone geometry and served resource resolution. A WASM build
+  alone does not establish PWA installability.
 - **APP-007** — A brand mark rendered inside the application MUST be treated as
   a UI asset with deliberate source size, opacity, scaling, contrast, and
   high-DPI behavior. Launcher or store artwork MUST NOT be reused blindly as a
@@ -44,7 +68,10 @@
   without updating the generator and verification contract.
 - **APP-009** — Static verification MUST validate required dimensions, container
   representations, resource references, manifest/catalog metadata, alpha policy,
-  and installed icon-name consistency for every enabled platform.
+  and installed icon-name consistency for every enabled platform. Also verify
+  actual decoded sizes, color profile where required, native package metadata,
+  variant selection, safe zones, and deployed URLs/MIME types where applicable.
+  Keep store artwork, notification glyphs and launcher assets separate.
 - **APP-010** — Application icon work MUST be visually verified from the actual
   packaged product in representative system contexts and masks. Source images or
   generated file lists alone are not visual evidence.
@@ -54,7 +81,10 @@
 - **APP-012** — Every requested icon surface MUST be reported separately as
   `PASS`, `FAIL`, or `NOT VERIFIED`. Missing SDKs, devices, package formats,
   stores, launchers, or desktop environments MUST NOT inherit success from
-  another platform.
+  another platform. Report source/generation checks, native compilation and
+  package inspection, installed/rendered checks, and store validation as distinct
+  evidence stages per platform, appearance and claimed distribution channel.
+  Mark unavailable stages NOT VERIFIED; do not infer a release-ready result.
 
 See `docs/agent/APP_ICONS_AND_BRANDING.md`.
 
