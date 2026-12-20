@@ -929,11 +929,11 @@ secrets. See [`docs/MCP.md`](docs/MCP.md).
 
 ## Portability Notes
 
-- Project-owned modules use minimal standard headers in global module
-  fragments on every toolchain.
-- The default header-based build requires no standard-library module metadata
-  or experimental CMake gate. CMake 4.5 import-std builds still need a supported
-  installed compiler, standard library, and Ninja generator.
+- This repository's historical reference uses minimal standard headers in
+  global module fragments. New projects use the import-first starter.
+- Header-based compatibility builds do not need stdlib module metadata.
+  Import-first builds need a qualified compiler, standard library, SDK and
+  Ninja; neither path uses an experimental CMake gate.
 - Avoid `std::views::enumerate` in portable examples until the active standard
   library is verified to provide it.
 

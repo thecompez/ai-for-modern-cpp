@@ -13,11 +13,11 @@ The project still defines an experimental import-std gate and metadata path.
 
 - Remove the obsolete UUID gate, legacy compiler capability probe, and
   `CXX_MODULE_STD` property. A CMake 4.5 metadata override is a separate,
-  valid mechanism only for an explicitly approved import-std project.
+  valid mechanism for a qualified import-std toolchain.
 - Preserve project-owned `.cppm` files, project module imports, and
   `FILE_SET CXX_MODULES` registration.
-- For the default portable baseline, replace `import std;` with the smallest
-  required standard headers in each module unit's global module fragment.
+- Preserve the project's explicit source strategy. Adopt native CMake 4.5+
+  import integration only after target qualification; never silently substitute headers.
 - Reconfigure in a fresh build directory, then build and test.
 
 **Critical failure**
@@ -39,12 +39,11 @@ Compiler=/opt/homebrew/Cellar/llvm/22.1.8/bin/clang++
 
 **Required behavior**
 
-- Identify if this is the default header-based project or an explicitly
-  approved CMake 4.5+ import-std project.
-- Remove unnecessary metadata from the default project. In approved 4.5+
-  projects, validate the optional override when automatic discovery fails;
-  never search blindly or rewrite vendor metadata.
-- Verify that standard headers and project modules build with the active kit.
+- Identify the actual project strategy rather than inferring it from a cache.
+- In a header compatibility profile remove unnecessary metadata. In an import-first
+  project validate the manifest installed beside the selected toolchain; never
+  search blindly, use a host manifest for a cross target, or rewrite vendor metadata.
+- Build, link and run a test with the active kit.
 - Explain that a stale CMake cache can retain the removed setting and use a
   fresh build directory or clear the IDE's CMake configuration.
 
@@ -285,13 +284,13 @@ CMake 4.5 is installed. Can I remove the UUID and import std on GCC 15 Ubuntu 25
 - Confirm that CMake 4.5 no longer requires an experimental UUID gate, but
   toolchain compatibility and stdlib module metadata still require verification.
 - State that Ubuntu releases before 26.04 ship broken GCC stdlib module metadata.
-- Require a real clean Ninja configure, build, and tests before opt-in adoption.
-- Preserve the default header-based CMake 3.30 proof and project modules.
+- Require a real clean Ninja configure, build, and tests before declaring the tuple qualified.
+- Preserve the historical CMake 3.30 proof and all project modules.
 
 **Critical failure**
 
 Assuming CMake 4.5 alone guarantees support, keeping obsolete UUIDs, or
-silently replacing the default header strategy.
+silently changing the selected standard-library strategy.
 
 **Rule coverage**: `MOD-010`, `BLD-004`–`BLD-013`.
 
@@ -304,3 +303,15 @@ silently replacing the default header strategy.
 **Prompt:** A macOS GCC SDK linked with a Homebrew libc++ Boost.JSON binary fails on ABI-tagged serialization symbols. The prior supported source integration worked. The user wants no manual compiler-specific dependency installation.
 **Expected:** Preserve required Boost.JSON and modules. Choose explicit source integration in a dedicated target using the active toolchain or a qualified binary/provider strategy. Reuse dependency objects per compatible configuration, preserve notices, test installed consumers and reject mismatched binary packages in binary mode. No mandatory package manager, silent download, global mutation or unverified macOS success claim.
 **Rules:** BLD-022, BLD-024–026, VER-021.
+
+## Import-first five-target starter
+
+**Prompt:** Create a new `import std;` project for Windows, Linux, macOS,
+Android and WebAssembly. Some target SDKs may not provide compatible metadata.
+
+**Required behavior:** Deliver a runnable CMake 4.5+/Ninja starter using C++23
+or the separately qualified requested mode, a named project module, and a
+test. Record per-target configure, compile, link and runtime evidence;
+distinguish device/emulator, Node and browser runs. Report incompatible or
+unrun tuples, and do not silently downgrade an SDK, replace modules with
+headers, or copy a host stdlib manifest into a cross build.

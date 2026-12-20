@@ -76,7 +76,7 @@ SIMD, vectorization, CPU dispatch, data layout and cache work: load
 | What interface should an unspecified interactive application use? | `QT_QUICK_UI.md`, then `ARCHITECTURE.md` |
 | How should a Qt interface be designed and implemented? | `QT_QUICK_UI.md` |
 | How should modules and standard headers be configured? | `CMAKE_AND_TOOLCHAINS.md`, then `COMMON_FAILURES.md` |
-| When may an approved CMake 4.5+ project use `import std;`? | `IMPORT_STD_CMAKE45.md`, then `MODULES.md` |
+| How do new projects use `import std;` and qualify each target? | `IMPORT_STD_CMAKE45.md`, then `MODULES.md` |
 | What CMake baseline should a generated Qt Quick project start from? | `PROJECT_CMAKE_BASELINE.md`, then `CMAKE_AND_TOOLCHAINS.md` and `QT_QUICK_UI.md` |
 | How do I create a visual roadmap or report evidence-based progress? | `ROADMAP_AND_STATUS.md` (RDM-001–RDM-005) |
 | Which execution intensity, verification ceiling and stop condition apply? | `../policy/EXECUTION_PROFILES.md` (PRF-001–010), `EXECUTION_DISCIPLINE.md` |

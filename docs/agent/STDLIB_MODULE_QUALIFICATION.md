@@ -29,7 +29,7 @@ was collected on an Apple Silicon iMac. Do not publish BMIs compiled by these pr
 | --- | --- | --- |
 | Linux x86-64 | Debian GCC `16.2.0-8` and matching libstdc++, CMake `4.5.1` and `4.5.2`, Ninja `1.13.2`, Debug, default native libstdc++ module discovery. Commands below. | **Verified**: C++23 5/5, C++26 6/6; clean parallel startup, incremental rebuild of project module fixture, and no-op reuse. The C++26 fixture executes `inplace_vector`; `flat_map` is also exercised (a C++23 feature). |
 | Linux Clang | LLVM/libc++ 23.1.8 published status only here; no clean link/run on that complete installed tuple. | **Untested** in this report. |
-| Windows x86-64 | From an x64 developer shell, use Ninja plus `-DCMAKE_CXX_COMPILER=cl` and independent 23/26 build directories. Verify the C++26 mode accepted by CMake and the actual Microsoft STL. | **Untested** with native MSVC in this report. Visual Studio generator `import std` is **unsupported** by the cited CMake manual; do not confuse it with Ninja + MSVC. |
+| Windows x86-64 | From an x64 developer shell, use Ninja plus `-DCMAKE_CXX_COMPILER=cl` and independent 23/26 build directories. Verify the C++26 mode accepted by CMake and the actual Microsoft STL. | **Verified for the C++23 starter** in the hosted x64 MSVC/Ninja run below; standalone C++26 remains untested. Visual Studio generator `import std` is **unsupported** by the cited CMake manual; do not confuse it with Ninja + MSVC. |
 | macOS arm64, Apple Clang | Apple Clang `21.0.0` (`clang-2100.4.1.1`), `arm64-apple-darwin27.2.0`, macOS SDK `27.2`, CMake `4.5.1`, Ninja `1.13.2`. Both language modes configured but CMake generation rejected dependency scanning before compilation. | **Unsupported for the tested tuple**. Xcode 27.3 remains **untested**, as does Intel macOS. |
 | macOS arm64, Homebrew LLVM | LLVM/Clang and `clang-scan-deps` `23.1.7`, Homebrew revision `23.1.7_1`, CMake `4.5.1`, Ninja `1.13.2`, Debug. Native discovery failed at dyndep; providing the installed Homebrew `libc++.modules.json` fixed it. The C++26 probe executable linked to macOS `/usr/lib/libc++.1.dylib` (`2200.32.0`), not Homebrew's bundled runtime. | **Verified C++23**: 5/5 on the first and incremental builds; no work on repeat. **Partial C++26**: 5/5 common tests passed after excluding the unavailable `std::inplace_vector` fixture. |
 | iOS (device/simulator) | Separate Ninja builds using `-DCMAKE_SYSTEM_NAME=iOS`, the selected `CMAKE_OSX_SYSROOT`, architecture and minimum deployment; transfer/run a compatible harness on the matching target. | **Untested**. Xcode generator capability is not evidence for standard library imports. |
@@ -119,12 +119,18 @@ new-project deliverable, not just a version check. The
 [`Import-first starter matrix`](../../.github/workflows/import-std-starter.yml)
 includes Windows/MSVC, Linux/GCC, macOS/Homebrew Clang, Android NDK and
 WebAssembly/Emscripten. A workflow definition alone does not qualify a target.
-The exact C++23 starter configured, compiled, linked and printed the expected
-list on Linux GCC 16.2.0 and in WebAssembly (Emscripten 7.0.5 with its installed
-target manifest, Node 24.24.0). Both used CMake 4.5.1 and Ninja 1.13.2.
-The macOS evidence above is for the qualification harness and a separate
-Qt Creator demonstration, not yet for this exact starter revision.
-Android's matrix job reports cross-link evidence only if it reaches linking.
+The [first hosted run](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864)
+built the C++23 starter and checked the expected runtime output on four
+targets. It tested commit `780092a59a1f5440906c22280467f87da2cfd25d`.
+
+| Hosted target | Exact toolchain and result |
+| --- | --- |
+| [Windows x64](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245734) | VS 2026 Microsoft STL and MSVC `19.52.37032.0`, CMake `4.5.0`, Ninja `1.13.2`: **built and ran**, 1/1. This was the C++23 starter, not complete C++26 qualification. |
+| [Linux x86-64](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245465) | GCC/libstdc++ `16.2.0-8`, CMake `4.5.1`, Ninja `1.13.2`: **built and ran**, 1/1. The same starter also passed locally. |
+| [macOS arm64](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245811) | Homebrew Clang `23.1.7_1`, CMake `4.5.1`, Ninja `1.13.2`, system libc++ `2100.43.0`: **built and ran**, 1/1. The starter located the installed manifest automatically. This does not qualify Homebrew GCC on macOS, Intel macOS, or an IDE's independently configured kit. |
+| [WebAssembly](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245680) | Emscripten `7.0.5` with its original target manifest, CMake `4.5.1`, Ninja `1.13.2`: **built and ran in Node**, 1/1. This is not a browser run. |
+| [Android](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245622) | First hosted job stopped before configuration because `sdkmanager` was not on the runner. The official NDK download now avoids that setup dependency. The separate native Linux cross-test above already established the r30 module-discovery blocker on two ABIs. |
+
 
 ## Measured build costs
 
@@ -164,7 +170,7 @@ Repeat with `-DAIMCPP_PROBE_STANDARD=26` in an independent tree; record
 actual compiler build IDs, SDK and runtime versions rather than assuming that
 the C++26 language mode exports the required library facilities.
 
-Host availability: no Windows, iOS or Android device or runtime runner was
-available for these local results. The Android SDK was cross-tested on Linux. The isolated GitHub qualification workflow
+Host availability: no iOS or Android device or runtime runner was
+available for these results. The Android SDK was cross-tested on Linux. The isolated GitHub qualification workflow
 is opt-in and not claimed to have run in the hosted runner; the exact runner
 script was separately executed on Linux GCC 16.2.0/CMake 4.5.1.

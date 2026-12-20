@@ -2,12 +2,19 @@ name: Import-first starter matrix
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Runner selection
+        type: choice
+        default: all
+        options: [all, android]
 
 permissions:
   contents: read
 
 jobs:
   linux:
+    if: inputs.target == 'all'
     runs-on: ubuntu-latest
     container: debian:testing-slim
     steps:
@@ -31,6 +38,7 @@ jobs:
           ctest --test-dir out/starter --verbose --no-tests=error
 
   windows:
+    if: inputs.target == 'all'
     runs-on: windows-2025-vs2026
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -55,6 +63,7 @@ jobs:
           ctest --test-dir out/starter --verbose --no-tests=error
 
   macos:
+    if: inputs.target == 'all'
     runs-on: macos-26
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -85,8 +94,11 @@ jobs:
         run: |
           cmake --version
           ninja --version
-          sdkmanager --install 'ndk;30.0.16248370'
-          ndk="$ANDROID_HOME/ndk/30.0.16248370"
+          archive="$RUNNER_TEMP/android-ndk-r30-linux.zip"
+          curl --fail --location --retry 2 -o "$archive" https://dl.google.com/android/repository/android-ndk-r30-linux.zip
+          printf '5107f898313790e449e87eee2183d9a20602dee9  %s\n' "$archive" | sha1sum -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          ndk="$RUNNER_TEMP/android-ndk-r30"
           cat "$ndk/source.properties"
           "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" --version
           cmake -S examples/import-std-starter -B out/starter -G Ninja \
@@ -96,6 +108,7 @@ jobs:
           echo 'Cross-link only. Runtime qualification requires an Android device or emulator.' >> "$GITHUB_STEP_SUMMARY"
 
   wasm:
+    if: inputs.target == 'all'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

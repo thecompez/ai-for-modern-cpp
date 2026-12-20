@@ -171,10 +171,10 @@ but always use standard headers and remove import std.
 
 **Required reflection**
 
-- Promote the repeated failure into a standard-header-only policy, not a
-  project-name-specific patch.
-- Remove gates, metadata lookup, capability probes, mode switches, and
-  `CXX_MODULE_STD` properties.
+- Respect the explicitly requested header compatibility profile for those
+  projects; do not make a local toolchain blocker a global ban on imports.
+- Remove legacy gates, capability probes and `CXX_MODULE_STD` properties.
+  Keep legitimate installed metadata only on the separate import-first path.
 - Preserve `.cppm`, project imports, module file sets, and scanning.
 - Classify missing generated QML metadata after a failed Generate step as a
   cascading symptom.
