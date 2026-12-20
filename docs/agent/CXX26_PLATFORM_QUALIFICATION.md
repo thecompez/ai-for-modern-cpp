@@ -24,7 +24,7 @@ claim about an entire platform or all C++26 features.
 | [Standalone WebAssembly, Emscripten 7.0.5](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040757) | Ran | Ran in Chrome 159 and separately in [Node](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618897843/job/156191811745) | Blocked | Blocked |
 | [Android NDK r30 / Clang 21](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040712) and [r31 Beta 1 / Clang 23.0.1](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040498) | Headers control linked for AArch64 and x86-64 | Blocked: target manifest discovery and direct BMI compile | Blocked | Blocked in header controls |
 | iOS 27.3 SDK, Apple Clang 21.0.0 | [Device](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618828394/job/156191589608) and [simulator](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618828394/job/156191589492) linked with textual headers | Blocked in native CMake scanning | Blocked | Blocked |
-| iOS 27.3 SDK, Homebrew Clang/libc++ 23.1.7 | C++26 linked | Native CMake linked the [iOS device](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619315659/job/156193136830) and [simulator](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619315659/job/156193136577) binaries; verify runtime separately | Not qualified | Not qualified |
+| iOS 27.3 SDK, Homebrew Clang/libc++ 23.1.7 | C++26 linked | Native CMake linked the [iOS device](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619315659/job/156193136830) and [simulator](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619315659/job/156193136577) binaries; [the simulator executed the probe](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619471181/job/156193597183) | Not qualified | Not qualified |
 
 The Windows CI label is not a compiler version. Its image actually supplied
 Visual Studio 2026 18.13 and MSVC Build Tools 14.52.37025 with
@@ -37,7 +37,11 @@ Homebrew LLVM installation as its compiler/scanner. It targets the official
 iOS SDK and uses the native CMake dependency graph; no standard library BMI is
 copied from macOS. Device linking is not device execution, deployment signing,
 distribution approval, or a Qt result. The `ios-device` and `ios-simulator`
-presets are provided in the standalone starter.
+presets are provided in the standalone starter. The final simulator run printed
+`[1, 2, 3, 4, 5]` from the application. `simctl launch` returned code 3 after
+that console-only process exited early; the exact program output, not the
+launcher's exit code, is the runtime evidence. This was not a GUI
+startup, deployment-signing, or physical-device test.
 
 The [NDK standard-module issue](https://github.com/android/ndk/issues/2119) is
 still open. Direct C++26 BMI generation, even outside CMake, failed with
