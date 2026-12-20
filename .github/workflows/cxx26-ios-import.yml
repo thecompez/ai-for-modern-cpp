@@ -1,0 +1,104 @@
+name: iOS upstream Clang import std probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    runs-on: xcode-27
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: [iphoneos, iphonesimulator]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test independent LLVM with the official iOS SDK
+        shell: bash
+        env:
+          SDK: ${{ matrix.sdk }}
+          DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+        run: |
+          brew install llvm ninja cmake
+          prefix="$(brew --prefix llvm)"
+          clang="$prefix/bin/clang++"
+          scanner="$prefix/bin/clang-scan-deps"
+          export PATH="$prefix/bin:$PATH"
+          "$clang" --version
+          "$scanner" --version
+          xcodebuild -version
+          sysroot="$(xcrun --sdk "$SDK" --show-sdk-path)"
+          xcrun --sdk "$SDK" --show-sdk-version
+          meta="$prefix/lib/c++/libc++.modules.json"
+          test -r "$meta"
+          jq . "$meta"
+          target=arm64-apple-ios27.0
+          if test "$SDK" = iphonesimulator; then target="$target-simulator"; fi
+          base=(-target "$target" -isysroot "$sysroot" -std=c++26 -stdlib=libc++)
+          mkdir -p out/manual
+          for source in language android_headers; do
+            "$clang" "${base[@]}" "examples/cxx26-feature-probes/$source.cpp" -o "out/manual/$source"
+          done
+          if cmake -S examples/import-std-starter -B out/cmake -G Ninja \
+               "-DCMAKE_CXX_COMPILER=$clang" "-DCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS=$scanner" \
+               -DCMAKE_SYSTEM_NAME=iOS "-DCMAKE_OSX_SYSROOT=$sysroot" -DCMAKE_OSX_DEPLOYMENT_TARGET=27.0 \
+               -DCMAKE_OSX_ARCHITECTURES=arm64 "-DCMAKE_CXX_STDLIB_MODULES_JSON=$meta" &&
+             cmake --build out/cmake --parallel 3; then
+            xcrun vtool -show-build out/cmake/starter
+            otool -L out/cmake/starter
+            echo "IOS_LLVM_NATIVE_CMAKE_IMPORT $SDK=LINKED"
+          else
+            echo "IOS_LLVM_NATIVE_CMAKE_IMPORT $SDK=BLOCKED"
+          fi
+          source="$(jq -r '.modules[] | select(.["logical-name"] == "std") | .source-path' "$meta")"
+          test -n "$source"
+          case "$source" in /*) ;; *) source="$(dirname "$meta")/$source" ;; esac
+          test -r "$source"
+          if "$clang" "${base[@]}" -x c++-module --precompile "$source" -o out/manual/std.pcm &&
+             "$clang" "${base[@]}" -c out/manual/std.pcm -o out/manual/std.o &&
+             "$clang" "${base[@]}" -fmodule-file=std=out/manual/std.pcm \
+               examples/cxx26-feature-probes/import.cpp out/manual/std.o -o out/manual/import; then
+            xcrun vtool -show-build out/manual/import
+            otool -L out/manual/import
+            echo "IOS_LLVM_MANUAL_IMPORT $SDK=LINKED"
+          else
+            echo "IOS_LLVM_MANUAL_IMPORT $SDK=BLOCKED"
+          fi
+      - name: Run linked import probe on an installed iOS simulator
+        if: matrix.sdk == 'iphonesimulator'
+        env:
+          DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+        shell: bash
+        run: |
+          candidate=out/cmake/starter
+          if ! test -x "$candidate"; then candidate=out/manual/import; fi
+          if ! test -x "$candidate"; then echo IOS_LLVM_SIM_IMPORT=BUILD_BLOCKED; exit 0; fi
+          id="$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key) | reverse | .[] | select(.key | test("iOS-27-[0-9]+$")) | .value[] | select(.name | startswith("iPhone")) | .udid][0] // empty')"
+          if ! test -n "$id"; then echo IOS_LLVM_SIM_IMPORT=NO_SIMULATOR; exit 0; fi
+          xcrun simctl boot "$id" || true
+          app="$PWD/out/StdImport.app"
+          mkdir -p "$app"
+          cp "$candidate" "$app/StdImport"
+          cat > "$app/Info.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>CFBundleIdentifier</key><string>org.aimcpp.stdimport</string>
+          <key>CFBundleExecutable</key><string>StdImport</string>
+          <key>CFBundleName</key><string>StdImport</string>
+          <key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleVersion</key><string>1</string>
+          <key>CFBundleSupportedPlatforms</key><array><string>iPhoneSimulator</string></array>
+          <key>MinimumOSVersion</key><string>27.0</string>
+          </dict></plist>
+          PLIST
+          codesign --force --sign - "$app"
+          perl -e 'alarm 150; exec @ARGV' xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$app"
+          perl -e 'alarm 70; exec @ARGV' xcrun simctl launch --console "$id" org.aimcpp.stdimport 2>&1 | tee out/sim.log
+          grep -F '1, 2, 3, 4, 5' out/sim.log
+          echo IOS_LLVM_SIM_IMPORT=PASS
