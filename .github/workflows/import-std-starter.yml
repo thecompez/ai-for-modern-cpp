@@ -18,12 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     container: debian:testing-slim
     steps:
-      - name: Install GCC 16 and Ninja
+      - name: Install GCC and Ninja
         run: |
           apt-get update
           apt-get install --yes ca-certificates git g++-16 ninja-build python3-venv
           python3 -m venv "$RUNNER_TEMP/cmake"
-          "$RUNNER_TEMP/cmake/bin/pip" install cmake==4.5.2
+          "$RUNNER_TEMP/cmake/bin/pip" install cmake==4.5.1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -61,7 +61,8 @@ jobs:
           Expand-Archive -Path $zip -DestinationPath $env:RUNNER_TEMP
           $cmakeBin = Join-Path $env:RUNNER_TEMP 'cmake-4.5.2-windows-x86_64\bin'
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          & $vswhere -all -prerelease -products '*' -property installationVersion
+          $vs = & $vswhere -latest -prerelease -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
           if (-not $vs) { throw 'MSVC not present on this runner' }
           Import-Module (Join-Path $vs 'Common7\Tools\Microsoft.VisualStudio.DevShell.dll')
           Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
