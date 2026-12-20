@@ -244,7 +244,7 @@ Primary path for newly generated projects:
 ```text
 qualified compiler + standard library + target SDK
 CMake 4.5+ and qualified Ninja
-C++23 or separately qualified C++26
+C++26 required; qualify reflection and individual library features
 project-owned C++ modules
 import std;
 ```

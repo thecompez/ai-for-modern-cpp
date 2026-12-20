@@ -19,7 +19,8 @@ Use CMake 4.5+ and an already qualified standard library/compiler. For Homebrew
 LLVM, if native discovery fails, provide the installed
 `CMAKE_CXX_STDLIB_MODULES_JSON` as described in the
 [qualification matrix](../../docs/agent/STDLIB_MODULE_QUALIFICATION.md).
-Use a fresh build tree for `-DQT_IMPORT_STD_STANDARD=26`. That mode tests Qt
+C++26 is the default. Use a fresh build tree when selecting the optional
+`-DQT_IMPORT_STD_STANDARD=23` control comparison. The probe tests Qt
 integration only; it is not a check of every new C++26 library facility.
 
 This proof intentionally keeps `Q_OBJECT` and `QML_ELEMENT` in ordinary

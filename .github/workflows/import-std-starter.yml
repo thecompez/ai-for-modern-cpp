@@ -36,6 +36,10 @@ jobs:
           cmake -S examples/import-std-starter -B out/starter -G Ninja -DCMAKE_CXX_COMPILER=/usr/bin/g++-16
           cmake --build out/starter --parallel 3
           ctest --test-dir out/starter --verbose --no-tests=error
+          cmake -S examples/cxx26-feature-probes -B out/features -G Ninja -DCMAKE_CXX_COMPILER=/usr/bin/g++-16  -DPROBE_REFLECTION=ON
+          cmake --build out/features --parallel 3 --target cxx26_language cxx26_import
+          ctest --test-dir out/features -R '^cxx26[.](language|import_std)$' --verbose --no-tests=error
+          cmake "-DPROBE_BUILD_DIR=$PWD/out/features" -P examples/cxx26-feature-probes/RunOptional.cmake
 
   windows:
     if: inputs.target == 'all'
@@ -49,11 +53,19 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
+          $zip = Join-Path $env:RUNNER_TEMP 'cmake-4.5.2-windows-x86_64.zip'
+          Invoke-WebRequest -Uri 'https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-windows-x86_64.zip' -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne '146cb18047db605762c0ac1297fc52236d6d03ac0b866a40bbd680534d96d01d') {
+            throw 'CMake archive checksum mismatch'
+          }
+          Expand-Archive -Path $zip -DestinationPath $env:RUNNER_TEMP
+          $cmakeBin = Join-Path $env:RUNNER_TEMP 'cmake-4.5.2-windows-x86_64\bin'
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
           if (-not $vs) { throw 'MSVC not present on this runner' }
           Import-Module (Join-Path $vs 'Common7\Tools\Microsoft.VisualStudio.DevShell.dll')
           Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          $env:PATH = "$cmakeBin;$env:PATH"
           cmake --version
           ninja --version
           (Get-Command cl.exe).Source
@@ -61,6 +73,10 @@ jobs:
           cmake -S examples/import-std-starter -B out/starter -G Ninja -DCMAKE_CXX_COMPILER=cl
           cmake --build out/starter --parallel 3
           ctest --test-dir out/starter --verbose --no-tests=error
+          cmake -S examples/cxx26-feature-probes -B out/features -G Ninja -DCMAKE_CXX_COMPILER=cl  -DPROBE_REFLECTION=ON
+          cmake --build out/features --parallel 3 --target cxx26_language cxx26_import
+          ctest --test-dir out/features -R '^cxx26[.](language|import_std)$' --verbose --no-tests=error
+          cmake "-DPROBE_BUILD_DIR=$PWD/out/features" -P examples/cxx26-feature-probes/RunOptional.cmake
 
   macos:
     if: inputs.target == 'all'
@@ -82,6 +98,10 @@ jobs:
           cmake --build out/starter --parallel 3
           ctest --test-dir out/starter --verbose --no-tests=error
           otool -L out/starter/starter
+          cmake -S examples/cxx26-feature-probes -B out/features -G Ninja "-DCMAKE_CXX_COMPILER=$llvm/bin/clang++" "-DCMAKE_CXX_STDLIB_MODULES_JSON=$llvm/lib/c++/libc++.modules.json" -DPROBE_REFLECTION=ON
+          cmake --build out/features --parallel 3 --target cxx26_language cxx26_import
+          ctest --test-dir out/features -R '^cxx26[.](language|import_std)$' --verbose --no-tests=error
+          cmake "-DPROBE_BUILD_DIR=$PWD/out/features" -P examples/cxx26-feature-probes/RunOptional.cmake
 
   android:
     runs-on: ubuntu-latest
@@ -101,6 +121,17 @@ jobs:
           ndk="$RUNNER_TEMP/android-ndk-r30"
           cat "$ndk/source.properties"
           "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" --version
+          sdk="$ndk/toolchains/llvm/prebuilt/linux-x86_64"
+          "$sdk/bin/clang++" --target=aarch64-linux-android28 "--sysroot=$sdk/sysroot" -std=c++26 \
+            examples/cxx26-feature-probes/android_headers.cpp -o "$RUNNER_TEMP/android-cxx26"
+          "$sdk/bin/llvm-readelf" -h "$RUNNER_TEMP/android-cxx26"
+          echo 'Android C++26 header control: linked, not run.' >> "$GITHUB_STEP_SUMMARY"
+          if "$sdk/bin/clang++" --target=aarch64-linux-android28 "--sysroot=$sdk/sysroot" -std=c++26 \
+               -fsyntax-only examples/cxx26-feature-probes/reflection_headers.cpp; then
+            echo 'Android P2996: syntax probe passed, not run.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Android P2996: build blocked.' >> "$GITHUB_STEP_SUMMARY"
+          fi
           cmake -S examples/import-std-starter -B out/starter -G Ninja \
             "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_static
@@ -134,3 +165,7 @@ jobs:
             "-DCMAKE_CXX_STDLIB_MODULES_JSON=$meta" "-DCMAKE_CROSSCOMPILING_EMULATOR=$(command -v node)"
           cmake --build out/starter --parallel 3
           ctest --test-dir out/starter --verbose --no-tests=error
+          cmake -S examples/cxx26-feature-probes -B out/features -G Ninja "-DCMAKE_TOOLCHAIN_FILE=$em/cmake/Modules/Platform/Emscripten.cmake" "-DCMAKE_CXX_STDLIB_MODULES_JSON=$meta" "-DCMAKE_CROSSCOMPILING_EMULATOR=$(command -v node)" -DPROBE_REFLECTION=ON
+          cmake --build out/features --parallel 3 --target cxx26_language cxx26_import
+          ctest --test-dir out/features -R '^cxx26[.](language|import_std)$' --verbose --no-tests=error
+          cmake "-DPROBE_BUILD_DIR=$PWD/out/features" -P examples/cxx26-feature-probes/RunOptional.cmake

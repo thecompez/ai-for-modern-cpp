@@ -10,7 +10,9 @@ and the [CMake module manual](https://cmake.org/cmake/help/v4.5/manual/cmake-cxx
 
 ## Choose one verified source path
 
-Start new projects from the [import-first starter](../../examples/import-std-starter/README.md).
+Start new projects from the [C++26 import-first starter](../../examples/import-std-starter/README.md).
+Treat C++26 mode, `import std;`, reflection, and each new library facility
+as separate acceptance checks; see the [platform matrix](CXX26_PLATFORM_QUALIFICATION.md).
 Qualify every claimed target tuple; do not migrate an existing project just
 because a CMake release supports the feature. The historical repository proof
 retains its minimal owning headers. A required unverified target remains

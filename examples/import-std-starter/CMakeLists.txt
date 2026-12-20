@@ -17,7 +17,7 @@ if(NOT CMAKE_GENERATOR MATCHES "^(Ninja|Ninja Multi-Config)$")
     message(FATAL_ERROR "The import-std starter requires Ninja or Ninja Multi-Config")
 endif()
 
-set(STARTER_CXX_STANDARD 23 CACHE STRING "Use the qualified C++23 or C++26 language mode")
+set(STARTER_CXX_STANDARD 26 CACHE STRING "Use C++26; select C++23 only for an explicit comparison")
 if(NOT STARTER_CXX_STANDARD MATCHES "^(23|26)$")
     message(FATAL_ERROR "Select STARTER_CXX_STANDARD=23 or 26")
 endif()

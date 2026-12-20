@@ -5,7 +5,7 @@ if(NOT CMAKE_GENERATOR MATCHES "^Ninja( Multi-Config)?$")
     message(FATAL_ERROR "Use Ninja or Ninja Multi-Config for this qualification")
 endif()
 
-set(QT_IMPORT_STD_STANDARD 23 CACHE STRING "C++ language mode for the probe")
+set(QT_IMPORT_STD_STANDARD 26 CACHE STRING "C++ language mode; use 23 for a control comparison")
 if(NOT QT_IMPORT_STD_STANDARD MATCHES "^(23|26)$")
     message(FATAL_ERROR "Select QT_IMPORT_STD_STANDARD=23 or 26")
 endif()

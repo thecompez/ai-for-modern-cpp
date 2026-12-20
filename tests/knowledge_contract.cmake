@@ -518,6 +518,10 @@ assert_file_contains("docs/agent/PROJECT_CMAKE_BASELINE.md" "cmake_minimum_requi
 assert_file_contains("examples/import-std-starter/CMakeLists.txt" "FILE_SET CXX_MODULES")
 assert_file_contains("examples/import-std-starter/CMakeLists.txt" "CXX_SCAN_FOR_MODULES ON")
 assert_file_contains("examples/import-std-starter/CMakeLists.txt" "add_test(NAME starter.run")
+assert_file_contains("examples/import-std-starter/CMakeLists.txt" "set(STARTER_CXX_STANDARD 26 CACHE STRING")
+assert_file_contains("examples/qt-import-std/CMakeLists.txt" "set(QT_IMPORT_STD_STANDARD 26 CACHE STRING")
+assert_file_contains("examples/cxx26-feature-probes/reflection_import.cpp" "std::meta::identifier_of")
+assert_file_contains("docs/agent/START_PROJECT.md" "CXX26_PLATFORM_QUALIFICATION.md")
 assert_file_contains("examples/import-std-starter/src/core.cppm" "import std;")
 assert_file_not_contains("examples/import-std-starter/CMakeLists.txt" "CMAKE_CXX_MODULE_STD")
 # The proof is explicitly separate from the portable application build.

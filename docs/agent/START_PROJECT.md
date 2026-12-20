@@ -65,14 +65,16 @@ report the project as blocked rather than claiming compliance.
 After the name and target scope are known, scaffold from
 [`examples/import-std-starter`](../../examples/import-std-starter/README.md)
 and [the project baseline](PROJECT_CMAKE_BASELINE.md). Use CMake 4.5+,
-Ninja, C++23 or a separately qualified newer language mode, named project
+Ninja, required C++26 mode, named project
 modules, and `import std;`. Deliver actual sources, a runnable entry point,
 a test, a build/run recipe or preset, and a per-target verification status.
 For Qt use the same build foundation and keep the Qt composition-root checks.
 Qualify all promised target tuples; a successful desktop build does not
 qualify Android or Wasm. If an SDK blocks imports, report the failure and
-request an explicit compatibility-profile decision; never make a silent
-header fallback or represent an unrun target as passing.
+request an explicit stdlib compatibility-profile decision; never silently
+change the C++26 language mode, fall back to headers, or represent an unrun
+target as passing. Qualify reflection and each required library feature
+separately with the [C++26 platform matrix](CXX26_PLATFORM_QUALIFICATION.md).
 
 ## Establish source and dependency conventions
 

@@ -2,7 +2,7 @@
 
 New projects start from the runnable
 [import-first starter](../../examples/import-std-starter/README.md): CMake
-4.5+, Ninja, C++23 or separately qualified C++26, named project modules,
+4.5+, Ninja, required C++26 mode, named project modules,
 `import std;`, and a smoke test. Verify compiler, standard library and SDK
 on every promised target using [the qualification guide](IMPORT_STD_CMAKE45.md).
 A blocked target is not an implicit authorization to switch to headers.
@@ -32,13 +32,13 @@ include(AimcppProjectChecks)
 option(MY_APP_BUILD_GUI "Build the Qt Quick application" ON)
 option(MY_APP_BUILD_TESTS "Build tests" ON)
 
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(my_app_core)
-target_compile_features(my_app_core PUBLIC cxx_std_23)
+target_compile_features(my_app_core PUBLIC cxx_std_26)
 target_sources(my_app_core
     PUBLIC
         FILE_SET CXX_MODULES
@@ -127,7 +127,7 @@ if(MY_APP_BUILD_GUI)
             Qt6::Qml
             Qt6::QuickControls2
     )
-    target_compile_features(MyApp PRIVATE cxx_std_23)
+    target_compile_features(MyApp PRIVATE cxx_std_26)
     set_property(TARGET MyApp PROPERTY CXX_SCAN_FOR_MODULES ON)
 
     set(my_app_qmllint_strict_options --bare)
@@ -153,7 +153,7 @@ if(MY_APP_BUILD_TESTS)
 
     add_executable(my_app_tests tests/app_tests.cpp)
     target_link_libraries(my_app_tests PRIVATE my_app_core)
-    target_compile_features(my_app_tests PRIVATE cxx_std_23)
+    target_compile_features(my_app_tests PRIVATE cxx_std_26)
     set_property(TARGET my_app_tests PROPERTY CXX_SCAN_FOR_MODULES ON)
 
     add_test(NAME app.behavior COMMAND my_app_tests)

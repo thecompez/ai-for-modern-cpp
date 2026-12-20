@@ -1,7 +1,7 @@
 # Import-first C++ project starter
 
 Copy this directory into a newly named project, then replace the demo target
-and module identities with the product's approved names. This C++23 baseline
+and module identities with the product's approved names. This C++26 baseline
 uses CMake 4.5+, Ninja, `import std;`, and a named project module. It needs no
 Qt, third-party library, experimental switch, or policy checkout to build.
 
@@ -25,8 +25,8 @@ configuration stops with a clear error. A successful cross build without a
 device/emulator is link evidence only.
 Inspect the [qualification matrix](../../docs/agent/STDLIB_MODULE_QUALIFICATION.md)
 and [project baseline](../../docs/agent/PROJECT_CMAKE_BASELINE.md) before
-claiming support. Start with C++23; select C++26 only when the required
-library facilities are separately verified.
+claiming support. C++26 is the default and required for new projects. Verify reflection and
+any new library facilities separately in the [C++26 platform matrix](../../docs/agent/CXX26_PLATFORM_QUALIFICATION.md).
 
 ## Browser smoke check
 
