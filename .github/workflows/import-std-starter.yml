@@ -126,6 +126,12 @@ jobs:
             examples/cxx26-feature-probes/android_headers.cpp -o "$RUNNER_TEMP/android-cxx26"
           "$sdk/bin/llvm-readelf" -h "$RUNNER_TEMP/android-cxx26"
           echo 'Android C++26 header control: linked, not run.' >> "$GITHUB_STEP_SUMMARY"
+          cmake -S examples/cxx26-feature-probes/android-header-control -B out/android-module-control -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_static
+          cmake --build out/android-module-control --parallel 3
+          "$sdk/bin/llvm-readelf" -h out/android-module-control/header_control
+          echo 'Android C++26 named project module with textual std headers: linked, not run.' >> "$GITHUB_STEP_SUMMARY"
           if "$sdk/bin/clang++" --target=aarch64-linux-android28 "--sysroot=$sdk/sysroot" -std=c++26 \
                -fsyntax-only examples/cxx26-feature-probes/reflection_headers.cpp; then
             echo 'Android P2996: syntax probe passed, not run.' >> "$GITHUB_STEP_SUMMARY"

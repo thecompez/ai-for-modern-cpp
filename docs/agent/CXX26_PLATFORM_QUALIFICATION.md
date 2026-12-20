@@ -9,17 +9,19 @@ Existing projects are not implicitly migrated.
 
 ## Current table
 
-The table distinguishes compiling in the requested mode, importing the
+The [hosted five-target run](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50617643138)
+exercised the default C++26 starter and individual features. The table
+separates compiling in the requested mode, importing the
 standard module, and actual compile/link/run verification of feature probes.
 “Runtime” means the indicated test runtime, not necessarily a product build.
 
 | Target and toolchain | C++26 mode | `import std;` | P2996 reflection | `std::inplace_vector` |
 | --- | --- | --- | --- | --- |
 | Linux x86-64, GCC/libstdc++ 16.2 | Pass | Pass | Pass with experimental `-freflection`, including combined with `import std;` | Pass |
-| Windows x64, MSVC 19.52.37032.0, CMake 4.5.2 | Pass in the Qt/C++26 probe | Pass in the Qt, C++26 probe | Not qualified | Not qualified |
-| macOS ARM64, Homebrew Clang 23.1.7 | Pass in both console and Qt probes | Pass with Homebrew's installed manifest | No upstream Clang P2996 implementation reported | Blocked in the tested tuple |
-| WebAssembly, Emscripten 7.0.5 | Pass in the standalone probe | Pass in Node with target manifest | No upstream Clang P2996 implementation reported | Blocked in the tested tuple |
-| Android, NDK r30 / Clang 21; r31 Beta 1 / Clang 23 | See Android-specific control below | Blocked: discovery and Bionic exports | No upstream Clang P2996 implementation reported | Not qualified |
+| Windows x64, MSVC 19.52.37032.0, CMake 4.5.2 | Pass | Pass | Blocked: `<meta>` unavailable in tested STL/compiler | Blocked: required library feature macro absent |
+| macOS ARM64, Homebrew Clang 23.1.7 | Pass in both console and Qt probes | Pass with Homebrew's installed manifest | Blocked in both header and module probes | Blocked in the tested tuple |
+| WebAssembly, Emscripten 7.0.5 | Pass in the standalone probe | Pass in Node with target manifest | Blocked in both header and module probes | Blocked in the tested tuple |
+| Android ARM64, NDK r30 / Clang 21 | C++26 header control linked; not run | Blocked: discovery and Bionic exports | Blocked: `<meta>` unavailable | Not qualified |
 | iOS | Not qualified | Not qualified | Not qualified | Not qualified |
 
 Sources: [GCC feature status](https://gcc.gnu.org/projects/cxx-status.html),
@@ -48,7 +50,9 @@ documented option; the ordinary mode and import probes do not use it.
 
 For cross targets, use the official SDK's toolchain and runtime emulator.
 The Android comparison source `android_headers.cpp` is a separately selected
-header control, not a generated fallback. A cross-linked executable alone
+header control, not a generated fallback. The `android-header-control/`
+fixture additionally verifies that project-owned named modules remain possible
+with textual standard headers; inspect the Android job for link evidence. A cross-linked executable alone
 does not prove that the intended runtime is supported. The production
 Qt 6.12.1 Wasm kit requires Emscripten 5.0.5; the standalone Emscripten 7.0.5
 result must not be applied to that prebuilt Qt binary.
