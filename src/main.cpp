@@ -34,12 +34,14 @@ void printSection(const T& section)
     std::println("{}", section.toText());
 }
 
+// clang-format off: one extra column keeps the complete signature together.
+
 /**
  * @brief Converts a verification phase list into a visual pipeline.
  */
-[[nodiscard]] auto renderPipeline(
-    std::span<const modern::cpp::agent::VerificationPhase> phases) -> std::string
+[[nodiscard]] auto renderPipeline(std::span<const modern::cpp::agent::VerificationPhase> phases) -> std::string
 {
+    // clang-format on
     auto output = std::string{};
     auto index = std::size_t{0};
 
