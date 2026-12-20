@@ -258,28 +258,37 @@ standard-library headers in global module fragments
 - **BLD-004** — `CXX_SCAN_FOR_MODULES` MUST be enabled for targets that produce
   or consume project-owned modules. `CMAKE_CXX_MODULE_STD` is not part of the
   supported build path.
-- **BLD-005** — Default projects MUST NOT configure standard-library modules
-  or legacy experimental UUID gates. For approved CMake 4.5+ projects, module
-  scanning can support `import std;`, and a verified
-  `CMAKE_CXX_STDLIB_MODULES_JSON` override MAY aid compiler discovery.
-  Legacy `CMAKE_CXX_COMPILER_IMPORT_STD` is not a 4.5 capability probe.
+- **BLD-005** — Use native CMake 4.5+ standard-library module discovery for
+  qualified import builds: enable target module scanning, select the verified
+  Ninja generator, and use normal module imports. Do not set the removed
+  `CMAKE_CXX_MODULE_STD` switch, experimental UUID gate, or legacy
+  `CMAKE_CXX_COMPILER_IMPORT_STD` capability variable. The portable header
+  baseline does not configure stdlib modules. A verified
+  `CMAKE_CXX_STDLIB_MODULES_JSON` override MAY supply valid vendor-installed
+  metadata if discovery fails; never fabricate or rewrite that metadata.
 - **BLD-006** — Compiler, CMake, generator, selected language standard, and
   project-module dependency scanning form one compatibility unit and MUST be
   diagnosed together.
 - **BLD-007** — Unsupported toolchains MUST fail at configure time with the
   observed values and a useful remediation direction.
 - **BLD-008** — Agents MUST NOT silently downgrade the language standard or
-  project-owned module architecture to obtain a green build. Standard-library
-  headers in a global module fragment are the primary architecture, not a
-  downgrade or fallback.
+  project-owned module architecture to obtain a green build. Minimal
+  standard headers in a global module fragment are the supported portability
+  path when stdlib imports are not qualified; this does not undo application
+  modules or silently switch the selected project mode.
 - **BLD-009** — Import-std UUID gates, vendor metadata repair, and automatic
   header/import mode switches are forbidden. The default generated project
   MUST retain one deterministic header path; a separately approved CMake 4.5+
   project MAY choose one fully verified import-std path.
-- **BLD-010** — CMake 3.30+ with Ninja can build project-owned modules using
-  standard headers without stdlib metadata. The optional `import std;` path
-  requires CMake 4.5+, a supported Ninja/stdlib/compiler combination, and
-  separate configure/build/test evidence.
+- **BLD-010** — Qualify `import std;` with CMake 4.5+, a supported Ninja
+  generator, and configure, clean/build, incremental/build, parallel/build,
+  link and runtime evidence. Record the exact compiler, STL, SDK/sysroot,
+  target, architecture, deployment minimum, CMake, generator version,
+  configuration and language mode. A version, metadata file or feature macro
+  alone is not proof. Keep BMIs and dependency scan artifacts in separate
+  build trees across those inputs; never copy or share them across incompatible
+  tuples. CMake 3.30+ with Ninja remains valid for the header-based
+  application-module path.
 - **BLD-011** — Default header-based builds MUST NOT inspect standard-library
   module metadata. A verified CMake 4.5+ import-std project MAY provide the
   compiler's valid metadata path if discovery fails; it MUST NOT rewrite

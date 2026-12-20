@@ -21,8 +21,10 @@ generated baseline use minimal standard headers.
 - In header-based `.cppm` and implementation units, place only necessary
   standard headers in the global module fragment before the named declaration.
 - Never write `import std;` in this repository's default header-based proof.
-- An explicitly approved CMake 4.5+ project MAY use non-experimental
-  `import std;` after full toolchain and test verification. Consult
+- Prefer `import std;` in a deliberately selected CMake 4.5+ build
+  after qualifying the exact toolchain tuple. Keep required textual macro
+  headers and third-party headers in global fragments, and restrict
+  `std.compat` to intentional C-name interoperability. Consult
   [`IMPORT_STD_CMAKE45.md`](IMPORT_STD_CMAKE45.md).
 - Do not introduce automatic header/import switching or duplicate source trees.
 - Never replace project-owned `.cppm` modules with project headers.

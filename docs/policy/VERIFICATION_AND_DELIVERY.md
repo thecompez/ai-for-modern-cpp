@@ -283,8 +283,9 @@ Agents MUST NOT:
 - Replace modules with classic include architecture.
 - Treat standard-library headers as permission to replace `.cppm`
   modules or create project-owned headers.
-- Use `import std;` without explicit CMake 4.5+ toolchain verification,
-  reintroduce experimental UUID gates, or rewrite vendor module metadata.
+- Use `import std;` without exact CMake 4.5+ toolchain qualification,
+  claim support from a version number or compile-only cross result, reuse
+  incompatible BMIs, reintroduce retired gates, or rewrite vendor metadata.
 - Place standard-library headers inside a named module purview rather
   than its global module fragment.
 - Add legacy project headers without a justified boundary.

@@ -65,7 +65,7 @@ void printMessage(const std::string& message);
 Standard headers must appear in the global module fragment. They must not be
 included after the named module declaration.
 
-## CMake 4.5 Opt-In: `import std;`
+## CMake 4.5: Qualified `import std;`
 
 The old `CMAKE_EXPERIMENTAL_CXX_IMPORT_STD` UUID and
 `CMAKE_CXX_COMPILER_IMPORT_STD` / `CMAKE_CXX_MODULE_STD` /
@@ -270,9 +270,9 @@ When migrating legacy experimental import-std configurations:
    `CXX_MODULE_STD` toggles.
 2. For the default portable baseline, restore minimal standard headers in
    global module fragments and keep application-owned `.cppm` modules.
-3. Only for a separately approved CMake 4.5+ import-std project, keep
-   `import std;` after verifying the compiler, stdlib, Ninja, clean build,
-   and tests. Treat the new metadata-path override as optional.
+3. Prefer `import std;` for an explicitly selected CMake 4.5+ build only
+   after qualifying the exact compiler, STL, SDK, target and Ninja tuple with
+   the standalone probe. Treat the metadata-path override as optional.
 4. Recreate the build directory to eliminate stale experimental cache state.
 
 Do not incorrectly remove a valid CMake 4.5 metadata override from a

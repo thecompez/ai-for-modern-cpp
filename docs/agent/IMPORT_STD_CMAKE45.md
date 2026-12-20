@@ -1,38 +1,39 @@
-# CMake 4.5: non-experimental `import std;`
+# Qualifying `import std;` with CMake 4.5+
 
-CMake 4.5 made standard-library module integration non-experimental. The
-`CMAKE_EXPERIMENTAL_CXX_IMPORT_STD` UUID gate is no longer required. This does
-**not** guarantee working standard-library modules on every installation.
+CMake 4.5 made standard-library module integration non-experimental. It removed
+the `CMAKE_EXPERIMENTAL_CXX_IMPORT_STD` gate and the former
+`CMAKE_CXX_COMPILER_IMPORT_STD`, `CMAKE_CXX_MODULE_STD`, and target
+`CXX_MODULE_STD` setup. Do not carry those settings into 4.5. Project-owned
+named modules remain a separate requirement. See the
+[CMake 4.5 release notes](https://cmake.org/cmake/help/v4.5/release/4.5.html)
+and the [CMake module manual](https://cmake.org/cmake/help/v4.5/manual/cmake-cxxmodules.7.html).
 
-## Repository decision
+## Choose one verified source path
 
-- The repository's executable proof and generated Qt baseline continue to use
-  standard headers in global module fragments, targeting CMake 3.30+.
-- An explicitly requested project MAY adopt `import std;` with CMake 4.5+ if
-  the selected compiler, standard library, Ninja generator, C++ standard, clean
-  build, and tests are all verified. Do not silently migrate existing code.
-- Keep application-owned `.cppm` modules and `FILE_SET CXX_MODULES`. Do not
-  generate two competing source trees or automatic fallback macros.
-- Do not carry over the old `CMAKE_CXX_COMPILER_IMPORT_STD`,
-  `CMAKE_CXX_MODULE_STD`, or target `CXX_MODULE_STD` workflow to CMake 4.5.
+Prefer `import std;` in new or explicitly migrated code for a fully qualified
+toolchain tuple. Do not migrate an existing project just because a CMake release
+supports the feature. The repository proof and its default Qt template retain
+minimal owning headers so the portable CMake 3.30+ baseline does not change.
+When a required tuple is unverified, retain the explicit header path. Never
+silently toggle modes, duplicate implementations, or replace project modules.
 
-## Supported combinations documented by CMake 4.5
+- Normal declaration lookup: use `import std;` and remove redundant standard
+  headers. Do not use it as justification to import unrelated dependencies.
+- `import std.compat;`: private adapter use only, when global C names such as
+  `::strlen` are necessary. Ordinary C++ consumers should use `std::strlen`
+  through `std`; do not import both to obtain the same declarations.
+- Macros are not exported: textually include their owning headers, for example
+  `<cassert>` for `assert` or `<version>` for library feature-test macros.
+  In an ordinary translation unit, put these includes before the imports for
+  the measured GCC/libstdc++ tuple. In a named module unit, put required
+  textual includes in the global module fragment before the named declaration.
+- Keep third-party textual headers in that same narrow global fragment or in a
+  non-module adapter. In module purview, put normal imports after the named
+  declaration and before owned declarations. Do not invent a global fragment
+  for an import-only unit. Test any package-sensitive header/include ordering
+  and avoid re-exporting compatibility bindings from application APIs.
 
-| Compiler | Minimum |
-| --- | --- |
-| Clang + libc++ or libstdc++ | 18.1.2 |
-| GCC on non-macOS | 15 |
-| GCC on macOS | 16 |
-| MSVC | Toolset 14.36 (Visual Studio 17.6) |
-
-Only **Ninja** and **Ninja Multi-Config** support `import std` today; Ninja
-1.11+ is required. CMake makes it available with C++20+ when module scanning
-is enabled, but source-level library APIs still depend on compiler and library.
-Ubuntu before 26.04 ships broken `libstdc++.modules.json` packages.
-
-## Minimal independently testable example
-
-`CMakeLists.txt`:
+## Native discovery and evidence
 
 ```cmake
 cmake_minimum_required(VERSION 4.5)
@@ -42,48 +43,23 @@ target_compile_features(std_module_probe PRIVATE cxx_std_23)
 set_property(TARGET std_module_probe PROPERTY CXX_SCAN_FOR_MODULES ON)
 ```
 
-`main.cpp`:
+Select Ninja or Ninja Multi-Config. Supply
+`CMAKE_CXX_STDLIB_MODULES_JSON` only if a genuinely installed, valid manifest
+matching the selected compiler/STL/sysroot exists and native discovery misses
+it. Do not generate a replacement manifest, rewrite a vendor manifest, copy
+in another toolchain's module source, or enable a legacy gate to bypass a
+failure. Ubuntu before 26.04 is listed by CMake as having broken packaged
+libstdc++ manifests; verify actual packaging before diagnosing a compiler defect.
 
-```cpp
-import std;
+Run the [standalone probe](../../examples/stdlib-modules/README.md): qualify
+both language modes as required, compiler dependencies and automatic BMIs,
+a clean build, parallel build, incremental build and runtime on the actual
+target. Inspect failures before choosing the documented header path. Keep
+separate build trees across compiler versions, STL builds, target triples,
+architectures, SDK/deployment versions, configurations and significant
+preprocessor, ABI or language options. Treat BMIs as toolchain-specific
+build products, not portable inputs or published SDK artifacts.
 
-int main()
-{
-    const std::vector<int> values{1, 2, 3};
-    return values.size() == 3 ? 0 : 1;
-}
-```
-
-Verify with the *actual* selected compiler and standard library:
-
-```bash
-cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=/path/to/c++
-cmake --build build --parallel
-./build/std_module_probe
-```
-
-The executable must exit successfully. This illustrative probe is not proof
-of CI coverage or platform compatibility. For a production project, also
-build every declared target and run the complete tests and Qt smoke checks.
-
-## Metadata and troubleshooting
-
-CMake 4.5 introduces `CMAKE_CXX_STDLIB_MODULES_JSON`, a **non-experimental**
-optional override pointing to an existing valid metadata file *only if* the
-compiler cannot discover one. It is not a UUID gate. Do not search the whole
-system for guessed metadata, edit compiler installation files, or treat the
-CMake version alone as proof of a functional `import std` toolchain.
-
-A `module 'std' not found` error requires checking the exact compiler/stdlib,
-CMake version, generator, `CXX_SCAN_FOR_MODULES`, installed metadata, and
-the first configure/build error. Repair the actual unsupported combination.
-Do not silently switch the project's architecture to make CI green.
-
-CMake 4.5 also teaches AUTOMOC about module interface units, but that
-integration requires **Qt 6.13+** and does not remove full Qt/QML validation.
-
-## Primary references
-
-- https://cmake.org/cmake/help/v4.5/manual/cmake-cxxmodules.7.html
-- https://cmake.org/cmake/help/v4.5/release/4.5.html
-- https://cmake.org/cmake/help/v4.5/variable/CMAKE_CXX_STDLIB_MODULES_JSON.html
+See the [qualification matrix](STDLIB_MODULE_QUALIFICATION.md) for actual
+evidence, upstream limitations, and benchmark reproduction. This guide does
+not qualify any downstream project by reference alone.

@@ -511,7 +511,13 @@ foreach(importStdDocText IN ITEMS
     assert_file_contains("docs/agent/IMPORT_STD_CMAKE45.md" "${importStdDocText}")
 endforeach()
 
-assert_file_contains("AGENTS.md" "An explicitly approved CMake 4.5+ project")
+assert_file_contains("AGENTS.md" "docs/agent/IMPORT_STD_CMAKE45.md")
+# The proof is explicitly separate from the portable application build.
+assert_file_contains("examples/stdlib-modules/CMakeLists.txt" "CXX_SCAN_FOR_MODULES ON")
+assert_file_contains("examples/stdlib-modules/CMakeLists.txt" "FILE_SET CXX_MODULES")
+assert_file_not_contains("examples/stdlib-modules/CMakeLists.txt" "CMAKE_CXX_MODULE_STD")
+assert_file_not_contains("examples/stdlib-modules/CMakeLists.txt" "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD")
+
 
 foreach(toolchainGuideText IN ITEMS
     "One source path"

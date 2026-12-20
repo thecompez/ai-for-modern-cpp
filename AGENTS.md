@@ -119,7 +119,7 @@ After reading this file, load the applicable canonical policy files listed above
 | Select the interface for an unspecified user-facing interactive application | `docs/agent/QT_QUICK_UI.md` and `docs/agent/ARCHITECTURE.md` |
 | Design or implement a Qt graphical interface | `docs/agent/QT_QUICK_UI.md`, `docs/agent/ARCHITECTURE.md`, and `docs/agent/NAMING.md` |
 | Generate a new Qt Quick/C++ project baseline | `docs/agent/PROJECT_CMAKE_BASELINE.md`, `docs/agent/QT_QUICK_UI.md`, and `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
-| Change CMake, compilers, modules, or standard-library integration | `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
+| Change CMake, compilers, modules, or standard-library integration | `docs/agent/CMAKE_AND_TOOLCHAINS.md` and `docs/agent/IMPORT_STD_CMAKE45.md` |
 | Enable or audit compiler-assisted Pre-Safety | `docs/agent/PRE_SAFETY.md`, `docs/agent/CMAKE_AND_TOOLCHAINS.md`, and `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Add or change behavior | `docs/agent/TESTING_AND_VERIFICATION.md` |
 | Select or switch execution intensity, bound discovery or decide when to stop | `docs/policy/EXECUTION_PROFILES.md`, `docs/agent/EXECUTION_DISCIPLINE.md` |

@@ -104,15 +104,22 @@ derived repositories.
   modules. Standard-library integration MUST NOT cause a fallback to project
   headers or classic header/source architecture. A public compatibility
   interface is a distinct, explicitly selected boundary under MOD-015–030.
-- **MOD-010** — The repository proof and default generated projects MUST use
-  minimal owning standard headers. An explicitly approved CMake 4.5+ project
-  MAY use non-experimental `import std;` after full compiler, standard-library,
-  generator, clean-build, and test verification per
+- **MOD-010** — Prefer `import std;` for standard-library declarations on fully
+  qualified, explicitly selected toolchains (BLD-005 and BLD-010). Do not
+  duplicate the same declarations with redundant textual headers. Reserve
+  `import std.compat;` for a narrow adapter that needs the standardized global
+  C names; do not re-export it from a product interface. It does not supply
+  macros. The portable repository proof and generated baseline retain minimal
+  owning standard headers. Existing projects MUST NOT migrate implicitly; see
   `docs/agent/IMPORT_STD_CMAKE45.md`. Project-owned `.cppm` modules remain mandatory.
-- **MOD-011** — In a module unit, standard-library headers MUST appear
-  in the global module fragment after `module;` and before the named module
-  declaration. They MUST NOT be textually included inside the named module
-  purview.
+- **MOD-011** — A module unit MUST put required textual headers, including
+  macro-owning headers and third-party headers that cannot be imported, in
+  the global module fragment after `module;` and before its named declaration.
+  Normal imports follow the named declaration, before owned declarations or
+  definitions; do not put imports in the global fragment. Omit an unused
+  global fragment. Keep third-party macro/include boundaries narrow and verify
+  header/import order with the selected toolchain. Do not include standard-
+  library headers in the named-module purview.
 - **MOD-012** — Standard-library headers do not authorize new project-owned
   `.h` or `.hpp` files. Standard headers and project headers are distinct
   architectural concerns.
