@@ -113,6 +113,24 @@ deployment targets or the configuration that explicitly links to Homebrew's
 bundled runtime. Do not infer the available library features from the Clang
 version alone.
 
+## WebAssembly adoption floor and Android status
+
+The standalone WebAssembly import-first starter uses Emscripten **7.0.5**
+as its verified floor. Later SDKs still need the target's build and runtime
+checks. Do not apply this floor to a prebuilt Qt/Wasm kit regardless of ABI:
+the [Qt 6.12.1 kit](https://doc.qt.io/qt-6.12/wasm.html#installing-emscripten)
+uses Emscripten 5.0.5 and remains blocked on the import path measured here.
+Native browser proof belongs to the standalone starter, not this Qt/5.0.5
+combination.
+
+Android NDK r30 remains the [official LTS](https://developer.android.com/ndk/downloads).
+The tested release did not produce a linked import-first Android binary; the
+starter rejects substituting the build host's metadata. r31 beta 1 is a
+prerelease and has **not been qualified**. An Android release using the
+existing toolchain therefore needs an explicitly approved header compatibility
+profile or a separately qualified import-capable NDK. This does not remove
+project-owned named modules.
+
 ## Import-first starter matrix
 
 The [starter](../../examples/import-std-starter/README.md) is a runnable

@@ -30,6 +30,11 @@ library facilities are separately verified.
 
 ## Browser smoke check
 
+The standalone import-first launcher requires Emscripten **7.0.5 or newer**.
+7.0.5 was verified in both Node and Chrome; verify each newer toolchain before
+claiming support. This is not a floor for prebuilt Qt/Wasm packages: use
+their matching Emscripten release, or qualify a compatible Qt build first.
+
 An Emscripten configure copies `browser-smoke.html` next to the output
 `starter.js` and `starter.wasm`. From that build directory, start the SDK's
 local server and visit the page in a browser:

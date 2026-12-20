@@ -64,6 +64,22 @@ See the [qualification matrix](STDLIB_MODULE_QUALIFICATION.md) for actual
 evidence, upstream limitations, and benchmark reproduction. This guide does
 not qualify any downstream project by reference alone.
 
+## WebAssembly version floor
+
+For new **standalone WebAssembly import-first** targets, use Emscripten
+**7.0.5 or newer** as the project floor. 7.0.5 is the first release verified
+by this repository for this path, not a claim that older 7.x is broken or
+that every newer release works. Use the SDK's own target manifest if native
+discovery misses it. Require a clean build and the intended runtime test
+(browser or Node) on every newly selected toolchain; C++26 library facilities
+are a separate gate.
+
+This floor does not authorize switching a prebuilt Qt WebAssembly SDK to
+another Emscripten version. Match the Qt binary's documented SDK; if it is
+below this floor, prefer a separately qualified Qt/Emscripten pair for imports
+or explicitly choose the header compatibility profile for that build. Do not
+combine a Qt binary built with Emscripten 5.0.5 with Emscripten 7.0.5.
+
 ## Qt Quick boundary
 
 Keep Qt 6.12 meta-object and QML registration in conventional Qt C++
