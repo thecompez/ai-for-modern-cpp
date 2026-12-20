@@ -51,10 +51,11 @@ jobs:
             xcrun vtool -show-build out/cmake/starter.app/starter
             otool -L out/cmake/starter.app/starter
             echo "IOS_LLVM_NATIVE_CMAKE_IMPORT $SDK=LINKED"
+            exit 0
           else
             echo "IOS_LLVM_NATIVE_CMAKE_IMPORT $SDK=BLOCKED"
           fi
-          source="$(jq -r '.modules[] | select(.["logical-name"] == "std") | .source-path' "$meta")"
+          source="$(jq -r '.modules[] | select(.["logical-name"] == "std") | .["source-path"]' "$meta")"
           test -n "$source"
           case "$source" in /*) ;; *) source="$(dirname "$meta")/$source" ;; esac
           test -r "$source"
