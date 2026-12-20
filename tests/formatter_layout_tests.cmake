@@ -26,3 +26,19 @@ foreach(fixture IN ITEMS layout_input layout_expected)
     endif()
 endforeach()
 message(STATUS "Formatter layout regression passed: compact, long and idempotent forms.")
+
+# ClangFormat has one column limit. Use the constructor-only style override
+# without changing canonical formatting for any unrelated expression.
+file(READ "${root}/tests/fixtures/constructor_layout_expected.txt" constructorExpected)
+foreach(fixture IN ITEMS constructor_layout_input constructor_layout_expected)
+    execute_process(
+        COMMAND "${formatter}" "--style={BasedOnStyle: InheritParentConfig, ColumnLimit: 110}"
+            "--assume-filename=${root}/constructor_layout.cpp"
+        INPUT_FILE "${root}/tests/fixtures/${fixture}.txt"
+        OUTPUT_VARIABLE actual
+        COMMAND_ERROR_IS_FATAL ANY)
+    if(NOT "${actual}" STREQUAL "${constructorExpected}")
+        message(FATAL_ERROR "Constructor continuation or idempotence regression in ${fixture}:\n${actual}")
+    endif()
+endforeach()
+message(STATUS "Constructor layout regression passed: compact, expanded, and idempotent forms.")

@@ -13,7 +13,8 @@
 namespace {
 
 struct Record final {
-    explicit Record(int id) noexcept : id{id}
+    explicit Record(int id) noexcept
+        : id{id}
     {
         ++live;
     }

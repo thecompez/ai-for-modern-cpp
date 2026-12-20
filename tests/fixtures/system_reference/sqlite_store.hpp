@@ -50,7 +50,8 @@ private:
 
 class Statement final {
 public:
-    Statement(Database& db, const char* sql) : m_db{db.get()}
+    Statement(Database& db, const char* sql)
+        : m_db{db.get()}
     {
         if (sqlite3_prepare_v2(m_db, sql, -1, &m_statement, nullptr) != SQLITE_OK) {
             const std::string error = sqlite3_errmsg(m_db);
@@ -126,7 +127,8 @@ private:
 
 class Transaction final {
 public:
-    explicit Transaction(Database& db) : m_db{db}
+    explicit Transaction(Database& db)
+        : m_db{db}
     {
         m_db.execute("BEGIN IMMEDIATE");
     }

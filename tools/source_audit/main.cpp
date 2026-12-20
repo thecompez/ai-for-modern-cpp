@@ -135,6 +135,112 @@ struct Masked final {
     return std::regex_match(line.begin(), line.end(), expression);
 }
 
+/** @brief Check ordinary constructor layouts without guessing C++ grammar. */
+void appendConstructorLayoutErrors(const string& source, const Masked& masked, std::vector<string>& errors)
+{
+    constexpr std::size_t columnLimit = 110;
+    constexpr std::size_t continuation = 4;
+    static const std::regex header{
+        R"(^[ \t]*(?:(?:inline|explicit|constexpr|consteval)\s+)*(?:(?:[A-Za-z_]\w*)::)*[A-Za-z_]\w*\s*\([^;{}]*\)\s*(?:noexcept(?:\s*\([^;{}]*\))?)?\s*$)"};
+    static const std::regex initializer{R"((?:[A-Za-z_]\w*::)*[A-Za-z_]\w*)"};
+    const auto code = string_view{masked.code};
+    const auto original = string_view{source};
+    const auto skip = [&](std::size_t pos) {
+        const auto next = code.find_first_not_of(" \t\r\n", pos);
+        return next == string_view::npos ? code.size() : next;
+    };
+    const auto lineStart = [&](std::size_t pos) {
+        const auto last = pos == 0 ? string_view::npos : code.rfind('\n', pos - 1);
+        return last == string_view::npos ? 0 : last + 1;
+    };
+    const auto report = [&](std::size_t colon, string_view why) {
+        const auto row = std::count(code.begin(), code.begin() + static_cast<string_view::difference_type>(colon), '\n') + 1;
+        errors.push_back(std::to_string(row) + ": SYN-026: " + string{why});
+    };
+    for (auto colon = code.find(':'); colon != string_view::npos; colon = code.find(':', colon + 1)) {
+        if ((colon > 0 && code[colon - 1] == ':') || (colon + 1 < code.size() && code[colon + 1] == ':')) {
+            continue;
+        }
+        const auto start = lineStart(colon);
+        auto declaration = code.substr(start, colon - start);
+        const bool inlineColon = !trim(declaration).empty();
+        if (!inlineColon && start > 0) {
+            declaration = code.substr(lineStart(start - 1), start - 1 - lineStart(start - 1));
+        }
+        if (!matches(declaration, header)) {
+            continue;
+        }
+
+        std::vector<std::size_t> starts;
+        std::vector<std::size_t> ends;
+        std::vector<std::size_t> commaPositions;
+        std::size_t compactWidth = continuation + 2;
+        bool canCompact = true;
+        auto at = skip(colon + 1);
+        auto previous = colon + 1;
+        while (at < code.size()) {
+            const auto open = code.find_first_of("({", at);
+            if (open == string_view::npos || open == at || !matches(trim(code.substr(at, open - at)), initializer)) {
+                break;
+            }
+            const auto closing = code[open] == '(' ? ')' : '}';
+            std::vector<char> delimiters{closing};
+            auto pos = open + 1;
+            for (; pos < code.size() && !delimiters.empty(); ++pos) {
+                switch (code[pos]) {
+                case '(':
+                    delimiters.push_back(')');
+                    break;
+                case '{':
+                    delimiters.push_back('}');
+                    break;
+                case '[':
+                    delimiters.push_back(']');
+                    break;
+                default:
+                    if (code[pos] == delimiters.back()) delimiters.pop_back();
+                    break;
+                }
+            }
+            if (!delimiters.empty()) break;
+            starts.push_back(at);
+            ends.push_back(pos - 1);
+            compactWidth += pos - at + (starts.size() > 1 ? 2 : 0);
+            canCompact &= code.substr(at, pos - at).find('\n') == string_view::npos && trim(original.substr(previous, at - previous)).empty();
+            const auto end = skip(pos);
+            if (end < code.size() && code[end] == '{') {
+                const auto headerIndent = declaration.find_first_not_of(' ');
+                const auto initializerCol = headerIndent + continuation + 2;
+                if (inlineColon || colon - start != headerIndent + continuation || starts.front() != colon + 2) {
+                    report(colon, "put the colon and first initializer on the indented continuation");
+                } else {
+                    const bool multiline = lineStart(starts.front()) != lineStart(pos - 1);
+                    const bool fit = canCompact && headerIndent + compactWidth <= columnLimit;
+                    if (starts.size() > 1 && canCompact && fit == multiline) {
+                        report(colon,
+                            fit ? "keep a fitting initializer list on one continuation line" : "expand an initializer list beyond 110 columns");
+                    }
+                    if (multiline) {
+                        for (std::size_t i = 1; i < starts.size(); ++i) {
+                            if (lineStart(starts[i]) == lineStart(starts[i - 1]) || starts[i] - lineStart(starts[i]) != initializerCol ||
+                                lineStart(commaPositions[i - 1]) != lineStart(ends[i - 1])) {
+                                report(colon, "align one initializer per line with trailing commas");
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            if (end >= code.size() || code[end] != ',') break;
+            commaPositions.push_back(end);
+            canCompact &= trim(original.substr(pos, end - pos)).empty();
+            previous = end + 1;
+            at = skip(previous);
+        }
+    }
+}
+
 [[nodiscard]] std::vector<string> layoutErrors(const string& source)
 {
     const auto masked = mask(source);
@@ -263,6 +369,7 @@ struct Masked final {
                       (current.ends_with(";") || (current.ends_with("}") && closed));
         previousAssertion = current.starts_with("static_assert(");
     }
+    appendConstructorLayoutErrors(source, masked, errors);
     return errors;
 }
 
@@ -306,9 +413,21 @@ void selfTest()
     require(!layoutErrors("/*! @brief Input. */\n\nstruct Input {};\n").empty());
     require(layoutErrors("/*! @file test.cppm */\n\nmodule;\n").empty());
     require(!layoutErrors("int a; \n\n\n\tint b;\n").empty());
-    require(moduleEdges("export module example.a;\n// import example.bad;\n"
-                        "auto s = R\"q(\nimport example.bad;\n)q\";\nimport example.b;\n") ==
-            std::vector<string>{"module=example.a", "import=example.b"});
+    require(layoutErrors(
+        "Arena::Checkpoint::Checkpoint(Arena& arena) noexcept\n    : m_owner(&arena),\n      m_block(arena.m_block),\n      m_remaining(arena.m_remaining),\n      m_used(arena.m_used),\n      m_id(++arena.m_sequence),\n      m_parent(arena.m_top)\n{\n}\n")
+                .empty());
+    require(layoutErrors("Arena::Checkpoint::Checkpoint(Arena& arena) noexcept\n    : m_owner(&arena), m_block(arena.m_block)\n{\n}\n").empty());
+    require(!layoutErrors(
+        "Arena::Checkpoint::Checkpoint(Arena& arena) noexcept\n    : m_owner(&arena), m_block(arena.m_block), m_remaining(arena.m_remaining), m_used(arena.m_used), m_id(++arena.m_sequence), m_parent(arena.m_top)\n{\n}\n")
+                 .empty());
+    require(!layoutErrors(
+        "Arena::Checkpoint::Checkpoint(Arena& arena) noexcept\n    : m_owner(&arena), m_block(arena.m_block),\n      m_remaining(arena.m_remaining), m_used(arena.m_used),\n      m_id(++arena.m_sequence), m_parent(arena.m_top)\n{\n}\n")
+                 .empty());
+    require(!layoutErrors("Type::Type() : m_first(1), m_second(2)\n{\n}\n").empty());
+    require(layoutErrors("Type::Type()\n    : Base(), m_value(makeValue(1, 2))\n{\n}\n").empty());
+    require(moduleEdges(
+                "export module example.a;\n// import example.bad;\n"
+                "auto s = R\"q(\nimport example.bad;\n)q\";\nimport example.b;\n") == std::vector<string>{"module=example.a", "import=example.b"});
 }
 
 }

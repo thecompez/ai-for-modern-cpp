@@ -117,7 +117,8 @@ public:
     }
 
 private:
-    explicit constexpr PositiveVersion(std::uint32_t value) noexcept : m_value{value}
+    explicit constexpr PositiveVersion(std::uint32_t value) noexcept
+        : m_value{value}
     {
     }
 

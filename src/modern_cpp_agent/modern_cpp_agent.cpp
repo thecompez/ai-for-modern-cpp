@@ -49,7 +49,8 @@ std::string_view toString(VerificationPhase phase) noexcept
     std::unreachable();
 }
 
-RepositoryName::RepositoryName(std::string value) : m_value(std::move(value))
+RepositoryName::RepositoryName(std::string value)
+    : m_value(std::move(value))
 {
     if (m_value.empty()) {
         throw std::invalid_argument{"Repository name must not be empty."};

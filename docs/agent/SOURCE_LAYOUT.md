@@ -136,12 +136,84 @@ This default is subordinate to declaration order, ABI and the actual class
 contract. Keep declaration documentation attached. See
 [DATA_MODELING.md](DATA_MODELING.md) for when groups should exist at all.
 
+### Constructor member initializer lists
+
+Start the initializer list on a continuation line indented four spaces from
+the declaration, writing the colon followed by one space and the first
+initializer. Keep the entire list on that line if it fits within **110
+columns including indentation**. This applies to initializer lists only;
+the general formatter envelope remains 150 columns. Otherwise, write one
+initializer per line, align subsequent initializers with the first, and
+place separator commas at the ends of the preceding lines. Never mix packed
+and one-per-line entries. A long individual initializer may wrap internally
+without placing a second initializer on the same line. Do not select layout
+by member count. Keep the opening body brace on its own line and preserve
+the C++ order of bases and members (SYN-018).
+
+**Incorrect: overlong single continuation (148 columns).**
+
+```cpp
+Arena::Checkpoint::Checkpoint(Arena& arena) noexcept
+    : m_owner(&arena), m_block(arena.m_block), m_remaining(arena.m_remaining), m_used(arena.m_used), m_id(++arena.m_sequence), m_parent(arena.m_top)
+{
+}
+```
+
+**Incorrect: mixed packing across multiple lines.**
+
+```cpp
+Arena::Checkpoint::Checkpoint(Arena& arena) noexcept
+    : m_owner(&arena), m_block(arena.m_block),
+      m_remaining(arena.m_remaining), m_used(arena.m_used),
+      m_id(++arena.m_sequence), m_parent(arena.m_top)
+{
+}
+```
+
+**Correct: expanded layout.**
+
+```cpp
+Arena::Checkpoint::Checkpoint(Arena& arena) noexcept
+    : m_owner(&arena),
+      m_block(arena.m_block),
+      m_remaining(arena.m_remaining),
+      m_used(arena.m_used),
+      m_id(++arena.m_sequence),
+      m_parent(arena.m_top)
+{
+}
+```
+
+**Correct: compact layout.**
+
+```cpp
+Arena::Checkpoint::Checkpoint(Arena& arena) noexcept
+    : m_owner(&arena), m_block(arena.m_block)
+{
+}
+```
+
+ClangFormat 18 uses `BeforeColon`, `NextLineOnly`, and an initializer
+indent width of four. `NextLine` can keep short initializers on the
+declaration line, so it does not meet this rule. The formatter cannot set
+a constructor-only column limit. Use a scoped formatter guard only for
+approved constructor layouts it would repack at the general 150-column
+limit; prefer the native layout check to detect such cases. When generating
+a reviewed constructor-only diff, use the canonical style with a
+`ColumnLimit: 110` override on that constructor, not on unrelated code.
+The lexical check recognizes ordinary constructor declarations and
+initializer lists with simple identifiers or qualified bases; review
+macro-generated, templated base, or preprocessor-split cases manually.
+It cannot verify semantic declaration order; use compiler reorder
+diagnostics and source review.
+
 ### Fixed-width byte tables
 
 When a fixed byte table is long enough to span multiple lines, group its
 values by a meaningful record width. If there is no natural grouping, use
-eight bytes per row; the last row may be shorter. Start the values on the
-line after the opening brace, indent one level, put a trailing comma after
+eight bytes per row; the last row may be shorter. Put one space between the
+name and the opening brace of a named multiline byte table. Start the values
+on the line after that brace, indent one level, put a trailing comma after
 the last byte, and align the closing `};` with the declaration. Write byte
 literals as two uppercase hexadecimal digits with a lowercase prefix
 (`0x0A`, not `0xa` or `0X0A`). Keep short, readable initializers compact.
@@ -154,7 +226,7 @@ can produce one byte per line; the following scoped guard preserves rows:
 
 ```cpp
 // clang-format off: preserve byte-table rows.
-constexpr std::array<std::uint8_t, 10> imageHeader{
+constexpr std::array<std::uint8_t, 10> imageHeader {
     0x0A, 0x1B, 0x2C, 0x3D, 0x4E, 0x5F, 0x60, 0x71,
     0x82, 0x93,
 };

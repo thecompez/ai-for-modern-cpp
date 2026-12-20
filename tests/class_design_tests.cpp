@@ -16,7 +16,8 @@ namespace {
 
 class Attempts final {
 public:
-    explicit constexpr Attempts(unsigned count) noexcept : m_count{count}
+    explicit constexpr Attempts(unsigned count) noexcept
+        : m_count{count}
     {
     }
 
@@ -66,7 +67,8 @@ public:
         Exhausted
     };
 
-    explicit Budget(unsigned limit) : m_limit{limit}, m_state{.remaining = limit}
+    explicit Budget(unsigned limit)
+        : m_limit{limit}, m_state{.remaining = limit}
     {
     }
 
@@ -125,8 +127,10 @@ struct ObservedResource final {
 
 class Worker final {
 public:
+    // clang-format off: keep the multiline lambda in its own initializer.
     Worker(std::atomic<bool>& finished, bool& destroyedAfterJoin)
-        : m_resource{finished, destroyedAfterJoin}, m_thread{[this](std::stop_token stop) {
+        : m_resource{finished, destroyedAfterJoin},
+          m_thread{[this](std::stop_token stop) {
               while (!stop.stop_requested()) {
                   std::this_thread::yield();
               }
@@ -134,6 +138,7 @@ public:
           }}
     {
     }
+    // clang-format on
 
     Worker(const Worker&) = delete;
     Worker& operator=(const Worker&) = delete;

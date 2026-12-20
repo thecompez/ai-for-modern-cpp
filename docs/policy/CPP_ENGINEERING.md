@@ -160,8 +160,11 @@ Modern syntax is a correctness and readability contract, not optional polish.
   visual grouping (SYN-018, MDL-003, MDL-005, MDL-007).
 - **SYN-017** — Use `using` aliases instead of `typedef` for project-owned type
   aliases.
-- **SYN-018** — Constructor initializer lists MUST follow data-member declaration
-  order and MUST NOT perform hidden unrelated work.
+- **SYN-018** — Constructor initializer lists MUST follow C++ initialization
+  order: virtual bases first where initialized by the most-derived constructor,
+  then direct bases in base-specifier order, then data members in declaration
+  order. They MUST NOT perform hidden unrelated work. Layout is governed by
+  SYN-026 and MUST NOT change initialization order.
 - **SYN-019** — Lambda captures MUST make lifetime intent clear; stored or
   asynchronous lambdas MUST NOT capture short-lived objects by reference.
 - **SYN-020** — `auto` SHOULD remove repetition without hiding important domain,
@@ -202,9 +205,17 @@ Modern syntax is a correctness and readability contract, not optional polish.
   with one short early exit and no else MAY share the condition's line. Keep
   long argument lists in meaningful groups, not mechanically one per line.
   Prefer wrapping before a trailing return arrow to fragmenting its nested type.
+  Constructor initializer lists MUST start on a continuation with the colon
+  before the first initializer. Keep a readable list on one continuation if
+  it fits 110 columns including indentation; otherwise use one initializer per
+  line, align each with the first initializer, and put separator commas at
+  the ends of the preceding lines. Never mix packing on multiline lists or
+  use a member-count threshold. Keep the function-body brace on its own line
+  and preserve initialization order (SYN-018, SYN-029).
   Long fixed byte tables MUST use multiline rows matching their record width
   (eight bytes by default, with a possibly shorter final row), one level of
-  indentation, a trailing comma and an aligned closing brace. Write byte
+  indentation, a trailing comma and an aligned closing brace. Put one space
+  before the opening brace of a named multiline byte table. Write byte
   literals as `0x` followed by two uppercase hex digits; preserve values,
   order and type. Keep short initializers compact. If the formatter cannot
   preserve row grouping, limit the exception to the affected table.

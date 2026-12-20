@@ -15,7 +15,8 @@ struct Tracked {
     static inline int live{};
     int value{};
 
-    explicit Tracked(int input) : value{input}
+    explicit Tracked(int input)
+        : value{input}
     {
         if (input == -1) {
             throw input;
@@ -25,7 +26,8 @@ struct Tracked {
 
     Tracked(const Tracked&) = delete;
 
-    Tracked(Tracked&& other) noexcept : value{std::exchange(other.value, 0)}
+    Tracked(Tracked&& other) noexcept
+        : value{std::exchange(other.value, 0)}
     {
         ++live;
     }

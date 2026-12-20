@@ -2,7 +2,8 @@
 
 import my.app.domain;
 
-AppViewModel::AppViewModel(QObject* parent) : QObject(parent)
+AppViewModel::AppViewModel(QObject* parent)
+    : QObject(parent)
 {
 }
 

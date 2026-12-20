@@ -27,6 +27,10 @@ PointerAlignment: Left
 ReferenceAlignment: Left
 DerivePointerAlignment: false
 BreakBeforeBraces: Custom
+BreakConstructorInitializers: BeforeColon
+# NextLine also permits packing after the declaration; NextLineOnly does not.
+PackConstructorInitializers: NextLineOnly
+ConstructorInitializerIndentWidth: 4
 BraceWrapping:
   AfterFunction: true
   AfterClass: false

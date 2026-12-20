@@ -355,7 +355,9 @@ private data
 
 Invariant-bearing data remains private. A `struct` may expose data only when it
 is deliberately a transparent passive value without a hidden invariant.
-Constructor initializer lists follow declaration order.
+Constructor initializer lists follow C++ base-class and member initialization
+order (SYN-018). Keep a fitting list on one continuation line; otherwise
+expand it without mixed packing (SYN-026).
 
 Order a module implementation for predictable reading:
 

@@ -1,0 +1,16 @@
+Arena::Checkpoint::Checkpoint(Arena& arena) noexcept
+    : m_owner(&arena), m_block(arena.m_block), m_remaining(arena.m_remaining), m_used(arena.m_used), m_id(++arena.m_sequence), m_parent(arena.m_top)
+{
+}
+
+Arena::Checkpoint::Checkpoint(Arena& arena) noexcept
+    : m_owner(&arena), m_block(arena.m_block),
+      m_remaining(arena.m_remaining), m_used(arena.m_used),
+      m_id(++arena.m_sequence), m_parent(arena.m_top)
+{
+}
+
+Arena::Checkpoint::Checkpoint(Arena& arena) noexcept
+    : m_owner(&arena), m_block(arena.m_block)
+{
+}

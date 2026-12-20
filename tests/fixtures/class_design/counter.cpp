@@ -6,7 +6,8 @@ struct Counter::Impl final {
     unsigned value{};
 };
 
-Counter::Counter() : m_impl(std::make_unique<Impl>())
+Counter::Counter()
+    : m_impl(std::make_unique<Impl>())
 {
 }
 

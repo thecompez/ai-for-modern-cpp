@@ -63,10 +63,16 @@ private so the invariant cannot be invalidated by callers.
 class Particles {
 public:
     explicit Particles(std::size_t count)
-        : m_x(count), m_y(count), m_z(count),
-          m_vx(count), m_vy(count), m_vz(count),
-          m_mass(count), m_temperature(count)
-    {}
+        : m_x(count),
+          m_y(count),
+          m_z(count),
+          m_vx(count),
+          m_vy(count),
+          m_vz(count),
+          m_mass(count),
+          m_temperature(count)
+    {
+    }
 
     Particles(const Particles&) = delete;
     auto operator=(const Particles&) -> Particles& = delete;
