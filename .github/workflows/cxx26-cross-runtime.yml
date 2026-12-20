@@ -79,7 +79,9 @@ jobs:
           sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           manager="$(find "$sdk_root/cmdline-tools" -path '*/bin/sdkmanager' -print | sort -V | tail -1)"
           test -x "$manager"
-          "$manager" --sdk_root="$sdk_root" "$image"
+          "$manager" --sdk_root="$sdk_root" "$image" platform-tools emulator
+          export PATH="$sdk_root/platform-tools:$PATH"
+          adb version
           printf 'no\n' | "$(dirname "$manager")/avdmanager" create avd -n std-control -k "$image" --force
           "$sdk_root/emulator/emulator" -avd std-control -no-window -no-audio -no-snapshot -gpu swiftshader > "$RUNNER_TEMP/emulator.log" 2>&1 &
           trap 'adb emu kill || true; tail -30 "$RUNNER_TEMP/emulator.log"' EXIT
