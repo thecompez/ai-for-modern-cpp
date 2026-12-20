@@ -3,6 +3,14 @@ project(Starter VERSION 0.1.0 LANGUAGES NONE)
 
 include(cmake/StdlibManifest.cmake)
 starter_configure_libcxx_manifest()
+if(CMAKE_SYSTEM_NAME STREQUAL "Android")
+    # Do not let native discovery silently select the build host's GNU STL.
+    if(NOT CMAKE_CXX_STDLIB_MODULES_JSON)
+        message(FATAL_ERROR
+            "Android import std requires the original libc++ module manifest for the selected NDK target and ABI. "
+            "No Android-target manifest was supplied. Do not use the build host's manifest.")
+    endif()
+endif()
 enable_language(CXX)
 
 if(NOT CMAKE_GENERATOR MATCHES "^(Ninja|Ninja Multi-Config)$")

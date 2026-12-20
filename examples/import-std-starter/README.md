@@ -19,7 +19,10 @@ LLVM installation; other installations should be selected with their kit.
 
 For cross builds, select the official SDK toolchain. If discovery fails, pass
 only that SDK's original manifest with `CMAKE_CXX_STDLIB_MODULES_JSON`.
-A successful cross build without a device/emulator is link evidence only.
+Android requires the explicit NDK target manifest to prevent accidental
+selection of the build host's GNU STL. With stock r30 and no target manifest,
+configuration stops with a clear error. A successful cross build without a
+device/emulator is link evidence only.
 Inspect the [qualification matrix](../../docs/agent/STDLIB_MODULE_QUALIFICATION.md)
 and [project baseline](../../docs/agent/PROJECT_CMAKE_BASELINE.md) before
 claiming support. Start with C++23; select C++26 only when the required
