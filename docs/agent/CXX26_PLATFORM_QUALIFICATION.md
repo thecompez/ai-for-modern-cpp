@@ -21,7 +21,7 @@ standard module, and actual compile/link/run verification of feature probes.
 | Windows x64, MSVC 19.52.37032.0, CMake 4.5.2 | Pass | Pass | Blocked: `<meta>` unavailable in tested STL/compiler | Blocked: required library feature macro absent |
 | macOS ARM64, Homebrew Clang 23.1.7 | Pass in both console and Qt probes | Pass with Homebrew's installed manifest | Blocked in both header and module probes | Blocked in the tested tuple |
 | WebAssembly, Emscripten 7.0.5 | Pass in the standalone probe | Pass in Node with target manifest | Blocked in both header and module probes | Blocked in the tested tuple |
-| Android ARM64, NDK r30 / Clang 21 | C++26 header control linked; not run | Blocked: discovery and Bionic exports | Blocked: `<meta>` unavailable | Not qualified |
+| Android ARM64, NDK r30 / Clang 21 | C++26 named project module + standard headers linked with CMake 4.4.5; not run | Blocked: discovery and Bionic exports | Blocked: `<meta>` unavailable | Not qualified |
 | iOS | Not qualified | Not qualified | Not qualified | Not qualified |
 
 Sources: [GCC feature status](https://gcc.gnu.org/projects/cxx-status.html),
@@ -51,11 +51,20 @@ documented option; the ordinary mode and import probes do not use it.
 For cross targets, use the official SDK's toolchain and runtime emulator.
 The Android comparison source `android_headers.cpp` is a separately selected
 header control, not a generated fallback. The `android-header-control/`
-fixture additionally verifies that project-owned named modules remain possible
-with textual standard headers; inspect the Android job for link evidence. A cross-linked executable alone
+fixture separately probes project-owned named modules with textual standard
+headers. CMake 4.5.1 attempted to synthesize the host GNU stdlib module even
+without a source-level `import std;` in the control. The targeted CI run
+therefore used CMake 4.4.5 for this comparison only, without enabling
+experimental imports or lowering C++26. In the [final Android job](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618033173/job/156189131542),
+the named project module and standard-header consumer compiled and linked
+an AArch64 executable. The following import-first gate remained red by design.
+No device runtime was tested. A cross-linked executable alone
 does not prove that the intended runtime is supported. The production
 Qt 6.12.1 Wasm kit requires Emscripten 5.0.5; the standalone Emscripten 7.0.5
-result must not be applied to that prebuilt Qt binary.
+result must not be applied to that prebuilt Qt binary. A separate header
+control at C++26 built with the matching Qt 6.12.1/Emscripten 5.0.5 and ran
+in Chrome for Testing 149.0.7827.55, including QML reading the named module's
+result. This does not qualify the Qt import-std path.
 
 ## Acceptance for real projects
 
