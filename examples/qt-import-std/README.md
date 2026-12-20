@@ -63,4 +63,4 @@ header/implementation files. It does not test putting `Q_OBJECT` in a
   lint. CMake 4.5.0 failed to map the C++26 language mode during configure.
   The Windows workflow now selects the official CMake 4.5.2 release, whose
   [MSVC compiler module](https://github.com/Kitware/CMake/blob/v4.5.2/Modules/Compiler/MSVC-CXX.cmake)
-  handles this compiler version. The rerun determines acceptance.
+  handles this compiler version. In the [4.5.2 rerun](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50615313788/job/156180664324), both C++23 and C++26 passed 2/2 runtime tests and QML lint. The earlier failure was the CMake/MSVC language-mode integration, not Qt.
