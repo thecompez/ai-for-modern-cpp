@@ -2,12 +2,18 @@ name: C++26 current compiler qualification
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [all, llvm, apple]
+        default: all
 
 permissions:
   contents: read
 
 jobs:
   linux-llvm:
+    if: inputs.target != 'apple'
     runs-on: ubuntu-26.04
     timeout-minutes: 18
     steps:
@@ -22,7 +28,7 @@ jobs:
           curl --fail --location --retry 2 -o "$archive" https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-Linux-X64.tar.zst
           echo "d14d3b1a4aa77813d489e79ea27c9dd8f9d560f6be416ece307dffaf8e3a4c0b  $archive" | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/llvm"
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP/llvm" --strip-components=1
+          tar --use-compress-program='zstd -d --memory=2048MB' -xf "$archive" -C "$RUNNER_TEMP/llvm" --strip-components=1
           echo "$RUNNER_TEMP/llvm/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/llvm/bin/clang++" --version
           "$RUNNER_TEMP/llvm/bin/clang-scan-deps" --version
@@ -33,7 +39,7 @@ jobs:
         run: |
           export PATH="$RUNNER_TEMP/probe-cmake/bin:$PATH"
           python3 -m venv "$RUNNER_TEMP/probe-cmake"
-          pip install cmake==4.5.2
+          pip install cmake==4.5.1
           clang=clang++
           meta="$("$clang" -stdlib=libc++ -print-file-name=libc++.modules.json)"
           printf 'Reported libc++ module manifest: %s\n' "$meta"
@@ -58,6 +64,7 @@ jobs:
             -P examples/cxx26-feature-probes/RunOptional.cmake
 
   apple-sdk:
+    if: inputs.target != 'llvm'
     runs-on: xcode-27
     timeout-minutes: 18
     strategy:
@@ -182,6 +189,7 @@ jobs:
 
 
   macos-gnu:
+    if: inputs.target != 'llvm'
     runs-on: macos-26
     timeout-minutes: 15
     steps:
