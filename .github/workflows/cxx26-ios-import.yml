@@ -49,8 +49,8 @@ jobs:
                -DCMAKE_SYSTEM_NAME=iOS "-DCMAKE_OSX_SYSROOT=$sysroot" -DCMAKE_OSX_DEPLOYMENT_TARGET=27.0 \
                -DCMAKE_OSX_ARCHITECTURES=arm64 "-DCMAKE_CXX_STDLIB_MODULES_JSON=$meta" &&
              cmake --build out/cmake --parallel 3; then
-            xcrun vtool -show-build out/cmake/starter
-            otool -L out/cmake/starter
+            xcrun vtool -show-build out/cmake/starter.app/starter
+            otool -L out/cmake/starter.app/starter
             echo "IOS_LLVM_NATIVE_CMAKE_IMPORT $SDK=LINKED"
           else
             echo "IOS_LLVM_NATIVE_CMAKE_IMPORT $SDK=BLOCKED"
@@ -75,7 +75,7 @@ jobs:
           DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
         shell: bash
         run: |
-          candidate=out/cmake/starter
+          candidate=out/cmake/starter.app/starter
           if ! test -x "$candidate"; then candidate=out/manual/import; fi
           if ! test -x "$candidate"; then echo IOS_LLVM_SIM_IMPORT=BUILD_BLOCKED; exit 0; fi
           id="$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key) | reverse | .[] | select(.key | test("iOS-27-[0-9]+$")) | .value[] | select(.name | startswith("iPhone")) | .udid][0] // empty')"
