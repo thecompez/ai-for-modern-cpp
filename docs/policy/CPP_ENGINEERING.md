@@ -202,6 +202,12 @@ Modern syntax is a correctness and readability contract, not optional polish.
   with one short early exit and no else MAY share the condition's line. Keep
   long argument lists in meaningful groups, not mechanically one per line.
   Prefer wrapping before a trailing return arrow to fragmenting its nested type.
+  Long fixed byte tables MUST use multiline rows matching their record width
+  (eight bytes by default, with a possibly shorter final row), one level of
+  indentation, a trailing comma and an aligned closing brace. Write byte
+  literals as `0x` followed by two uppercase hex digits; preserve values,
+  order and type. Keep short initializers compact. If the formatter cannot
+  preserve row grouping, limit the exception to the affected table.
 - **SYN-027** — Separate the file documentation, global module fragment,
   includes, named module declaration, imports and namespace by one blank line
   when present. Preserve correct module grammar and dependency order;

@@ -6,6 +6,7 @@ IndentWidth: 4
 ContinuationIndentWidth: 4
 # Prefer brief guards and short expressions; wrap long lists at argument boundaries.
 # Verified by tests/formatter_layout_tests.cmake (clang-format 18).
+# Long fixed byte tables use scoped clang-format guards when needed (SYN-026).
 AlignAfterOpenBracket: DontAlign
 BinPackParameters: true
 BinPackArguments: true

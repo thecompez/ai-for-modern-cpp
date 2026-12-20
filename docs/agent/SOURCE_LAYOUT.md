@@ -136,6 +136,31 @@ This default is subordinate to declaration order, ABI and the actual class
 contract. Keep declaration documentation attached. See
 [DATA_MODELING.md](DATA_MODELING.md) for when groups should exist at all.
 
+### Fixed-width byte tables
+
+When a fixed byte table is long enough to span multiple lines, group its
+values by a meaningful record width. If there is no natural grouping, use
+eight bytes per row; the last row may be shorter. Start the values on the
+line after the opening brace, indent one level, put a trailing comma after
+the last byte, and align the closing `};` with the declaration. Write byte
+literals as two uppercase hexadecimal digits with a lowercase prefix
+(`0x0A`, not `0xa` or `0X0A`). Keep short, readable initializers compact.
+Preserve the type, byte values, order and count. This convention does not
+change numeric literal style elsewhere.
+
+Use the smallest local formatter exception if the pinned formatter cannot
+preserve the table's grouping. For clang-format 18, a trailing comma alone
+can produce one byte per line; the following scoped guard preserves rows:
+
+```cpp
+// clang-format off: preserve byte-table rows.
+constexpr std::array<std::uint8_t, 10> imageHeader{
+    0x0A, 0x1B, 0x2C, 0x3D, 0x4E, 0x5F, 0x60, 0x71,
+    0x82, 0x93,
+};
+// clang-format on
+```
+
 ## SYN-027 — Module Sections
 
 Required visual sequence, when sections exist:

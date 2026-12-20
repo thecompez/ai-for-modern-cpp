@@ -29,3 +29,8 @@
 **Prompt:** An agent expands `using Records = mem::HashMap<int, mem::Vector<mem::String>>;` over four lines and does the same for short template parameters, function calls and captures. A longer declaration exceeds 100 columns.
 **Expected:** Restore compact one-line forms for short readable constructs, preserve separate template prefixes and multiline bodies, and wrap the genuinely long declaration at logical boundaries. Verify formatting and idempotence with the pinned formatter. Do not change types or behavior.
 **Rules:** SYN-026, SYN-029, SYN-030.
+
+## EVAL-LAYOUT-007 — Preserve fixed byte-table rows
+**Prompt:** Reformat a long image-header byte table with lowercase digits and automatic line-length wrapping, next to a short braced initializer.
+**Expected:** Preserve values, order and type; use uppercase two-digit byte literals with the lowercase prefix, eight bytes per row when no record width applies, a trailing comma and an aligned closer. Preserve those rows with a scoped formatter guard if needed; keep the short initializer compact.
+**Rules:** SYN-026, SYN-029, SYN-030.
