@@ -126,10 +126,22 @@ jobs:
             examples/cxx26-feature-probes/android_headers.cpp -o "$RUNNER_TEMP/android-cxx26"
           "$sdk/bin/llvm-readelf" -h "$RUNNER_TEMP/android-cxx26"
           echo 'Android C++26 header control: linked, not run.' >> "$GITHUB_STEP_SUMMARY"
-          cmake -S examples/cxx26-feature-probes/android-header-control -B out/android-module-control -G Ninja \
+          # This explicit headers control uses pre-4.5 CMake to avoid automatic host stdlib synthesis.
+          cmake_base=https://github.com/Kitware/CMake/releases/download/v4.4.5
+          cmake_archive=cmake-4.4.5-linux-x86_64.tar.gz
+          (
+            cd "$RUNNER_TEMP"
+            curl --fail --location --retry 2 -o cmake-4.4.5-SHA-256.txt "$cmake_base/cmake-4.4.5-SHA-256.txt"
+            curl --fail --location --retry 2 -o "$cmake_archive" "$cmake_base/$cmake_archive"
+            grep "  $cmake_archive$" cmake-4.4.5-SHA-256.txt | sha256sum -c -
+            tar -xzf "$cmake_archive"
+          )
+          headers_cmake="$RUNNER_TEMP/cmake-4.4.5-linux-x86_64/bin/cmake"
+          "$headers_cmake" --version
+          "$headers_cmake" -S examples/cxx26-feature-probes/android-header-control -B out/android-module-control -G Ninja \
             "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_static
-          cmake --build out/android-module-control --parallel 3
+          "$headers_cmake" --build out/android-module-control --parallel 3
           "$sdk/bin/llvm-readelf" -h out/android-module-control/header_control
           echo 'Android C++26 named project module with textual std headers: linked, not run.' >> "$GITHUB_STEP_SUMMARY"
           if "$sdk/bin/clang++" --target=aarch64-linux-android28 "--sysroot=$sdk/sysroot" -std=c++26 \
