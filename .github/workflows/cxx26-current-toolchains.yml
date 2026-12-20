@@ -1,0 +1,175 @@
+name: C++26 current compiler qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-llvm:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install packaged LLVM and record the selected version
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zstd ninja-build
+          archive="$RUNNER_TEMP/llvm.tar.zst"
+          curl --fail --location --retry 2 -o "$archive" https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-Linux-X64.tar.zst
+          echo "d14d3b1a4aa77813d489e79ea27c9dd8f9d560f6be416ece307dffaf8e3a4c0b  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/llvm"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP/llvm" --strip-components=1
+          echo "$RUNNER_TEMP/llvm/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/llvm/bin/clang++" --version
+          "$RUNNER_TEMP/llvm/bin/clang-scan-deps" --version
+          cmake --version
+          ninja --version
+      - name: Build and run each probe independently
+        shell: bash
+        run: |
+          export PATH="$RUNNER_TEMP/probe-cmake/bin:$PATH"
+          python3 -m venv "$RUNNER_TEMP/probe-cmake"
+          pip install cmake==4.5.2
+          clang=clang++
+          meta="$("$clang" -stdlib=libc++ -print-file-name=libc++.modules.json)"
+          printf 'Reported libc++ module manifest: %s\n' "$meta"
+          if ! test -r "$meta"; then
+            meta="$(find "$RUNNER_TEMP/llvm" -name libc++.modules.json -print -quit)"
+          fi
+          args=(-DCMAKE_CXX_COMPILER="$clang" -DCMAKE_CXX_FLAGS="-stdlib=libc++ -Wl,-rpath,$RUNNER_TEMP/llvm/lib -Wl,-rpath,$RUNNER_TEMP/llvm/lib/x86_64-unknown-linux-gnu" -DPROBE_REFLECTION=ON)
+          if test -r "$meta"; then args+=("-DCMAKE_CXX_STDLIB_MODULES_JSON=$meta"); fi
+          cmake -S examples/cxx26-feature-probes -B out/features -G Ninja "${args[@]}"
+          for target in language import; do
+            if cmake --build out/features --target "cxx26_$target" --parallel 3; then
+              if "./out/features/cxx26_$target"; then
+                echo "FEATURE $target=PASS"
+              else
+                echo "FEATURE $target=RUNTIME_BLOCKED"
+              fi
+            else
+              echo "FEATURE $target=BUILD_BLOCKED"
+            fi
+          done
+          cmake -DPROBE_BUILD_DIR="$PWD/out/features" \
+            -P examples/cxx26-feature-probes/RunOptional.cmake
+
+  apple-sdk:
+    runs-on: xcode-27
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: [macosx, iphoneos, iphonesimulator]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Select Xcode 27.3 and install the build tools
+        run: |
+          test -d /Applications/Xcode_27.3.app/Contents/Developer
+          echo 'DEVELOPER_DIR=/Applications/Xcode_27.3.app/Contents/Developer' >> "$GITHUB_ENV"
+          brew install ninja cmake
+      - name: Qualify AppleClang and the selected target SDK
+        shell: bash
+        env:
+          SDK: ${{ matrix.sdk }}
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          sysroot="$(xcrun --sdk "$SDK" --show-sdk-path)"
+          xcrun --sdk "$SDK" --show-sdk-version
+          clang="$(xcrun --sdk "$SDK" --find clang++)"
+          "$clang" --version
+          cmake --version
+          ninja --version
+          case "$SDK" in
+            macosx) target="arm64-apple-macos27.0"; apple=() ;;
+            iphoneos) target="arm64-apple-ios27.0"; apple=(-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=27.0) ;;
+            iphonesimulator) target="arm64-apple-ios27.0-simulator"; apple=(-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=27.0) ;;
+          esac
+          mkdir -p out/direct
+          sed -e '1i\
+          #include <cstdio>\
+          ' -e 's/    return values == std::vector{1, 2, 3} ? 0 : 1;/    if (values != std::vector{1, 2, 3}) return 1; std::puts("IOS_CXX26_HEADERS_PASS"); return 0;/' \
+            examples/cxx26-feature-probes/android_headers.cpp > out/direct/headers.cpp
+          for source in language android_headers inplace_vector reflection_headers; do
+            input="examples/cxx26-feature-probes/$source.cpp"
+            if test "$source" = android_headers; then input=out/direct/headers.cpp; fi
+            if "$clang" -target "$target" -isysroot "$sysroot" -std=c++26 \
+              "$input" -o "out/direct/$source"; then
+              file "out/direct/$source"
+              echo "DIRECT $SDK $source=LINKED"
+              if test "$SDK" = macosx; then
+                if "./out/direct/$source"; then echo "DIRECT $SDK $source=PASS"; else echo "DIRECT $SDK $source=RUNTIME_BLOCKED"; fi
+              fi
+            else
+              echo "DIRECT $SDK $source=BUILD_BLOCKED"
+            fi
+          done
+          if "$clang" -target "$target" -isysroot "$sysroot" -stdlib=libc++ -print-file-name=libc++.modules.json; then
+            find "$sysroot/usr" "$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr" -name 'libc++.modules.json' -print
+          fi
+          if cmake -S examples/cxx26-feature-probes -B out/features -G Ninja \
+              "-DCMAKE_CXX_COMPILER=$clang" "-DCMAKE_OSX_SYSROOT=$sysroot" \
+              -DCMAKE_OSX_ARCHITECTURES=arm64 -DPROBE_REFLECTION=ON "${apple[@]}"; then
+            if cmake --build out/features --parallel 3 --target cxx26_import; then
+              echo "IMPORT_STD $SDK=LINKED"
+              if test "$SDK" = macosx; then
+                ctest --test-dir out/features -R '^cxx26[.]import_std$' --output-on-failure --no-tests=error
+                echo "IMPORT_STD $SDK=PASS"
+              fi
+            else
+              echo "IMPORT_STD $SDK=BUILD_BLOCKED"
+            fi
+          else
+            echo "IMPORT_STD $SDK=CONFIGURE_BLOCKED"
+          fi
+      - name: Execute linked control in the iOS Simulator if a runtime is available
+        if: matrix.sdk == 'iphonesimulator'
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun simctl list runtimes
+          id="$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | endswith("iOS-27-3")) | .value[] | select(.name | startswith("iPhone")) | .udid][0] // empty')"
+          if ! test -n "$id"; then
+            echo 'IOS_SIM_RUNTIME=UNAVAILABLE'
+            exit 0
+          fi
+          if ! test -x out/direct/android_headers; then
+            echo 'IOS_SIM_RUNTIME=BUILD_BLOCKED'
+            exit 0
+          fi
+          xcrun simctl boot "$id" || true
+          xcrun simctl bootstatus "$id" -b
+          app="$PWD/out/StdControl.app"
+          mkdir -p "$app"
+          for executable in out/direct/android_headers out/features/cxx26_import; do
+            if ! test -x "$executable"; then continue; fi
+            probe="$(basename "$executable")"
+            cp "$executable" "$app/StdControl"
+            cat > "$app/Info.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>CFBundleIdentifier</key><string>org.aimcpp.stdcontrol</string>
+          <key>CFBundleExecutable</key><string>StdControl</string>
+          <key>CFBundleName</key><string>StdControl</string>
+          <key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleVersion</key><string>1</string>
+          <key>CFBundleSupportedPlatforms</key><array><string>iPhoneSimulator</string></array>
+          <key>MinimumOSVersion</key><string>27.0</string>
+          </dict></plist>
+          PLIST
+            codesign --force --sign - "$app"
+            xcrun simctl install "$id" "$app"
+            xcrun simctl launch --terminate-running-process --console "$id" org.aimcpp.stdcontrol 2>&1 | tee "out/$probe.sim.log"
+            if grep -Eq '1, 2, 3, 4, 5|IOS_CXX26_HEADERS_PASS' "out/$probe.sim.log"; then
+              echo "IOS_SIM_RUNTIME $probe=PASS"
+            else
+              echo "IOS_SIM_RUNTIME $probe=NO_OUTPUT_MARKER"
+            fi
+          done
+
