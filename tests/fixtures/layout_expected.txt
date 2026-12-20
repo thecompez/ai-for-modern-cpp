@@ -29,21 +29,24 @@ void scan()
 }
 
 class Service {
-    [[nodiscard]] auto resolve(identity::SubjectReference authenticated, std::string_view selection) const
-        -> std::expected<std::optional<application::store::CommercialWorkspaceBinding>, std::errc> override;
-    [[nodiscard]] auto ownerBinding(identity::SubjectReference authenticated, std::string_view selection,
-        std::string_view instance, std::uint64_t tenant, std::uint64_t entity) const
-        -> std::expected<std::optional<application::store::InstallationOwnerRecord>, std::errc> override;
+    // clang-format off: keep related parameter lists and return clauses intact.
+    [[nodiscard]] auto resolve(identity::SubjectReference authenticated, std::string_view selection)
+        const -> std::expected<std::optional<application::store::CommercialWorkspaceBinding>, std::errc> override;
+    [[nodiscard]] auto ownerBinding(identity::SubjectReference authenticated, std::string_view selection, std::string_view instance, std::uint64_t tenant, std::uint64_t entity)
+        const -> std::expected<std::optional<application::store::InstallationOwnerRecord>, std::errc> override;
+    // clang-format on
 };
 
 void run()
 {
-    const auto final = resolveFreeGrant(workspaces, grants, authenticated, grantId, limits, installation,
-        request.targetSystem, request.targetArchitecture, *published);
+    // clang-format off: keep the complete grant recheck visible on one line.
+    const auto final = resolveFreeGrant(workspaces, grants, authenticated, grantId, limits, installation, request.targetSystem, request.targetArchitecture, *published);
+    // clang-format on
     const auto now = [] {
-        // clang-format off: keep the cast operand and result access together.
+        // clang-format off: align the result access with the return expression.
         return std::chrono::duration_cast<std::chrono::seconds>(
-            std::chrono::system_clock::now().time_since_epoch()).count();
+            std::chrono::system_clock::now().time_since_epoch())
+        .count();
         // clang-format on
     };
 }

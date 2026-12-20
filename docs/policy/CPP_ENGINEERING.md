@@ -205,7 +205,8 @@ Modern syntax is a correctness and readability contract, not optional polish.
   Formatting and Doxygen review are acceptance criteria, not optional polish.
   Exclude generated/vendor sources; report unsupported formatter syntax or
   legitimate local exceptions rather than rewriting semantics. A formatter
-  exception MUST be restricted to the affected expression and state why. Read
+  exception MUST state why and be restricted to the affected expression or
+  contiguous declarations that share the same layout constraint. Read
   `docs/agent/SOURCE_LAYOUT.md` for the check commands and limitations.
 - **SYN-031** — Project-owned declaration files (.hpp, .h and .cppm) MUST
   begin with an English Doxygen block using `/*! ... */`, @ commands and

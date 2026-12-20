@@ -84,29 +84,34 @@ function bodies to save lines. Do not isolate closing delimiters unnecessarily.
 The 110-column target is a formatting guideline, not a semantic limit.
 
 For a declaration with a long trailing return type, keep qualifiers, the
-arrow and nested type readable; prefer breaking before the arrow over breaking
-inside a short result type. Keep a conventional multi-argument call on one
+arrow and nested type readable. A selected declaration may put its trailing
+qualifier and return arrow together on the continuation instead of exploding
+the parameter list or breaking inside a short result type. Keep a conventional multi-argument call on one
 line when it fits. When an entire call is much longer, wrap into a few logical
 argument groups:
 
 ```cpp
-[[nodiscard]] auto resolve(SubjectReference subject, std::string_view selection) const
-    -> std::expected<std::optional<CommercialWorkspaceBinding>, std::errc> override;
+[[nodiscard]] auto resolve(SubjectReference subject, std::string_view selection)
+    const -> std::expected<std::optional<CommercialWorkspaceBinding>, std::errc> override;
 
 const auto result = resolveFreeGrant(workspaces, grants, subject, grantId, limits, installation,
     request.targetSystem, request.targetArchitecture, publication);
 ```
 
-For a multiline call followed by one short member access, keep the callee and
-its opening parenthesis together, indent the arguments once and prefer keeping
-the short access with the closing parenthesis. Break a long chain at member
-boundaries. clang-format 18 may move a short access to its own line; allow a
-reasoned exception around the expression only, not the whole function.
+A reviewed call may exceed the target when that one line makes a cohesive
+operation easier to scan. Keep the exception to the affected call.
+
+For a multiline call followed by one member access, keep the callee and its
+opening parenthesis together and indent the arguments once. If the access is
+on its own line, align it with the containing expression, not the argument.
+Use the shortest formatter exception that preserves this layout; do not
+disable formatting for the whole function.
 
 ```cpp
 const auto now = [] {
     return std::chrono::duration_cast<std::chrono::seconds>(
-        std::chrono::system_clock::now().time_since_epoch()).count();
+        std::chrono::system_clock::now().time_since_epoch())
+    .count();
 };
 ```
 
