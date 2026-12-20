@@ -1,0 +1,37 @@
+using Records = mem::HashMap<
+    int,
+    mem::Vector<mem::String>
+>;
+using Result = std::expected<
+    std::optional<Value>,
+    Error
+>;
+template <
+    typename Key,
+    typename Value
+>
+class HashMap;
+auto allocate(
+    std::size_t bytes,
+    std::size_t alignment
+) -> void*;
+auto records = mem::makeContainer<
+    Records
+>(heap);
+template <typename T>
+concept Ready = requires(
+    const T& item
+) { item.ready(); };
+auto handler = [
+    owner,
+    count
+](int index) {
+    return owner.read(index, count);
+};
+auto values = std::array<int, 3>{
+    1,
+    2,
+    3
+};
+using LongRecords = std::unordered_map<VeryLongRecordIdentifier, std::vector<VeryLongSerializedRecord>, VeryLongRecordIdentifierHash, VeryLongRecordIdentifierEqual>;
+auto longResult = allocateWithResource(veryLongResourceIdentifier, veryLongByteCountIdentifier, veryLongAlignmentIdentifier, veryLongRequestContextIdentifier);

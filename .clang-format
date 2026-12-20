@@ -4,6 +4,8 @@ Language: Cpp
 Standard: Latest
 IndentWidth: 4
 ContinuationIndentWidth: 4
+# Keep fitting expressions compact; these options govern wrapping when needed.
+# Verified by tests/formatter_layout_tests.cmake (clang-format 18).
 AlignAfterOpenBracket: AlwaysBreak
 BinPackParameters: false
 BinPackArguments: false

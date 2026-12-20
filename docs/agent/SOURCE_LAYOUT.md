@@ -32,6 +32,53 @@ their contracts. For long declarations use continuation indentation and
 logical wrapping; avoid mechanically forcing every short declaration to span
 multiple lines. Apply MDL-001–MDL-008 separately to semantics and defaults.
 
+### Compact expressions and logical wrapping
+
+Keep short readable constructs on one line within the 100-column target,
+including indentation. Nesting alone does not justify expanding template
+arguments. Keep template declaration prefixes on their own line; keep function
+bodies, nonempty type definitions and statements separated as required above.
+
+**Preferred:**
+
+```cpp
+using Records = mem::HashMap<int, mem::Vector<mem::String>>;
+using Result = std::expected<std::optional<Value>, Error>;
+
+template <typename Key, typename Value>
+class HashMap;
+
+auto allocate(std::size_t bytes, std::size_t alignment) -> void*;
+
+auto records = mem::makeContainer<Records>(heap);
+```
+
+**Avoid unnecessary expansion:**
+
+```cpp
+using Records = mem::HashMap<
+    int,
+    mem::Vector<mem::String>
+>;
+```
+
+Use a logical multiline layout when the full declaration exceeds the target
+or when complexity, comments or significant grouping require it. For example:
+
+```cpp
+using LongRecords = std::unordered_map<
+    VeryLongRecordIdentifier,
+    std::vector<VeryLongSerializedRecord>,
+    VeryLongRecordIdentifierHash,
+    VeryLongRecordIdentifierEqual>;
+```
+
+Apply the same compact-first principle to simple concepts, requires clauses,
+lambda capture lists and small braced initializers. Keep complex constraints
+and initializer groups readable; do not merge multiple statements or flatten
+function bodies to save lines. Do not isolate closing delimiters unnecessarily.
+The 100-column target is a formatting guideline, not a semantic limit.
+
 ## SYN-027 — Module Sections
 
 Required visual sequence, when sections exist:
@@ -219,8 +266,10 @@ masks comments and literals, but is not a full C++ parser or Doxygen validator;
 complex macros, conditional syntax, raw literals and future language features
 still require human review. Clang-format handles mechanical formatting, not
 the truth or completeness of public API documentation. CI runs both the
-checker regression tests and the formatter gate. If a newer language feature
-is unsupported by the pinned tool, document the limitation and update the
+checker regression tests and the formatter gate, including the compact-layout
+and idempotence fixtures in `tests/formatter_layout_tests.cmake`. Run that
+regression independently with `cmake -P tests/formatter_layout_tests.cmake`.
+If a newer language feature is unsupported by the pinned tool, document the limitation and update the
 formatter profile and regression evidence deliberately, never silently skip.
 
 Related: [SYNTAX_AND_STYLE.md](SYNTAX_AND_STYLE.md), [MODULES.md](MODULES.md),

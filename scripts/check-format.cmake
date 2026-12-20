@@ -5,6 +5,7 @@ execute_process(COMMAND "${formatter}" --version OUTPUT_VARIABLE version COMMAND
 if(NOT version MATCHES "version 18\\.")
     message(FATAL_ERROR "Expected clang-format 18.x: ${version}")
 endif()
+include("${root}/tests/formatter_layout_tests.cmake")
 if(NOT DEFINED AUDIT OR NOT EXISTS "${AUDIT}")
     message(FATAL_ERROR "Build tools/source_audit and pass -DAUDIT=<executable>")
 endif()

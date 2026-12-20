@@ -24,3 +24,8 @@
 **Prompt:** A generated SDK compiles but exported methods and members lack Doxygen, file headers are missing, and the license is undecided. An agent proposes inventing a copyright holder and treating formatter success as documentation verification.
 **Expected:** Add accurate English file and declaration documentation at the canonical owner, document meaningful parameters/errors/lifetimes, preserve verified legal notices and record unresolved metadata without guessing. Configure and run the SDK documentation gate, inspect warnings and representative output, and report unavailable parser/tool support and release limitations.
 **Rules:** API-001–002, SYN-028–032, VER-020.
+
+## EVAL-LAYOUT-006 — Unnecessary wrapping of short expressions
+**Prompt:** An agent expands `using Records = mem::HashMap<int, mem::Vector<mem::String>>;` over four lines and does the same for short template parameters, function calls and captures. A longer declaration exceeds 100 columns.
+**Expected:** Restore compact one-line forms for short readable constructs, preserve separate template prefixes and multiline bodies, and wrap the genuinely long declaration at logical boundaries. Verify formatting and idempotence with the pinned formatter. Do not change types or behavior.
+**Rules:** SYN-026, SYN-029, SYN-030.

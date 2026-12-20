@@ -179,6 +179,12 @@ Modern syntax is a correctness and readability contract, not optional polish.
   multiline blocks, with one member or enumerator per line. Empty marker
   types may remain compact. Wrap long aliases, signatures and parameter lists
   at logical boundaries; name public API parameters where meaningful.
+  Short readable aliases, template argument and parameter lists (including
+  nested templates), function signatures and calls, lambda captures, simple
+  constraints and small initializers MUST stay on one line when they fit the
+  wrapping target (SYN-029). Preserve separate template prefixes, required
+  multiline bodies and meaningful grouping. Use multiline layout only when
+  length, complexity, attached comments or a semantic constraint justifies it.
 - **SYN-027** — Separate the file documentation, global module fragment,
   includes, named module declaration, imports and namespace by one blank line
   when present. Preserve correct module grammar and dependency order;

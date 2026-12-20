@@ -318,7 +318,16 @@ Use `using` for project-owned aliases:
 using ParseResult = std::expected<Expression, ErrorCode>;
 ```
 
-Do not introduce new `typedef` declarations.
+Do not introduce new `typedef` declarations. Preserve compact readable aliases,
+including nested template arguments (SYN-026, SYN-029):
+
+```cpp
+using Records = mem::HashMap<int, mem::Vector<mem::String>>;
+```
+
+Wrap only when the full construct exceeds the normal wrapping target or
+meaningful grouping requires it. See the compact layout examples in
+[SOURCE_LAYOUT.md](SOURCE_LAYOUT.md).
 
 ## Class And Source Structure
 

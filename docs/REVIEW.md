@@ -144,7 +144,7 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 
 - [ ] `SYN-024`: One blank line separates independent declarations and logical groups; documentation remains attached.
 - [ ] `SYN-025`: Horizontal spacing is conventional; no compressed aliases or multiple statements on one line.
-- [ ] `SYN-026`: Nonempty types and function bodies are multiline; public parameters and long declarations are readable.
+- [ ] `SYN-026`: Nonempty types and function bodies are multiline; public parameters and long declarations are readable; short aliases, nested template lists, signatures, calls, captures, constraints and small initializers stay compact.
 - [ ] `SYN-027`: Global fragment, includes, module, imports and namespace are visually separated without altering dependency order.
 - [ ] `SYN-028`: English Doxygen accurately describes public contracts and stays attached; file metadata is factual.
 - [ ] `SYN-029`: Four spaces, no indentation tabs or trailing whitespace, consistent braces and sensible wrapping.

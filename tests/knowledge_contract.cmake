@@ -78,6 +78,9 @@ set(requiredSurfaces
     evals/source_layout.md
     .clang-format
     scripts/check-format.cmake
+    tests/formatter_layout_tests.cmake
+    tests/fixtures/layout_input.txt
+    tests/fixtures/layout_expected.txt
     tools/source_audit/CMakeLists.txt
     tools/source_audit/main.cpp
     evals/data_modeling.md
@@ -1286,12 +1289,16 @@ foreach(surface IN ITEMS AGENTS.md README.md docs/agent/README.md
     .agents/skills/source-command-implement/SKILL.md .claude/commands/implement.md)
     assert_file_contains("${surface}" "SOURCE_LAYOUT.md")
 endforeach()
-foreach(layoutEval IN ITEMS EVAL-LAYOUT-001 EVAL-LAYOUT-002 EVAL-LAYOUT-003 EVAL-LAYOUT-004)
+foreach(layoutEval IN ITEMS EVAL-LAYOUT-001 EVAL-LAYOUT-002 EVAL-LAYOUT-003 EVAL-LAYOUT-004 EVAL-LAYOUT-006)
     assert_file_contains("evals/source_layout.md" "${layoutEval}")
 endforeach()
 assert_file_contains("evals/README.md" "source_layout.md")
 assert_file_contains(".clang-format" "IndentWidth: 4")
 assert_file_contains(".clang-format" "SeparateDefinitionBlocks: Always")
+assert_file_contains("docs/policy/CPP_ENGINEERING.md" "MUST stay on one line")
+assert_file_contains("docs/agent/SOURCE_LAYOUT.md" "using Records = mem::HashMap<int, mem::Vector<mem::String>>;")
+assert_file_contains("scripts/check-format.cmake" "tests/formatter_layout_tests.cmake")
+assert_file_contains("tests/fixtures/layout_expected.txt" "using Records = mem::HashMap<int, mem::Vector<mem::String>>;")
 assert_file_contains(".github/workflows/ci.yml" "scripts/check-format.cmake")
 assert_file_contains(".github/workflows/ci.yml" "ctest --test-dir build/source-audit")
 
