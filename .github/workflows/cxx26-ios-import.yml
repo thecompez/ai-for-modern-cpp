@@ -96,8 +96,11 @@ jobs:
           </dict></plist>
           PLIST
           codesign --force --sign - "$app"
-          perl -e 'alarm 150; exec @ARGV' xcrun simctl bootstatus "$id" -b
+          perl -e 'alarm 390; exec @ARGV' xcrun simctl bootstatus "$id" -b
           xcrun simctl install "$id" "$app"
-          perl -e 'alarm 70; exec @ARGV' xcrun simctl launch --console "$id" org.aimcpp.stdimport 2>&1 | tee out/sim.log
-          grep -F '1, 2, 3, 4, 5' out/sim.log
-          echo IOS_LLVM_SIM_IMPORT=PASS
+          launch=0
+          perl -e 'alarm 70; exec @ARGV' xcrun simctl launch --console "$id" org.aimcpp.stdimport 2>&1 | tee out/sim.log || launch=$?
+          # A console-only app can exit before SpringBoard returns a process handle.
+          # Require its exact output, not the launch command alone.
+          tr -d '\r' < out/sim.log | grep -Fx '[1, 2, 3, 4, 5]'
+          echo "IOS_LLVM_SIM_IMPORT=PASS (simctl exit $launch)"
