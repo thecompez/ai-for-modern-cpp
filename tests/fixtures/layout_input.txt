@@ -81,3 +81,15 @@ void run()
 {
     return render(phases);
 }
+
+class Management {
+public:
+    [[nodiscard]] virtual std::expected<ManagementPage<ManagedEntity>, Failure> listManagedEntities(
+        std::uint64_t)
+    {
+        return std::unexpected{Failure{FailureCode::Unavailable}};
+    }
+};
+
+[[nodiscard]] std::expected<void, std::errc> streamTableRows(
+    const ByteSource& source, const RowSink& sink, Format format, TableLimits limits = {});

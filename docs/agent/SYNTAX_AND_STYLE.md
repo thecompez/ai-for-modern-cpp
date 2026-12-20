@@ -405,6 +405,26 @@ Do not write:
 #define RETURN_IF_ERROR(value) /* hidden control flow */
 ```
 
+## C++ Core Guidelines: naming and layout crosswalk
+
+The [NL family](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-naming)
+provides defaults rather than a universal formatter profile. Use the local
+rule for enforcement and record the exceptions explicitly.
+
+| Upstream | Local interpretation |
+| --- | --- |
+| NL.1–3 | Use concise English comments for intent, invariants, and non-obvious constraints; attach meaningful API documentation at its owner (SYN-028, SYN-032). |
+| NL.4, NL.15 | Use the repository's indentation and whitespace conventions (SYN-025, SYN-029). |
+| NL.5, NL.7–9 | Avoid type-encoding prefixes; choose names proportionate to scope; use consistent naming and reserve ALL_CAPS for genuine macros. The ownership marker `m_` does not encode a type. |
+| NL.10 | The upstream preference for underscore-style is advisory. Preserve this project's lower camelCase for functions and variables and established type names; do not rename a public API merely for style. |
+| NL.11, NL.19 | Make literals readable and avoid ambiguous identifiers. Do not add a unit, prefix, or separator that changes the value, encoding, or public meaning. |
+| NL.16 | Present the public class contract before implementation details (SYN-016). Do not reorder members when it changes layout or initialization. |
+| NL.17–18 | Retain Stroustrup-derived braces and C++ declarator spacing (SYN-025, SYN-029). The upstream rules do not prescribe 110 or 150 columns. |
+| NL.20–21 | Use one independent statement or declarator per line (SYN-012, SYN-026). The project's narrow single-early-exit guard exception does not merge independent statements. |
+| NL.25 | In C++-only declarations and definitions write `void reset()`, not `void reset(void)`. Preserve intentional C compatibility. |
+| NL.26 | Prefer `const T&` over `T const&` for newly written C++; preserve cv-qualification semantics and third-party declarations. |
+| NL.27 | Preserve this project's module conventions: `.cpp` implementations and `.cppm` interfaces, plus conventional headers where needed. |
+
 ## Review Sequence
 
 1. Check module and namespace identity.

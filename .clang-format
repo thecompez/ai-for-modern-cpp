@@ -12,12 +12,14 @@ BinPackArguments: true
 AllowAllParametersOfDeclarationOnNextLine: true
 PenaltyReturnTypeOnItsOwnLine: 10000
 PenaltyBreakBeforeFirstCallParameter: 19
-# Allow a small overflow when a real split would reduce readability.
+# 110 is the editorial target, not a mandatory break. Keep coherent signatures
+# through the 150-column mechanical envelope; SYN-026 governs reviewed exceptions.
+PenaltyBreakAssignment: 300
 PenaltyExcessCharacter: 55
 BreakStringLiterals: false
 TabWidth: 4
 UseTab: Never
-ColumnLimit: 110
+ColumnLimit: 150
 NamespaceIndentation: None
 AccessModifierOffset: -4
 PointerAlignment: Left

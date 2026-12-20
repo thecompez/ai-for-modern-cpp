@@ -188,11 +188,16 @@ Modern syntax is a correctness and readability contract, not optional polish.
 - **SYN-026** — Nonempty classes, structs, enums and function bodies MUST use
   multiline blocks, with one member or enumerator per line. Empty marker
   types may remain compact. Wrap long aliases, signatures and parameter lists
-  at logical boundaries; name public API parameters where meaningful.
+  at logical boundaries; name public API parameters where meaningful. Use `f()`
+  for an empty C++ parameter list, not `f(void)` (Core Guidelines NL.25).
+  Keep `(void)` in interfaces intentionally shared with C when required. This
+  does not alter return type `void`, function-template arguments, or casts.
   Short readable aliases, template argument and parameter lists (including
   nested templates), function signatures and calls, lambda captures, simple
-  constraints and small initializers MUST stay on one line when they fit the
-  wrapping target (SYN-029). Preserve separate template prefixes, required
+  constraints and small initializers MUST stay on one line when the full
+  construct remains readable inside the formatter envelope (SYN-029). Do not
+  split a coherent signature merely because it exceeds the editorial target.
+  Preserve separate template prefixes, required
   multiline bodies and meaningful grouping. Simple braceless guard clauses
   with one short early exit and no else MAY share the condition's line. Keep
   long argument lists in meaningful groups, not mechanically one per line.
@@ -207,9 +212,11 @@ Modern syntax is a correctness and readability contract, not optional polish.
   factual file-header authorship, dates and licensing; never invent metadata.
 - **SYN-029** — Use four-space indentation, no indentation tabs, no trailing
   whitespace, attached class/namespace/control braces and a separate opening
-  brace for multiline function definitions. Target 110 columns, including
-  indentation. Prefer a short logical continuation over a crowded line; avoid
-  forced wrapping that damages meaning, macros, literals or tooling.
+  brace for multiline function definitions. Aim for 110 columns, including
+  indentation; the default formatter envelope is 150 columns, not a mandate
+  to fill the line. A readable signature or call that fits the envelope stays
+  together. Wrap at semantic boundaries when complexity or readability calls
+  for it. Preserve macros and literals; local exceptions follow SYN-030.
 - **SYN-030** — Apply the repository's versioned `.clang-format` and complementary
   layout checks to project-owned .cppm/.cpp/.hpp/.h sources before delivery.
   Formatting and Doxygen review are acceptance criteria, not optional polish.

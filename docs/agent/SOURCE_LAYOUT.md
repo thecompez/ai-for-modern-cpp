@@ -34,7 +34,8 @@ multiple lines. Apply MDL-001–MDL-008 separately to semantics and defaults.
 
 ### Compact expressions and logical wrapping
 
-Keep short readable constructs on one line within the 110-column target,
+Keep short readable constructs together. The 110-column editorial target is
+not a mandatory break; the default mechanical envelope is 150 columns,
 including indentation. Nesting alone does not justify expanding template
 arguments. Keep template declaration prefixes on their own line; keep function
 bodies, nonempty type definitions and statements separated as required above.
@@ -66,8 +67,8 @@ A brief braceless guard with one obvious early exit and no `else` can stay on
 one line, e.g. `if (!enabled) continue;`. Do not compact compound bodies,
 complex conditions, or a guard with explanatory comments.
 
-Use a logical multiline layout when the full declaration exceeds the target
-or when complexity, comments or significant grouping require it. For example:
+Use a logical multiline layout when the full declaration exceeds the
+formatter envelope or when complexity, comments, or grouping require it. For example:
 
 ```cpp
 using LongRecords = std::unordered_map<
@@ -81,10 +82,19 @@ Apply the same compact-first principle to simple concepts, requires clauses,
 lambda capture lists and small braced initializers. Keep complex constraints
 and initializer groups readable; do not merge multiple statements or flatten
 function bodies to save lines. Do not isolate closing delimiters unnecessarily.
-The 110-column target is a formatting guideline, not a semantic limit. A
-slight overflow is preferable to a gratuitous split of a readable declaration.
-The clang-format profile uses a finite overflow penalty so nearby cases do not
-need per-declaration overrides.
+The formatter envelope is a layout default, not an ISO C++ rule. Avoid an
+isolated short parameter or a split imposed only by the editorial target.
+For example, an unambiguous virtual declaration with one parameter stays
+on one line, as does a readable flat signature approaching the envelope:
+
+```cpp
+[[nodiscard]] virtual std::expected<ManagementPage<ManagedEntity>, Failure> listManagedEntities(std::uint64_t);
+[[nodiscard]] std::expected<void, std::errc> streamTableRows(const ByteSource& source, const RowSink& sink, Format format, TableLimits limits = {});
+```
+
+Use `void reset();` rather than `void reset(void);` in C++-only APIs. Keep
+`(void)` where intentionally required by a C-compatible interface; this
+recommendation does not apply to a `void` return type or a cast.
 
 For a declaration with a long trailing return type, keep qualifiers, the
 arrow and nested type readable. A selected declaration may put its trailing
@@ -216,7 +226,7 @@ See [Doxygen getting started](https://www.doxygen.nl/manual/starting.html).
 Indent with four spaces, no indentation tabs or trailing whitespace.
 Use attached braces for classes, enums, namespaces and control flow;
 function definitions use an opening brace on a separate line. Namespace
-contents are not additionally indented. Use 110 columns as the normal
+contents are not additionally indented. Use 110 columns as the editorial
 wrapping target. Do not change raw strings, macros, license text,
 preprocessing or other significant source content merely to fit a limit.
 
