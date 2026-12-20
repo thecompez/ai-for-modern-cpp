@@ -69,8 +69,7 @@ using Kernel = decltype(&simd_reference::vectorAdd);
 int main()
 {
     const auto width = simd_reference::vectorWidth();
-    for (const auto kernel :
-        {simd_reference::scalarAdd, simd_reference::autoAdd, simd_reference::vectorAdd}) {
+    for (const auto kernel : {simd_reference::scalarAdd, simd_reference::autoAdd, simd_reference::vectorAdd}) {
         for (std::size_t count = 0; count <= 2 * width + 3; ++count) {
             if (!verify(kernel, count)) {
                 std::println(stderr, "SIMD correctness failed at length {}", count);

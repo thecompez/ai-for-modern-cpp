@@ -75,3 +75,9 @@ void run()
         // clang-format on
     };
 }
+
+[[nodiscard]] auto renderPipeline(
+    std::span<const modern::cpp::agent::VerificationPhase> phases) -> std::string
+{
+    return render(phases);
+}

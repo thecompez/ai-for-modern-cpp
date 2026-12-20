@@ -81,7 +81,10 @@ Apply the same compact-first principle to simple concepts, requires clauses,
 lambda capture lists and small braced initializers. Keep complex constraints
 and initializer groups readable; do not merge multiple statements or flatten
 function bodies to save lines. Do not isolate closing delimiters unnecessarily.
-The 110-column target is a formatting guideline, not a semantic limit.
+The 110-column target is a formatting guideline, not a semantic limit. A
+slight overflow is preferable to a gratuitous split of a readable declaration.
+The clang-format profile uses a finite overflow penalty so nearby cases do not
+need per-declaration overrides.
 
 For a declaration with a long trailing return type, keep qualifiers, the
 arrow and nested type readable. A selected declaration may put its trailing

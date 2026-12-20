@@ -12,6 +12,8 @@ BinPackArguments: true
 AllowAllParametersOfDeclarationOnNextLine: true
 PenaltyReturnTypeOnItsOwnLine: 10000
 PenaltyBreakBeforeFirstCallParameter: 19
+# Allow a small overflow when a real split would reduce readability.
+PenaltyExcessCharacter: 55
 BreakStringLiterals: false
 TabWidth: 4
 UseTab: Never

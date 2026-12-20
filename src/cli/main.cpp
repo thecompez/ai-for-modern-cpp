@@ -39,8 +39,7 @@ auto run(std::filesystem::path root, std::vector<std::string> args) -> int
                 (void)select(rules, root, {"@" + entry.path().stem().string()});
             }
         }
-        std::println(
-            "Registry and profiles checked: {} rules. Source compliance NOT VERIFIED.", rules.size());
+        std::println("Registry and profiles checked: {} rules. Source compliance NOT VERIFIED.", rules.size());
         return 0;
     }
     if (args.size() >= 2 && args[0] == "policy") {
@@ -59,8 +58,7 @@ auto run(std::filesystem::path root, std::vector<std::string> args) -> int
         }
         if (args.size() == 3 && args[1] == "diff") {
             const auto oldRules = load(args[2], false);
-            std::print(
-                "{}{}", difference(oldRules, rules), contextDifference(oldRules, rules, args[2], root));
+            std::print("{}{}", difference(oldRules, rules), contextDifference(oldRules, rules, args[2], root));
             return 0;
         }
         if (args.size() == 3 && args[1] == "explain" && rules.contains(args[2])) {
