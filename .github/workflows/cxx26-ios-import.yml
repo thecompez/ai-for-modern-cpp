@@ -44,10 +44,9 @@ jobs:
           for source in language android_headers; do
             "$clang" "${base[@]}" "examples/cxx26-feature-probes/$source.cpp" -o "out/manual/$source"
           done
-          if cmake -S examples/import-std-starter -B out/cmake -G Ninja \
-               "-DCMAKE_CXX_COMPILER=$clang" "-DCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS=$scanner" \
-               -DCMAKE_SYSTEM_NAME=iOS "-DCMAKE_OSX_SYSROOT=$sysroot" -DCMAKE_OSX_DEPLOYMENT_TARGET=27.0 \
-               -DCMAKE_OSX_ARCHITECTURES=arm64 "-DCMAKE_CXX_STDLIB_MODULES_JSON=$meta" &&
+          preset=ios-device
+          if test "$SDK" = iphonesimulator; then preset=ios-simulator; fi
+          if cmake -S examples/import-std-starter --preset "$preset" -B out/cmake &&
              cmake --build out/cmake --parallel 3; then
             xcrun vtool -show-build out/cmake/starter.app/starter
             otool -L out/cmake/starter.app/starter
