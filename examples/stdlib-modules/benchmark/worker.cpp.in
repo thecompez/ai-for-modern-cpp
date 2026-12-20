@@ -1,0 +1,8 @@
+@stdAccess@
+
+int worker@index@()
+{
+    std::vector values{5, 3, 1, 4, 2, @index@};
+    std::ranges::sort(values);
+    return static_cast<int>(std::format("{}", std::accumulate(values.begin(), values.end(), 0)).size());
+}

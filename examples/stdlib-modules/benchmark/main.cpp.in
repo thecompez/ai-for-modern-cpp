@@ -1,0 +1,8 @@
+#include <print>
+
+@declarations@
+int main()
+{
+    int result = 0;
+@calls@    std::println("{}", result);
+}
