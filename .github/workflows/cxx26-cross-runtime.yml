@@ -1,0 +1,130 @@
+name: C++26 cross-target runtime controls
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - archive: android-ndk-r30-linux.zip
+            root: android-ndk-r30
+            sha: 5107f898313790e449e87eee2183d9a20602dee9
+          - archive: android-ndk-r31-beta1-linux-x86_64.zip
+            root: android-ndk-r31-beta1
+            sha: 2447e89ff0cba8cfd78a8d9cc5030a8fb9c20c40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile independent C++26 controls using the Android target libc++
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+          ROOT: ${{ matrix.root }}
+          CHECKSUM: ${{ matrix.sha }}
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/$ARCHIVE"
+          curl --fail --location --retry 2 -o "$archive" "https://dl.google.com/android/repository/$ARCHIVE"
+          echo "$CHECKSUM  $archive" | sha1sum -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          ndk="$RUNNER_TEMP/$ROOT"
+          cat "$ndk/source.properties"
+          clang="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++"
+          "$clang" --version
+          mkdir -p out
+          for arch in aarch64 x86_64; do
+            args=(--target="$arch-linux-android28" -std=c++26)
+            "$clang" "${args[@]}" -static-libstdc++ examples/cxx26-feature-probes/android_headers.cpp -o "out/control-$arch"
+            file "out/control-$arch"
+            echo "ANDROID_HEADERS $arch=LINKED"
+            "$clang" "${args[@]}" -print-file-name=libc++.modules.json
+          done
+          target=(--target=aarch64-linux-android28 -std=c++26)
+          sed 's/^import std;$/#include <inplace_vector>/' examples/cxx26-feature-probes/inplace_vector.cpp > out/inplace_headers.cpp
+          for probe in out/inplace_headers.cpp examples/cxx26-feature-probes/reflection_headers.cpp; do
+            if "$clang" "${target[@]}" -fsyntax-only "$probe"; then
+              echo "ANDROID_FEATURE $probe=COMPILED"
+            else
+              echo "ANDROID_FEATURE $probe=BUILD_BLOCKED"
+            fi
+          done
+          module="$(find "$ndk" -name std.cppm -print -quit)"
+          if ! test -r "$module"; then
+            echo 'ANDROID_STD_BMI=MISSING_SOURCE'
+          elif "$clang" "${target[@]}" --precompile "$module" -o out/std.pcm; then
+            echo 'ANDROID_STD_BMI=COMPILED'
+          else
+            echo 'ANDROID_STD_BMI=BUILD_BLOCKED'
+          fi
+      - name: Execute the header control under Android
+        shell: bash
+        run: |
+          test -e /dev/kvm
+          sudo setfacl -m "u:$(whoami):rw" /dev/kvm
+          image='system-images;android-36;google_apis;x86_64'
+          sdkmanager "$image"
+          printf 'no\n' | avdmanager create avd -n std-control -k "$image" --force
+          "$ANDROID_HOME/emulator/emulator" -avd std-control -no-window -no-audio -no-snapshot -gpu swiftshader > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          trap 'adb emu kill || true; tail -30 "$RUNNER_TEMP/emulator.log"' EXIT
+          timeout 160 adb wait-for-device
+          timeout 160 bash -c 'until test "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1; do sleep 2; done'
+          adb shell getprop ro.build.version.sdk
+          adb shell getprop ro.product.cpu.abi
+          adb push out/control-x86_64 /data/local/tmp/aimcpp-std-control
+          adb shell 'chmod 700 /data/local/tmp/aimcpp-std-control && /data/local/tmp/aimcpp-std-control && echo ANDROID_NATIVE_CONTROL_PASS'
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build with Emscripten 7.0.5 and run in Chrome
+        shell: bash
+        run: |
+          git clone --depth 1 --branch 7.0.5 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          test "$(git -C "$RUNNER_TEMP/emsdk" rev-parse HEAD)" = 5ae2b4675db7bf3f066f9b2c74f6e45837e2c0dd
+          "$RUNNER_TEMP/emsdk/emsdk" install 7.0.5
+          "$RUNNER_TEMP/emsdk/emsdk" activate 7.0.5
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          em="$EMSDK/upstream/emscripten"
+          em++ --version
+          cmake --version
+          google-chrome --version
+          cmake -S examples/cxx26-feature-probes -B out/web -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$em/cmake/Modules/Platform/Emscripten.cmake" \
+            "-DCMAKE_CXX_STDLIB_MODULES_JSON=$em/cache/sysroot/lib/wasm32-emscripten/libc++.modules.json"
+          cmake --build out/web --target cxx26_import --parallel 3
+          cat > out/web/index.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><pre id="result"></pre>
+          <script>
+          var Module = { print(line) { if (line === "[1, 2, 3, 4, 5]") document.querySelector("#result").textContent = "WASM_CXX26_IMPORT_PASS"; } };
+          </script><script src="/cxx26_import.js"></script>
+          HTML
+          cat > out/web/serve.cjs <<'JS'
+          const http = require("node:http");
+          const fs = require("node:fs");
+          const assets = {"/": ["index.html", "text/html"], "/cxx26_import.js": ["cxx26_import.js", "text/javascript"], "/cxx26_import.wasm": ["cxx26_import.wasm", "application/wasm"]};
+          http.createServer((request, response) => {
+            const asset = Object.hasOwn(assets, request.url) ? assets[request.url] : undefined;
+            if (!asset) { response.writeHead(404).end(); return; }
+            response.setHeader("Content-Type", asset[1]);
+            fs.createReadStream(asset[0]).pipe(response);
+          }).listen(8087, "127.0.0.1");
+          JS
+          (cd out/web && exec node serve.cjs) &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --retry 5 --retry-connrefused -fIs http://127.0.0.1:8087/cxx26_import.wasm | grep -i 'application/wasm'
+          google-chrome --headless --disable-gpu --disable-dev-shm-usage --virtual-time-budget=12000 \
+            --dump-dom http://127.0.0.1:8087/ > "$RUNNER_TEMP/std.html"
+          grep -F '<pre id="result">WASM_CXX26_IMPORT_PASS</pre>' "$RUNNER_TEMP/std.html"
