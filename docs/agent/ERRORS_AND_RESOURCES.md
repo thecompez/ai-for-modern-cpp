@@ -26,10 +26,7 @@ Prefer a meaningful error type over an unexplained string when callers need to
 branch on failure.
 
 ```cpp
-enum class ParseErrorCode {
-    EmptyInput,
-    InvalidFormat,
-};
+enum class ParseErrorCode { EmptyInput, InvalidFormat };
 
 struct ParseError final {
     ParseErrorCode code;
@@ -63,6 +60,31 @@ private:
 
 The raw representation is acceptable only because it is isolated behind an
 ownership abstraction at a low-level boundary.
+
+Prefer a value owner, then `std::unique_ptr` with the matching deleter for
+an appropriate pointer resource. Use shared ownership only when lifetime
+is genuinely shared. A reusable descriptor, lock or transaction needs its
+own RAII contract. Establish ownership immediately, even during partial
+construction. Expose an explicit checked commit or close for reportable
+errors and keep destruction nonthrowing. Test acquisition failure, transfer,
+early return, cancellation and unwinding for leaks and double releases.
+
+**Compliant local rollback** for a borrowed transaction with nonthrowing
+rollback, where the implementation provides the Library Fundamentals TS
+header `<experimental/scope>` and the exact API has been verified.
+
+```cpp
+std::experimental::scope_exit rollback{[&transaction]() noexcept {
+    transaction.rollback();
+}};
+transaction.commit(); // Throws on failure.
+rollback.release();
+```
+
+Do not assume portable `std::scope_exit` in C++23 or C++26. Prefer a standard
+RAII owner that fits the operation, or the verified transaction wrapper
+whose destructor rolls back unless committed. A manual release after a
+potentially throwing operation is noncompliant.
 
 ## Ownership Review Questions
 

@@ -1,6 +1,6 @@
 # Structured Source Layout And Declaration Formatting
 
-Canonical rules: SYN-024 through SYN-032 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
+Canonical rules: SYN-004, SYN-017 and SYN-024 through SYN-033 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
 Applies to project-owned `.cppm`, `.cpp`, `.hpp`, and `.h` files. Module
 interfaces are public contracts, not compressed transport formats. Formatting
 is a review and delivery requirement, not an ISO C++ language requirement.
@@ -9,7 +9,7 @@ is a review and delivery requirement, not an ISO C++ language requirement.
 
 Use exactly one empty line between independent namespace-level declarations,
 definitions, aliases, and their attached documentation. Keep contiguous
-includes/imports, related data members, and assertions for one contract
+includes/imports, related aliases, constants, data members and assertions for one contract
 together; separate different logical groups with one empty line. Leave a
 blank line inside a nonempty namespace before the first declaration.
 Do not separate a Doxygen block, template declaration, attribute or requires
@@ -25,12 +25,102 @@ for unary operators, templates and scope resolution. Never minify statements.
 
 ## SYN-026 — Declaration Structure
 
-Use one member, enumerator or statement per line. Nonempty struct/class/enum
+Use one member or statement per line. Nonempty struct/class
 definitions and function bodies are multiline; empty markers may use `{}`.
 Prefer named parameters in public interfaces, especially when documenting
 their contracts. For long declarations use continuation indentation and
 logical wrapping; avoid mechanically forcing every short declaration to span
 multiple lines. Apply MDL-001–MDL-008 separately to semantics and defaults.
+
+### Enumerations and semantic alignment
+
+**Compliant.** Use implicit states for local control flow. Here the separate
+wire contract requires exact 16-bit values and reserves the gaps. Maintain
+separate columns for connection, I/O and authentication. A compact group has
+no element documentation, distinct ranges or other need for vertical layout.
+
+```cpp
+enum class Status { Idle, Running, Stopped };
+
+// clang-format off: preserve Allman layout and per-group opcode columns.
+/*! @brief Wire values. Gaps are reserved. */
+enum class Opcode : std::uint16_t
+{
+    Connect    = 0x0001,
+    Disconnect = 0x0002,
+
+    Read  = 0x0010,
+    Write = 0x0011,
+
+    Authenticate = 0x0020,
+    Revoke       = 0x0021,
+};
+// clang-format on
+```
+
+**Noncompliant.** The first line combines entries, the last lacks a comma,
+and the conversion silently aliases out-of-range input to a valid code.
+
+```cpp
+enum class Opcode : std::uint16_t {
+    Connect = 1, Disconnect = 2,
+    Read = 16
+};
+auto command = static_cast<Opcode>(wire);
+```
+
+Check range before converting, then check membership even for an in-range
+value. A range test alone accepts reserved 0x0003. Define how unknown future
+codes are rejected or preserved separately. An enum's storage never specifies
+wire endianness. Review readers, writers, persisted values and ABI before
+altering a representation. Keep Doxygen on its original declaration or entry.
+
+**Compliant flags.** This contract requires an available exact 8-bit type.
+Within the definition the fixed underlying type permits the composite
+initializer. After the closing brace, expose only deliberate typed operations.
+
+```cpp
+// clang-format off: preserve flag columns and Allman layout.
+enum class Permission : std::uint8_t
+{
+    None    = 0,
+    Read    = 1U << 0,
+    Write   = 1U << 1,
+    Execute = 1U << 2,
+    All     = Read | Write | Execute,
+};
+// clang-format on
+
+[[nodiscard]] constexpr Permission operator|(Permission left, Permission right) noexcept
+{
+    return static_cast<Permission>(std::to_underlying(left) | std::to_underlying(right));
+}
+```
+
+Check variable shifts before evaluation, including negative counts and the
+width of the promoted unsigned operand. Check the intended storage width too.
+Reject unknown bits before narrowing, constrain complements to allowed bits
+and test mutually exclusive combinations separately. See the executable
+[C++23/26 cases](../../tests/systems_policy_tests.cpp).
+
+Apply SYN-025 to declarations that readers compare together. A blank line
+starts a new group. Keep an outlier separate when it has a distinct role.
+Never pad an entire scope to match one long name. Register addresses and
+protocol tags use the same local convention. Ordinary assignments stay
+unaffected.
+
+**Compliant optional aliases** inside a project's numeric namespace, only
+where signed 8- and 16-bit exact-width types are available. These names
+carry the standard representations and no domain distinction. Use PascalCase
+under NAM-003. Document the owning namespace and availability at the alias
+site, and prefer the standard spelling when a local vocabulary adds nothing.
+
+```cpp
+// clang-format off: preserve related aliases.
+using I8  = std::int8_t;
+using I16 = std::int16_t;
+// clang-format on
+```
 
 ### Compact expressions and logical wrapping
 
@@ -38,12 +128,13 @@ Keep short readable constructs together. The 110-column editorial target is
 not a mandatory break; the default mechanical envelope is 150 columns,
 including indentation. Nesting alone does not justify expanding template
 arguments. Keep template declaration prefixes on their own line; keep function
-bodies, nonempty type definitions and statements separated as required above.
+bodies, nonempty class and struct definitions and statements separated as required above.
 
 **Preferred:**
 
 ```cpp
 using Records = mem::HashMap<int, mem::Vector<mem::String>>;
+
 using Result = std::expected<std::optional<Value>, Error>;
 
 template <typename Key, typename Value>
@@ -207,30 +298,41 @@ macro-generated, templated base, or preprocessor-split cases manually.
 It cannot verify semantic declaration order; use compiler reorder
 diagnostics and source review.
 
-### Fixed-width byte tables
+## SYN-033 — Literal spelling and structured data
 
-When a fixed byte table is long enough to span multiple lines, group its
-values by a meaningful record width. If there is no natural grouping, use
-eight bytes per row; the last row may be shorter. Put one space between the
-name and the opening brace of a named multiline byte table. Start the values
-on the line after that brace, indent one level, put a trailing comma after
-the last byte, and align the closing `};` with the declaration. Write byte
-literals as two uppercase hexadecimal digits with a lowercase prefix
-(`0x0A`, not `0xa` or `0X0A`). Keep short, readable initializers compact.
-Preserve the type, byte values, order and count. This convention does not
-change numeric literal style elsewhere.
+Choose the base that explains the value. Use `65'536` for an ordinary count,
+`0xAABB'CCDD` for a four-octet signature and `0b1111'0000` for a bit pattern.
+Group by thousands, words, octets or bit fields when that helps comparison.
+A decimal-to-hex rewrite can change the inferred type and overload resolution.
+Preserve suffixes, including user-defined ones. Never rewrite string content.
 
-Use the smallest local formatter exception if the pinned formatter cannot
-preserve the table's grouping. For clang-format 18, a trailing comma alone
-can produce one byte per line; the following scoped guard preserves rows:
+For cryptographic constants, signatures, byte sequences, hardware or protocol
+tables, lookup tables and test vectors, put one logical record or eight
+octets per row, with a shorter final row if needed. Document other widths.
+Separate distinct groups with blank lines. Preserve element order, leading
+zeros and any specified endianness. Each explicit octet uses two uppercase
+hex digits after `0x`. Keep unrelated small initializers compact.
+
+**Compliant** with an inferred extent. A fixed-size array alone can silently
+zero-fill a missing entry. Check against an independent contract and test
+the actual bytes, including transitions between rows.
 
 ```cpp
-// clang-format off: preserve byte-table rows.
-constexpr std::array<std::uint8_t, 10> imageHeader {
-    0x0A, 0x1B, 0x2C, 0x3D, 0x4E, 0x5F, 0x60, 0x71,
-    0x82, 0x93,
-};
+// clang-format off: preserve octet rows in transmission order.
+constexpr auto signature = std::to_array<std::uint8_t>(
+{
+    0xA1, 0xB2, 0xC3, 0xD4, 0xE5, 0xF6, 0x07, 0x18,
+    0x29, 0x3A, 0x4B, 0x5C, 0x6D, 0x7E, 0x8F, 0x90,
+});
 // clang-format on
+
+static_assert(signature.size() == 16);
+```
+
+**Noncompliant** for a three-octet record with a missing final byte.
+
+```cpp
+constexpr std::array<std::uint8_t, 3> record{0Xa, 0xff};
 ```
 
 ## SYN-027 — Module Sections
@@ -321,8 +423,8 @@ See [Doxygen getting started](https://www.doxygen.nl/manual/starting.html).
 ## SYN-029 — Indentation And Wrapping
 
 Indent with four spaces, no indentation tabs or trailing whitespace.
-Use attached braces for classes, enums, namespaces and control flow;
-function definitions use an opening brace on a separate line. Namespace
+Attach braces for classes, namespaces and control flow. Multiline enums
+and function definitions use an opening brace on a separate line. Namespace
 contents are not additionally indented. Use 110 columns as the editorial
 wrapping target. Do not change raw strings, macros, license text,
 preprocessing or other significant source content merely to fit a limit.
@@ -412,6 +514,31 @@ clang-format and then checks layout; manually repair remaining diagnostics.
 Always inspect the diff, rerun the gate without `-DAPPLY=ON`, and build/test any
 changed C++ translation units. Do not use repository-wide formatting in an
 unrelated implementation task; keep formatting-only changes separate.
+
+### What the pinned formatter can enforce
+
+ClangFormat 18.1.8 accepts `AllowShortEnumsOnASingleLine: true` with
+`BraceWrapping.AfterEnum: false`. Setting both true expanded even Status.
+The parser rejects `AlignConsecutiveAssignments.EnumAssignments` and
+`NumericLiteralCase`. Enabling consecutive assignment alignment also
+aligned unrelated aliases and constants. It cannot select semantic groups
+or preserve fixed rows reliably. Keep general alignment off.
+
+First use ordinary formatting. Where necessary, guard only the multiline
+enum (including attached documentation), related declarations or table as
+shown above. State the reason on the opening guard and resume immediately.
+For a selected multiline enum, preview with the inherited style and
+override `BraceWrapping: {AfterEnum: true}`. To realign a homogeneous
+group, preview `AlignConsecutiveAssignments: Consecutive` on that range
+only. Apply overrides before adding guards. Verify the
+final file with the root style. Review group meaning, widths, order,
+reserved values and guard scope manually, including guarded code.
+
+The checker catches ordinary multiline scoped enum braces, commas and
+assignment columns, simple adjacent namespace aliases and constants, and
+hex digit or base prefix case in unmasked code. It treats adjacent
+declarations of the same kind as one group. Separate independent ones.
+Complex initializers, attributes and preprocessing need manual review.
 
 The supplemental checker uses conservative lexical rules for module sections,
 namespace-scope separation, consecutive blank lines, detached declaration-level

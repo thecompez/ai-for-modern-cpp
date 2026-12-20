@@ -6,7 +6,14 @@
 - **PLT-002** — Business and domain logic MUST NOT contain scattered platform
   conditionals.
 - **PLT-003** — Each supported platform SHOULD have a separate implementation
-  unit behind a stable module declaration.
+  unit behind a stable module declaration. Apply the same boundary to
+  CPU variants, graphics APIs, storage engines, networking and hardware.
+  Isolate native resource management and capability detection. Test each
+  backend independently against the same semantics, errors and lifetime
+  contract. Select at build time for fixed targets or dispatch at runtime
+  for variable capabilities. Prefer a tested portable fallback. Introduce
+  dependency inversion, virtual calls and conditional compilation only
+  where they address actual variation (ARC-002, PERF-037).
 - **PLT-004** — OS handles and C APIs MUST be wrapped behind small RAII-safe
   adapters.
 - **PLT-005** — Unsupported platforms MUST fail explicitly, not silently select

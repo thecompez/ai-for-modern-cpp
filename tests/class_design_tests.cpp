@@ -62,10 +62,7 @@ public:
         bool closed;
     };
 
-    enum class ClaimError {
-        Closed,
-        Exhausted
-    };
+    enum class ClaimError { Closed, Exhausted };
 
     explicit Budget(unsigned limit)
         : m_limit{limit}, m_state{.remaining = limit}

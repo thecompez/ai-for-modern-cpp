@@ -31,6 +31,13 @@ failure is part of the contract. Do not encode these as magic numeric values.
 
 Use `std::numeric_limits<T>::digits`, `lowest()`, `max()` and other applicable
 properties; use `sizeof(T) * CHAR_BIT` for storage bits, not value bits.
+For SYN-004 and SYN-017 see [source layout](SOURCE_LAYOUT.md). Document
+the owning namespace, signedness, range and platform prerequisites of any
+primitive alias. An alias cannot provide unit safety or define wire order.
+For internal enums the default scoped base is usually sufficient. For a
+specified two-octet field, verify octet size and exact-width availability,
+decode byte order, then check membership. Preserve existing ABI choices.
+
 Check `INTN_MAX`/`UINTN_MAX` or a compile probe before optional exact-width aliases.
 Do not invent `std::int128_t`, `std::uint128_t`, 256-bit aliases or standardized
 `_BitInt` in C++ merely because the compiler or C language supports them.

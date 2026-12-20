@@ -114,7 +114,9 @@ After reading this file, load the applicable canonical policy files listed above
 | Any C++ design, implementation, refactor or review | `docs/agent/CORE_GUIDELINES.md` and applicable routed guides |
 | SIMD, vectorization, CPU dispatch, data layout or cache-sensitive optimization | `docs/agent/performance/SIMD.md` and applicable linked guides, `docs/agent/PERFORMANCE.md` |
 | Investigate performance, optimize a hot path, or change performance-sensitive code | `docs/agent/PERFORMANCE.md`, `docs/agent/CORE_GUIDELINES.md`, and applicable safety/verification guides |
-| Add OS-specific behavior | `docs/agent/PLATFORM_BOUNDARIES.md` |
+| Model enum values, flags, primitive aliases or binary tables | `docs/agent/SOURCE_LAYOUT.md`, `docs/agent/TYPE_SELECTION.md` and `docs/agent/SAFETY_AND_LIFETIME.md` (SYN-004, SYN-017, SYN-024–033). Check representation compatibility and semantic groups beyond formatter coverage |
+| Instrument performance or diagnose failures | `docs/agent/PERFORMANCE.md` (PERF-027, PERF-041), `docs/agent/ERRORS_AND_RESOURCES.md` and `docs/agent/production/PRODUCTION_ENGINEERING.md` |
+| Add OS-specific behavior or select hardware, graphics, network or storage backends | `docs/agent/PLATFORM_BOUNDARIES.md` |
 | Create, replace, package, or verify application icons or in-application brand marks | `docs/agent/APP_ICONS_AND_BRANDING.md`, `docs/agent/PLATFORM_BOUNDARIES.md`, and `docs/agent/QT_QUICK_UI.md` when the mark appears in the interface |
 | Select the interface for an unspecified user-facing interactive application | `docs/agent/QT_QUICK_UI.md` and `docs/agent/ARCHITECTURE.md` |
 | Design or implement a Qt graphical interface | `docs/agent/QT_QUICK_UI.md`, `docs/agent/ARCHITECTURE.md`, and `docs/agent/NAMING.md` |

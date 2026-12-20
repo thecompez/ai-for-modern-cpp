@@ -21,7 +21,7 @@ Use this skill for a feature, bug fix, or refactor.
    Apply API-009 to intrinsic value invariants and meaningful generic policies.
    Apply FEAT-005 and FEAT-007–FEAT-011; consult `docs/agent/MODERN_LANGUAGE.md`
    and `docs/agent/COMPATIBILITY_AND_MIGRATION.md` for relevant alternatives.
-   Apply SYN-024–SYN-032 in `docs/agent/SOURCE_LAYOUT.md` to C++ sources;
+   Apply SYN-004, SYN-017, SYN-024–SYN-033 in `docs/agent/SOURCE_LAYOUT.md` to C++ sources;
    run the layout gate before delivery.
    For data models and static architectural contracts, read
    `docs/agent/DATA_MODELING.md` and apply MDL-001 through MDL-008.

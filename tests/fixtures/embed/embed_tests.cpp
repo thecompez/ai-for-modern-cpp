@@ -9,7 +9,14 @@ namespace {
 
 static_assert(CHAR_BIT == 8, "The fixture's resource format uses octets");
 
-constexpr unsigned char expected[]{0x41, 0x49, 0x4d, 0x43, 0x50, 0x50, 0x2d, 0x72, 0x65, 0x73, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x0a, 0x00, 0xff, 0x80};
+// clang-format off: preserve octet rows in file order.
+constexpr unsigned char expected[]
+{
+    0x41, 0x49, 0x4D, 0x43, 0x50, 0x50, 0x2D, 0x72,
+    0x65, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x0A,
+    0x00, 0xFF, 0x80,
+};
+// clang-format on
 
 constexpr unsigned char embedded[]{
 #if defined(AIMCPP_USE_EMBED)
@@ -36,19 +43,19 @@ static_assert(std::ranges::equal(embedded, expected));
 #endif
 
 constexpr unsigned char decorated[]{
-#embed AIMCPP_EMBED_RESOURCE limit(3) prefix(0x00, ) suffix(, 0xff)
+#embed AIMCPP_EMBED_RESOURCE limit(3) prefix(0x00, ) suffix(, 0xFF)
 };
 
 constexpr unsigned char emptyAlternative[]{
-#embed AIMCPP_EMBED_EMPTY prefix(0x11, ) suffix(, 0x22) if_empty(0x7f)
+#embed AIMCPP_EMBED_EMPTY prefix(0x11, ) suffix(, 0x22) if_empty(0x7F)
 };
 
 constexpr unsigned char zeroLimit[]{
 #embed AIMCPP_EMBED_RESOURCE limit(0) if_empty(0x42)
 };
 
-static_assert(std::ranges::equal(decorated, std::array{0x00, 0x41, 0x49, 0x4d, 0xff}));
-static_assert(std::ranges::equal(emptyAlternative, std::array{0x7f}));
+static_assert(std::ranges::equal(decorated, std::array{0x00, 0x41, 0x49, 0x4D, 0xFF}));
+static_assert(std::ranges::equal(emptyAlternative, std::array{0x7F}));
 static_assert(std::ranges::equal(zeroLimit, std::array{0x42}));
 #endif
 

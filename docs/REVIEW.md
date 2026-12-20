@@ -114,7 +114,7 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `GOV-001`–`GOV-010`: authority, tool limits, exceptions, context, handoffs, policy revision, evidence and evaluation are independently reviewed.
 - [ ] `FEAT-021`–`FEAT-025`: concurrency, PMR, numeric views, reflection and ABI contracts are verified where applicable.
 - [ ] `TST-011`: independent oracle, deterministic seeds, bounded negative/fuzz/mutation coverage where relevant.
-- [ ] `SYN-004`: Enumerations are scoped and every enumerator is PascalCase.
+- [ ] `SYN-004`: Scoped PascalCase enums preserve underlying type, identity and reserved ranges. Verify justified interop, unknown input, shift bounds, disjoint bits and typed flag operations.
 - [ ] `SYN-005`: Null pointers use `nullptr`.
 - [ ] `SYN-006`: No C-style cast was introduced.
 - [ ] `SYN-008`: Mandatory error/query results are annotated; optional
@@ -143,9 +143,11 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 
 ## Structured Source Layout
 
+- [ ] `SYN-017`, `SYN-025`, `SYN-033` — Check alias provenance, local alignment, literal type and case, octet width, table rows, byte order, extent and minimal guard scope.
+- [ ] `CST-003`, `CST-008`, `MDL-006` — Derive dependent values, separate operational policy and verify static relationships and runtime inputs.
 - [ ] `SYN-024`: One blank line separates independent declarations and logical groups; documentation remains attached.
 - [ ] `SYN-025`: Horizontal spacing is conventional; no compressed aliases or multiple statements on one line.
-- [ ] `SYN-026`: Nonempty types and function bodies are multiline; public parameters and long declarations are readable; short aliases, nested template lists, signatures, calls, captures, constraints and small initializers stay compact.
+- [ ] `SYN-026`: Short simple enums stay compact. Multiline enums use Allman braces, grouped columns, one entry per line and trailing commas. Nonempty classes, structs and function bodies are multiline; public parameters and long declarations are readable; short aliases, nested template lists, signatures, calls, captures, constraints and small initializers stay compact.
 - [ ] `SYN-027`: Global fragment, includes, module, imports and namespace are visually separated without altering dependency order.
 - [ ] `SYN-028`: English Doxygen accurately describes public contracts and stays attached; file metadata is factual.
 - [ ] `SYN-029`: Four spaces, no indentation tabs or trailing whitespace, consistent braces and sensible wrapping.
@@ -319,6 +321,9 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
 
 ## Errors, Ownership, And Platforms
 
+- [ ] `PERF-041` — Check metric units, cost, concurrency, snapshot/reset behavior, overload handling and disabled-path tests.
+- [ ] `ERR-005`, `RES-001` — Verify rollback on failure, exactly-once release, safe diagnostics and redaction without duplicate logging.
+- [ ] `PLT-003` — Verify shared backend semantics, capability selection, forced fallback and unsupported paths.
 - [ ] `ERR-001`: Recoverable failures use `std::expected` or an equivalent.
 - [ ] `ERR-004`: No error is swallowed or converted into fake success.
 - [ ] `RES-001`: Every acquired resource has deterministic RAII ownership.

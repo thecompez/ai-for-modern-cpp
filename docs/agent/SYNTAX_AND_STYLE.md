@@ -25,16 +25,15 @@ immediately legible to both humans and agents. Do not trade clarity for novelty.
 
 ## Enumerations And Switches
 
-Use scoped enumerations and PascalCase enumerators.
+Prefer scoped enumerations with PascalCase types and enumerators. Follow
+[SYN-004 and the layout guide](SOURCE_LAYOUT.md) for compact states,
+multiline values, masks and compatibility. Validate external input before
+dispatch. Handle unknown values safely unless the caller proves membership.
 
 **Correct**
 
 ```cpp
-enum class ErrorCode {
-    EmptyExpression,
-    InvalidToken,
-    DivisionByZero
-};
+enum class ErrorCode { EmptyExpression, InvalidToken, DivisionByZero };
 
 [[nodiscard]] std::string_view describeError(ErrorCode errorCode)
 {
@@ -47,7 +46,7 @@ enum class ErrorCode {
         return "Division by zero is not allowed.";
     }
 
-    std::unreachable();
+    return "Unknown error code.";
 }
 ```
 
@@ -339,7 +338,7 @@ meaningful grouping requires it. See the compact layout examples in
 
 ## Class And Source Structure
 
-Apply [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) (SYN-024–SYN-032) for mandatory
+Apply [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) (SYN-004, SYN-017, SYN-024–SYN-033) for mandatory
 vertical/horizontal spacing, declaration formatting, module sections, Doxygen
 and automated layout verification.
 

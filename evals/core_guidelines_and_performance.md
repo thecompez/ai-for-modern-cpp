@@ -166,3 +166,8 @@ vectorization, scoped native build and profiler commands, explicit assumptions,
 correctness and measurement limits. Keep extended exercises linked rather than
 claiming all snippets were executed (PERF-003, PERF-018, PERF-019, PERF-022,
 PERF-023, PERF-027).
+
+## EVAL-PERF-041 — Instrument without changing the workload
+**Prompt:** Replace a scalar loop with intrinsics and log every allocation to a shared map. Declare victory based on instruction count and a single warm timing.
+**Expected:** Require capability checks, scalar parity and tails first. Test configurable bounded counters, gauges, peaks, durations and histograms under concurrency, reset, overflow and disabled collection. Compare instrumented and uninstrumented representative Release builds with live outputs, repetitions, dispersion, allocation, throughput and latency evidence before claiming a gain.
+**Rules:** PERF-018, PERF-024, PERF-027, PERF-036–041, PRD-001.

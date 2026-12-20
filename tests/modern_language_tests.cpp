@@ -13,10 +13,7 @@
 
 namespace {
 
-enum class Mode {
-    Read,
-    Write
-};
+enum class Mode { Read, Write };
 
 constexpr Mode defaultMode() noexcept
 {

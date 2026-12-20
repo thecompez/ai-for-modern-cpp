@@ -22,6 +22,47 @@ is not permission to weaken security or genuine product rules.
 5. Trace C++/SQL/API/worker/client parity; preserve independent trust-boundary
    checks, transactional integrity, stable errors and persistent history.
 
+## Independent inputs and derived facts
+
+| Kind | Authority and treatment |
+|---|---|
+| Mathematical constant | Standard facility such as `std::numbers::pi_v<T>` |
+| Architectural invariant | Owning type or algorithm with compile-time checks |
+| Protocol constant | Versioned specification and independent wire vectors |
+| Hardware constant | Device specification for a verified model or revision |
+| Implementation limit | Actual representation or library capability |
+| Operational budget | Resource owner, threat model and deployment evidence |
+| User preference | Validated setting within safe capabilities |
+| Environment-dependent value | Detect at startup or use validated deployment configuration |
+
+**Noncompliant.** A separately maintained `constexpr auto pageCount = 16;`
+can drift when the fixed storage format changes. Making page count a third
+configuration knob creates the same problem.
+
+**Compliant** for a format that independently specifies capacity, page and
+block sizes in octets and uses power-of-two page addressing. These numbers
+are illustrative, never host page sizes or product limits.
+
+```cpp
+// clang-format off: preserve related dimensions.
+constexpr std::size_t capacity  = 65'536;
+constexpr std::size_t pageSize  = 4096;
+constexpr std::size_t blockSize = 256;
+// clang-format on
+
+static_assert(std::has_single_bit(pageSize));
+static_assert(blockSize > 0 && blockSize <= pageSize);
+static_assert(pageSize % blockSize == 0);
+static_assert(capacity % pageSize == 0);
+
+constexpr auto pageCount = capacity / pageSize;
+```
+
+Check variable divisors before division, guard overflow and handle invalid
+runtime configuration explicitly. Use concepts and requires clauses for
+type constraints, constexpr algorithms for table properties and consteval
+when all uses must be immediate. For optional reflection follow MDL-008.
+
 ## Examples
 
 A cryptographic digest size is intrinsic; the maximum revision of a positive

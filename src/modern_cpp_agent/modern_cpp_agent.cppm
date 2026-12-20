@@ -16,21 +16,12 @@ export namespace modern::cpp::agent {
 /**
  * @brief Describes the minimum modern C++ standard policy for a repository.
  */
-enum class StandardLevel {
-    Cpp20,
-    Cpp23,
-    Cpp26
-};
+enum class StandardLevel { Cpp20, Cpp23, Cpp26 };
 
 /**
  * @brief Describes a project verification phase.
  */
-enum class VerificationPhase {
-    Configure,
-    Build,
-    Test,
-    Review
-};
+enum class VerificationPhase { Configure, Build, Test, Review };
 
 /**
  * @brief Converts a standard level into a stable display string.

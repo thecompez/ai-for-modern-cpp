@@ -22,6 +22,13 @@ are examples of possible boundaries, not mandatory names or layers. Do not
 create one-member wrappers solely for grouping; a strong value wrapper can
 still be justified where it prevents substituting the wrong kind of value.
 
+For example, keep immutable configuration separate from mutable worker
+state. Protect the queue and its stop condition together. Snapshot task and
+failure statistics under the same lock if readers need a consistent pair.
+Independent diagnostics may use separate sampling (PERF-041). Declare the
+worker after everything it borrows so shutdown precedes destruction.
+A simple counter needs no nested State or Statistics type.
+
 Present public aliases/constants, construction, operations and observers
 before protected extension points and private types, helpers and storage.
 Do not reorder members solely to satisfy this visual organization when the

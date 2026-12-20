@@ -15,7 +15,7 @@ using Kernel = decltype(&simd_reference::vectorAdd);
 
 [[nodiscard]] bool verify(Kernel kernel, std::size_t count)
 {
-    constexpr Element sentinel = 0xdeadbeefU;
+    constexpr Element sentinel = 0xDEAD'BEEFU;
     std::mt19937 random{42};
     std::vector<Element> a(count + 2);
     std::vector<Element> b(count + 2);

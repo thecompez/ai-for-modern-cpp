@@ -1,6 +1,6 @@
 # Resource embedding reference
 
-The tracked resource.bin contains ASCII plus NUL, 0xff and 0x80. Its exact
+The tracked resource.bin contains ASCII plus NUL, 0xFF and 0x80. Its exact
 bytes are verified at compile time and runtime. A generated empty resource
 and an explicitly missing path test detection; limit, prefix, suffix and
 if_empty are checked by compile-time oracles.

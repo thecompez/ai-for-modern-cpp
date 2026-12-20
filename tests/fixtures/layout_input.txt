@@ -95,7 +95,8 @@ public:
     const ByteSource& source, const RowSink& sink, Format format, TableLimits limits = {});
 
 // clang-format off: preserve byte-table rows.
-constexpr std::array<std::uint8_t, 32> sampleScanline{
+constexpr std::array<std::uint8_t, 32> sampleScanline
+{
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
     0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F,
     0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
@@ -104,3 +105,38 @@ constexpr std::array<std::uint8_t, 32> sampleScanline{
 // clang-format on
 
 constexpr std::array<std::uint8_t, 3> rgbPixel{0x0A, 0x3B, 0x7F};
+
+/*! @brief State of the worker. */
+enum class Status {
+    Idle,
+    Running,
+    Stopped
+};
+
+// clang-format off: preserve Allman layout and local columns.
+/*! @brief Wire values. */
+enum class Opcode : std::uint16_t
+{
+    Connect    = 0x0001,
+    Disconnect = 0x0002,
+
+    Read  = 0x0010,
+    Write = 0x0011,
+};
+// clang-format on
+
+// clang-format off: preserve related aliases.
+using I8  = std::int8_t;
+using I16 = std::int16_t;
+// clang-format on
+
+// clang-format off: preserve size columns.
+constexpr auto pageSize  = 4096;
+constexpr auto blockSize = 256;
+// clang-format on
+
+void update()
+{
+    size=nextSize();
+    ready=canStart();
+}

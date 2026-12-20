@@ -36,7 +36,9 @@
 - **PRD-001** — Define observable service/product health, structured redacted
   logs, bounded metrics and traces; define meaningful SLIs/SLOs where relevant,
   alerting and failure drills. Telemetry must not expose secrets or unbounded
-  label cardinality or block critical paths.
+  label cardinality or block critical paths. Define collection, access,
+  sampling and retention boundaries, including restricted crash diagnostics.
+  Keep metrics independent of recovery logic (ERR-005, PERF-041).
 - **PRD-002** — External APIs specify schema/version compatibility, authn/authz,
   limits, errors, cancellation, deadlines, idempotency and contract tests.
   Apply CST-001–010: request admission and resource budgets are not product

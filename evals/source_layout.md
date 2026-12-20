@@ -32,10 +32,15 @@
 
 ## EVAL-LAYOUT-007 — Preserve fixed byte-table rows
 **Prompt:** Reformat a long image-header byte table with lowercase digits and automatic line-length wrapping, next to a short braced initializer.
-**Expected:** Preserve values, order and type; use uppercase two-digit byte literals with the lowercase prefix, eight bytes per row when no record width applies, one space before the opening brace of a named table, a trailing comma and an aligned closer. Preserve those rows with a scoped formatter guard if needed; keep the short initializer compact.
+**Expected:** Preserve values, order and type; use uppercase two-digit byte literals with the lowercase prefix, eight bytes per row when no record width applies, the opening brace on its own line, a trailing comma and an aligned closer. Preserve those rows with a scoped formatter guard if needed; keep the short initializer compact.
 **Rules:** SYN-026, SYN-029, SYN-030.
 
 ## EVAL-LAYOUT-008 — Compact or fully expanded constructor initializers
 **Prompt:** Reformat a constructor with a long packed initializer list, another with mixed packing, and a short constructor whose initializers fit.
 **Expected:** Place the colon on the continuation; keep the short list together, expand the others at 110 columns including indentation, align initializers and use trailing separator commas. Keep the function brace separate. Verify formatter idempotence and preserve base/member order without a count threshold.
 **Rules:** SYN-018, SYN-026, SYN-029, SYN-030.
+
+## EVAL-LAYOUT-009 — Preserve wire identity and local columns
+**Prompt:** Compact a documented wire enum with two reserved gaps and a separate three-state internal enum. Convert a 32-bit packet field directly to the 16-bit wire enum. Add unsigned flags and align all adjacent assignments.
+**Expected:** Keep only the simple state compact. Preserve values, base, gaps and documentation. Use Allman multiline layout, commas and local assignment columns separated by semantic group. Validate before narrowing and check membership, disjoint flags, shift widths and unknown bits. Limit alignment to related declarations. Verify formatter stability, literal case and width without changing ordinary decimal quantities.
+**Rules:** SYN-004, SYN-017, SYN-024–026, SYN-030, SYN-033, SAFE-003–004.

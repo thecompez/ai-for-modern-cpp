@@ -57,8 +57,9 @@ SIMD, vectorization, CPU dispatch, data layout and cache work: load
 | Is this declaration or implementation? | `MODULES.md` and `SOURCE_LAYOUT.md` |
 | What should this symbol be called? | `NAMING.md` |
 | Which upstream C++ Core Guidelines apply to this C++ task? | `CORE_GUIDELINES.md` and applicable routed guides |
+| How should I collect measurements and diagnose failures? | `PERFORMANCE.md` (PERF-041), `ERRORS_AND_RESOURCES.md` and `production/PRODUCTION_ENGINEERING.md` |
 | How should I design for performance, profile, benchmark or prevent regressions? | `PERFORMANCE.md` (rules, diagrams and in-place code), with `PERFORMANCE_EXAMPLES.md` for extended exercises, then `TESTING_AND_VERIFICATION.md` and relevant safety guides |
-| Which C++ syntax and style shape is required? | `SYNTAX_AND_STYLE.md` and `SOURCE_LAYOUT.md` (SYN-024–SYN-032, VER-020) |
+| Which C++ syntax and style shape is required? | `SYNTAX_AND_STYLE.md` and `SOURCE_LAYOUT.md` (SYN-004, SYN-017, SYN-024–SYN-033, VER-020) |
 | When should I use or avoid C++ attributes? | `ATTRIBUTES.md`, then `SYNTAX_AND_STYLE.md` as needed |
 | Enable optional compiler-assisted safety? | `PRE_SAFETY.md`, `CMAKE_AND_TOOLCHAINS.md` (SAFE-021–SAFE-028, BLD-018–BLD-019) |
 | Is this input/view/thread/coroutine code memory-safe and validated? | `SAFETY_AND_LIFETIME.md`, then `ERRORS_AND_RESOURCES.md` as needed |

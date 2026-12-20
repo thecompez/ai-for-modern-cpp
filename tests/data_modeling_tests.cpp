@@ -7,11 +7,7 @@
 
 namespace {
 
-enum class Relation {
-    Unspecified,
-    Table,
-    View
-};
+enum class Relation { Unspecified, Table, View };
 
 struct SchemaVersion final {
     std::uint32_t value{};
@@ -88,9 +84,7 @@ static_assert(!valid(unspecifiedRelation));
 static_assert(!valid(zeroVersion));
 static_assert(valid(latestOnly));
 
-enum class VersionError {
-    Zero
-};
+enum class VersionError { Zero };
 
 class PositiveVersion final {
 public:

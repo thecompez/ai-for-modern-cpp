@@ -106,8 +106,16 @@ Modern syntax is a correctness and readability contract, not optional polish.
   initializers SHOULD establish safe object state.
 - **SYN-003** — Use `const`, `constexpr`, `consteval`, and `constinit` whenever
   their guarantees accurately express the intended lifetime and mutability.
-- **SYN-004** — Enumerations MUST use `enum class`; enumerator cases MUST follow
-  `NAM-003`, including in every `switch` label.
+- **SYN-004** — Prefer `enum class` with PascalCase types and enumerators
+  (NAM-003), including in switch labels. Justify unscoped interop at its
+  boundary. Choose underlying types for domain range, storage, ABI and
+  interoperability (FEAT-034–035). Leave ordinary internal states implicit.
+  Pin stable external values and preserve reserved ranges. Changes to
+  established representations or identities require compatibility analysis.
+  Validate range before narrowing and membership or allowed bits before
+  accepting external values (SAFE-003–004). Provide type-safe flag operations.
+  Independent flags MUST use disjoint bits and unsigned shifts within both
+  promoted and destination widths. Name composites separately.
 - **SYN-005** — Use `nullptr`, never `NULL` or integer zero as a null pointer.
 - **SYN-006** — C-style and functional-style casts are forbidden; use the
   narrowest named C++ cast and justify `reinterpret_cast`.
@@ -159,7 +167,9 @@ Modern syntax is a correctness and readability contract, not optional polish.
   and destruction order, source compatibility and ABI take precedence over
   visual grouping (SYN-018, MDL-003, MDL-005, MDL-007).
 - **SYN-017** — Use `using` aliases instead of `typedef` for project-owned type
-  aliases.
+  aliases. Custom primitive aliases are optional. Document namespace
+  ownership, meaning, representation guarantees and portability requirements.
+  Prefer standard names and keep distinct domain types distinct (MDL-004).
 - **SYN-018** — Constructor initializer lists MUST follow C++ initialization
   order: virtual bases first where initialized by the most-derived constructor,
   then direct bases in base-specifier order, then data members in declaration
@@ -180,16 +190,24 @@ Modern syntax is a correctness and readability contract, not optional polish.
   compatibility boundary requires an explicit local justification.
 - **SYN-024** — Independent namespace-scope declarations and definitions MUST
   be separated by exactly one blank line, including their attached Doxygen
-  blocks. Keep related members and contiguous imports/includes together; use
-  one blank line between logical member groups. Contiguous assertions for the
+  blocks. Keep related aliases, constants, members and contiguous imports/includes
+  together. Use one blank line between logical member groups. Contiguous assertions for the
   same contract may form one group. Do not insert blank lines
   between a documentation block, template/attributes and its declaration.
 - **SYN-025** — Use conventional horizontal spacing: around binary and
   assignment operators, after commas, and between keywords and control-flow
   parentheses. Keep reference/pointer declarators attached to their type;
   never minify statements or alias declarations.
-- **SYN-026** — Nonempty classes, structs, enums and function bodies MUST use
-  multiline blocks, with one member or enumerator per line. Empty marker
+  Vertically align assignment signs within contiguous semantic groups of
+  explicit enumerators, aliases, constants, register definitions and protocol
+  identifiers. Align corresponding columns of structured lookup and binary
+  tables. Use minimal padding. Stop at blank lines, scope/function boundaries
+  and unrelated declarations. Never align unrelated assignments.
+- **SYN-026** — Nonempty classes, structs and function bodies MUST use
+  multiline blocks, with one member per line. Keep short simple enums compact.
+  For multiline enums put the opening brace alone on the next line (Allman),
+  exactly one enumerator per line with a trailing comma on every entry, and
+  a blank line between semantic groups. Preserve attached Doxygen. Empty marker
   types may remain compact. Wrap long aliases, signatures and parameter lists
   at logical boundaries; name public API parameters where meaningful. Use `f()`
   for an empty C++ parameter list, not `f(void)` (Core Guidelines NL.25).
@@ -212,13 +230,13 @@ Modern syntax is a correctness and readability contract, not optional polish.
   the ends of the preceding lines. Never mix packing on multiline lists or
   use a member-count threshold. Keep the function-body brace on its own line
   and preserve initialization order (SYN-018, SYN-029).
-  Long fixed byte tables MUST use multiline rows matching their record width
-  (eight bytes by default, with a possibly shorter final row), one level of
-  indentation, a trailing comma and an aligned closing brace. Put one space
-  before the opening brace of a named multiline byte table. Write byte
-  literals as `0x` followed by two uppercase hex digits; preserve values,
-  order and type. Keep short initializers compact. If the formatter cannot
-  preserve row grouping, limit the exception to the affected table.
+  Structured binary and lookup tables override compact-first. Put the opening
+  brace on its own line. Indent rows one level, separate semantic groups,
+  use trailing commas and align the closer with the declaration. Use eight
+  bytes per row (a final partial row is allowed) unless a documented record
+  width fits better. Preserve element types, order, values and extent.
+  Document byte order where applicable and verify size at compile time when
+  meaningful (SYN-033, SAFE-004).
 - **SYN-027** — Separate the file documentation, global module fragment,
   includes, named module declaration, imports and namespace by one blank line
   when present. Preserve correct module grammar and dependency order;
@@ -229,7 +247,7 @@ Modern syntax is a correctness and readability contract, not optional polish.
   factual file-header authorship, dates and licensing; never invent metadata.
 - **SYN-029** — Use four-space indentation, no indentation tabs, no trailing
   whitespace, attached class/namespace/control braces and a separate opening
-  brace for multiline function definitions. Aim for 110 columns, including
+  brace for multiline functions and multiline enums. Aim for 110 columns, including
   indentation; the default formatter envelope is 150 columns, not a mandate
   to fill the line. A readable signature or call that fits the envelope stays
   together. Wrap at semantic boundaries when complexity or readability calls
@@ -265,6 +283,12 @@ Modern syntax is a correctness and readability contract, not optional polish.
   are permitted. Do not restate syntax; no duplicate API documentation in implementation units
   or import-only compatibility headers. Review new/changed documentation with
   the corresponding code; formatting alone is not evidence of completeness.
+- **SYN-033** — Use decimal for ordinary quantities, hexadecimal for registers,
+  masks, binary identifiers and protocol fields, and binary for meaningful bit
+  patterns. Use lowercase `0x` and `0b`, uppercase hex digits and meaningful
+  digit separators. Match hex width within each fixed-width contract, with
+  two digits per represented octet. Never change the base for decoration.
+  Preserve literal type, suffix, value and arithmetic behavior (FEAT-034–038).
 
 Correct:
 
@@ -389,7 +413,9 @@ See `docs/agent/API_DESIGN.md`.
   wire/storage sentinels at compatibility boundaries only when required. Keep
   simple classes flat. Group state, configuration, dependencies and resources
   only around a coherent invariant, lifecycle, access pattern or ownership
-  boundary. State reset, snapshot, replacement and serialization MUST preserve
+  boundary. Consider responsibility, mutability and synchronization when
+  separating statistics or diagnostics. Never nest to reduce member count.
+  State reset, snapshot, replacement and serialization MUST preserve
   lifecycle, concurrency, ownership and representation contracts. Synchronize
   the whole compound invariant; aggregate grouping or separate atomics do not
   provide transactional updates.
@@ -407,6 +433,9 @@ See `docs/agent/API_DESIGN.md`.
   allocation or indirection solely to organize members.
 - **MDL-006** — Use `constexpr`, `consteval`, `static_assert`, type traits and
   meaningful concepts to enforce actual compile-time architectural contracts.
+  Prefer requires clauses and standard constexpr algorithms for statically
+  knowable constraints. Keep portable alternatives for supported targets
+  lacking selected facilities (MDL-008).
   Assert aggregate status, layout, triviality or move guarantees only when a
   consumer depends on them. Validate constant metadata values separately and
   validate untrusted runtime inputs at their boundary; do not mistake a type
@@ -416,8 +445,10 @@ See `docs/agent/API_DESIGN.md`.
   a layout/performance improvement. Trivially copyable or standard-layout
   types are not inherently portable serialized formats or stable ABI; never
   serialize borrowed pointers or raw object representations as portable data.
-  ABI-sensitive reordering, packing, alignment and hot/cold splits MUST have
-  target and workload evidence. Use PImpl or opaque handles only for a real
+  Review compatibility before changing public or ABI-sensitive member
+  order. Arbitrary packing, padding, alignment and assumed cache-line sizes
+  are forbidden. ABI-sensitive reordering, packing, alignment and hot/cold
+  splits MUST have target and workload evidence. Use PImpl or opaque handles only for a real
   hiding or binary-boundary requirement; measure costs and verify the consumer
   contract. C++ Modules alone do not guarantee ABI stability.
 - **MDL-008** — Use C++26 reflection for metadata or structural validation only
@@ -442,7 +473,16 @@ See `docs/agent/DATA_MODELING.md`.
   reduced to an unexplained `bool`.
 - **ERR-005** — Logging and continuing is allowed only when continuation is
   demonstrably safe.
+  Distinguish domain rejection and recoverable operational failure from a
+  programmer contract violation. Assertions cannot validate runtime input.
+  Report actionable context once at the responsible boundary. Separate error
+  propagation from logs, traces, metrics, telemetry and crash reporting
+  (CST-010, PRD-001). Bound costs and redact sensitive data.
 - **RES-001** — Every acquired resource MUST have deterministic RAII ownership.
+  Prefer values, standard smart pointers and dedicated wrappers for reusable
+  ownership. Acquire exception-safely and release exactly once without throwing.
+  A verified scope guard may handle local rollback. Prohibit ambiguous ownership
+  and unnecessary manual lifetime management (MDL-005, SAFE).
 - **RES-002** — Raw owning pointers and scattered manual cleanup are forbidden.
 - **RES-003** — `new` and `delete` MAY appear only inside an isolated low-level
   ownership abstraction with tests and justification.
@@ -470,8 +510,10 @@ capabilities. These rules complement, not weaken, SAFE, RES, DB, ARC and PERF.
   typical counts and convenient tests are not sufficient. Mark unqualified
   operational defaults as provisional, define their scope and review trigger;
   never present them as measured or permanent product ceilings.
-- **CST-003** — Derive values from authoritative types, formats, input extents
-  or existing contracts where possible; use checked size arithmetic and
+- **CST-003** — Maintain one authority per independent value. Dependent values
+  MUST be derived from authoritative types, formats, input extents or
+  contracts when possible. Never maintain a parallel literal for a derived
+  value. Verify relationships under MDL-006 and SAFE-003. Use checked size arithmetic and
   `std::numeric_limits` for the actual shared representation. Preserve genuine
   constants in the narrowest useful scope; do not create symbolic names for
   self-evident literals solely to satisfy a style rule.
@@ -495,8 +537,11 @@ capabilities. These rules complement, not weaken, SAFE, RES, DB, ARC and PERF.
   reuse existing policies and distinguish unrelated limits. Avoid duplicate
   literals, global limits dumping grounds and unnecessary public dependencies.
   Independent trust-boundary enforcement is required where appropriate.
-- **CST-008** — Configure only genuine deployment/customer variability through
-  validated existing configuration ownership and safe defaults. Keep stable
+- **CST-008** — Keep immutable mathematical, architectural, protocol and hardware
+  invariants out of configuration. Detect variable hardware capabilities.
+  Separate implementation limits from operational budgets. Never hardcode
+  deployment policy into domain logic. Configure only genuine deployment or
+  customer variability through existing validated settings and safe defaults. Keep stable
   internal constants private; never expose arbitrary tuning knobs or allow
   untrusted configuration to bypass required security controls.
 - **CST-009** — Trace changes through C++ domain/application contracts, SQL
@@ -824,16 +869,16 @@ Performance is an architectural concern, not an excuse to violate correctness.
 For performance-sensitive work, agents MUST assess applicable rules below;
 techniques are conditional on the workload, not mandatory implementations.
 
-- **PERF-009** — Data-oriented architecture: Evaluate AoS, SoA, AoSoA, hot/cold splitting and dense or indexed storage according to actual access patterns; preserve ownership, alignment and ABI.
+- **PERF-009** — Data-oriented architecture: Evaluate AoS, SoA, AoSoA, hot/cold splitting and dense or indexed storage according to actual access patterns. Require workload evidence before specializing. Preserve ownership, alignment, ABI and maintainability.
 - **PERF-010** — Minimum work: Eliminate redundant work before tuning instructions: repeated parsing, sorting, traversal, recomputation and avoidable materialization. Consider incremental updates, lazy evaluation, caching and early exits.
 - **PERF-011** — Algorithm and representation: Compare asymptotic, amortized and worst-case cost and actual input distributions before choosing algorithms or containers.
 - **PERF-012** — Cache and data movement: Minimize unnecessary traffic, pointer chasing and working-set size; consider traversal order, tiling, fusion, reuse and hot/cold splitting.
-- **PERF-013** — Allocation architecture: Evaluate allocation count, size distribution and lifetime; consider reserve, small buffers, pools, slabs, arenas, bump allocation and standard polymorphic memory resources.
+- **PERF-013** — Allocation architecture: Evaluate allocation frequency, size distribution, lifetime, fragmentation, contiguous storage and allocator choice; consider reserve, small buffers, pools, slabs, arenas, bump allocation and standard polymorphic memory resources.
 - **PERF-014** — Compile-time specialization: Move suitable invariant computation and type-based decisions to compile time; consider constexpr, consteval, constrained templates and if constexpr.
 - **PERF-015** — Zero-overhead abstractions: Evaluate dispatch, indirection, allocation and temporary objects in critical paths; prefer abstractions that permit useful optimization without weakening contracts.
 - **PERF-016** — Zero-copy pipelines: Avoid unnecessary copies using explicit ownership transfer, borrowing, views, copy elision, scatter/gather and shared buffers when valid.
 - **PERF-017** — Hot-path prioritization: Use measured execution frequency and cost to prioritize critical paths and distinguish local improvements from end-to-end impact.
-- **PERF-018** — Vectorization: Investigate compiler auto-vectorization first; consider portable SIMD, then ISA-specific intrinsics or assembly only when justified.
+- **PERF-018** — Vectorization: Start with correct portable code, then optimize and check auto-vectorization, then supported standard SIMD, then justified intrinsics. Assembly requires demonstrated necessity (FEAT-017).
 - **PERF-019** — Microarchitecture: Evaluate branch prediction, dependency chains, instruction-level and memory-level parallelism, loop transformations and execution resource pressure.
 - **PERF-020** — Concurrency and coherence: Design around ownership, bounded parallelism, contention and cache coherence; consider sharding, batching, work stealing, SPSC/MPSC queues and false sharing.
 - **PERF-021** — Hardware and topology: Evaluate ISA, cache geometry, heterogeneous cores, SMT, NUMA placement, affinity and memory topology for actual deployment targets.
@@ -842,7 +887,13 @@ techniques are conditional on the workload, not mandatory implementations.
 - **PERF-024** — Regression budgets: Define workload-specific performance budgets and regression gates for critical paths; preserve latency, throughput, memory, allocation and other relevant metrics.
 - **PERF-025** — Safety and correctness: Never trade defined behavior, lifetime, bounds, synchronization, security checks or required numerical semantics for performance.
 - **PERF-026** — Hardware ceilings: For critical kernels estimate applicable empirical or theoretical ceilings and identify distance to the bottleneck limit; do not claim universal optimality.
-- **PERF-027** — Scientific benchmarking: Require equivalent semantics and representative optimized baseline/candidate workloads before asserting speedups; retain reproducible commands and raw or summarized samples.
+- **PERF-027** — Scientific benchmarking: Verify correctness and semantic equivalence
+  first. Compare representative release-mode baseline and candidate builds.
+  Record revisions, commands, compiler, library, flags, hardware, workload,
+  warm-up policy, repetitions, variance, samples and regression criteria.
+  Prevent dead-code elimination. Report relevant allocations, latency and
+  throughput. Smaller types, shorter source, SIMD, custom allocators, branch
+  removal, alignment or compiler-specific tuning alone prove no speedup.
 - **PERF-028** — Kernel and asynchronous I/O: Evaluate syscall batching, event-driven I/O, scatter/gather, memory mapping, network round trips, OS scheduling and specialized kernel interfaces when relevant.
 - **PERF-029** — GPU and heterogeneous compute: Consider accelerators only when workload parallelism and data reuse justify offload; account for transfers, synchronization, dispatch and device memory.
 - **PERF-030** — Energy efficiency: Evaluate energy per unit of useful work, power and thermal limits where product requirements or workload warrant it.
@@ -853,10 +904,21 @@ techniques are conditional on the workload, not mandatory implementations.
 - **PERF-035** — Continuous optimization and portability: For explicit performance work iterate baseline, profile, hypothesis, scoped change, correctness verification and comparable measurements until the target is met, gains saturate or a stated resource/verification constraint is reached.
 
 - **PERF-036** — For measured data-parallel hot paths prefer optimized scalar source/auto-vectorization before explicit C++26 SIMD. Use current std::simd API; require advertised feature macro and exact compile/link and runtime probes, never fake conformance. Explicit preview experiments stay opt-in, scoped and reported.
-- **PERF-037** — Keep target-dependent SIMD types and instructions behind stable module/platform boundaries. Verify CPU and OS capabilities, compile variants separately when required, preserve portable fallback and test deployment ISA/ABI. Native vector width is not runtime dispatch.
+- **PERF-037** — Keep target-dependent SIMD types and instructions behind stable
+  module or platform boundaries. Never infer ISA availability solely from
+  an OS or architecture name. Verify CPU features and OS support on each
+  target, including x86-64 and ARM64 where applicable. Compile variants
+  separately when required. Dispatch safely, retain the scalar fallback and
+  test deployment ISA and ABI. Native vector width is not runtime dispatch.
 - **PERF-038** — Prove live extents, overlap contract, element/over-alignment, tail and inactive-lane behavior. Choose AoS/SoA/AoSoA and cache strategy from observed access patterns; no unsafe reinterpretation or speculative alignment assumptions.
 - **PERF-039** — Preserve integer overflow/shift and floating-point semantics, masking, reduction order/identity, conversions, NaN and signed zero as required by the domain. Validate gather/scatter indices and write conflicts; never weaken security, financial or reproducibility contracts.
 - **PERF-040** — Compare scalar baseline, normal optimized source and explicit SIMD under equivalent conditions; verify each against a correctness oracle including tails, misalignment, exact aliasing where permitted and edge values. Record target, flags, raw/summarized samples and limits; unsupported or failing operations remain NOT VERIFIED.
+- **PERF-041** — Internal performance instrumentation MUST be configurable,
+  low-overhead, independently testable and safe under concurrent use.
+  Document units, scope, aggregation, reset, overflow and sampling behavior.
+  Distinguish cumulative counters, gauges, high-water marks, histograms and
+  durations. Bound storage and cardinality. Avoid unconditional expensive
+  work on hot paths. Verify disabled cost and enabled overhead (PRD-001).
 
 For SIMD, data layout, CPU dispatch and vectorization, read
 `docs/agent/performance/SIMD.md` and the relevant linked specialized guides.

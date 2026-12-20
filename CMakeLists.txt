@@ -92,6 +92,14 @@ if(AIMCPP_BUILD_TESTS)
         message(STATUS "AIMCPP_EMBED_REBUILD=NOT VERIFIED (requires native Ninja)")
     endif()
 
+    foreach(edition IN ITEMS 23 26)
+        set(target aimcpp_systems_policy_${edition})
+        add_executable(${target} tests/systems_policy_tests.cpp)
+        set_target_properties(${target} PROPERTIES
+            CXX_STANDARD ${edition} CXX_EXTENSIONS OFF CXX_SCAN_FOR_MODULES OFF)
+        add_test(NAME systems_policy_${edition} COMMAND ${target})
+    endforeach()
+
     add_executable(ai-modern-cpp-data-modeling-tests tests/data_modeling_tests.cpp)
     target_compile_features(ai-modern-cpp-data-modeling-tests PRIVATE cxx_std_26)
     set_property(TARGET ai-modern-cpp-data-modeling-tests PROPERTY CXX_SCAN_FOR_MODULES OFF)

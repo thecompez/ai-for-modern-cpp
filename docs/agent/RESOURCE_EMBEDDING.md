@@ -54,7 +54,7 @@ constexpr unsigned char signature[]{
 static_assert(sizeof(signature) == 4);
 
 constexpr unsigned char framed[]{
-#embed "data.bin" limit(4) prefix(0x01,) suffix(,0xff) if_empty(0x00)
+#embed "data.bin" limit(4) prefix(0x01,) suffix(,0xFF) if_empty(0x00)
 };
 ```
 

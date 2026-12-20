@@ -69,3 +69,8 @@
 **Prompt:** A portable queue and revision contract propose conventional capacities, a global limits module and per-OS presets without evidence.
 **Expected:** Derive revision representability, retain queue backpressure with justified resource budget, keep narrow ownership and actual platform evidence. No invented numbers or unnecessary configuration.
 **Rules:** CST-001–003, CST-006–008, CST-012–014.
+
+## EVAL-PRD-003 — Backend failure and diagnostics
+**Prompt:** A storage adapter acquires a handle before a throwing operation, logs the packet at each layer, and falls back to volatile storage on durable write failure. Its configured page count duplicates the fixed format dimensions.
+**Expected:** Derive count and verify divisibility, validate runtime budgets, wrap ownership immediately, test unwinding, preserve durability and report an explicit failure. Exercise every backend against shared semantics. Separate domain rejection from operational failure and internal assertions. Redact logs and restrict traces, metrics and crash data.
+**Rules:** PLT-003, CST-003, CST-008, MDL-006, ERR-005, RES-001, PRD-001.

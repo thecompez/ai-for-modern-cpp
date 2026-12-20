@@ -269,6 +269,9 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
         while (start > 0 && (trim(original[start - 1]).starts_with("///") || trim(original[start - 1]).starts_with("//!"))) {
             --start;
         }
+        if (start > 0 && trim(original[start - 1]).starts_with("// clang-format off:")) {
+            --start;
+        }
         if (start > 0 && !trim(original[start - 1]).empty()) {
             report(start, rule, "expected blank line before independent declaration");
         }
@@ -290,18 +293,21 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
             }
         }
     }
-    enum class Kind {
-        Other,
-        Module,
-        Include,
-        Import,
-        Namespace
-    };
+    enum class Kind { Other, Module, Include, Import, Namespace };
     static const std::regex module{R"((export\s+)?module(\s+[^;]+)?\s*;)"};
     static const std::regex imports{R"((export\s+)?import\s+.*;)"};
     static const std::regex includes{R"(#\s*include\b.*)"};
     static const std::regex namespc{R"((export\s+)?(inline\s+)?namespace\b[^;{]*\{.*)"};
+    static const std::regex enumHeader{R"((?:export\s+)?enum\s+class\s+\w+(?:\s*:\s*[\w: ]+)?\s*(?:\{[^}]*)?)"};
+    static const std::regex alias{R"((?:export\s+)?using\s+\w+\s*=.*;)"};
+    static const std::regex constant{R"((?:(?:export|inline|static)\s+)*(?:constexpr|const)\s+[^();=]+\s*=.*;)"};
+    static const std::regex literalCase{R"(\b(?:0X[[:xdigit:]]|0B[01]|0x[0-9A-F']*[a-f]))"};
+    const auto related = [](string_view left, string_view right) {
+        return (matches(left, alias) && matches(right, alias)) || (matches(left, constant) && matches(right, constant));
+    };
     std::vector<bool> scope;
+    bool inEnum{};
+    auto assignmentColumn = string_view::npos;
     auto previous = Kind::Other;
     bool previousEnd{}, previousAssertion{};
     for (std::size_t i = 0; i < original.size(); ++i) {
@@ -322,6 +328,30 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
         if (current.empty()) {
             continue;
         }
+        if (std::regex_search(current.begin(), current.end(), literalCase)) {
+            report(i, "SYN-033", "use lowercase base prefixes and uppercase hexadecimal digits");
+        }
+        // Restrict entry checks to ordinary enumerators. Complex expressions need semantic review.
+        if (inEnum) {
+            if (current.starts_with("}") || current.find_first_of("#({[") != string_view::npos) {
+                inEnum = false;
+            } else {
+                const auto comma = current.find(',');
+                if (!current.ends_with(",") || (comma != current.size() - 1 && current.find('>') == string_view::npos)) {
+                    report(i, "SYN-026", "use one enumerator per line with a trailing comma");
+                }
+                const auto column = code[i].find('=');
+                if (column != string_view::npos && assignmentColumn != string_view::npos && !trim(code[i - 1]).empty() && column != assignmentColumn) {
+                    report(i, "SYN-025", "align explicit enumerator assignments within each group");
+                }
+                assignmentColumn = column;
+            }
+        } else if (current == "{" && i > 0 && matches(trim(code[i - 1]), enumHeader)) {
+            inEnum = true;
+            assignmentColumn = string_view::npos;
+        } else if (current.find('{') != string_view::npos && matches(current, enumHeader)) {
+            report(i, "SYN-026", "place the multiline enum brace on its own line");
+        }
         const auto kind = matches(current, module)     ? Kind::Module
                           : matches(current, includes) ? Kind::Include
                           : matches(current, imports)  ? Kind::Import
@@ -338,7 +368,13 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
                 gap(i, "SYN-024");
             } else if (previousEnd && !current.starts_with("}") && !current.starts_with(";") && !current.starts_with("#") &&
                        !(previousAssertion && current.starts_with("static_assert("))) {
-                gap(i, "SYN-024");
+                if (i > 0 && related(trim(code[i - 1]), current)) {
+                    if (code[i - 1].find('=') != code[i].find('=')) {
+                        report(i, "SYN-025", "align related declarations or separate independent groups");
+                    }
+                } else {
+                    gap(i, "SYN-024");
+                }
             }
         }
         bool namespaceOpen = kind == Kind::Namespace;
@@ -384,6 +420,21 @@ void selfTest()
             throw std::runtime_error("Source audit regression failed");
         }
     };
+    require(layoutErrors("enum class State { Idle, Busy };\n").empty());
+    require(layoutErrors("enum class Op\n{\n    A    = 0x0A,\n    Long = 0x0B,\n\n    B = 0x10,\n};\n").empty());
+    require(!layoutErrors("enum class Op {\n    A,\n};\n").empty());
+    require(!layoutErrors("enum class Op\n{\n    A, B,\n};\n").empty());
+    require(!layoutErrors("enum class Op\n{\n    A\n};\n").empty());
+    require(!layoutErrors("enum class Op\n{\n    A = 1,\n    Long = 2,\n};\n").empty());
+    require(layoutErrors("using I8  = signed char;\nusing I16 = short;\n\nconstexpr int a  = 1;\nconstexpr int bb = 2;\n").empty());
+    require(!layoutErrors("using I8 = signed char;\nusing I16 = short;\n").empty());
+    require(!layoutErrors("constexpr int a = 1;\nconstexpr int bb = 2;\n").empty());
+    require(!layoutErrors("auto value = 0xAA'bb;\n").empty());
+    require(!layoutErrors("enum class Op\n{\n    A = 1U << 0, B = 1U << 1,\n};\n").empty());
+    require(layoutErrors("using A = int;\n\n// clang-format off: group\nusing B = int;\n// clang-format on\n").empty());
+    require(!layoutErrors("auto value = 0B10;\n").empty());
+    require(!layoutErrors("auto value = 0XAA;\n").empty());
+    require(layoutErrors("auto value = 0xAA'BB; // 0xab\n\nconst char* s = \"0B00\";\n").empty());
     require(layoutErrors("module;\n\n#include <x>\n\nexport module test;\n\nimport other;\n\n"
                          "export namespace test {\n\nstruct A {};\n\nusing B = A;\n\n}\n")
                 .empty());

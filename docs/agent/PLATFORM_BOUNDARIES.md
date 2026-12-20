@@ -17,6 +17,23 @@ src/project/
 The module interface expresses stable project concepts. Each implementation
 unit translates those concepts to one platform.
 
+## Backend contracts (PLT-003)
+
+Keep vendor types in implementation units. Specify results, errors,
+ownership, ordering, cancellation, concurrency and capability limits in
+domain terms. Run the same conformance cases against each backend, including
+unsupported features, partial failure and cleanup. Examples include database
+transaction visibility, network partial writes and graphics device loss.
+A fallback must meet the contract, including durability and precision.
+
+For one fixed target select an implementation at build time. For a variable
+host probe actual capabilities before dispatch, inject the chosen dependency
+at composition when useful and keep dispatch outside inner loops. A factory
+or value adapter often suffices. Avoid parallel class hierarchies, virtual
+calls and per-operation platform branches without a concrete need.
+Test the portable path with optional capabilities disabled and verify
+specialized paths only on compatible targets.
+
 ## Macro Placement
 
 Allowed at a platform boundary:

@@ -126,11 +126,7 @@ carry a result.
 **Correct**
 
 ```cpp
-enum class ErrorCode {
-    EmptyExpression,
-    InvalidToken,
-    DivisionByZero
-};
+enum class ErrorCode { EmptyExpression, InvalidToken, DivisionByZero };
 
 class AppState final {
 private:

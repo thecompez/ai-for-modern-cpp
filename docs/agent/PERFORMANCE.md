@@ -1,6 +1,6 @@
 # Performance Engineering
 
-Canonical rules: PERF-001–PERF-035 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
+Canonical rules: PERF-001–PERF-041 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
 Upstream: [C++ Core Guidelines — Performance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines?#s-performance).
 See [CORE_GUIDELINES.md](CORE_GUIDELINES.md) for other rule families.
 Each rule below includes an in-place worked example or engineering scenario,
@@ -31,6 +31,60 @@ Apply [CST-001–014](CONSTRAINTS_AND_RESOURCES.md): distinguish total dataset
 size from working-set size; establish the provenance and failure behavior of
 actual resource protections. Do not equate a power of two or a typical input
 count with an established product or memory capacity.
+
+## PERF-041 — Internal instrumentation
+
+Choose signals that answer a concrete question. Decide which operations
+count, which clock and units apply, and how concurrent readers take snapshots.
+
+| Kind | Example and interpretation |
+|---|---|
+| Cumulative counter | Successful allocations, frees, bytes allocated and released, completed tasks, cache hits/misses where available, lock waits and backend operations since reset |
+| Gauge | Current outstanding bytes, queue depth or occupied resources relative to actual capacity |
+| High-water mark | Maximum simultaneous live bytes over a defined interval |
+| Duration | Elapsed work or contention time on a steady clock, distinguished from CPU time |
+| Histogram | Bounded buckets for task latency, queue delay or allocation sizes, with explicit units and overflow bucket |
+
+Compute throughput from completed-task deltas divided by positive elapsed
+time. Separate attempted, failed and completed work. Track live bytes under
+one ownership scope, account for reallocations and reset boundaries, and
+never sum independent per-thread peaks into a process peak. Label sampled
+or approximate readings. Unavailable counters are unknown.
+
+**Compliant snapshot.** These values summarize one worker since startup.
+Allocation and release counts cover successful operations. Byte totals cover
+payloads. The peak measures live payload bytes and the duration accumulates
+completed task execution time. Read the snapshot only after safe publication.
+The producer must check for overflow and flag incomplete intervals.
+
+```cpp
+struct PerformanceMetrics {
+    std::uint64_t allocations{};
+    std::uint64_t deallocations{};
+    std::uint64_t allocatedBytes{};
+    std::uint64_t releasedBytes{};
+    std::uint64_t peakLiveBytes{};
+    std::uint64_t executedTasks{};
+    std::chrono::nanoseconds executionTime{};
+};
+```
+
+Keep a worker-local snapshot, publish at a safe
+handoff and aggregate off the hot path. Use atomics for independent values
+or a synchronized snapshot for compound invariants. Avoid false sharing.
+Check enablement before collecting timestamps or formatting labels.
+Bound queues, drop or sample diagnostics on overload and count losses.
+Document reset, wrap/saturation, sampling bias and shutdown behavior.
+
+**Noncompliant.** Locking a global map keyed by request ID and logging a
+timestamp for every allocation distorts both timing and memory consumption.
+A plain shared statistics struct also risks data races.
+
+Test deterministic event sequences with a fake clock and sink, including
+zero work, frees, reset, concurrent snapshots, overflow and exporter failure.
+Compare disabled, enabled and sampled builds against the same uninstrumented
+workload. Record throughput, tail latency and memory overhead separately.
+See [production diagnostics](production/PRODUCTION_ENGINEERING.md).
 
 ## Upstream Performance Rule Coverage
 
@@ -831,6 +885,18 @@ optimality or that another language cannot outperform the implementation.
 Require equivalent semantics and representative optimized baseline/candidate workloads before asserting speedups; retain reproducible commands and raw or summarized samples.
 
 **Validation and trade-offs:** Record compiler/STL/flags, machine/OS, workload sizes/distributions, warmup, repetitions, dispersion, thermal/frequency conditions and output validation. Prevent dead-code elimination; distinguish micro, component, end-to-end and stress benchmarks.
+
+First compare results and failure behavior against an independent oracle.
+Build baseline and candidate in Release with comparable flags and inputs.
+Keep setup outside timing unless it belongs to the measured operation.
+Consume results observably and inspect optimized code when elimination is
+plausible. Separate cold starts from warmed steady state. Interleave trials
+where useful, retain raw samples, report dispersion and investigate effects
+smaller than measurement noise. Include allocations and bytes, throughput
+and latency percentiles where relevant. Record target CPU, OS, toolchain,
+library, revisions, flags, dataset or seed, commands and rerun threshold.
+Gate regressions on a stable runner under PERF-024. A smaller type or an
+intrinsic alone is insufficient evidence.
 
 **Worked example — Google Benchmark.** External dependency; not required by the repository's normal build.
 

@@ -75,10 +75,7 @@ project.stuff
 Correct:
 
 ```cpp
-enum class ErrorCode {
-    EmptyExpression,
-    InvalidToken
-};
+enum class ErrorCode { EmptyExpression, InvalidToken };
 
 class AppState final {
 private:

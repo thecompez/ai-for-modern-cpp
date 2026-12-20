@@ -35,6 +35,7 @@ BraceWrapping:
   AfterFunction: true
   AfterClass: false
   AfterStruct: false
+  # With true, 18 expands even simple enums. Guard multiline enums (SYN-026).
   AfterEnum: false
   AfterNamespace: false
   AfterControlStatement: Never
@@ -42,7 +43,12 @@ AllowShortFunctionsOnASingleLine: None
 AllowShortBlocksOnASingleLine: Never
 AllowShortIfStatementsOnASingleLine: WithoutElse
 AllowShortLoopsOnASingleLine: false
-AllowShortEnumsOnASingleLine: false
+AllowShortEnumsOnASingleLine: true
+# 18 cannot infer semantic groups. Use local preservation under SYN-025/030.
+AlignConsecutiveAssignments:
+  Enabled: false
+  AcrossEmptyLines: false
+  AcrossComments: false
 AllowShortLambdasOnASingleLine: None
 AlwaysBreakTemplateDeclarations: Yes
 MaxEmptyLinesToKeep: 1

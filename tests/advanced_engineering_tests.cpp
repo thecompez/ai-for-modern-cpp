@@ -91,10 +91,7 @@ private:
     return false;
 }
 
-enum class OffsetError {
-    OutOfBounds,
-    Overflow
-};
+enum class OffsetError { OutOfBounds, Overflow };
 
 [[nodiscard]] auto offset(std::size_t row, std::size_t column, std::size_t rows, std::size_t columns) -> std::expected<std::size_t, OffsetError>
 {

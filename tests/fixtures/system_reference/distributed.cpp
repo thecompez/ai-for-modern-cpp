@@ -58,11 +58,7 @@ void insert(Database& db, const char* sql, std::string_view id, std::int64_t amo
     write.finish();
 }
 
-enum class Fault {
-    None,
-    Rollback,
-    Crash
-};
+enum class Fault { None, Rollback, Crash };
 
 void inject(Fault fault)
 {

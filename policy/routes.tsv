@@ -5,7 +5,9 @@ MOD|docs/agent/MODULES.md|compiler-and-graph
 NAM|docs/agent/NAMING.md|semantic-review
 SYN|docs/agent/SYNTAX_AND_STYLE.md|semantic-review
 SYN-013|docs/agent/NAMESPACE_USAGE.md|semantic-review
-SYN-024:SYN-032|docs/agent/SOURCE_LAYOUT.md|formatter-and-documentation-review
+SYN-004|docs/agent/SOURCE_LAYOUT.md|enum-contract-and-layout
+SYN-017|docs/agent/TYPE_SELECTION.md|alias-representation-review
+SYN-024:SYN-033|docs/agent/SOURCE_LAYOUT.md|formatter-and-documentation-review
 MOD-015:MOD-030|docs/agent/LIBRARY_AND_SDK_DESIGN.md|consumer-and-ownership-review
 BLD-020:BLD-026|docs/agent/LIBRARY_AND_SDK_DESIGN.md|package-and-dependency-review
 VER-021|docs/agent/CMAKE_AND_TOOLCHAINS.md|dependency-link-evidence
@@ -34,6 +36,7 @@ FEAT-034:FEAT-039|docs/agent/TYPE_SELECTION.md|feature-probe-and-numeric-contrac
 PERF-004|docs/agent/containers/README.md|container-selection-review
 CORE|docs/agent/CORE_GUIDELINES.md|semantic-review
 PERF|docs/agent/PERFORMANCE.md|measurement-and-review
+PERF-041|docs/agent/production/PRODUCTION_ENGINEERING.md|instrumentation-and-privacy
 PERF-036:PERF-040|docs/agent/performance/SIMD.md|feature-probe-and-measurement
 KNO|docs/agent/README.md|knowledge-review
 INI|docs/agent/START_PROJECT.md|authority-review

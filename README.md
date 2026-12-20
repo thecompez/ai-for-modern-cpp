@@ -222,7 +222,7 @@ This repository combines five forms of knowledge:
 5. **Evals** — scenarios that test whether an AI agent applies the rules.
 
 Every C++ change also follows the [Core Guidelines applicability map](docs/agent/CORE_GUIDELINES.md)
-and the [performance engineering policy](docs/agent/PERFORMANCE.md) (PERF-001–PERF-040, including hardware-aware extreme performance engineering and [C++26 SIMD](docs/agent/performance/SIMD.md)):
+and the [performance engineering policy](docs/agent/PERFORMANCE.md) (PERF-001–PERF-041, including hardware-aware extreme performance engineering and [C++26 SIMD](docs/agent/performance/SIMD.md)):
 efficient defaults, measured optimization, safety-preserving decisions and
 regression evidence. The guide includes [visual models of data layout, SIMD, memory, and hardware ceilings](docs/agent/PERFORMANCE.md#extreme-performance-engineering-perf-009perf-035). See the [performance and guidelines evals](evals/core_guidelines_and_performance.md).
 
@@ -833,7 +833,11 @@ The complete C++ syntax and identifier contract is documented in
 [`docs/agent/SYNTAX_AND_STYLE.md`](docs/agent/SYNTAX_AND_STYLE.md).
 Structured source layout, declaration spacing, module section layout and
 Doxygen formatting are required by
-[`docs/agent/SOURCE_LAYOUT.md`](docs/agent/SOURCE_LAYOUT.md) (SYN-024–SYN-032).
+[`docs/agent/SOURCE_LAYOUT.md`](docs/agent/SOURCE_LAYOUT.md) (SYN-004, SYN-017, SYN-024–SYN-033).
+See the [C++23 and C++26 tests](tests/systems_policy_tests.cpp) for compact
+states, grouped wire codes, checked flags, derived constants and octet rows.
+Review [instrumentation and benchmark evidence](docs/agent/PERFORMANCE.md)
+before reporting performance changes.
 Build `tools/source_audit` and run `cmake -DAUDIT=build/source-audit/aimcpp_source_audit -P scripts/check-format.cmake` for the formatting gate.
 Modern aggregate and domain modeling, meaningful defaults, designated
 initialization, semantic composition, lifetime and compile-time architectural

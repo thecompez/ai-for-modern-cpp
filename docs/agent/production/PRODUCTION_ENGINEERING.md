@@ -21,6 +21,26 @@ missing collector, overload, restart and graceful shutdown. Define RTO/RPO
 and verify restore, not just backup creation. Distinguish liveness/readiness
 and startup; health checks must not create cascading failure.
 
+### Choosing a diagnostic
+
+| Signal | Decision |
+|---|---|
+| Domain error | Return a structured reason such as an unsupported protocol code |
+| Recoverable failure | Preserve operation, cause and safe retry or cancellation information for the caller |
+| Contract violation | Treat an impossible internal state under subsystem failure policy |
+| Assertion | Check a developer assumption without side effects, even if checks can be disabled |
+| Log | Record an actionable event once at the recovery boundary, with safe context |
+| Trace | Correlate sampled spans across steps or backends |
+| Metric | Record bounded aggregates under [PERF-041](../PERFORMANCE.md) |
+| Telemetry | Control export, consent where applicable, minimization, access and retention of collected signals |
+| Crash diagnostic | Restrict dumps and symbolized stacks as sensitive artifacts, record build identity and use platform-safe capture |
+
+For example, return an invalid opcode to the parser's caller. At the handling
+boundary record the protocol version, field offset, stable reason and safe
+next action when useful. Avoid logging raw packets or repeating the failure
+at each layer. Keep request IDs out of metric labels. Rate-limit recurring
+events and test redaction and collector loss under load.
+
 ## Dependencies and packaging
 Select system packages, Conan or vcpkg based on supported toolchains, ABI,
 target triplets and distribution. Pin manifests and resolved dependencies
