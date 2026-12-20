@@ -22,15 +22,16 @@ restriction. **Untested** never means supported or unsupported.
 ## Reproducible target results
 
 The source is [the standalone qualification](../../examples/stdlib-modules/README.md).
-The reference test environment was Debian 13 x86-64. No test was run on an
-Apple, Windows or Android host. Do not publish BMIs compiled by these probes.
+The Linux reference environment was Debian 13 x86-64. The macOS evidence
+was collected on an Apple Silicon iMac. Do not publish BMIs compiled by these probes.
 
 | Target | Exact evidence and reproduction | Decision |
 | --- | --- | --- |
 | Linux x86-64 | Debian GCC `16.2.0-8` and matching libstdc++, CMake `4.5.1` and `4.5.2`, Ninja `1.13.2`, Debug, default native libstdc++ module discovery. Commands below. | **Verified**: C++23 5/5, C++26 6/6; clean parallel startup, incremental rebuild of project module fixture, and no-op reuse. The C++26 fixture executes `inplace_vector`; `flat_map` is also exercised (a C++23 feature). |
 | Linux Clang | LLVM/libc++ 23.1.8 published status only here; no clean link/run on that complete installed tuple. | **Untested** in this report. |
 | Windows x86-64 | From an x64 developer shell, use Ninja plus `-DCMAKE_CXX_COMPILER=cl` and independent 23/26 build directories. Verify the C++26 mode accepted by CMake and the actual Microsoft STL. | **Untested** with native MSVC in this report. Visual Studio generator `import std` is **unsupported** by the cited CMake manual; do not confuse it with Ninja + MSVC. |
-| macOS | Use Ninja with an explicitly selected Apple Clang + SDK or upstream LLVM + matched libc++; pin architecture, SDK and `CMAKE_OSX_DEPLOYMENT_TARGET`. Run both language-mode probes where available. | **Untested** for Xcode 27.3 and for upstream LLVM on macOS. The Apple and upstream compiler rows are not interchangeable. |
+| macOS arm64, Apple Clang | Apple Clang `21.0.0` (`clang-2100.4.1.1`), `arm64-apple-darwin27.2.0`, macOS SDK `27.2`, CMake `4.5.1`, Ninja `1.13.2`. Both language modes configured but CMake generation rejected dependency scanning before compilation. | **Unsupported for the tested tuple**. Xcode 27.3 remains **untested**, as does Intel macOS. |
+| macOS arm64, Homebrew LLVM | LLVM/Clang and `clang-scan-deps` `23.1.7`, Homebrew revision `23.1.7_1`, CMake `4.5.1`, Ninja `1.13.2`, Debug. Native discovery failed at dyndep; providing the installed Homebrew `libc++.modules.json` fixed it. The C++26 probe executable linked to macOS `/usr/lib/libc++.1.dylib` (`2200.32.0`), not Homebrew's bundled runtime. | **Verified C++23**: 5/5 on the first and incremental builds; no work on repeat. **Partial C++26**: 5/5 common tests passed after excluding the unavailable `std::inplace_vector` fixture. |
 | iOS (device/simulator) | Separate Ninja builds using `-DCMAKE_SYSTEM_NAME=iOS`, the selected `CMAKE_OSX_SYSROOT`, architecture and minimum deployment; transfer/run a compatible harness on the matching target. | **Untested**. Xcode generator capability is not evidence for standard library imports. |
 | Android arm64 | Select NDK r30 with its `build/cmake/android.toolchain.cmake`, `-DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28`, then run linked binaries on the corresponding device/emulator. | **Untested**. [NDK discussion #2111](https://github.com/android/ndk/discussions/2111) concerns earlier user attempts; its copied host module sources are not a qualifying solution. |
 | WebAssembly | Emscripten `7.0.5` (emsdk release tag `5ae2b4675db7bf3f066f9b2c74f6e45837e2c0dd`), Clang `24.0.0git` (`57e4f60633e86b57c995d8415ee79b26f9f30c7c`), driver `8a4769663e53a3b44b1da03809cb079b45e032a4`, packaged libc++/wasm32 sysroot, CMake `4.5.1` and `4.5.2`, Ninja `1.13.2`, Node `24.24.0`. Default discovery on both tested CMake patch releases and both language modes failed at dyndep with empty `CMAKE_CXX_STDLIB_MODULES_JSON`; supplying the unmodified installed target manifest resolved that stage. | **Verified C++23 with the installed manifest**: 5/5 run under Node on both CMake releases; 4.5.2 also passed the parallel, incremental and no-op checks. **Partial C++26**: the same five common fixtures passed under Node; full acceptance is blocked because packaged libc++ does not advertise or export `std::inplace_vector`. No browser run is implied. |
@@ -82,6 +83,35 @@ Use the selected toolchain documentation and repeat the complete configure,
 compile, link and runtime gate for every architecture or configuration you
 intend to promise. The matrix records what was observed, not a support promise.
 
+## macOS/Homebrew reproduction
+
+Do not change the default compiler or the system runtime to run this probe.
+Use a fresh build tree and the manifest installed by the selected Homebrew
+LLVM package. Run this from the repository root:
+
+```sh
+llvm="$(brew --prefix llvm)"
+base="$(mktemp -d)/qualification"
+cmake -DCXX="$llvm/bin/clang++" -DNINJA="$(command -v ninja)" \
+  -DSTDLIB_MODULES_JSON="$llvm/lib/c++/libc++.modules.json" \
+  -DRUN_ROOT="$base" -P examples/stdlib-modules/verify.cmake
+```
+
+With the tested tuple, the preceding script intentionally stops at the full
+C++26 gate. To reproduce the partial result on that same build tree:
+
+```sh
+cmake --build "$base/build-26" --parallel 3 --target \
+  std_vector std_compat std_macro_boundary std_macro_absence std_named_consumer
+ctest --test-dir "$base/build-26" -E '^std\.cxx26\.facilities$' --output-on-failure --no-tests=error
+otool -L "$base/build-26/std_vector"
+```
+
+This verifies the runtime selected by this configuration, not other
+deployment targets or the configuration that explicitly links to Homebrew's
+bundled runtime. Do not infer the available library features from the Clang
+version alone.
+
 ## Measured build costs
 
 See [the benchmark and raw data](../../examples/stdlib-modules/benchmark/README.md)
@@ -91,7 +121,7 @@ for BMI generation. Reusing the BMI helped the serial incremental case but
 did not improve the four-job incremental median. This is not a performance
 prediction for another project or toolchain.
 
-## Commands for target rows not run here
+## Configure starting points for other target tuples
 
 Use a fresh build tree for every mode and target. These are starting commands,
 not evidence. For Windows run the first line in an x64 MSVC developer prompt.
@@ -120,7 +150,7 @@ Repeat with `-DAIMCPP_PROBE_STANDARD=26` in an independent tree; record
 actual compiler build IDs, SDK and runtime versions rather than assuming that
 the C++26 language mode exports the required library facilities.
 
-Host availability: no Windows, macOS, iOS or Android device or runner was
+Host availability: no Windows, iOS or Android device or runner was
 available for this evidence run. The isolated GitHub qualification workflow
 is opt-in and not claimed to have run in the hosted runner; the exact runner
 script was separately executed on Linux GCC 16.2.0/CMake 4.5.1.
