@@ -63,3 +63,14 @@ build products, not portable inputs or published SDK artifacts.
 See the [qualification matrix](STDLIB_MODULE_QUALIFICATION.md) for actual
 evidence, upstream limitations, and benchmark reproduction. This guide does
 not qualify any downstream project by reference alone.
+
+## Qt Quick boundary
+
+Keep Qt 6.12 meta-object and QML registration in conventional Qt C++
+headers/sources while the pure C++ core uses the standard module. Qualification
+of a console target is not evidence for Qt. Run the [Qt Quick boundary
+probe](../../examples/qt-import-std/README.md), including generated moc/QML,
+a runtime property check, and QML lint. A Qt WebAssembly binary SDK must be
+paired with its documented Emscripten version. Direct AUTOMOC of a C++ module
+interface is a separate path requiring Qt 6.13 or newer according to the
+[CMake 4.5 release notes](https://cmake.org/cmake/help/v4.5/release/4.5.html#autogen).

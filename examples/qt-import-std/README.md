@@ -30,7 +30,9 @@ header/implementation files. It does not test putting `Q_OBJECT` in a
 
 - Linux x86-64: Qt 6.12.1, GCC/libstdc++ 16.2.0, CMake 4.5.1, Ninja 1.11.1.
   The C++23 clean build generated moc, QML registration and cache sources;
-  the core test, window/property test and QML lint passed.
+  the core test, window/property test and QML lint passed. A fresh C++26
+  build with the same stack also passed both tests and QML lint; this is
+  not a test of the entire C++26 standard library.
 - Official Qt 6.12.1 WebAssembly single-thread kit: its supported Emscripten
   5.0.5 tuple configured and scanned C++ dependencies, but the `import std;`
   build failed at Ninja dyndep: `CMAKE_CXX_STDLIB_MODULES_JSON set to empty string`.
@@ -45,3 +47,7 @@ header/implementation files. It does not test putting `Q_OBJECT` in a
   Emscripten 7.0.5 just because the console browser test passed. Qt requires
   matching the compiler it used for the binary package; see
   [Qt for WebAssembly](https://doc.qt.io/qt-6.12/wasm.html#installing-emscripten).
+
+- Android: [Qt 6.12's supported NDK](https://doc.qt.io/qt-6.12/android.html#supported-configurations)
+  is r30. The separate standard-library probe failed under that SDK before
+  linking. No Qt Android application runtime result is implied.
