@@ -319,7 +319,8 @@ using ParseResult = std::expected<Expression, ErrorCode>;
 ```
 
 Do not introduce new `typedef` declarations. Preserve compact readable aliases,
-including nested template arguments (SYN-026, SYN-029):
+including nested template arguments (SYN-026, SYN-029). Use 110 columns as
+the normal target, and group arguments when a list needs a continuation:
 
 ```cpp
 using Records = mem::HashMap<int, mem::Vector<mem::String>>;

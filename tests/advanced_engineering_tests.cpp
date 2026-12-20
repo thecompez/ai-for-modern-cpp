@@ -51,8 +51,7 @@ private:
 [[nodiscard]] auto verifyQueue() -> bool
 {
     Queue queue;
-    if (!queue.push(1) || !queue.push(2) || queue.push(3) || queue.pop({}) != 1 ||
-        queue.pop({}) != 2) {
+    if (!queue.push(1) || !queue.push(2) || queue.push(3) || queue.pop({}) != 1 || queue.pop({}) != 2) {
         return false;
     }
 
@@ -98,10 +97,7 @@ enum class OffsetError {
     Overflow
 };
 
-[[nodiscard]] auto offset(
-    std::size_t row,
-    std::size_t column,
-    std::size_t rows,
+[[nodiscard]] auto offset(std::size_t row, std::size_t column, std::size_t rows,
     std::size_t columns) -> std::expected<std::size_t, OffsetError>
 {
     if (row >= rows || column >= columns) {

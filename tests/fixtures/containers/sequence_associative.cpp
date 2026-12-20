@@ -52,8 +52,7 @@ auto sequence() -> bool
     std::list<int> destination{3};
     const auto* moved = std::addressof(source.front());
     destination.splice(destination.end(), source, source.begin());
-    if (source.front() != 5 || destination.back() != 4 ||
-        moved != std::addressof(destination.back())) {
+    if (source.front() != 5 || destination.back() != 4 || moved != std::addressof(destination.back())) {
         return false;
     }
     std::forward_list<int> singly{2};
@@ -112,9 +111,8 @@ auto adaptorsAndViews() -> bool
     bits.set(7);
     const std::string owned{"a\0b", 3};
     const std::string_view text{owned};
-    return lifo.top() == 1 && fifo.front() == 1 && min_heap.top() == 2 &&
-           view.subspan(1, 2).back() == 3 && flags[0] && bits.test(7) && text.size() == 3 &&
-           text[1] == '\0';
+    return lifo.top() == 1 && fifo.front() == 1 && min_heap.top() == 2 && view.subspan(1, 2).back() == 3 &&
+           flags[0] && bits.test(7) && text.size() == 3 && text[1] == '\0';
 }
 
 auto boundedResource() -> bool

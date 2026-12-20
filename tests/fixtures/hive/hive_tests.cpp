@@ -84,8 +84,7 @@ template <typename Container>
             return false;
         }
     }
-    if (std::ranges::count(storage, 900, &Record::id) != 1 ||
-        std::ranges::distance(storage) != 515) {
+    if (std::ranges::count(storage, 900, &Record::id) != 1 || std::ranges::distance(storage) != 515) {
         return false;
     }
 

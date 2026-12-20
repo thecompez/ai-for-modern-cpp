@@ -109,8 +109,8 @@ int main(int argc, char** argv)
         const std::string_view command{argv[1]};
         Database db{argv[2]};
         if ((command == "submit" || command == "submit-fail" || command == "submit-crash" ||
-             command == "consume" || command == "consume-fail" || command == "consume-crash" ||
-             command == "consume-drop") &&
+                command == "consume" || command == "consume-fail" || command == "consume-crash" ||
+                command == "consume-drop") &&
             argc == 5) {
             const std::string_view id{argv[3]};
             if (id.empty() || id.size() > 128) {

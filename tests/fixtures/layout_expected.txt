@@ -10,13 +10,40 @@ auto handler = [owner, count](int index) {
     return owner.read(index, count);
 };
 auto values = std::array<int, 3>{1, 2, 3};
-using LongRecords = std::unordered_map<
-    VeryLongRecordIdentifier,
-    std::vector<VeryLongSerializedRecord>,
-    VeryLongRecordIdentifierHash,
-    VeryLongRecordIdentifierEqual>;
-auto longResult = allocateWithResource(
-    veryLongResourceIdentifier,
-    veryLongByteCountIdentifier,
-    veryLongAlignmentIdentifier,
-    veryLongRequestContextIdentifier);
+using LongRecords = std::unordered_map<VeryLongRecordIdentifier, std::vector<VeryLongSerializedRecord>,
+    VeryLongRecordIdentifierHash, VeryLongRecordIdentifierEqual>;
+auto longResult = allocateWithResource(veryLongResourceIdentifier, veryLongByteCountIdentifier,
+    veryLongAlignmentIdentifier, veryLongRequestContextIdentifier);
+
+void scan()
+{
+    for (const auto& bundle : bundles) {
+        if (!application.enables(bundle.id)) continue;
+        ext::ExtensionPackageBuilder builder(ext::ExtensionId::parse("migration." + std::string(format)));
+    }
+}
+
+[[nodiscard]] std::int64_t integerColumn(const tegra::database::QueryRow& row, std::string_view name)
+{
+    return row.integer(name);
+}
+
+class Service {
+    [[nodiscard]] auto resolve(identity::SubjectReference authenticated, std::string_view selection) const
+        -> std::expected<std::optional<application::store::CommercialWorkspaceBinding>, std::errc> override;
+    [[nodiscard]] auto ownerBinding(identity::SubjectReference authenticated, std::string_view selection,
+        std::string_view instance, std::uint64_t tenant, std::uint64_t entity) const
+        -> std::expected<std::optional<application::store::InstallationOwnerRecord>, std::errc> override;
+};
+
+void run()
+{
+    const auto final = resolveFreeGrant(workspaces, grants, authenticated, grantId, limits, installation,
+        request.targetSystem, request.targetArchitecture, *published);
+    const auto now = [] {
+        // clang-format off: keep the cast operand and result access together.
+        return std::chrono::duration_cast<std::chrono::seconds>(
+            std::chrono::system_clock::now().time_since_epoch()).count();
+        // clang-format on
+    };
+}

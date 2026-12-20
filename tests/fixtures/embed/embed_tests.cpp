@@ -9,26 +9,8 @@ namespace {
 
 static_assert(CHAR_BIT == 8, "The fixture's resource format uses octets");
 
-constexpr unsigned char expected[]{
-    0x41,
-    0x49,
-    0x4d,
-    0x43,
-    0x50,
-    0x50,
-    0x2d,
-    0x72,
-    0x65,
-    0x73,
-    0x6f,
-    0x75,
-    0x72,
-    0x63,
-    0x65,
-    0x0a,
-    0x00,
-    0xff,
-    0x80};
+constexpr unsigned char expected[]{0x41, 0x49, 0x4d, 0x43, 0x50, 0x50, 0x2d, 0x72, 0x65, 0x73, 0x6f, 0x75,
+    0x72, 0x63, 0x65, 0x0a, 0x00, 0xff, 0x80};
 
 constexpr unsigned char embedded[]{
 #if defined(AIMCPP_USE_EMBED)
@@ -79,12 +61,10 @@ int main()
 #if defined(AIMCPP_EMBED_PREVIEW)
     std::println("embed backend: preview directive verified; standard macro absent");
 #else
-    std::println(
-        "embed backend: native directive verified (resource, limit, prefix, suffix, if_empty)");
+    std::println("embed backend: native directive verified (resource, limit, prefix, suffix, if_empty)");
 #endif
 #else
-    std::println(
-        "embed backend: generated initializer fallback; native #embed NOT VERIFIED or disabled");
+    std::println("embed backend: generated initializer fallback; native #embed NOT VERIFIED or disabled");
 #endif
     return !std::ranges::equal(embedded, expected);
 }

@@ -18,16 +18,13 @@ void require(bool condition, std::string_view message)
 
 void testStandardToString()
 {
-    require(
-        modern::cpp::agent::toString(modern::cpp::agent::StandardLevel::Cpp20) == "C++20",
+    require(modern::cpp::agent::toString(modern::cpp::agent::StandardLevel::Cpp20) == "C++20",
         "C++20 label mismatch.");
 
-    require(
-        modern::cpp::agent::toString(modern::cpp::agent::StandardLevel::Cpp23) == "C++23",
+    require(modern::cpp::agent::toString(modern::cpp::agent::StandardLevel::Cpp23) == "C++23",
         "C++23 label mismatch.");
 
-    require(
-        modern::cpp::agent::toString(modern::cpp::agent::StandardLevel::Cpp26) == "C++26",
+    require(modern::cpp::agent::toString(modern::cpp::agent::StandardLevel::Cpp26) == "C++26",
         "C++26 label mismatch.");
 }
 
@@ -57,8 +54,7 @@ void testPolicySummary()
 
     require(summary.contains("sample"), "Summary must contain repository name.");
     require(summary.contains("C++26"), "Summary must contain standard level.");
-    require(
-        summary.contains("knowledge reference"), "Summary must describe the repository purpose.");
+    require(summary.contains("knowledge reference"), "Summary must describe the repository purpose.");
     require(summary.contains("modules"), "Summary must mention modules.");
 }
 
@@ -84,13 +80,11 @@ void testVerificationPipeline()
 
     require(pipeline.size() == 4, "Verification pipeline must contain four phases.");
 
-    require(
-        pipeline.front() == modern::cpp::agent::VerificationPhase::Configure,
+    require(pipeline.front() == modern::cpp::agent::VerificationPhase::Configure,
         "Pipeline must start with configure.");
 
     require(
-        pipeline.back() == modern::cpp::agent::VerificationPhase::Review,
-        "Pipeline must end with review.");
+        pipeline.back() == modern::cpp::agent::VerificationPhase::Review, "Pipeline must end with review.");
 }
 
 void testStandardValidation()

@@ -31,8 +31,7 @@ struct Descriptor final {
     std::optional<Revision> latest{};
 };
 
-inline constexpr Descriptor users{
-    .key = "users",
+inline constexpr Descriptor users{.key = "users",
     .relation = Relation::Table,
     .columns = "id, name",
     .introduced = SchemaVersion{9},
@@ -71,14 +70,12 @@ static_assert(valid(base));
 static_assert(!base.revised && !base.latest);
 static_assert(base.introduced.value == 9);
 
-constexpr Descriptor badOrder{
-    .key = "items",
+constexpr Descriptor badOrder{.key = "items",
     .relation = Relation::Table,
     .columns = "id",
     .revised = Revision{.columns = "id, name", .version = SchemaVersion{9}}};
 
-constexpr Descriptor badColumns{
-    .key = "items",
+constexpr Descriptor badColumns{.key = "items",
     .relation = Relation::Table,
     .columns = "id",
     .revised = Revision{.columns = "", .version = SchemaVersion{10}}};
@@ -86,13 +83,9 @@ constexpr Descriptor badColumns{
 constexpr Descriptor unspecifiedRelation{.key = "items", .columns = "id"};
 
 constexpr Descriptor zeroVersion{
-    .key = "items",
-    .relation = Relation::Table,
-    .columns = "id",
-    .introduced = SchemaVersion{0}};
+    .key = "items", .relation = Relation::Table, .columns = "id", .introduced = SchemaVersion{0}};
 
-constexpr Descriptor latestOnly{
-    .key = "items",
+constexpr Descriptor latestOnly{.key = "items",
     .relation = Relation::Table,
     .columns = "id",
     .latest = Revision{.columns = "id, name", .version = SchemaVersion{12}}};
@@ -109,8 +102,8 @@ enum class VersionError {
 
 class PositiveVersion final {
 public:
-    [[nodiscard]] static constexpr auto make(std::uint32_t value) noexcept
-        -> std::expected<PositiveVersion, VersionError>
+    [[nodiscard]] static constexpr auto make(
+        std::uint32_t value) noexcept -> std::expected<PositiveVersion, VersionError>
     {
         if (value == 0) {
             return std::unexpected{VersionError::Zero};

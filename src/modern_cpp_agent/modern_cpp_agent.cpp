@@ -61,42 +61,33 @@ auto RepositoryName::value() const noexcept -> std::string_view
     return m_value;
 }
 
-auto makePolicySummary(const RepositoryName& repositoryName, StandardLevel standardLevel)
-    -> std::string
+auto makePolicySummary(const RepositoryName& repositoryName, StandardLevel standardLevel) -> std::string
 {
-    return std::format(
-        "{} is an executable {}+ knowledge reference with modules, cppm/cpp "
-        "separation, concepts, tests, and AI loop verification.",
-        repositoryName.value(),
-        toString(standardLevel));
+    return std::format("{} is an executable {}+ knowledge reference with modules, cppm/cpp "
+                       "separation, concepts, tests, and AI loop verification.",
+        repositoryName.value(), toString(standardLevel));
 }
 
 auto makeVerificationPipeline() -> std::vector<VerificationPhase>
 {
-    return {
-        VerificationPhase::Configure,
-        VerificationPhase::Build,
-        VerificationPhase::Test,
+    return {VerificationPhase::Configure, VerificationPhase::Build, VerificationPhase::Test,
         VerificationPhase::Review};
 }
 
 auto makeDefaultRules() -> std::vector<AgentRule>
 {
     return {
-        {.title = "Modules first",
-         .description = "Use .cppm for declarations and .cpp for implementations."},
+        {.title = "Modules first", .description = "Use .cppm for declarations and .cpp for implementations."},
         {.title = "Compile-time contracts",
-         .description = "Use concepts, static_assert, constexpr, consteval, and constinit when "
-                        "they improve correctness."},
+            .description = "Use concepts, static_assert, constexpr, consteval, and constinit when "
+                           "they improve correctness."},
         {.title = "RAII ownership",
-         .description =
-             "Keep low-level resource handling isolated behind deterministic cleanup types."},
+            .description = "Keep low-level resource handling isolated behind deterministic cleanup types."},
         {.title = "Honest verification",
-         .description = "Never claim build or test success unless the commands actually passed."}};
+            .description = "Never claim build or test success unless the commands actually passed."}};
 }
 
-auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart)
-    -> std::optional<AgentRule>
+auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart) -> std::optional<AgentRule>
 {
     const auto found = std::ranges::find_if(rules, [titlePart](const AgentRule& rule) {
         return rule.title.contains(titlePart);

@@ -91,8 +91,7 @@ concept TextRenderable = requires(const T& value) {
  * @brief Creates a short agent policy summary for a repository.
  */
 [[nodiscard]] auto makePolicySummary(
-    const RepositoryName& repositoryName,
-    StandardLevel standardLevel) -> std::string;
+    const RepositoryName& repositoryName, StandardLevel standardLevel) -> std::string;
 
 /**
  * @brief Creates the recommended verification pipeline for AI-generated changes.
@@ -107,8 +106,8 @@ concept TextRenderable = requires(const T& value) {
 /**
  * @brief Finds the first rule whose title contains the requested text.
  */
-[[nodiscard]] auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart)
-    -> std::optional<AgentRule>;
+[[nodiscard]] auto findRuleByTitle(
+    std::span<const AgentRule> rules, std::string_view titlePart) -> std::optional<AgentRule>;
 
 /**
  * @brief Renders a collection of rules into a clean multi-line report.
@@ -118,8 +117,7 @@ concept TextRenderable = requires(const T& value) {
 /**
  * @brief Validates that the requested standard level is acceptable.
  */
-[[nodiscard]] auto validateMinimumStandard(StandardLevel level)
-    -> std::expected<StandardLevel, std::string>;
+[[nodiscard]] auto validateMinimumStandard(StandardLevel level) -> std::expected<StandardLevel, std::string>;
 
 /**
  * @brief Returns the preferred compiler family and minimum version for this reference.

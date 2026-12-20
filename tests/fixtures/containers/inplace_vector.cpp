@@ -58,8 +58,7 @@ auto test() -> bool
     }
     const auto* address = std::addressof(values.front());
     values.unchecked_emplace_back(8); // size 1 < capacity 3, exclusive owner
-    if (!values.try_push_back(9) || address != std::addressof(values.front()) ||
-        values.try_push_back(10)) {
+    if (!values.try_push_back(9) || address != std::addressof(values.front()) || values.try_push_back(10)) {
         return false;
     }
     try {

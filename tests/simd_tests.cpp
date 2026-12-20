@@ -33,16 +33,9 @@ using Kernel = decltype(&simd_reference::vectorAdd);
     const auto dst = std::span{output}.subspan(1, count);
 
     kernel(dst, lhs, rhs);
-    if (!std::ranges::equal(dst, expected) || output.front() != sentinel ||
-        output.back() != sentinel) {
-        std::println(
-            stderr,
-            "disjoint: count={} got={} expected={} guards={} {}",
-            count,
-            count ? dst[0] : 0U,
-            count ? expected[0] : 0U,
-            output.front(),
-            output.back());
+    if (!std::ranges::equal(dst, expected) || output.front() != sentinel || output.back() != sentinel) {
+        std::println(stderr, "disjoint: count={} got={} expected={} guards={} {}", count, count ? dst[0] : 0U,
+            count ? expected[0] : 0U, output.front(), output.back());
         return false;
     }
 
@@ -77,7 +70,7 @@ int main()
 {
     const auto width = simd_reference::vectorWidth();
     for (const auto kernel :
-         {simd_reference::scalarAdd, simd_reference::autoAdd, simd_reference::vectorAdd}) {
+        {simd_reference::scalarAdd, simd_reference::autoAdd, simd_reference::vectorAdd}) {
         for (std::size_t count = 0; count <= 2 * width + 3; ++count) {
             if (!verify(kernel, count)) {
                 std::println(stderr, "SIMD correctness failed at length {}", count);

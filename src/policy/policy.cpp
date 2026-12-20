@@ -29,8 +29,8 @@ using std::string_view;
     const auto base = fs::canonical(root);
     const auto path = fs::canonical(base / relative);
     const auto below = path.lexically_relative(base);
-    if (relative.is_absolute() || below.empty() || *below.begin() == ".." ||
-        !fs::is_regular_file(path) || fs::file_size(path) > 1024 * 1024) {
+    if (relative.is_absolute() || below.empty() || *below.begin() == ".." || !fs::is_regular_file(path) ||
+        fs::file_size(path) > 1024 * 1024) {
         throw std::runtime_error("Invalid authority file: " + relative.string());
     }
     std::ifstream stream{path, std::ios::binary};
@@ -146,14 +146,11 @@ auto load(const fs::path& root, bool requireRoutes) -> Rules
             std::smatch match;
             if (!fenced && std::regex_match(line, match, start)) {
                 auto id = match[1].str();
-                auto [it, inserted] = rules.emplace(
-                    id,
-                    Rule{
-                        .id = id,
-                        .source = relative.generic_string(),
-                        .text = match[2].str(),
-                        .guides = {},
-                        .verification = {}});
+                auto [it, inserted] = rules.emplace(id, Rule{.id = id,
+                                                            .source = relative.generic_string(),
+                                                            .text = match[2].str(),
+                                                            .guides = {},
+                                                            .verification = {}});
                 if (!inserted) {
                     throw std::runtime_error("Duplicate rule: " + id);
                 }
@@ -203,8 +200,7 @@ auto load(const fs::path& root, bool requireRoutes) -> Rules
     return rules;
 }
 
-auto select(const Rules& rules, const fs::path& root, const std::vector<string>& selectors)
-    -> Selection
+auto select(const Rules& rules, const fs::path& root, const std::vector<string>& selectors) -> Selection
 {
     Selection result;
     if (selectors.empty()) {
@@ -214,8 +210,7 @@ auto select(const Rules& rules, const fs::path& root, const std::vector<string>&
         if (selector.starts_with('@')) {
             const auto name = selector.substr(1);
             if (name.empty() ||
-                name.find_first_not_of(
-                    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") !=
+                name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") !=
                     string::npos) {
                 throw std::runtime_error("Invalid profile name");
             }
@@ -275,11 +270,9 @@ auto contextJson(const Rules& rules, const Selection& selected, const fs::path& 
     auto registry = registryJson(rules, selected);
     return "{\"schema\":1,\"status\":\"NOT VERIFIED\",\"purpose\":\"routing plan only\","
            "\"selected_rule_count\":" +
-           std::to_string(selected.size()) +
-           ",\"selected_rule_text_bytes\":" + std::to_string(ruleBytes) +
-           ",\"guide_bytes\":" + std::to_string(guideBytes) +
-           ",\"required_guides\":" + array(guides) + ",\"canonical_sources\":" + array(sources) +
-           ",\"registry\":" + registry + "}\n";
+           std::to_string(selected.size()) + ",\"selected_rule_text_bytes\":" + std::to_string(ruleBytes) +
+           ",\"guide_bytes\":" + std::to_string(guideBytes) + ",\"required_guides\":" + array(guides) +
+           ",\"canonical_sources\":" + array(sources) + ",\"registry\":" + registry + "}\n";
 }
 
 auto difference(const Rules& before, const Rules& after) -> string
@@ -289,10 +282,9 @@ auto difference(const Rules& before, const Rules& after) -> string
         const auto next = after.find(id);
         if (next == after.end()) {
             result += "REMOVED " + id + '\n';
-        } else if (
-            rule.text != next->second.text || rule.source != next->second.source ||
-            (!rule.guides.empty() && (rule.guides != next->second.guides ||
-                                      rule.verification != next->second.verification))) {
+        } else if (rule.text != next->second.text || rule.source != next->second.source ||
+                   (!rule.guides.empty() && (rule.guides != next->second.guides ||
+                                                rule.verification != next->second.verification))) {
             result += "CHANGED " + id + '\n';
         }
     }
@@ -305,10 +297,7 @@ auto difference(const Rules& before, const Rules& after) -> string
 }
 
 auto contextDifference(
-    const Rules& before,
-    const Rules& after,
-    const fs::path& beforeRoot,
-    const fs::path& afterRoot) -> string
+    const Rules& before, const Rules& after, const fs::path& beforeRoot, const fs::path& afterRoot) -> string
 {
     std::set<string> paths{"AGENTS.md"};
     for (const auto* collection : {&before, &after}) {

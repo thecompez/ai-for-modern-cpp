@@ -183,8 +183,10 @@ Modern syntax is a correctness and readability contract, not optional polish.
   nested templates), function signatures and calls, lambda captures, simple
   constraints and small initializers MUST stay on one line when they fit the
   wrapping target (SYN-029). Preserve separate template prefixes, required
-  multiline bodies and meaningful grouping. Use multiline layout only when
-  length, complexity, attached comments or a semantic constraint justifies it.
+  multiline bodies and meaningful grouping. Simple braceless guard clauses
+  with one short early exit and no else MAY share the condition's line. Keep
+  long argument lists in meaningful groups, not mechanically one per line.
+  Prefer wrapping before a trailing return arrow to fragmenting its nested type.
 - **SYN-027** — Separate the file documentation, global module fragment,
   includes, named module declaration, imports and namespace by one blank line
   when present. Preserve correct module grammar and dependency order;
@@ -195,13 +197,15 @@ Modern syntax is a correctness and readability contract, not optional polish.
   factual file-header authorship, dates and licensing; never invent metadata.
 - **SYN-029** — Use four-space indentation, no indentation tabs, no trailing
   whitespace, attached class/namespace/control braces and a separate opening
-  brace for multiline function definitions. Target 100 columns; avoid forced
-  wrapping that damages meaning, macros, literals or tooling.
+  brace for multiline function definitions. Target 110 columns, including
+  indentation. Prefer a short logical continuation over a crowded line; avoid
+  forced wrapping that damages meaning, macros, literals or tooling.
 - **SYN-030** — Apply the repository's versioned `.clang-format` and complementary
   layout checks to project-owned .cppm/.cpp/.hpp/.h sources before delivery.
   Formatting and Doxygen review are acceptance criteria, not optional polish.
   Exclude generated/vendor sources; report unsupported formatter syntax or
-  legitimate local exceptions rather than rewriting semantics. Read
+  legitimate local exceptions rather than rewriting semantics. A formatter
+  exception MUST be restricted to the affected expression and state why. Read
   `docs/agent/SOURCE_LAYOUT.md` for the check commands and limitations.
 - **SYN-031** — Project-owned declaration files (.hpp, .h and .cppm) MUST
   begin with an English Doxygen block using `/*! ... */`, @ commands and

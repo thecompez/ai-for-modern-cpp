@@ -4,18 +4,18 @@ Language: Cpp
 Standard: Latest
 IndentWidth: 4
 ContinuationIndentWidth: 4
-# Keep fitting expressions compact; these options govern wrapping when needed.
+# Prefer brief guards and short expressions; wrap long lists at argument boundaries.
 # Verified by tests/formatter_layout_tests.cmake (clang-format 18).
-AlignAfterOpenBracket: AlwaysBreak
-BinPackParameters: false
-BinPackArguments: false
-AllowAllParametersOfDeclarationOnNextLine: false
+AlignAfterOpenBracket: DontAlign
+BinPackParameters: true
+BinPackArguments: true
+AllowAllParametersOfDeclarationOnNextLine: true
 PenaltyReturnTypeOnItsOwnLine: 10000
-PenaltyBreakBeforeFirstCallParameter: 0
+PenaltyBreakBeforeFirstCallParameter: 19
 BreakStringLiterals: false
 TabWidth: 4
 UseTab: Never
-ColumnLimit: 100
+ColumnLimit: 110
 NamespaceIndentation: None
 AccessModifierOffset: -4
 PointerAlignment: Left
@@ -31,7 +31,7 @@ BraceWrapping:
   AfterControlStatement: Never
 AllowShortFunctionsOnASingleLine: None
 AllowShortBlocksOnASingleLine: Never
-AllowShortIfStatementsOnASingleLine: Never
+AllowShortIfStatementsOnASingleLine: WithoutElse
 AllowShortLoopsOnASingleLine: false
 AllowShortEnumsOnASingleLine: false
 AllowShortLambdasOnASingleLine: None
@@ -44,3 +44,4 @@ ReflowComments: false
 FixNamespaceComments: false
 SpaceBeforeParens: ControlStatements
 SpaceBeforeAssignmentOperators: true
+SortUsingDeclarations: Never

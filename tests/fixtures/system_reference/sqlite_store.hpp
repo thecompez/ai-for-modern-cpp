@@ -13,8 +13,7 @@ class Database final {
 public:
     explicit Database(const char* path)
     {
-        if (sqlite3_open_v2(path, &m_db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr) !=
-            SQLITE_OK) {
+        if (sqlite3_open_v2(path, &m_db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr) != SQLITE_OK) {
             const std::string error = m_db ? sqlite3_errmsg(m_db) : "open failed";
             sqlite3_close(m_db);
             throw std::runtime_error(error);
@@ -109,8 +108,7 @@ public:
         if (!data) {
             throw std::runtime_error("Unexpected NULL or allocation failure");
         }
-        return {
-            reinterpret_cast<const char*>(data),
+        return {reinterpret_cast<const char*>(data),
             static_cast<std::size_t>(sqlite3_column_bytes(m_statement, column))};
     }
 

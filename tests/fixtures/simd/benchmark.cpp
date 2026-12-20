@@ -15,8 +15,7 @@ int main()
     constexpr std::array<Kernel, 3> kernels{
         simd_reference::scalarAdd, simd_reference::autoAdd, simd_reference::vectorAdd};
     constexpr std::array names{"scalar-source", "auto-vectorization", "explicit-or-fallback"};
-    std::println(
-        "Backend: {}; lanes: {}", simd_reference::backend(), simd_reference::vectorWidth());
+    std::println("Backend: {}; lanes: {}", simd_reference::backend(), simd_reference::vectorWidth());
 
     for (const auto count : {std::size_t{4099}, std::size_t{1048579}}) {
         std::vector<Element> a(count);
@@ -47,13 +46,8 @@ int main()
 
         for (std::size_t k = 0; k < kernels.size(); ++k) {
             std::ranges::sort(samples[k]);
-            std::println(
-                "n={} {} median={:.3f} ns/element min={:.3f} max={:.3f}",
-                count,
-                names[k],
-                samples[k][4],
-                samples[k].front(),
-                samples[k].back());
+            std::println("n={} {} median={:.3f} ns/element min={:.3f} max={:.3f}", count, names[k],
+                samples[k][4], samples[k].front(), samples[k].back());
         }
     }
 }

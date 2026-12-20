@@ -30,15 +30,8 @@ auto run(std::filesystem::path root, std::vector<std::string> args) -> int
 
     const auto rules = load(root);
     if (args == std::vector<std::string>{"doctor"}) {
-        for (const auto* name :
-             {"@Minimal",
-              "@ModernCpp",
-              "@HighPerformance",
-              "@MemorySafe",
-              "@QtQuick",
-              "@Embedded",
-              "@Production",
-              "@SafetyCritical"}) {
+        for (const auto* name : {"@Minimal", "@ModernCpp", "@HighPerformance", "@MemorySafe", "@QtQuick",
+                 "@Embedded", "@Production", "@SafetyCritical"}) {
             (void)select(rules, root, {name});
         }
         for (const auto& entry : std::filesystem::directory_iterator{root / "profiles"}) {
@@ -47,8 +40,7 @@ auto run(std::filesystem::path root, std::vector<std::string> args) -> int
             }
         }
         std::println(
-            "Registry and profiles checked: {} rules. Source compliance NOT VERIFIED.",
-            rules.size());
+            "Registry and profiles checked: {} rules. Source compliance NOT VERIFIED.", rules.size());
         return 0;
     }
     if (args.size() >= 2 && args[0] == "policy") {
@@ -68,9 +60,7 @@ auto run(std::filesystem::path root, std::vector<std::string> args) -> int
         if (args.size() == 3 && args[1] == "diff") {
             const auto oldRules = load(args[2], false);
             std::print(
-                "{}{}",
-                difference(oldRules, rules),
-                contextDifference(oldRules, rules, args[2], root));
+                "{}{}", difference(oldRules, rules), contextDifference(oldRules, rules, args[2], root));
             return 0;
         }
         if (args.size() == 3 && args[1] == "explain" && rules.contains(args[2])) {
@@ -78,28 +68,14 @@ auto run(std::filesystem::path root, std::vector<std::string> args) -> int
             return 0;
         }
         if (args.size() >= 3 && args[1] == "select") {
-            std::print(
-                "{}", registryJson(rules, select(rules, root, {args.begin() + 2, args.end()})));
+            std::print("{}", registryJson(rules, select(rules, root, {args.begin() + 2, args.end()})));
             return 0;
         }
     }
     if (args.size() >= 2 && (args[0] == "context" || args[0] == "audit")) {
         auto requested = std::vector<std::string>{args.begin() + 1, args.end()};
-        requested.insert(
-            requested.end(),
-            {"KNO",
-             "INI",
-             "SCP",
-             "EFF",
-             "EXE",
-             "RDM",
-             "TST",
-             "VER",
-             "DOC",
-             "SEC",
-             "CHG",
-             "REP",
-             "GOV"});
+        requested.insert(requested.end(),
+            {"KNO", "INI", "SCP", "EFF", "EXE", "RDM", "TST", "VER", "DOC", "SEC", "CHG", "REP", "GOV"});
         // Older pinned authorities predate execution intensity.
         if (rules.contains("PRF-001")) {
             requested.emplace_back("PRF");

@@ -34,7 +34,7 @@ multiple lines. Apply MDL-001–MDL-008 separately to semantics and defaults.
 
 ### Compact expressions and logical wrapping
 
-Keep short readable constructs on one line within the 100-column target,
+Keep short readable constructs on one line within the 110-column target,
 including indentation. Nesting alone does not justify expanding template
 arguments. Keep template declaration prefixes on their own line; keep function
 bodies, nonempty type definitions and statements separated as required above.
@@ -62,6 +62,10 @@ using Records = mem::HashMap<
 >;
 ```
 
+A brief braceless guard with one obvious early exit and no `else` can stay on
+one line, e.g. `if (!enabled) continue;`. Do not compact compound bodies,
+complex conditions, or a guard with explanatory comments.
+
 Use a logical multiline layout when the full declaration exceeds the target
 or when complexity, comments or significant grouping require it. For example:
 
@@ -77,7 +81,34 @@ Apply the same compact-first principle to simple concepts, requires clauses,
 lambda capture lists and small braced initializers. Keep complex constraints
 and initializer groups readable; do not merge multiple statements or flatten
 function bodies to save lines. Do not isolate closing delimiters unnecessarily.
-The 100-column target is a formatting guideline, not a semantic limit.
+The 110-column target is a formatting guideline, not a semantic limit.
+
+For a declaration with a long trailing return type, keep qualifiers, the
+arrow and nested type readable; prefer breaking before the arrow over breaking
+inside a short result type. Keep a conventional multi-argument call on one
+line when it fits. When an entire call is much longer, wrap into a few logical
+argument groups:
+
+```cpp
+[[nodiscard]] auto resolve(SubjectReference subject, std::string_view selection) const
+    -> std::expected<std::optional<CommercialWorkspaceBinding>, std::errc> override;
+
+const auto result = resolveFreeGrant(workspaces, grants, subject, grantId, limits, installation,
+    request.targetSystem, request.targetArchitecture, publication);
+```
+
+For a multiline call followed by one short member access, keep the callee and
+its opening parenthesis together, indent the arguments once and prefer keeping
+the short access with the closing parenthesis. Break a long chain at member
+boundaries. clang-format 18 may move a short access to its own line; allow a
+reasoned exception around the expression only, not the whole function.
+
+```cpp
+const auto now = [] {
+    return std::chrono::duration_cast<std::chrono::seconds>(
+        std::chrono::system_clock::now().time_since_epoch()).count();
+};
+```
 
 ## SYN-027 — Module Sections
 
@@ -169,7 +200,7 @@ See [Doxygen getting started](https://www.doxygen.nl/manual/starting.html).
 Indent with four spaces, no indentation tabs or trailing whitespace.
 Use attached braces for classes, enums, namespaces and control flow;
 function definitions use an opening brace on a separate line. Namespace
-contents are not additionally indented. Use 100 columns as the normal
+contents are not additionally indented. Use 110 columns as the normal
 wrapping target. Do not change raw strings, macros, license text,
 preprocessing or other significant source content merely to fit a limit.
 

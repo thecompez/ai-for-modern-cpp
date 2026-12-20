@@ -30,9 +30,8 @@ using std::string_view;
 {
     constexpr string_view whitespace = " \t\r\n";
     const auto start = text.find_first_not_of(whitespace);
-    return start == string_view::npos
-               ? string_view{}
-               : text.substr(start, text.find_last_not_of(whitespace) - start + 1);
+    return start == string_view::npos ? string_view{}
+                                      : text.substr(start, text.find_last_not_of(whitespace) - start + 1);
 }
 
 [[nodiscard]] std::vector<string_view> lines(string_view text)
@@ -97,8 +96,8 @@ struct Masked final {
                 result.documentation.emplace_back(i, end);
             }
         } else if (end == i && (source[i] == '"' || source[i] == '\'')) {
-            const bool separator = source[i] == '\'' && i > 0 &&
-                                   std::isalnum(static_cast<unsigned char>(source[i - 1]));
+            const bool separator =
+                source[i] == '\'' && i > 0 && std::isalnum(static_cast<unsigned char>(source[i - 1]));
             if (!separator) {
                 end = i + 1;
                 while (end < source.size() && source[end] != '\n') {
@@ -166,7 +165,7 @@ struct Masked final {
             start = first;
         }
         while (start > 0 && (trim(original[start - 1]).starts_with("///") ||
-                             trim(original[start - 1]).starts_with("//!"))) {
+                                trim(original[start - 1]).starts_with("//!"))) {
             --start;
         }
         if (start > 0 && !trim(original[start - 1]).empty()) {
@@ -176,24 +175,18 @@ struct Masked final {
     for (const auto& [start, end] : masked.documentation) {
         const auto text = string_view{source}.substr(start, end - start);
         if (text.find("@file") != string_view::npos || text.find("\\file") != string_view::npos ||
-            (text.find("@brief") == string_view::npos &&
-             text.find("\\brief") == string_view::npos)) {
+            (text.find("@brief") == string_view::npos && text.find("\\brief") == string_view::npos)) {
             continue;
         }
         const auto suffix = source.substr(end);
         static const std::regex detached{R"(^[ \t]*\r?\n[ \t]*\r?\n)"};
         if (std::regex_search(suffix, detached)) {
             const auto following = trim(suffix);
-            if (!following.empty() && !following.starts_with("//") &&
-                !following.starts_with("/*") && !following.starts_with("}") &&
-                !following.starts_with("#")) {
-                report(
-                    static_cast<std::size_t>(std::count(
-                        source.begin(),
-                        source.begin() + static_cast<string::difference_type>(end),
-                        '\n')),
-                    "SYN-028",
-                    "Doxygen block must remain attached");
+            if (!following.empty() && !following.starts_with("//") && !following.starts_with("/*") &&
+                !following.starts_with("}") && !following.starts_with("#")) {
+                report(static_cast<std::size_t>(std::count(
+                           source.begin(), source.begin() + static_cast<string::difference_type>(end), '\n')),
+                    "SYN-028", "Doxygen block must remain attached");
             }
         }
     }
@@ -239,16 +232,14 @@ struct Masked final {
             })) {
             if (kind != Kind::Other && previous != Kind::Other && kind != previous) {
                 gap(i, "SYN-027");
-            } else if (
-                kind == Kind::Module &&
-                (previous == Kind::Module || (i > 0 && previous == Kind::Other && scope.empty()))) {
+            } else if (kind == Kind::Module &&
+                       (previous == Kind::Module || (i > 0 && previous == Kind::Other && scope.empty()))) {
                 gap(i, "SYN-027");
             } else if (previous == Kind::Namespace && !current.starts_with("}")) {
                 gap(i, "SYN-024");
-            } else if (
-                previousEnd && !current.starts_with("}") && !current.starts_with(";") &&
-                !current.starts_with("#") &&
-                !(previousAssertion && current.starts_with("static_assert("))) {
+            } else if (previousEnd && !current.starts_with("}") && !current.starts_with(";") &&
+                       !current.starts_with("#") &&
+                       !(previousAssertion && current.starts_with("static_assert("))) {
                 gap(i, "SYN-024");
             }
         }
@@ -265,8 +256,7 @@ struct Masked final {
         }
         previous = kind;
         previousEnd = kind == Kind::Other && !current.starts_with("#") &&
-                      std::ranges::all_of(
-                          scope,
+                      std::ranges::all_of(scope,
                           [](bool ns) {
                               return ns;
                           }) &&
@@ -302,14 +292,12 @@ void selfTest()
                          "export namespace test {\n\nstruct A {};\n\nusing B = A;\n\n}\n")
                 .empty());
     require(!layoutErrors("/*! @file test.cppm */\nmodule;\n").empty());
-    require(
-        layoutErrors("module;\n#include <x>\nexport module test;\nimport other;\n"
-                     "export namespace test {\n}\n")
-            .size() >= 4);
-    require(
-        layoutErrors("namespace test {\n\nstruct A {};\n/*! @brief Second. */\n"
-                     "struct B {};\nusing C = B;\n}\n")
-            .size() == 2);
+    require(layoutErrors("module;\n#include <x>\nexport module test;\nimport other;\n"
+                         "export namespace test {\n}\n")
+                .size() >= 4);
+    require(layoutErrors("namespace test {\n\nstruct A {};\n/*! @brief Second. */\n"
+                         "struct B {};\nusing C = B;\n}\n")
+                .size() == 2);
     require(layoutErrors("namespace test {\n\nvoid a();\nbool b();\n}\n").size() == 1);
     require(layoutErrors("struct A {\n    int a{};\n    int b{};\n};\n").empty());
     require(layoutErrors("auto s = R\"tag(\nstruct A {};\nstruct B {};\n)tag\";\n\n"
@@ -318,10 +306,9 @@ void selfTest()
     require(!layoutErrors("/*! @brief Input. */\n\nstruct Input {};\n").empty());
     require(layoutErrors("/*! @file test.cppm */\n\nmodule;\n").empty());
     require(!layoutErrors("int a; \n\n\n\tint b;\n").empty());
-    require(
-        moduleEdges("export module example.a;\n// import example.bad;\n"
-                    "auto s = R\"q(\nimport example.bad;\n)q\";\nimport example.b;\n") ==
-        std::vector<string>{"module=example.a", "import=example.b"});
+    require(moduleEdges("export module example.a;\n// import example.bad;\n"
+                        "auto s = R\"q(\nimport example.bad;\n)q\";\nimport example.b;\n") ==
+            std::vector<string>{"module=example.a", "import=example.b"});
 }
 
 }
