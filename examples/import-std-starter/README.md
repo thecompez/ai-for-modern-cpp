@@ -27,3 +27,18 @@ Inspect the [qualification matrix](../../docs/agent/STDLIB_MODULE_QUALIFICATION.
 and [project baseline](../../docs/agent/PROJECT_CMAKE_BASELINE.md) before
 claiming support. Start with C++23; select C++26 only when the required
 library facilities are separately verified.
+
+## Browser smoke check
+
+An Emscripten configure copies `browser-smoke.html` next to the output
+`starter.js` and `starter.wasm`. From that build directory, start the SDK's
+local server and visit the page in a browser:
+
+```sh
+emrun --hostname 127.0.0.1 --port 8000 --no-browser browser-smoke.html
+```
+
+Open `http://127.0.0.1:8000/browser-smoke.html`. Success displays
+`[1, 2, 3, 4, 5]` with `data-result="pass"`. Serve the Wasm file with
+`Content-Type: application/wasm`; opening the local HTML as `file://` is not
+an equivalent test. Stop the local server when finished.

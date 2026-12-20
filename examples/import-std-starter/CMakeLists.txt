@@ -34,6 +34,9 @@ target_sources(starter_core
 
 add_executable(starter src/main.cpp)
 target_link_libraries(starter PRIVATE starter_core)
+if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+    configure_file(browser-smoke.html browser-smoke.html COPYONLY)
+endif()
 
 include(CTest)
 if(BUILD_TESTING)

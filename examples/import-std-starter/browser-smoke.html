@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>import std browser smoke test</title>
+<pre id="result" data-result="pending">Loading</pre>
+<script>
+const result = document.getElementById("result");
+var Module = {
+  print(line) {
+    result.textContent = line;
+    result.dataset.result = line === "[1, 2, 3, 4, 5]" ? "pass" : "fail";
+  },
+  onAbort() { result.dataset.result = "fail"; }
+};
+</script>
+<script src="starter.js"></script>
+</html>

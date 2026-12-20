@@ -129,9 +129,21 @@ targets. It tested commit `780092a59a1f5440906c22280467f87da2cfd25d`.
 | [Windows x64](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245734) | VS 2026 Microsoft STL and MSVC `19.52.37032.0`, CMake `4.5.0`, Ninja `1.13.2`: **built and ran**, 1/1. This was the C++23 starter, not complete C++26 qualification. |
 | [Linux x86-64](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245465) | GCC/libstdc++ `16.2.0-8`, CMake `4.5.1`, Ninja `1.13.2`: **built and ran**, 1/1. The same starter also passed locally. |
 | [macOS arm64](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245811) | Homebrew Clang `23.1.7_1`, CMake `4.5.1`, Ninja `1.13.2`, system libc++ `2100.43.0`: **built and ran**, 1/1. The starter located the installed manifest automatically. This does not qualify Homebrew GCC on macOS, Intel macOS, or an IDE's independently configured kit. |
-| [WebAssembly](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245680) | Emscripten `7.0.5` with its original target manifest, CMake `4.5.1`, Ninja `1.13.2`: **built and ran in Node**, 1/1. This is not a browser run. |
+| [WebAssembly](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245680) | Emscripten `7.0.5` with its original target manifest, CMake `4.5.1`, Ninja `1.13.2`: **built and ran in Node**, 1/1. This hosted job was Node, not a browser; see separate browser evidence below. |
 | [Android](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50612963864/job/156173245622) | First hosted job stopped before configuration because `sdkmanager` was not on the runner. The official NDK download now avoids that setup dependency. In the [rerun](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50613217625/job/156174081658), the official NDK installed and configured, but CMake selected host GCC's `/usr/include/c++/15/bits/std.cc`; scanning failed on `bits/stdc++.h`. The starter now fails at configure unless an Android-target vendor manifest is explicitly selected, preventing this host-stdlib mix. No Android link/run passed. |
 
+
+The exact Emscripten 7.0.5 starter artifact also passed a separate Linux
+headless Chrome for Testing `159.0.8154.112` smoke check. It was served over
+loopback with `emrun`; the actual `starter.wasm` response was
+`application/wasm` and execution produced `[1, 2, 3, 4, 5]` in the DOM.
+[Reproduction](../../examples/import-std-starter/README.md#browser-smoke-check).
+This is not a Safari, Firefox or complete browser compatibility claim.
+
+The macOS IDE failure was traced to toolchain selection: the CLion
+configurations showed bundled CMake 4.3.1, below the 4.5 native integration
+floor. The maintainer reported CLion working after the setup correction;
+that report does not replace the versioned compiler/stdlib acceptance runs.
 
 ## Measured build costs
 
