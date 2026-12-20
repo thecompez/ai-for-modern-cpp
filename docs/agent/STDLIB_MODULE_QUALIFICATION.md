@@ -125,11 +125,48 @@ combination.
 
 Android NDK r30 remains the [official LTS](https://developer.android.com/ndk/downloads).
 The tested release did not produce a linked import-first Android binary; the
-starter rejects substituting the build host's metadata. r31 beta 1 is a
-prerelease and has **not been qualified**. An Android release using the
+starter rejects substituting the build host's metadata. r31 beta 1 is a prerelease and failed the targeted test below. An Android release using the
 existing toolchain therefore needs an explicitly approved header compatibility
 profile or a separately qualified import-capable NDK. This does not remove
 project-owned named modules.
+
+## Android root-cause check (r30 and r31 Beta 1)
+
+- **Driver versus target:** On the Linux host, the r30 NDK Clang driver
+  preprocessed standard headers as GNU `libstdc++` with no target option.
+  With `--target=aarch64-linux-android28` and the Android sysroot it used
+  `libc++` (`_LIBCPP_VERSION=210000`). Ordinary standard headers compiled
+  and linked an AArch64 Android executable at APIs 28 and 36 on both NDKs.
+- **CMake discovery:** With the official Android toolchain, CMake 4.5.2
+  reported `libstdc++` for both NDKs even though the generated target was
+  Android. Repeating the probe with explicit Android target, sysroot and
+  libc++ flags corrected that identification, but the subsequently
+  discovered manifest belonged to `x86_64-unknown-linux-gnu`, not Android.
+  The Linux archives contain vendor module sources and non-Android
+  manifests, not a matching Android target manifest. The stock r30
+  generic manifest path is a symlink to the GNU/Linux host manifest.
+  [Kitware's Clang discovery implementation](https://github.com/Kitware/CMake/blob/v4.5.2/Modules/Compiler/Clang-CXX-CXXImportStd.cmake)
+  selects the manifest name using the detected STL and asks the driver to
+  locate it.
+- **Target library integration:** An independent BMI precompile of the
+  NDK-provided `std.cppm` using Android Clang directly, with the actual
+  Android target/sysroot and without any CMake or host manifest, failed for
+  APIs 28 and 36 with both r30 (Clang 21.0.0) and r31 Beta 1 (Clang 23.0.1).
+  The vendor C++ module tries to export C classification functions such as
+  `isalnum` that the target's [Bionic `ctype.h`](https://android.googlesource.com/platform/bionic/+/main/libc/include/ctype.h)
+  declares as inline functions with internal linkage. This failure remains
+  if the CMake discovery mistake is removed. It concerns the combination
+  of the shipped libc++ module interface and Bionic, not an inability of
+  Android Clang to compile ordinary C++ against libc++.
+
+These were Linux-hosted AArch64 cross-build diagnostics on the official
+NDK Linux archives; both release checksums were verified. The header
+control was linked, not run on an Android device. No SDK file was edited.
+A fixed manifest alone would not resolve the direct BMI failure. The
+[prerelease](https://github.com/android/ndk/releases/tag/r31-beta1) did not
+qualify; keep a declared standard-header compatibility profile for Android
+if required rather than copying manifests, patching Bionic or disabling
+module scanning.
 
 ## Import-first starter matrix
 
