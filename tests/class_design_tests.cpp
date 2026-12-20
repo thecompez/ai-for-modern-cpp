@@ -138,6 +138,7 @@ public:
           }}
     {
     }
+
     // clang-format on
 
     Worker(const Worker&) = delete;
@@ -229,7 +230,7 @@ int main()
     auto counter = makeCounter();
     counter.increment();
 
-    std::println("Target layout only: Flat sizeof={} alignof={}; Grouped sizeof={} alignof={}", sizeof(Flat),
-        alignof(Flat), sizeof(Grouped), alignof(Grouped));
+    std::println("Target layout only: Flat sizeof={} alignof={}; Grouped sizeof={} alignof={}", sizeof(Flat), alignof(Flat), sizeof(Grouped),
+        alignof(Grouped));
     return counter.value() == 1 && timesTwo(3) == 6.0 && verifyBudget() && verifyWorker() ? 0 : 1;
 }

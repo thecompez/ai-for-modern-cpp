@@ -70,8 +70,7 @@ public:
 
     void bind(int index, std::string_view value)
     {
-        check(sqlite3_bind_text64(
-            m_statement, index, value.data(), value.size(), SQLITE_TRANSIENT, SQLITE_UTF8));
+        check(sqlite3_bind_text64(m_statement, index, value.data(), value.size(), SQLITE_TRANSIENT, SQLITE_UTF8));
     }
 
     void bind(int index, std::int64_t value)
@@ -109,8 +108,7 @@ public:
         if (!data) {
             throw std::runtime_error("Unexpected NULL or allocation failure");
         }
-        return {reinterpret_cast<const char*>(data),
-            static_cast<std::size_t>(sqlite3_column_bytes(m_statement, column))};
+        return {reinterpret_cast<const char*>(data), static_cast<std::size_t>(sqlite3_column_bytes(m_statement, column))};
     }
 
 private:

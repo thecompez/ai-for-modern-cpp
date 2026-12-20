@@ -42,8 +42,7 @@ static_assert(std::is_aggregate_v<Descriptor>, "Metadata must support designated
 
 constexpr bool valid(const Descriptor& descriptor) noexcept
 {
-    if (descriptor.key.empty() || descriptor.columns.empty() ||
-        (descriptor.relation != Relation::Table && descriptor.relation != Relation::View) ||
+    if (descriptor.key.empty() || descriptor.columns.empty() || (descriptor.relation != Relation::Table && descriptor.relation != Relation::View) ||
         descriptor.introduced.value == 0) {
         return false;
     }
@@ -70,25 +69,18 @@ static_assert(valid(base));
 static_assert(!base.revised && !base.latest);
 static_assert(base.introduced.value == 9);
 
-constexpr Descriptor badOrder{.key = "items",
-    .relation = Relation::Table,
-    .columns = "id",
-    .revised = Revision{.columns = "id, name", .version = SchemaVersion{9}}};
+constexpr Descriptor badOrder{
+    .key = "items", .relation = Relation::Table, .columns = "id", .revised = Revision{.columns = "id, name", .version = SchemaVersion{9}}};
 
-constexpr Descriptor badColumns{.key = "items",
-    .relation = Relation::Table,
-    .columns = "id",
-    .revised = Revision{.columns = "", .version = SchemaVersion{10}}};
+constexpr Descriptor badColumns{
+    .key = "items", .relation = Relation::Table, .columns = "id", .revised = Revision{.columns = "", .version = SchemaVersion{10}}};
 
 constexpr Descriptor unspecifiedRelation{.key = "items", .columns = "id"};
 
-constexpr Descriptor zeroVersion{
-    .key = "items", .relation = Relation::Table, .columns = "id", .introduced = SchemaVersion{0}};
+constexpr Descriptor zeroVersion{.key = "items", .relation = Relation::Table, .columns = "id", .introduced = SchemaVersion{0}};
 
-constexpr Descriptor latestOnly{.key = "items",
-    .relation = Relation::Table,
-    .columns = "id",
-    .latest = Revision{.columns = "id, name", .version = SchemaVersion{12}}};
+constexpr Descriptor latestOnly{
+    .key = "items", .relation = Relation::Table, .columns = "id", .latest = Revision{.columns = "id, name", .version = SchemaVersion{12}}};
 
 static_assert(!valid(badOrder));
 static_assert(!valid(badColumns));
@@ -102,8 +94,7 @@ enum class VersionError {
 
 class PositiveVersion final {
 public:
-    [[nodiscard]] static constexpr auto make(
-        std::uint32_t value) noexcept -> std::expected<PositiveVersion, VersionError>
+    [[nodiscard]] static constexpr auto make(std::uint32_t value) noexcept -> std::expected<PositiveVersion, VersionError>
     {
         if (value == 0) {
             return std::unexpected{VersionError::Zero};
@@ -133,8 +124,7 @@ static_assert(!std::is_constructible_v<PositiveVersion, std::uint32_t>);
 static_assert(!std::is_aggregate_v<PositiveVersion>);
 
 template <typename T>
-concept PassiveData =
-    std::is_aggregate_v<T> && std::is_trivially_copyable_v<T> && std::is_standard_layout_v<T>;
+concept PassiveData = std::is_aggregate_v<T> && std::is_trivially_copyable_v<T> && std::is_standard_layout_v<T>;
 
 struct Coordinate final {
     double x{};
@@ -159,8 +149,7 @@ int main(int argc, char**)
 {
     // Exercise runtime validation independently of constant expressions.
     auto descriptor = base;
-    descriptor.revised =
-        Revision{.columns = "id, name", .version = SchemaVersion{static_cast<std::uint32_t>(argc)}};
+    descriptor.revised = Revision{.columns = "id, name", .version = SchemaVersion{static_cast<std::uint32_t>(argc)}};
     const auto validVersion = argc > 9;
     if (valid(descriptor) != validVersion) {
         return 1;

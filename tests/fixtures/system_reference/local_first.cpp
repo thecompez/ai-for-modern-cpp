@@ -44,8 +44,8 @@ void prepare(Database& db)
 void validate(const Operation& op)
 {
     if (op.clock <= 0 || op.clock > 1000000000 || op.replica.empty() || op.replica.size() > 32 ||
-        op.replica.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789") != std::string_view::npos ||
-        op.value.size() > 4096 || (op.deleted && !op.value.empty())) {
+        op.replica.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789") != std::string_view::npos || op.value.size() > 4096 ||
+        (op.deleted && !op.value.empty())) {
         throw std::runtime_error("Invalid operation");
     }
 }
@@ -87,10 +87,9 @@ void apply(Database& db, const Operation& op)
     Statement append{db, "INSERT INTO ops VALUES(?1,?2,?3,?4)"};
     bindOperation(append, op);
     append.finish();
-    Statement merge{db,
-        "INSERT INTO note VALUES(1,?1,?2,?3,?4) ON CONFLICT(singleton) DO UPDATE SET"
-        " clock=excluded.clock,replica=excluded.replica,deleted=excluded.deleted,value=excluded.value"
-        " WHERE (excluded.clock,excluded.replica)>(note.clock,note.replica)"};
+    Statement merge{db, "INSERT INTO note VALUES(1,?1,?2,?3,?4) ON CONFLICT(singleton) DO UPDATE SET"
+                        " clock=excluded.clock,replica=excluded.replica,deleted=excluded.deleted,value=excluded.value"
+                        " WHERE (excluded.clock,excluded.replica)>(note.clock,note.replica)"};
     bindOperation(merge, op);
     merge.finish();
 }

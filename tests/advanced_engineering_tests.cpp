@@ -80,8 +80,7 @@ private:
 [[nodiscard]] bool verifyResource()
 {
     alignas(std::max_align_t) std::array<std::byte, 512> storage{};
-    std::pmr::monotonic_buffer_resource arena{
-        storage.data(), storage.size(), std::pmr::null_memory_resource()};
+    std::pmr::monotonic_buffer_resource arena{storage.data(), storage.size(), std::pmr::null_memory_resource()};
     std::pmr::vector<int> values{&arena};
     values.push_back(42);
     try {
@@ -97,8 +96,7 @@ enum class OffsetError {
     Overflow
 };
 
-[[nodiscard]] auto offset(std::size_t row, std::size_t column, std::size_t rows,
-    std::size_t columns) -> std::expected<std::size_t, OffsetError>
+[[nodiscard]] auto offset(std::size_t row, std::size_t column, std::size_t rows, std::size_t columns) -> std::expected<std::size_t, OffsetError>
 {
     if (row >= rows || column >= columns) {
         return std::unexpected(OffsetError::OutOfBounds);

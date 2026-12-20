@@ -86,13 +86,11 @@ int main()
 
     const auto now = std::chrono::system_clock::now();
 
-    printSection(ShowcaseSection{.title = "Modern C++ Agent Knowledge Reference",
-        .body = makePolicySummary(repositoryName, *selectedStandard)});
+    printSection(ShowcaseSection{.title = "Modern C++ Agent Knowledge Reference", .body = makePolicySummary(repositoryName, *selectedStandard)});
 
     printSection(ShowcaseSection{.title = "Toolchain",
-        .body = std::format(
-            "Preferred compiler: {}\nMinimum language family: C++{}\nGenerated at: {:%Y-%m-%d %H:%M:%S} UTC",
-            preferredCompiler(), minimumStandard, std::chrono::floor<std::chrono::seconds>(now))});
+        .body = std::format("Preferred compiler: {}\nMinimum language family: C++{}\nGenerated at: {:%Y-%m-%d %H:%M:%S} UTC", preferredCompiler(),
+            minimumStandard, std::chrono::floor<std::chrono::seconds>(now))});
 
     printSection(ShowcaseSection{.title = "Verification Pipeline", .body = renderPipeline(pipeline)});
 

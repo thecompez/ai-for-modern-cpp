@@ -15,7 +15,7 @@ namespace android::probe {
 
 int controlMedian()
 {
-    std::array values {3, 1, 2};
+    std::array values{3, 1, 2};
     std::ranges::sort(values);
     return values[1];
 }

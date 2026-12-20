@@ -34,8 +34,8 @@ using Kernel = decltype(&simd_reference::vectorAdd);
 
     kernel(dst, lhs, rhs);
     if (!std::ranges::equal(dst, expected) || output.front() != sentinel || output.back() != sentinel) {
-        std::println(stderr, "disjoint: count={} got={} expected={} guards={} {}", count, count ? dst[0] : 0U,
-            count ? expected[0] : 0U, output.front(), output.back());
+        std::println(stderr, "disjoint: count={} got={} expected={} guards={} {}", count, count ? dst[0] : 0U, count ? expected[0] : 0U,
+            output.front(), output.back());
         return false;
     }
 

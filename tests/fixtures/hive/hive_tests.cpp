@@ -65,8 +65,8 @@ template <typename Container>
 
     storage.erase(removed);
     (void)insertRecord(storage, 900);
-    if (storage.size() != 515 || Record::live != 515 || std::addressof(*first) != firstAddress ||
-        std::addressof(*last) != lastAddress || first->id != 1 || last->id != 3) {
+    if (storage.size() != 515 || Record::live != 515 || std::addressof(*first) != firstAddress || std::addressof(*last) != lastAddress ||
+        first->id != 1 || last->id != 3) {
         return false;
     }
 

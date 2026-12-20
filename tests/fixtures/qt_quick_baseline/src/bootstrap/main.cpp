@@ -27,8 +27,7 @@ namespace {
     }
 
     const auto* root = engine.rootObjects().front();
-    return root->property("ready").toBool() &&
-           root->findChild<QObject*>(QStringLiteral("homePage")) != nullptr &&
+    return root->property("ready").toBool() && root->findChild<QObject*>(QStringLiteral("homePage")) != nullptr &&
            root->findChild<QObject*>(QStringLiteral("primaryAction")) != nullptr &&
            root->findChild<QObject*>(QStringLiteral("statusPanel")) != nullptr;
 }

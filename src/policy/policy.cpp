@@ -29,8 +29,7 @@ using std::string_view;
     const auto base = fs::canonical(root);
     const auto path = fs::canonical(base / relative);
     const auto below = path.lexically_relative(base);
-    if (relative.is_absolute() || below.empty() || *below.begin() == ".." || !fs::is_regular_file(path) ||
-        fs::file_size(path) > 1024 * 1024) {
+    if (relative.is_absolute() || below.empty() || *below.begin() == ".." || !fs::is_regular_file(path) || fs::file_size(path) > 1024 * 1024) {
         throw std::runtime_error("Invalid authority file: " + relative.string());
     }
     std::ifstream stream{path, std::ios::binary};
@@ -43,8 +42,7 @@ using std::string_view;
 [[nodiscard]] auto strip(string text) -> string
 {
     const auto first = text.find_first_not_of(" \t\r\n");
-    return first == string::npos ? string{}
-                                 : text.substr(first, text.find_last_not_of(" \t\r\n") - first + 1);
+    return first == string::npos ? string{} : text.substr(first, text.find_last_not_of(" \t\r\n") - first + 1);
 }
 
 [[nodiscard]] auto fields(const string& line, char delimiter) -> std::vector<string>
@@ -69,8 +67,7 @@ using std::string_view;
     }
     Selection selected;
     const auto parts = fields(selector, ':');
-    if (parts.size() == 2 && rules.contains(parts[0]) && rules.contains(parts[1]) &&
-        family(parts[0]) == family(parts[1]) && parts[0] <= parts[1]) {
+    if (parts.size() == 2 && rules.contains(parts[0]) && rules.contains(parts[1]) && family(parts[0]) == family(parts[1]) && parts[0] <= parts[1]) {
         for (const auto& [id, rule] : rules) {
             if (family(id) == family(parts[0]) && id >= parts[0] && id <= parts[1]) {
                 selected.insert(id);
@@ -146,11 +143,8 @@ auto load(const fs::path& root, bool requireRoutes) -> Rules
             std::smatch match;
             if (!fenced && std::regex_match(line, match, start)) {
                 auto id = match[1].str();
-                auto [it, inserted] = rules.emplace(id, Rule{.id = id,
-                                                            .source = relative.generic_string(),
-                                                            .text = match[2].str(),
-                                                            .guides = {},
-                                                            .verification = {}});
+                auto [it, inserted] = rules.emplace(
+                    id, Rule{.id = id, .source = relative.generic_string(), .text = match[2].str(), .guides = {}, .verification = {}});
                 if (!inserted) {
                     throw std::runtime_error("Duplicate rule: " + id);
                 }
@@ -209,9 +203,7 @@ auto select(const Rules& rules, const fs::path& root, const std::vector<string>&
     for (const auto& selector : selectors) {
         if (selector.starts_with('@')) {
             const auto name = selector.substr(1);
-            if (name.empty() ||
-                name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") !=
-                    string::npos) {
+            if (name.empty() || name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != string::npos) {
                 throw std::runtime_error("Invalid profile name");
             }
             std::istringstream profile{read(root, fs::path{"profiles"} / (name + ".profile"))};
@@ -244,9 +236,8 @@ auto registryJson(const Rules& rules, const Selection& selected) -> string
             result += ',';
         }
         first = false;
-        result += "\n{\"id\":" + json(id) + ",\"source\":" + json(rule.source) +
-                  ",\"text\":" + json(rule.text) + ",\"guides\":" + array(rule.guides) +
-                  ",\"verification\":" + array(rule.verification) + '}';
+        result += "\n{\"id\":" + json(id) + ",\"source\":" + json(rule.source) + ",\"text\":" + json(rule.text) +
+                  ",\"guides\":" + array(rule.guides) + ",\"verification\":" + array(rule.verification) + '}';
     }
     return result + "\n]}\n";
 }
@@ -271,8 +262,8 @@ auto contextJson(const Rules& rules, const Selection& selected, const fs::path& 
     return "{\"schema\":1,\"status\":\"NOT VERIFIED\",\"purpose\":\"routing plan only\","
            "\"selected_rule_count\":" +
            std::to_string(selected.size()) + ",\"selected_rule_text_bytes\":" + std::to_string(ruleBytes) +
-           ",\"guide_bytes\":" + std::to_string(guideBytes) + ",\"required_guides\":" + array(guides) +
-           ",\"canonical_sources\":" + array(sources) + ",\"registry\":" + registry + "}\n";
+           ",\"guide_bytes\":" + std::to_string(guideBytes) + ",\"required_guides\":" + array(guides) + ",\"canonical_sources\":" + array(sources) +
+           ",\"registry\":" + registry + "}\n";
 }
 
 auto difference(const Rules& before, const Rules& after) -> string
@@ -283,8 +274,7 @@ auto difference(const Rules& before, const Rules& after) -> string
         if (next == after.end()) {
             result += "REMOVED " + id + '\n';
         } else if (rule.text != next->second.text || rule.source != next->second.source ||
-                   (!rule.guides.empty() && (rule.guides != next->second.guides ||
-                                                rule.verification != next->second.verification))) {
+                   (!rule.guides.empty() && (rule.guides != next->second.guides || rule.verification != next->second.verification))) {
             result += "CHANGED " + id + '\n';
         }
     }
@@ -296,8 +286,7 @@ auto difference(const Rules& before, const Rules& after) -> string
     return result.empty() ? "No rule or routing changes\n" : result;
 }
 
-auto contextDifference(
-    const Rules& before, const Rules& after, const fs::path& beforeRoot, const fs::path& afterRoot) -> string
+auto contextDifference(const Rules& before, const Rules& after, const fs::path& beforeRoot, const fs::path& afterRoot) -> string
 {
     std::set<string> paths{"AGENTS.md"};
     for (const auto* collection : {&before, &after}) {

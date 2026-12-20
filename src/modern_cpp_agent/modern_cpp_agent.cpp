@@ -71,21 +71,17 @@ std::string makePolicySummary(const RepositoryName& repositoryName, StandardLeve
 
 auto makeVerificationPipeline() -> std::vector<VerificationPhase>
 {
-    return {VerificationPhase::Configure, VerificationPhase::Build, VerificationPhase::Test,
-        VerificationPhase::Review};
+    return {VerificationPhase::Configure, VerificationPhase::Build, VerificationPhase::Test, VerificationPhase::Review};
 }
 
 auto makeDefaultRules() -> std::vector<AgentRule>
 {
-    return {
-        {.title = "Modules first", .description = "Use .cppm for declarations and .cpp for implementations."},
+    return {{.title = "Modules first", .description = "Use .cppm for declarations and .cpp for implementations."},
         {.title = "Compile-time contracts",
             .description = "Use concepts, static_assert, constexpr, consteval, and constinit when "
                            "they improve correctness."},
-        {.title = "RAII ownership",
-            .description = "Keep low-level resource handling isolated behind deterministic cleanup types."},
-        {.title = "Honest verification",
-            .description = "Never claim build or test success unless the commands actually passed."}};
+        {.title = "RAII ownership", .description = "Keep low-level resource handling isolated behind deterministic cleanup types."},
+        {.title = "Honest verification", .description = "Never claim build or test success unless the commands actually passed."}};
 }
 
 auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart) -> std::optional<AgentRule>

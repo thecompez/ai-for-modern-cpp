@@ -30,8 +30,8 @@ int run(std::filesystem::path root, std::vector<std::string> args)
 
     const auto rules = load(root);
     if (args == std::vector<std::string>{"doctor"}) {
-        for (const auto* name : {"@Minimal", "@ModernCpp", "@HighPerformance", "@MemorySafe", "@QtQuick",
-                 "@Embedded", "@Production", "@SafetyCritical"}) {
+        for (const auto* name :
+            {"@Minimal", "@ModernCpp", "@HighPerformance", "@MemorySafe", "@QtQuick", "@Embedded", "@Production", "@SafetyCritical"}) {
             (void)select(rules, root, {name});
         }
         for (const auto& entry : std::filesystem::directory_iterator{root / "profiles"}) {
@@ -72,8 +72,7 @@ int run(std::filesystem::path root, std::vector<std::string> args)
     }
     if (args.size() >= 2 && (args[0] == "context" || args[0] == "audit")) {
         auto requested = std::vector<std::string>{args.begin() + 1, args.end()};
-        requested.insert(requested.end(),
-            {"KNO", "INI", "SCP", "EFF", "EXE", "RDM", "TST", "VER", "DOC", "SEC", "CHG", "REP", "GOV"});
+        requested.insert(requested.end(), {"KNO", "INI", "SCP", "EFF", "EXE", "RDM", "TST", "VER", "DOC", "SEC", "CHG", "REP", "GOV"});
         // Older pinned authorities predate execution intensity.
         if (rules.contains("PRF-001")) {
             requested.emplace_back("PRF");

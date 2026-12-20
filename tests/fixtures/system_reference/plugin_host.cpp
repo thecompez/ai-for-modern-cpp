@@ -64,8 +64,7 @@ private:
         return false;
     }
     const auto* api = entry(1);
-    if (!api || api->version != 1 || api->size < sizeof(ReferencePluginApi) || !api->create ||
-        !api->process || !api->destroy) {
+    if (!api || api->version != 1 || api->size < sizeof(ReferencePluginApi) || !api->create || !api->process || !api->destroy) {
         return false;
     }
     // The instance is destroyed before library leaves scope; no plugin pointers escape.
@@ -74,8 +73,7 @@ private:
         return false;
     }
     int32_t output = 17;
-    if (api->process(instance.get(), -1, &output) == 0 || output != 17 ||
-        api->process(nullptr, 3, &output) == 0 || output != 17 ||
+    if (api->process(instance.get(), -1, &output) == 0 || output != 17 || api->process(nullptr, 3, &output) == 0 || output != 17 ||
         api->process(instance.get(), 3, nullptr) == 0) {
         return false;
     }

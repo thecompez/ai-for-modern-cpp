@@ -89,8 +89,8 @@ int main()
 {
     ++runtimeCounter;
     const auto initial = std::make_shared<const Position>(Position{.x = 3, .y = 4});
-#if defined(AIMCPP_HAS_ATOMIC_SHARED_PTR) && !defined(AIMCPP_FORCE_MUTEX_FALLBACK) &&                        \
-    defined(__cpp_lib_atomic_shared_ptr) && __cpp_lib_atomic_shared_ptr >= 201711L
+#if defined(AIMCPP_HAS_ATOMIC_SHARED_PTR) && !defined(AIMCPP_FORCE_MUTEX_FALLBACK) && defined(__cpp_lib_atomic_shared_ptr) &&                        \
+    __cpp_lib_atomic_shared_ptr >= 201711L
     std::atomic<std::shared_ptr<const Position>> published{initial};
     const auto snapshot = published.load(std::memory_order_acquire);
     std::println("atomic shared_ptr: verified");
@@ -106,8 +106,7 @@ int main()
         const std::lock_guard lock{mutex};
         return published;
     }();
-    std::println(
-        "atomic shared_ptr: NOT VERIFIED (unavailable or deliberately disabled); mutex fallback verified");
+    std::println("atomic shared_ptr: NOT VERIFIED (unavailable or deliberately disabled); mutex fallback verified");
 #endif
     if (!snapshot || snapshot->x != 3 || runtimeCounter != 1) {
         return 1;

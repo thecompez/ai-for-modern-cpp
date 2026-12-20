@@ -8,6 +8,6 @@ import std;
 
 int main()
 {
-    std::inplace_vector<int, 3> values {1, 2, 3};
+    std::inplace_vector<int, 3> values{1, 2, 3};
     return values.size() == 3 ? 0 : 1;
 }

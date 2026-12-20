@@ -68,8 +68,7 @@ bool associative()
     const auto* survivor = std::addressof(ordered.begin()->second);
     ordered.try_emplace(3, 30);
     ordered.erase(2);
-    if (ordered.contains(9) || ordered.size() != 2 || ordered.begin()->first != 1 ||
-        survivor != std::addressof(ordered.at(1))) {
+    if (ordered.contains(9) || ordered.size() != 2 || ordered.begin()->first != 1 || survivor != std::addressof(ordered.at(1))) {
         return false;
     }
     std::multimap<int, int> multiple{{1, 10}, {1, 11}};
@@ -82,9 +81,8 @@ bool associative()
     std::unordered_multimap<int, int> hash_multiple{{1, 10}, {1, 11}};
     std::unordered_set<int> hash_unique{1, 1, 2};
     std::unordered_multiset<int> hash_repeated{1, 1, 2};
-    return multiple.count(1) == 2 && unique.size() == 2 && repeated.count(1) == 2 &&
-           mapped == std::addressof(hashed.at(1)) && *mapped == 10 && hash_multiple.count(1) == 2 &&
-           hash_unique.size() == 2 && hash_repeated.count(1) == 2;
+    return multiple.count(1) == 2 && unique.size() == 2 && repeated.count(1) == 2 && mapped == std::addressof(hashed.at(1)) && *mapped == 10 &&
+           hash_multiple.count(1) == 2 && hash_unique.size() == 2 && hash_repeated.count(1) == 2;
 }
 
 bool adaptorsAndViews()
@@ -111,15 +109,14 @@ bool adaptorsAndViews()
     bits.set(7);
     const std::string owned{"a\0b", 3};
     const std::string_view text{owned};
-    return lifo.top() == 1 && fifo.front() == 1 && min_heap.top() == 2 && view.subspan(1, 2).back() == 3 &&
-           flags[0] && bits.test(7) && text.size() == 3 && text[1] == '\0';
+    return lifo.top() == 1 && fifo.front() == 1 && min_heap.top() == 2 && view.subspan(1, 2).back() == 3 && flags[0] && bits.test(7) &&
+           text.size() == 3 && text[1] == '\0';
 }
 
 bool boundedResource()
 {
     alignas(std::max_align_t) std::array<std::byte, 128> storage{};
-    std::pmr::monotonic_buffer_resource resource{
-        storage.data(), storage.size(), std::pmr::null_memory_resource()};
+    std::pmr::monotonic_buffer_resource resource{storage.data(), storage.size(), std::pmr::null_memory_resource()};
     std::pmr::vector<int> values{&resource};
     values.reserve(4);
     values.push_back(7);

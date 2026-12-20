@@ -86,8 +86,7 @@ bool test()
             return false;
         }
         Tracked input{23};
-        if (tracked.try_push_back(std::move(input)) || input.value != 23 || tracked.size() != 1 ||
-            Tracked::live != 2) {
+        if (tracked.try_push_back(std::move(input)) || input.value != 23 || tracked.size() != 1 || Tracked::live != 2) {
             return false;
         }
         tracked.clear();

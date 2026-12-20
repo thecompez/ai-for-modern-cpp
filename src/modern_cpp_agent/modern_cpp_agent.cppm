@@ -105,8 +105,7 @@ concept TextRenderable = requires(const T& value) {
 /**
  * @brief Finds the first rule whose title contains the requested text.
  */
-[[nodiscard]] auto findRuleByTitle(
-    std::span<const AgentRule> rules, std::string_view titlePart) -> std::optional<AgentRule>;
+[[nodiscard]] auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart) -> std::optional<AgentRule>;
 
 /**
  * @brief Renders a collection of rules into a clean multi-line report.

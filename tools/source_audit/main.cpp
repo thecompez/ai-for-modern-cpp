@@ -30,8 +30,7 @@ using std::string_view;
 {
     constexpr string_view whitespace = " \t\r\n";
     const auto start = text.find_first_not_of(whitespace);
-    return start == string_view::npos ? string_view{}
-                                      : text.substr(start, text.find_last_not_of(whitespace) - start + 1);
+    return start == string_view::npos ? string_view{} : text.substr(start, text.find_last_not_of(whitespace) - start + 1);
 }
 
 [[nodiscard]] std::vector<string_view> lines(string_view text)
@@ -91,13 +90,11 @@ struct Masked final {
         } else if (end == i && remaining.starts_with("/*")) {
             const auto close = source.find("*/", i + 2);
             end = close == string::npos ? source.size() : close + 2;
-            if ((remaining.starts_with("/**") || remaining.starts_with("/*!")) &&
-                !remaining.starts_with("/**<") && !remaining.starts_with("/*!<")) {
+            if ((remaining.starts_with("/**") || remaining.starts_with("/*!")) && !remaining.starts_with("/**<") && !remaining.starts_with("/*!<")) {
                 result.documentation.emplace_back(i, end);
             }
         } else if (end == i && (source[i] == '"' || source[i] == '\'')) {
-            const bool separator =
-                source[i] == '\'' && i > 0 && std::isalnum(static_cast<unsigned char>(source[i - 1]));
+            const bool separator = source[i] == '\'' && i > 0 && std::isalnum(static_cast<unsigned char>(source[i - 1]));
             if (!separator) {
                 end = i + 1;
                 while (end < source.size() && source[end] != '\n') {
@@ -262,16 +259,14 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
             }
             bool fileHeader{};
             for (auto n = first; n < start; ++n) {
-                fileHeader |= original[n].find("@file") != string_view::npos ||
-                              original[n].find("\\file") != string_view::npos;
+                fileHeader |= original[n].find("@file") != string_view::npos || original[n].find("\\file") != string_view::npos;
             }
             if (fileHeader) {
                 break;
             }
             start = first;
         }
-        while (start > 0 && (trim(original[start - 1]).starts_with("///") ||
-                                trim(original[start - 1]).starts_with("//!"))) {
+        while (start > 0 && (trim(original[start - 1]).starts_with("///") || trim(original[start - 1]).starts_with("//!"))) {
             --start;
         }
         if (start > 0 && !trim(original[start - 1]).empty()) {
@@ -288,10 +283,9 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
         static const std::regex detached{R"(^[ \t]*\r?\n[ \t]*\r?\n)"};
         if (std::regex_search(suffix, detached)) {
             const auto following = trim(suffix);
-            if (!following.empty() && !following.starts_with("//") && !following.starts_with("/*") &&
-                !following.starts_with("}") && !following.starts_with("#")) {
-                report(static_cast<std::size_t>(std::count(
-                           source.begin(), source.begin() + static_cast<string::difference_type>(end), '\n')),
+            if (!following.empty() && !following.starts_with("//") && !following.starts_with("/*") && !following.starts_with("}") &&
+                !following.starts_with("#")) {
+                report(static_cast<std::size_t>(std::count(source.begin(), source.begin() + static_cast<string::difference_type>(end), '\n')),
                     "SYN-028", "Doxygen block must remain attached");
             }
         }
@@ -338,13 +332,11 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
             })) {
             if (kind != Kind::Other && previous != Kind::Other && kind != previous) {
                 gap(i, "SYN-027");
-            } else if (kind == Kind::Module &&
-                       (previous == Kind::Module || (i > 0 && previous == Kind::Other && scope.empty()))) {
+            } else if (kind == Kind::Module && (previous == Kind::Module || (i > 0 && previous == Kind::Other && scope.empty()))) {
                 gap(i, "SYN-027");
             } else if (previous == Kind::Namespace && !current.starts_with("}")) {
                 gap(i, "SYN-024");
-            } else if (previousEnd && !current.starts_with("}") && !current.starts_with(";") &&
-                       !current.starts_with("#") &&
+            } else if (previousEnd && !current.starts_with("}") && !current.starts_with(";") && !current.starts_with("#") &&
                        !(previousAssertion && current.starts_with("static_assert("))) {
                 gap(i, "SYN-024");
             }
@@ -361,12 +353,9 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
             }
         }
         previous = kind;
-        previousEnd = kind == Kind::Other && !current.starts_with("#") &&
-                      std::ranges::all_of(scope,
-                          [](bool ns) {
-                              return ns;
-                          }) &&
-                      (current.ends_with(";") || (current.ends_with("}") && closed));
+        previousEnd = kind == Kind::Other && !current.starts_with("#") && std::ranges::all_of(scope, [](bool ns) {
+            return ns;
+        }) && (current.ends_with(";") || (current.ends_with("}") && closed));
         previousAssertion = current.starts_with("static_assert(");
     }
     appendConstructorLayoutErrors(source, masked, errors);

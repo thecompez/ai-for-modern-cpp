@@ -10,8 +10,5 @@ int main()
     std::flat_multimap<int, int> multi{{1, 10}, {1, 11}};
     unique.try_emplace(3, 30);
     unique.erase(2);
-    return unique.size() == 2 && unique.begin()->first == 1 && unique.at(3) == 30 && !unique.contains(9) &&
-                   multi.count(1) == 2
-               ? 0
-               : 1;
+    return unique.size() == 2 && unique.begin()->first == 1 && unique.at(3) == 30 && !unique.contains(9) && multi.count(1) == 2 ? 0 : 1;
 }

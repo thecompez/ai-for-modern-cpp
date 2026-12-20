@@ -11,8 +11,9 @@ int main(int argc, char* argv[])
     QGuiApplication application(argc, argv);
     QQmlApplicationEngine engine;
     bool qmlWarning = false;
-    QObject::connect(&engine, &QQmlApplicationEngine::warnings, &application,
-        [&qmlWarning](const auto&) { qmlWarning = true; });
+    QObject::connect(&engine, &QQmlApplicationEngine::warnings, &application, [&qmlWarning](const auto&) {
+        qmlWarning = true;
+    });
     engine.loadFromModule("ImportStdProbe", "Main");
     if (engine.rootObjects().isEmpty()) return 1;
 
