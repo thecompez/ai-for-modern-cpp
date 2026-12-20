@@ -51,3 +51,16 @@ header/implementation files. It does not test putting `Q_OBJECT` in a
 - Android: [Qt 6.12's supported NDK](https://doc.qt.io/qt-6.12/android.html#supported-configurations)
   is r30. The separate standard-library probe failed under that SDK before
   linking. No Qt Android application runtime result is implied.
+
+## Hosted desktop tests
+
+- [macOS ARM64](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50615062433/job/156179877090):
+  Qt 6.12.1, Homebrew Clang 23.1.7, CMake 4.5.1; both C++23 and C++26 passed
+  2/2 runtime tests and QML lint. The C++26 test is the same module/Qt boundary,
+  not a claim of complete C++26 library support.
+- [Windows x64, initial run](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50615062433/job/156179876802):
+  Qt 6.12.1, MSVC 19.52.37032.0 and CMake 4.5.0. C++23 passed 2/2 and QML
+  lint. CMake 4.5.0 failed to map the C++26 language mode during configure.
+  The Windows workflow now selects the official CMake 4.5.2 release, whose
+  [MSVC compiler module](https://github.com/Kitware/CMake/blob/v4.5.2/Modules/Compiler/MSVC-CXX.cmake)
+  handles this compiler version. The rerun determines acceptance.
