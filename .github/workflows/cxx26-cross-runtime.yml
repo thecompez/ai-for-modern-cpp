@@ -70,7 +70,28 @@ jobs:
           else
             echo 'ANDROID_STD_BMI=BUILD_BLOCKED'
           fi
-      - name: Execute the header control under Android
+      - name: Cross-link the C++26 project-module control
+        if: matrix.root == 'android-ndk-r30'
+        shell: bash
+        run: |
+          archive=cmake-4.4.5-linux-x86_64.tar.gz
+          release=https://github.com/Kitware/CMake/releases/download/v4.4.5
+          (
+            cd "$RUNNER_TEMP"
+            curl --fail --location --retry 2 -O "$release/cmake-4.4.5-SHA-256.txt" -O "$release/$archive"
+            grep "  $archive$" cmake-4.4.5-SHA-256.txt | sha256sum -c -
+            tar -xzf "$archive"
+          )
+          cmake="$RUNNER_TEMP/cmake-4.4.5-linux-x86_64/bin/cmake"
+          ndk="$RUNNER_TEMP/android-ndk-r30"
+          "$cmake" -S examples/cxx26-feature-probes/android-header-control -B out/named -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=x86_64 -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_static
+          "$cmake" --build out/named --parallel 3
+          file out/named/header_control
+
+      - name: Execute both controls under Android
+        if: matrix.root == 'android-ndk-r30'
         shell: bash
         run: |
           test -e /dev/kvm
@@ -82,7 +103,13 @@ jobs:
           "$manager" --sdk_root="$sdk_root" "$image" platform-tools emulator
           export PATH="$sdk_root/platform-tools:$PATH"
           adb version
-          printf 'no\n' | "$(dirname "$manager")/avdmanager" create avd -n std-control -k "$image" --force
+          export ANDROID_HOME="$sdk_root" ANDROID_SDK_ROOT="$sdk_root"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/android-user"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          unset ANDROID_SDK_HOME
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$(dirname "$manager")/avdmanager" create avd -n std-control -k "$image" -p "$ANDROID_AVD_HOME/std-control.avd" --force
+          "$sdk_root/emulator/emulator" -list-avds | grep -Fx std-control
           "$sdk_root/emulator/emulator" -avd std-control -no-window -no-audio -no-snapshot -gpu swiftshader > "$RUNNER_TEMP/emulator.log" 2>&1 &
           trap 'adb emu kill || true; tail -30 "$RUNNER_TEMP/emulator.log"' EXIT
           timeout 160 adb wait-for-device
@@ -91,6 +118,8 @@ jobs:
           adb shell getprop ro.product.cpu.abi
           adb push out/control-x86_64 /data/local/tmp/aimcpp-std-control
           adb shell 'chmod 700 /data/local/tmp/aimcpp-std-control && /data/local/tmp/aimcpp-std-control && echo ANDROID_NATIVE_CONTROL_PASS'
+          adb push out/named/header_control /data/local/tmp/aimcpp-named-control
+          adb shell 'chmod 700 /data/local/tmp/aimcpp-named-control && /data/local/tmp/aimcpp-named-control && echo ANDROID_NAMED_MODULE_RUNTIME_PASS'
 
   browser:
     if: inputs.target != 'android'
