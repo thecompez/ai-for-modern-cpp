@@ -1,0 +1,40 @@
+cmake_minimum_required(VERSION 4.5)
+project(aimcpp_stdlib_qualification LANGUAGES CXX)
+
+include(CTest)
+set(AIMCPP_PROBE_STANDARD "23" CACHE STRING "Language mode to qualify: 23 or 26")
+set_property(CACHE AIMCPP_PROBE_STANDARD PROPERTY STRINGS 23 26)
+if(NOT AIMCPP_PROBE_STANDARD MATCHES "^(23|26)$")
+    message(FATAL_ERROR "Select AIMCPP_PROBE_STANDARD=23 or 26")
+endif()
+if(NOT CMAKE_GENERATOR MATCHES "^Ninja( Multi-Config)?$")
+    message(FATAL_ERROR "Use Ninja or Ninja Multi-Config for this CMake 4.5 qualification")
+endif()
+
+set(CMAKE_CXX_STANDARD "${AIMCPP_PROBE_STANDARD}")
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_SCAN_FOR_MODULES ON)
+
+add_executable(std_vector std_vector.cpp)
+add_executable(std_compat std_compat.cpp)
+add_executable(std_macro_boundary std_macro_boundary.cpp)
+add_executable(std_macro_absence std_macro_absence.cpp)
+add_library(std_named STATIC)
+target_sources(std_named
+    PUBLIC FILE_SET CXX_MODULES FILES std_named.cppm std_values.cppm
+    PRIVATE std_named_impl.cpp
+)
+add_executable(std_named_consumer std_named_consumer.cpp)
+target_link_libraries(std_named_consumer PRIVATE std_named)
+
+if(AIMCPP_PROBE_STANDARD STREQUAL "26")
+    add_executable(std_cxx26 std_cxx26.cpp)
+    add_test(NAME std.cxx26.facilities COMMAND std_cxx26)
+endif()
+add_test(NAME std.vector COMMAND std_vector)
+set_tests_properties(std.vector PROPERTIES PASS_REGULAR_EXPRESSION "\\[1, 2, 3, 4, 5\\]")
+add_test(NAME std.compat COMMAND std_compat)
+add_test(NAME std.macro_boundary COMMAND std_macro_boundary)
+add_test(NAME std.macro_absence COMMAND std_macro_absence)
+add_test(NAME std.named_interop COMMAND std_named_consumer)
