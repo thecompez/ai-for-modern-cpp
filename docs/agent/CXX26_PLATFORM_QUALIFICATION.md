@@ -22,7 +22,7 @@ claim about an entire platform or all C++26 features.
 | [macOS ARM64, Homebrew Clang 23.1.7](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618753152/job/156191349784) | Ran | Ran | Blocked | Blocked |
 | [macOS ARM64, Xcode 27.3 Apple Clang 21.0.0](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618828394/job/156191589621) | Headers control ran | Blocked: Apple toolchain dependency scanner integration and no installed standard module manifest | Blocked | Blocked |
 | [Standalone WebAssembly, Emscripten 7.0.5](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040757) | Ran | Ran in Chrome 159 and separately in [Node](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618897843/job/156191811745) | Blocked | Blocked |
-| [Android NDK r30 / Clang 21](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040712) and [r31 Beta 1 / Clang 23.0.1](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040498) | Headers control linked for AArch64 and x86-64 | Blocked: target manifest discovery and direct BMI compile | Blocked | Blocked in header controls |
+| [Android NDK r30 / Clang 21](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040712) and [r31 Beta 1 / Clang 23.0.1](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040498) | Headers control linked for AArch64 and x86-64; r30 header and named-module controls [ran on Android API 36 x86-64](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50620059358/job/156195437207) | Blocked: target manifest discovery and direct BMI compile | Blocked | Blocked in header controls |
 | iOS 27.3 SDK, Apple Clang 21.0.0 | [Device](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618828394/job/156191589608) and [simulator](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618828394/job/156191589492) linked with textual headers | Blocked in native CMake scanning | Blocked | Blocked |
 | iOS 27.3 SDK, Homebrew Clang/libc++ 23.1.7 | C++26 linked | Native CMake linked the [iOS device](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619315659/job/156193136830) and [simulator](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619315659/job/156193136577) binaries; [the simulator executed the probe](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619471181/job/156193597183) | Not qualified | Not qualified |
 
@@ -48,6 +48,16 @@ still open. Direct C++26 BMI generation, even outside CMake, failed with
 both Google packages: libc++ cannot export some Bionic declarations with
 internal linkage. Do not use a Linux host manifest, change Bionic internal
 macros, or turn off hardening to advertise Android coverage.
+
+The compatibility route keeps **C++26, project modules, and the public module
+interface**. Standard-library access can be chosen inside the module
+implementation: use normal headers in its global module fragment on Android,
+and `import std;` on qualified platforms. The [boundary example](../../examples/cxx26-feature-probes/android-header-control)
+ran both modes using the same implementation and interface on GCC 16.2.
+Separately, the NDK r30 CI run built the named module with CMake 4.4.5 and
+executed both header and named-module consumer controls on Android API 36
+x86-64. This does not qualify native Android `import std;`, P2996, ARM64
+runtime, or a full Android application.
 
 Sources: [GCC status](https://gcc.gnu.org/projects/cxx-status.html),
 [Clang status](https://clang.llvm.org/cxx_status.html),
