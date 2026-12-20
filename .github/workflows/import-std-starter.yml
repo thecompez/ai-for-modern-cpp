@@ -18,12 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     container: debian:testing-slim
     steps:
-      - name: Install GCC and Ninja
+      - name: Install GCC 16 and Ninja
         run: |
           apt-get update
           apt-get install --yes ca-certificates git g++-16 ninja-build python3-venv
           python3 -m venv "$RUNNER_TEMP/cmake"
-          "$RUNNER_TEMP/cmake/bin/pip" install cmake==4.5.1
+          "$RUNNER_TEMP/cmake/bin/pip" install cmake==4.5.2
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -43,7 +43,7 @@ jobs:
 
   windows:
     if: inputs.target == 'all'
-    runs-on: windows-2025-vs2026
+    runs-on: windows-2025
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
