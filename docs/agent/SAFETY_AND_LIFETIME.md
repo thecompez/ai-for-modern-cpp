@@ -163,8 +163,7 @@ silently coerce invalid values into a default success.
 **Correct: complete integer parse (facility since C++17):**
 
 ```cpp
-[[nodiscard]] auto parsePort(std::string_view input)
-    -> std::optional<unsigned>
+[[nodiscard]] std::optional<unsigned> parsePort(std::string_view input)
 {
     unsigned port {};
     const auto [ptr, error] =
@@ -529,7 +528,7 @@ int ratio = amount / divisor; // Invalid when divisor is zero.
 **Correct, using checked preconditions (C++20):**
 
 ```cpp
-[[nodiscard]] auto checkedAdd(int a, int b) -> std::optional<int>
+[[nodiscard]] std::optional<int> checkedAdd(int a, int b)
 {
     constexpr int max = std::numeric_limits<int>::max();
     constexpr int min = std::numeric_limits<int>::min();

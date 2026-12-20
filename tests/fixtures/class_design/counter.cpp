@@ -2,7 +2,8 @@
 
 namespace class_design {
 
-struct Counter::Impl final {
+struct Counter::Impl final
+{
     unsigned value{};
 };
 

@@ -100,7 +100,8 @@ export module library.core.client;
 
 export namespace library::core {
 
-class Client {
+class Client
+{
 public:
     [[nodiscard]] auto version() const noexcept -> int;
 };

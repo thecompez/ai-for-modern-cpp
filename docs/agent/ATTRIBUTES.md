@@ -76,9 +76,10 @@ operators, mutating APIs, or a logger with an explicitly optional count.
 
 ```cpp
 [[nodiscard("Handle or propagate the failure")]]
-auto saveConfig() -> std::expected<void, SaveError>;
+std::expected<void, SaveError> saveConfig();
 
-struct [[nodiscard]] ValidationResult {
+struct [[nodiscard]] ValidationResult
+{
     bool isValid;
     ErrorCode error;
 };
@@ -202,7 +203,8 @@ address overlap, for example with an empty policy object.
 
 ```cpp
 struct Policy {};
-struct Config {
+struct Config
+{
     int retries {0};
     [[no_unique_address]] Policy policy {};
 };

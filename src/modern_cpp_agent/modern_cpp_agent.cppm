@@ -36,7 +36,8 @@ enum class VerificationPhase { Configure, Build, Test, Review };
 /**
  * @brief Represents a validated repository name.
  */
-class RepositoryName final {
+class RepositoryName final
+{
 public:
     /**
      * @brief Creates a repository name from a non-empty string.
@@ -57,7 +58,8 @@ private:
 /**
  * @brief Represents a single AI-agent rule that can be printed in a report.
  */
-struct AgentRule final {
+struct AgentRule final
+{
     std::string title;
     std::string description;
 };
@@ -96,7 +98,7 @@ concept TextRenderable = requires(const T& value) {
 /**
  * @brief Finds the first rule whose title contains the requested text.
  */
-[[nodiscard]] auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart) -> std::optional<AgentRule>;
+[[nodiscard]] std::optional<AgentRule> findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart);
 
 /**
  * @brief Renders a collection of rules into a clean multi-line report.
@@ -106,7 +108,7 @@ concept TextRenderable = requires(const T& value) {
 /**
  * @brief Validates that the requested standard level is acceptable.
  */
-[[nodiscard]] auto validateMinimumStandard(StandardLevel level) -> std::expected<StandardLevel, std::string>;
+[[nodiscard]] std::expected<StandardLevel, std::string> validateMinimumStandard(StandardLevel level);
 
 /**
  * @brief Returns the preferred compiler family and minimum version for this reference.

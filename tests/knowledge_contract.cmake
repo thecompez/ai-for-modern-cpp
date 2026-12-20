@@ -1643,3 +1643,16 @@ assert_file_contains("policy/routes.tsv" "MDL-007|docs/agent/LIBRARY_AND_SDK_DES
 foreach(modelEval IN ITEMS EVAL-MDL-007 EVAL-MDL-008 EVAL-MDL-009)
     assert_file_contains("evals/data_modeling.md" "${modelEval}")
 endforeach()
+
+# Keep the style contract visible in the agent guidance and formatter oracle.
+foreach(option IN ITEMS "AfterClass: true" "AfterStruct: true")
+    assert_file_contains(".clang-format" "${option}")
+endforeach()
+foreach(surface IN ITEMS docs/agent/SYNTAX_AND_STYLE.md tests/fixtures/layout_expected.txt)
+    assert_file_contains("${surface}" "[[nodiscard]] std::expected<void, Error> start();")
+    assert_file_contains("${surface}" "[[nodiscard]] std::expected<void, Error> stop();")
+endforeach()
+foreach(surface IN ITEMS docs/agent/SOURCE_LAYOUT.md tests/fixtures/layout_expected.txt)
+    assert_file_contains("${surface}" "using u8  = std::uint8_t;")
+endforeach()
+assert_file_contains("evals/source_layout.md" "EVAL-LAYOUT-010")

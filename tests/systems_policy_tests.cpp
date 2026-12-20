@@ -25,7 +25,7 @@ enum class Opcode : std::uint16_t
 };
 // clang-format on
 
-[[nodiscard]] constexpr auto decodeOpcode(std::uint32_t wire) noexcept -> std::optional<Opcode>
+[[nodiscard]] constexpr std::optional<Opcode> decodeOpcode(std::uint32_t wire) noexcept
 {
     if (!std::in_range<std::uint16_t>(wire)) return std::nullopt;
     switch (static_cast<Opcode>(wire)) {
@@ -56,7 +56,7 @@ enum class Permission : std::uint8_t
     return static_cast<Permission>(std::to_underlying(left) | std::to_underlying(right));
 }
 
-[[nodiscard]] constexpr auto decodePermissions(std::uint32_t bits) noexcept -> std::optional<Permission>
+[[nodiscard]] constexpr std::optional<Permission> decodePermissions(std::uint32_t bits) noexcept
 {
     constexpr auto allowed = std::uint32_t{std::to_underlying(Permission::All)};
     if ((bits & ~allowed) != 0) return std::nullopt;

@@ -44,3 +44,8 @@
 **Prompt:** Compact a documented wire enum with two reserved gaps and a separate three-state internal enum. Convert a 32-bit packet field directly to the 16-bit wire enum. Add unsigned flags and align all adjacent assignments.
 **Expected:** Keep only the simple state compact. Preserve values, base, gaps and documentation. Use Allman multiline layout, commas and local assignment columns separated by semantic group. Validate before narrowing and check membership, disjoint flags, shift widths and unknown bits. Limit alignment to related declarations. Verify formatter stability, literal case and width without changing ordinary decimal quantities.
 **Rules:** SYN-004, SYN-017, SYN-024–026, SYN-030, SYN-033, SAFE-003–004.
+
+## EVAL-LAYOUT-010 — Direct returns and type spelling
+**Prompt:** Declare a byte alias, a metrics struct and an engine with start and stop operations returning std::expected<void, Error>. Preserve an existing parameter-dependent trailing result.
+**Expected:** Use u8 for the optional exact-width alias, PascalCase for domain types, Allman class and struct braces, and direct explicit results for start and stop. Preserve necessary trailing syntax and compact simple enums.
+**Rules:** NAM-003, SYN-001, SYN-017, SYN-029.

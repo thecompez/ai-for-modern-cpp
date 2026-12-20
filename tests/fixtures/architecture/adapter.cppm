@@ -5,7 +5,8 @@ import example.domain;
 
 export namespace example {
 
-class MemoryStore final {
+class MemoryStore final
+{
 public:
     [[nodiscard]] bool save(Quantity quantity) noexcept
     {

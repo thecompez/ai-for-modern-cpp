@@ -2,7 +2,8 @@ export module example.namespace_usage;
 
 export namespace namespace_example::core {
 
-struct Quantity final {
+struct Quantity final
+{
     int value{};
 };
 
@@ -16,7 +17,8 @@ struct Quantity final {
     return value;
 }
 
-struct Account final {
+struct Account final
+{
     [[nodiscard]] auto balance() const noexcept -> Quantity;
 };
 

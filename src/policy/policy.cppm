@@ -10,7 +10,8 @@ export module aimcpp.policy;
 
 export namespace aimcpp::policy {
 
-struct Rule final {
+struct Rule final
+{
     std::string id;
     std::string source;
     std::string text;

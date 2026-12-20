@@ -36,7 +36,8 @@ mutation while updating and identical initial values.
 ```cpp
 #include <vector>
 
-struct Particle {
+struct Particle
+{
     float x, y, z;
     float vx, vy, vz;
     float mass, temperature;
@@ -60,7 +61,8 @@ private so the invariant cannot be invalidated by callers.
 #include <cstddef>
 #include <vector>
 
-class Particles {
+class Particles
+{
 public:
     explicit Particles(std::size_t count)
         : m_x(count),
@@ -138,7 +140,8 @@ mutation path.
 ```cpp
 #include <cstdint>
 
-class DerivedValue {
+class DerivedValue
+{
 public:
     void set(std::uint32_t value) noexcept
     {
@@ -405,12 +408,14 @@ or validity depended on a condition.
 #include <new>
 
 #if defined(__cpp_lib_hardware_interference_size)
-struct alignas(std::hardware_destructive_interference_size) Counter {
+struct alignas(std::hardware_destructive_interference_size) Counter
+{
     std::atomic<std::uint64_t> value{0};
 };
 #else
 // Portable fallback: no unsupported cache-line-size assumption.
-struct Counter {
+struct Counter
+{
     std::atomic<std::uint64_t> value{0};
 };
 #endif

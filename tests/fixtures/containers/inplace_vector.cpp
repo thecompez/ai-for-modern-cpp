@@ -11,7 +11,8 @@
 
 namespace {
 
-struct Tracked {
+struct Tracked
+{
     static inline int live{};
     int value{};
 

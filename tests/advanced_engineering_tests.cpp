@@ -16,7 +16,8 @@
 
 namespace {
 
-class Queue final {
+class Queue final
+{
 public:
     [[nodiscard]] bool push(int value)
     {
@@ -29,7 +30,7 @@ public:
         return true;
     }
 
-    [[nodiscard]] auto pop(std::stop_token stop) -> std::optional<int>
+    [[nodiscard]] std::optional<int> pop(std::stop_token stop)
     {
         std::unique_lock lock{m_mutex};
         if (!m_ready.wait(lock, stop, [this] {
@@ -93,7 +94,7 @@ private:
 
 enum class OffsetError { OutOfBounds, Overflow };
 
-[[nodiscard]] auto offset(std::size_t row, std::size_t column, std::size_t rows, std::size_t columns) -> std::expected<std::size_t, OffsetError>
+[[nodiscard]] std::expected<std::size_t, OffsetError> offset(std::size_t row, std::size_t column, std::size_t rows, std::size_t columns)
 {
     if (row >= rows || column >= columns) {
         return std::unexpected(OffsetError::OutOfBounds);

@@ -28,7 +28,8 @@ branch on failure.
 ```cpp
 enum class ParseErrorCode { EmptyInput, InvalidFormat };
 
-struct ParseError final {
+struct ParseError final
+{
     ParseErrorCode code;
     std::string message;
 };
@@ -42,7 +43,8 @@ lifetimes, review declaration order, cancellation and join under
 [MDL-005](DATA_MODELING.md#mdl-005--lifetime-resource-order-and-shutdown).
 
 ```cpp
-class NativeHandle final {
+class NativeHandle final
+{
 public:
     explicit NativeHandle(void* handle) noexcept;
     ~NativeHandle();

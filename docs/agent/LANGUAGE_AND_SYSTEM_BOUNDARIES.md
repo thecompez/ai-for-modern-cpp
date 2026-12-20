@@ -28,7 +28,8 @@ export module project.types;
 
 export namespace project {
 
-struct Record final {
+struct Record final
+{
     int value{};
 };
 
@@ -97,7 +98,8 @@ int parseVersion(std::string_view input);
 [[deprecated("Use parseVersion(input) instead.")]]
 int parseLegacyVersion(std::string_view input);
 
-struct UniqueResource final {
+struct UniqueResource final
+{
     UniqueResource() = default;
     UniqueResource(const UniqueResource&) = delete;
     UniqueResource& operator=(const UniqueResource&) = delete;

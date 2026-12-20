@@ -9,7 +9,8 @@ import std;
 #error "Standard reflection library is not advertised"
 #endif
 
-struct Probe {
+struct Probe
+{
     int value;
 };
 

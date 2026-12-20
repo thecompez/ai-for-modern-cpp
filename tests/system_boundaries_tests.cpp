@@ -19,7 +19,8 @@
 
 namespace {
 
-struct UniqueResource final {
+struct UniqueResource final
+{
     UniqueResource() = default;
     UniqueResource(const UniqueResource&) = delete;
     UniqueResource& operator=(const UniqueResource&) = delete;

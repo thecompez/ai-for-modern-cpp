@@ -21,7 +21,9 @@
   toolchains.
 - **NAM-002** — Namespaces MUST mirror module identity.
 - **NAM-003** — Types, classes, concepts, and enum-class enumerators MUST use
-  PascalCase.
+  PascalCase. The narrow exception is optional exact-width integer aliases
+  under SYN-017. Use lowercase i8, i16, i32, i64 and u8, u16, u32, u64
+  for the corresponding signed and unsigned representations.
 - **NAM-004** — Project-owned functions, parameters, variables (local,
   namespace/global, static and thread-local), public data members, static
   data members and variable templates MUST use lowerCamelCase, including
@@ -61,7 +63,8 @@ export module modern.cpp.agent;
 export namespace modern::cpp::agent {
 enum class StandardLevel { Cpp20, Cpp23, Cpp26 };
 
-class Expression final {
+class Expression final
+{
 private:
     std::string m_expressionText;
 };
@@ -73,7 +76,8 @@ Incorrect:
 ```cpp
 enum class ErrorCode { empty_expression };
 
-class Expression final {
+class Expression final
+{
 private:
     std::string my_member;
     std::string mymember_;
@@ -91,6 +95,8 @@ Modern syntax is a correctness and readability contract, not optional polish.
 - **SYN-001** — Select return syntax by contract and readability. Conventional
   spelling (`R f()`) SHOULD be the default for straightforward explicit results,
   including void, scalar, pointer and reference types and readable specializations.
+  Write readable std::expected and std::optional results directly, including
+  start and stop operations. A template alone never warrants a trailing result.
   Trailing spelling (`auto f() -> R`) SHOULD be used when parameter-dependent
   expressions, class-scope lookup, declarator complexity, explicit lambda results
   or materially clearer presentation justify it. Neither spelling is mandatory
@@ -246,8 +252,8 @@ Modern syntax is a correctness and readability contract, not optional polish.
   document meaningful parameters, results, errors and ownership. Preserve
   factual file-header authorship, dates and licensing; never invent metadata.
 - **SYN-029** — Use four-space indentation, no indentation tabs, no trailing
-  whitespace, attached class/namespace/control braces and a separate opening
-  brace for multiline functions and multiline enums. Aim for 110 columns, including
+  whitespace and attached namespace and control braces. Use an Allman opening
+  brace for classes, structs, function definitions and multiline enums. Aim for 110 columns, including
   indentation; the default formatter envelope is 150 columns, not a mandate
   to fill the line. A readable signature or call that fits the envelope stays
   together. Wrap at semantic boundaries when complexity or readability calls
@@ -295,8 +301,7 @@ Correct:
 ```cpp
 void inputDecimalPoint();
 
-[[nodiscard]] auto parseExpression(std::string_view text)
-    -> std::expected<Expression, ErrorCode>;
+[[nodiscard]] std::expected<Expression, ErrorCode> parseExpression(std::string_view text);
 
 std::println("Result: {}", result);
 

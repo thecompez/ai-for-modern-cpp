@@ -2,7 +2,8 @@ import example.namespace_usage;
 
 namespace namespace_example::other {
 
-struct Argument final {};
+struct Argument final
+{};
 
 [[nodiscard]] constexpr int select(Argument) noexcept
 {

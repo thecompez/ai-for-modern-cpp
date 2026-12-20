@@ -28,7 +28,8 @@ void scan()
     return row.integer(name);
 }
 
-class Service {
+class Service
+{
     // clang-format off: keep related parameter lists and return clauses intact.
     [[nodiscard]] auto resolve(identity::SubjectReference authenticated, std::string_view selection)
         const -> std::expected<std::optional<application::store::CommercialWorkspaceBinding>, std::errc> override;
@@ -56,7 +57,8 @@ void run()
     return render(phases);
 }
 
-class Management {
+class Management
+{
 public:
     [[nodiscard]] virtual std::expected<ManagementPage<ManagedEntity>, Failure> listManagedEntities(std::uint64_t)
     {
@@ -94,8 +96,10 @@ enum class Opcode : std::uint16_t
 // clang-format on
 
 // clang-format off: preserve related aliases.
-using I8  = std::int8_t;
-using I16 = std::int16_t;
+using i8  = std::int8_t;
+using i16 = std::int16_t;
+using u8  = std::uint8_t;
+using u16 = std::uint16_t;
 // clang-format on
 
 // clang-format off: preserve size columns.
@@ -108,3 +112,15 @@ void update()
     size = nextSize();
     ready = canStart();
 }
+
+struct PerformanceMetrics
+{
+    std::uint64_t allocations{};
+};
+
+class Engine
+{
+public:
+    [[nodiscard]] std::expected<void, Error> start();
+    [[nodiscard]] std::expected<void, Error> stop();
+};

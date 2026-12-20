@@ -67,7 +67,8 @@ export namespace project::identity {
 /**
  * @brief Represents a validated user identifier.
  */
-class UserId final {
+class UserId final
+{
 public:
     explicit UserId(std::string value);
     [[nodiscard]] std::string_view value() const noexcept;

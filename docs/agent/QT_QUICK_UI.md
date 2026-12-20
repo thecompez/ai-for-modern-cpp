@@ -212,7 +212,8 @@ AppViewModel {
 must not be declared `final`:
 
 ```cpp
-class AppViewModel : public QObject {
+class AppViewModel : public QObject
+{
     Q_OBJECT
     QML_ELEMENT
 };

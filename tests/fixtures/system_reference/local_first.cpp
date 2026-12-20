@@ -13,7 +13,8 @@ using reference::Statement;
 
 using reference::Transaction;
 
-struct Operation final {
+struct Operation final
+{
     std::int64_t clock{};
     std::string_view replica;
     bool deleted{};

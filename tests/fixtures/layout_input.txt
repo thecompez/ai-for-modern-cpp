@@ -126,8 +126,10 @@ enum class Opcode : std::uint16_t
 // clang-format on
 
 // clang-format off: preserve related aliases.
-using I8  = std::int8_t;
-using I16 = std::int16_t;
+using i8  = std::int8_t;
+using i16 = std::int16_t;
+using u8  = std::uint8_t;
+using u16 = std::uint16_t;
 // clang-format on
 
 // clang-format off: preserve size columns.
@@ -140,3 +142,13 @@ void update()
     size=nextSize();
     ready=canStart();
 }
+
+struct PerformanceMetrics {
+std::uint64_t allocations{};
+};
+
+class Engine {
+public:
+[[nodiscard]] std::expected<void, Error> start();
+[[nodiscard]] std::expected<void, Error> stop();
+};

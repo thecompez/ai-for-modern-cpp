@@ -33,8 +33,9 @@ PackConstructorInitializers: NextLineOnly
 ConstructorInitializerIndentWidth: 4
 BraceWrapping:
   AfterFunction: true
-  AfterClass: false
-  AfterStruct: false
+  AfterClass: true
+  AfterStruct: true
+  SplitEmptyRecord: false
   # With true, 18 expands even simple enums. Guard multiline enums (SYN-026).
   AfterEnum: false
   AfterNamespace: false

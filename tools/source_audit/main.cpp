@@ -51,7 +51,8 @@ using std::string_view;
     return result;
 }
 
-struct Masked final {
+struct Masked final
+{
     string code;
     std::vector<bool> rawLines;
     std::vector<std::pair<std::size_t, std::size_t>> documentation;
@@ -426,8 +427,8 @@ void selfTest()
     require(!layoutErrors("enum class Op\n{\n    A, B,\n};\n").empty());
     require(!layoutErrors("enum class Op\n{\n    A\n};\n").empty());
     require(!layoutErrors("enum class Op\n{\n    A = 1,\n    Long = 2,\n};\n").empty());
-    require(layoutErrors("using I8  = signed char;\nusing I16 = short;\n\nconstexpr int a  = 1;\nconstexpr int bb = 2;\n").empty());
-    require(!layoutErrors("using I8 = signed char;\nusing I16 = short;\n").empty());
+    require(layoutErrors("using i8  = std::int8_t;\nusing i16 = std::int16_t;\n\nconstexpr int a  = 1;\nconstexpr int bb = 2;\n").empty());
+    require(!layoutErrors("using i8 = std::int8_t;\nusing i16 = std::int16_t;\n").empty());
     require(!layoutErrors("constexpr int a = 1;\nconstexpr int bb = 2;\n").empty());
     require(!layoutErrors("auto value = 0xAA'bb;\n").empty());
     require(!layoutErrors("enum class Op\n{\n    A = 1U << 0, B = 1U << 1,\n};\n").empty());

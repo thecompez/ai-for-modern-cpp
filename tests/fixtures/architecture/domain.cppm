@@ -2,7 +2,8 @@ export module example.domain;
 
 export namespace example {
 
-struct Quantity final {
+struct Quantity final
+{
     int value{};
 };
 

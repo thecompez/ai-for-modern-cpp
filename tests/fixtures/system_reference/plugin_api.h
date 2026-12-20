@@ -16,7 +16,8 @@
 extern "C" {
 #endif
 
-typedef struct ReferencePluginApi {
+typedef struct ReferencePluginApi
+{
     uint32_t version;
     uint32_t size;
     void* (*create)(void);

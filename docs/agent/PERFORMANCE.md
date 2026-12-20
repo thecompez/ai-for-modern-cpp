@@ -58,7 +58,8 @@ completed task execution time. Read the snapshot only after safe publication.
 The producer must check for overflow and flag incomplete intervals.
 
 ```cpp
-struct PerformanceMetrics {
+struct PerformanceMetrics
+{
     std::uint64_t allocations{};
     std::uint64_t deallocations{};
     std::uint64_t allocatedBytes{};
@@ -227,7 +228,8 @@ validate updates across all parallel arrays.
 ```cpp
 #include <vector>
 
-struct Particle {
+struct Particle
+{
     float x, y, z;
     float vx, vy, vz;
     float mass, temperature;
@@ -250,7 +252,8 @@ The compact SoA representation from the introductory example is:
 ```cpp
 #include <vector>
 
-struct ParticleColumns {
+struct ParticleColumns
+{
     std::vector<float> x, y, z;
     std::vector<float> vx, vy, vz;
     std::vector<float> mass, temperature;
@@ -274,7 +277,8 @@ Eliminate redundant work before tuning instructions: repeated parsing, sorting, 
 ```cpp
 #include <cstdint>
 
-class DerivedValue {
+class DerivedValue
+{
 public:
     void set(std::uint32_t value) noexcept
     {
@@ -701,12 +705,14 @@ a correctness argument.
 #include <new>
 
 #if defined(__cpp_lib_hardware_interference_size)
-struct alignas(std::hardware_destructive_interference_size) Counter {
+struct alignas(std::hardware_destructive_interference_size) Counter
+{
     std::atomic<std::uint64_t> value{0};
 };
 #else
 // Portable fallback: no unsupported cache-line-size assumption.
-struct Counter {
+struct Counter
+{
     std::atomic<std::uint64_t> value{0};
 };
 #endif
@@ -993,8 +999,7 @@ Evaluate compact representations, parsing, serialization, precision and numerica
 
 static_assert(CHAR_BIT == 8, "wire format requires octets");
 
-[[nodiscard]] auto readU32BE(std::span<const std::byte> bytes)
-    -> std::optional<std::uint32_t>
+[[nodiscard]] std::optional<std::uint32_t> readU32BE(std::span<const std::byte> bytes)
 {
     if (bytes.size() < 4) {
         return std::nullopt;

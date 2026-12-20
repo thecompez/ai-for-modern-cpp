@@ -35,7 +35,8 @@ constexpr std::size_t count(const T& value) noexcept(noexcept(value.size()))
     return value.size();
 }
 
-struct Position final {
+struct Position final
+{
     int x{};
     int y{};
 

@@ -12,7 +12,8 @@
 
 namespace {
 
-struct Record final {
+struct Record final
+{
     explicit Record(int id) noexcept
         : id{id}
     {

@@ -116,7 +116,8 @@ enumerator. Use a named, meaningful state or require a valid input.
 **Before:** independent optional fields can disagree; zero encodes absence.
 
 ```cpp
-struct Descriptor final {
+struct Descriptor final
+{
     std::string_view key;
     Relation relation;
     std::string_view columns;
@@ -143,16 +144,19 @@ validated domain objects. The complete executable example is in
 
 enum class Relation { Unspecified, Table, View };
 
-struct SchemaVersion final {
+struct SchemaVersion final
+{
     std::uint32_t value{};
 };
 
-struct Revision final {
+struct Revision final
+{
     std::string_view columns{};
     SchemaVersion version{};
 };
 
-struct Descriptor final {
+struct Descriptor final
+{
     std::string_view key{};
     Relation relation{Relation::Unspecified};
     std::string_view columns{};
@@ -196,10 +200,10 @@ a private representation and checked factory (API-009). For example, in C++23:
 
 enum class VersionError { Zero };
 
-class PositiveVersion final {
+class PositiveVersion final
+{
 public:
-    [[nodiscard]] static constexpr auto make(std::uint32_t value) noexcept
-        -> std::expected<PositiveVersion, VersionError>
+    [[nodiscard]] static constexpr std::expected<PositiveVersion, VersionError> make(std::uint32_t value) noexcept
     {
         if (value == 0) {
             return std::unexpected{VersionError::Zero};
@@ -294,7 +298,8 @@ concept PassiveData =
     std::is_trivially_copyable_v<T> &&
     std::is_standard_layout_v<T>;
 
-struct Coordinate final {
+struct Coordinate final
+{
     double x{};
     double y{};
     double z{};

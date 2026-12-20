@@ -12,7 +12,8 @@ namespace {
 /**
  * @brief Demonstrates a small compile-time value object.
  */
-struct ShowcaseSection final {
+struct ShowcaseSection final
+{
     std::string title;
     std::string body;
 

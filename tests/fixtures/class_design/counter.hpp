@@ -6,7 +6,8 @@
 namespace class_design {
 
 /*! @brief A noncopyable counter whose implementation is hidden from consumers. */
-class Counter final {
+class Counter final
+{
 public:
     /*! @brief Create a counter with an initial value of zero. */
     Counter();

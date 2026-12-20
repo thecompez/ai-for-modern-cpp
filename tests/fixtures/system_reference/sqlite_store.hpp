@@ -9,7 +9,8 @@
 
 namespace reference {
 
-class Database final {
+class Database final
+{
 public:
     explicit Database(const char* path)
     {
@@ -48,7 +49,8 @@ private:
     sqlite3* m_db{};
 };
 
-class Statement final {
+class Statement final
+{
 public:
     Statement(Database& db, const char* sql)
         : m_db{db.get()}
@@ -123,7 +125,8 @@ private:
     sqlite3_stmt* m_statement{};
 };
 
-class Transaction final {
+class Transaction final
+{
 public:
     explicit Transaction(Database& db)
         : m_db{db}

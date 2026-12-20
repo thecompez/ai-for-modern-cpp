@@ -68,12 +68,12 @@ The incorrect form violates `NAM-003`, `SYN-004`, and strong type scoping.
 **Correct**
 
 ```cpp
-class ExpressionEvaluator final {
+class ExpressionEvaluator final
+{
 public:
     explicit ExpressionEvaluator(Precision precision);
 
-    [[nodiscard]] auto evaluate(std::string_view expressionText) const
-        -> std::expected<double, ErrorCode>;
+    [[nodiscard]] std::expected<double, ErrorCode> evaluate(std::string_view expressionText) const;
 
 private:
     Precision m_precision;
@@ -84,7 +84,8 @@ private:
 **Incorrect**
 
 ```cpp
-class expression_evaluator {
+class expression_evaluator
+{
 public:
     expression_evaluator(Precision precision);
     double evaluate(std::string expression_text);
@@ -110,6 +111,8 @@ compact where readable; do not make a public type implicit just to save space.
 void reset();
 [[nodiscard]] bool isReady() const noexcept;
 [[nodiscard]] std::optional<User> findUser(UserId id);
+[[nodiscard]] std::expected<void, Error> start();
+[[nodiscard]] std::expected<void, Error> stop();
 
 template <typename T, typename U>
 auto multiply(T lhs, U rhs) -> decltype(lhs * rhs);
@@ -162,8 +165,7 @@ error, not merely because a function returns a value. In particular:
 
 ```cpp
 [[nodiscard("Check or propagate the save failure")]]
-auto saveSettings(const std::filesystem::path& path)
-    -> std::expected<void, SaveError>;
+std::expected<void, SaveError> saveSettings(const std::filesystem::path& path);
 
 [[nodiscard]] bool isReady() const noexcept;
 ```
@@ -199,7 +201,8 @@ When *every* by-value result of a domain type must be inspected, consider
 annotating the type instead:
 
 ```cpp
-struct [[nodiscard]] ValidationResult {
+struct [[nodiscard]] ValidationResult
+{
     bool isValid;
     ErrorCode error;
 };
@@ -420,7 +423,7 @@ rule for enforcement and record the exceptions explicitly.
 | NL.10 | The upstream preference for underscore-style is advisory. Preserve this project's lower camelCase for functions and variables and established type names; do not rename a public API merely for style. |
 | NL.11, NL.19 | Make literals readable and avoid ambiguous identifiers. Do not add a unit, prefix, or separator that changes the value, encoding, or public meaning. |
 | NL.16 | Present the public class contract before implementation details (SYN-016). Do not reorder members when it changes layout or initialization. |
-| NL.17–18 | Retain Stroustrup-derived braces and C++ declarator spacing (SYN-025, SYN-029). The upstream rules do not prescribe 110 or 150 columns. |
+| NL.17–18 | Apply Allman braces to classes, structs, multiline enums and function definitions and C++ declarator spacing (SYN-025, SYN-029). The upstream rules do not prescribe 110 or 150 columns. |
 | NL.20–21 | Use one independent statement or declarator per line (SYN-012, SYN-026). The project's narrow single-early-exit guard exception does not merge independent statements. |
 | NL.25 | In C++-only declarations and definitions write `void reset()`, not `void reset(void)`. Preserve intentional C compatibility. |
 | NL.26 | Prefer `const T&` over `T const&` for newly written C++; preserve cv-qualification semantics and third-party declarations. |

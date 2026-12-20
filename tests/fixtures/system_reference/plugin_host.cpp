@@ -10,7 +10,8 @@
 
 namespace {
 
-class Library final {
+class Library final
+{
 public:
     explicit Library(const char* path)
 #if defined(_WIN32)

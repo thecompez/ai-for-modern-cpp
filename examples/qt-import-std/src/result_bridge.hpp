@@ -4,7 +4,8 @@
 #include <QtQml/qqmlregistration.h>
 
 /** Exposes the qualification core's result to QML. */
-class ResultBridge : public QObject {
+class ResultBridge : public QObject
+{
     Q_OBJECT
     QML_ELEMENT
     Q_PROPERTY(int value READ value CONSTANT)

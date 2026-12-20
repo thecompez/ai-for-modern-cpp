@@ -84,7 +84,7 @@ auto makeDefaultRules() -> std::vector<AgentRule>
         {.title = "Honest verification", .description = "Never claim build or test success unless the commands actually passed."}};
 }
 
-auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart) -> std::optional<AgentRule>
+std::optional<AgentRule> findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePart)
 {
     const auto found = std::ranges::find_if(rules, [titlePart](const AgentRule& rule) {
         return rule.title.contains(titlePart);
@@ -112,7 +112,7 @@ std::string renderRules(std::span<const AgentRule> rules)
     return output;
 }
 
-auto validateMinimumStandard(StandardLevel level) -> std::expected<StandardLevel, std::string>
+std::expected<StandardLevel, std::string> validateMinimumStandard(StandardLevel level)
 {
     using enum StandardLevel;
 

@@ -5,7 +5,8 @@
 
 namespace {
 
-struct State final {
+struct State final
+{
     int32_t calls{};
 };
 

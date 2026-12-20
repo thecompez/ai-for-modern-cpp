@@ -14,7 +14,8 @@
 
 namespace {
 
-class Attempts final {
+class Attempts final
+{
 public:
     explicit constexpr Attempts(unsigned count) noexcept
         : m_count{count}
@@ -54,9 +55,11 @@ static_assert(!CanBorrow<int>);
 static_assert(!std::is_copy_constructible_v<class_design::Counter>);
 static_assert(!std::is_move_constructible_v<class_design::Counter>);
 
-class Budget final {
+class Budget final
+{
 public:
-    struct Snapshot final {
+    struct Snapshot final
+    {
         unsigned remaining;
         unsigned claimed;
         bool closed;
@@ -69,7 +72,7 @@ public:
     {
     }
 
-    [[nodiscard]] auto claim() -> std::expected<unsigned, ClaimError>
+    [[nodiscard]] std::expected<unsigned, ClaimError> claim()
     {
         const std::scoped_lock lock{m_mutex};
         if (m_state.closed) return std::unexpected{ClaimError::Closed};
@@ -95,7 +98,8 @@ public:
     [[nodiscard]] Snapshot snapshot() const;
 
 private:
-    struct State final {
+    struct State final
+    {
         unsigned remaining;
         unsigned claimed{};
         bool closed{};
@@ -112,7 +116,8 @@ auto Budget::snapshot() const -> Snapshot
     return {.remaining = m_state.remaining, .claimed = m_state.claimed, .closed = m_state.closed};
 }
 
-struct ObservedResource final {
+struct ObservedResource final
+{
     std::atomic<bool>& finished;
     bool& destroyedAfterJoin;
 
@@ -122,7 +127,8 @@ struct ObservedResource final {
     }
 };
 
-class Worker final {
+class Worker final
+{
 public:
     // clang-format off: keep the multiline lambda in its own initializer.
     Worker(std::atomic<bool>& finished, bool& destroyedAfterJoin)
@@ -147,20 +153,24 @@ private:
     std::jthread m_thread;
 };
 
-struct Flat final {
+struct Flat final
+{
     std::uint64_t id;
     std::uint32_t count;
     bool active;
     bool verified;
 };
 
-struct Grouped final {
-    struct Identity final {
+struct Grouped final
+{
+    struct Identity final
+    {
         std::uint64_t id;
         bool active;
     };
 
-    struct Statistics final {
+    struct Statistics final
+    {
         std::uint32_t count;
         bool verified;
     };

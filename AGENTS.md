@@ -34,6 +34,10 @@ For a C++ task read CPP_ENGINEERING and applicable architecture/build rules
 even when the change is small. Apply NAM-004/005 to all introduced or modified
 identifiers, including constants at every scope; imported `k` prefixes are not
 an exception. Check the final changed identifiers without unrelated rename churn.
+For new C++ code, use direct explicit returns for readable results such as
+`std::expected<void, Error>` (SYN-001), lowercase exact-width aliases such
+as `u8` when needed (NAM-003, SYN-017), and Allman braces for classes,
+structs and function definitions (SYN-029). Preserve compact simple enums.
 Apply CST-001–014 at every intensity and across C++, SQL, APIs and storage:
 no unsupported product ceilings or invented resource budgets; retain necessary
 security and integrity controls. Read the routed constraint guide when relevant.

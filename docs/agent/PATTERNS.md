@@ -34,7 +34,8 @@ export namespace project::name {
 /**
  * @brief Stores a validated project name.
  */
-class ProjectName final {
+class ProjectName final
+{
 public:
     explicit ProjectName(std::string value);
     [[nodiscard]] std::string_view value() const noexcept;
@@ -82,7 +83,8 @@ named module declaration. The project module remains the public boundary.
 
 ```cpp
 // project_name.h — forbidden legacy project header
-class ProjectName {
+class ProjectName
+{
 public:
     ProjectName(std::string value) : value_(std::move(value)) {}
 private:
@@ -108,8 +110,7 @@ attach textual declarations to the wrong module.
 **Correct**
 
 ```cpp
-[[nodiscard]] auto parseVersion(std::string_view text)
-    -> std::expected<Version, ParseError>;
+[[nodiscard]] std::expected<Version, ParseError> parseVersion(std::string_view text);
 ```
 
 **Incorrect**
@@ -128,7 +129,8 @@ carry a result.
 ```cpp
 enum class ErrorCode { EmptyExpression, InvalidToken, DivisionByZero };
 
-class AppState final {
+class AppState final
+{
 private:
     std::string m_expressionText;
     ErrorCode m_errorCode {ErrorCode::EmptyExpression};
@@ -145,7 +147,8 @@ enum class ErrorCode {
     invalid_token
 };
 
-class AppState {
+class AppState
+{
 private:
     std::string my_member;
     ErrorCode error_code_;
@@ -168,8 +171,7 @@ void inputDecimalPoint();
 **Correct when a longer result benefits from alignment**
 
 ```cpp
-[[nodiscard]] auto evaluate(std::string_view expressionText) const
-    -> std::expected<double, ErrorCode>;
+[[nodiscard]] std::expected<double, ErrorCode> evaluate(std::string_view expressionText) const;
 ```
 
 **Incorrect for naming and contract design**
@@ -187,8 +189,7 @@ explicit.
 **Correct: a failure must be observed**
 
 ```cpp
-[[nodiscard]] auto writeConfig(std::filesystem::path path)
-    -> std::expected<void, SaveError>;
+[[nodiscard]] std::expected<void, SaveError> writeConfig(std::filesystem::path path);
 ```
 
 **Correct: a side effect is the reason to call the function**
@@ -247,8 +248,7 @@ See `ATTRIBUTES.md` (`ATTR-001` to `ATTR-014`) for complete decisions.
 **Correct: mandatory bounds validation is unconditional.**
 
 ```cpp
-[[nodiscard]] auto readAt(std::span<const int> values, std::size_t index)
-    -> std::optional<int>
+[[nodiscard]] std::optional<int> readAt(std::span<const int> values, std::size_t index)
 {
     if (index >= values.size()) {
         return std::nullopt;
@@ -680,7 +680,8 @@ remain within safe window bounds.
 **Correct**
 
 ```cpp
-class AppViewModel : public QObject {
+class AppViewModel : public QObject
+{
     Q_OBJECT
     QML_ELEMENT
 };
@@ -689,7 +690,8 @@ class AppViewModel : public QObject {
 **Incorrect**
 
 ```cpp
-class AppViewModel final : public QObject {
+class AppViewModel final : public QObject
+{
     Q_OBJECT
     QML_ELEMENT
 };
@@ -803,7 +805,8 @@ ownership and violates `ARC-007`, `GUI-017`, and `GUI-018`.
 **Correct**
 
 ```cpp
-class FileHandle final {
+class FileHandle final
+{
 public:
     explicit FileHandle(int descriptor) noexcept;
     ~FileHandle();

@@ -10,6 +10,7 @@ it belongs. Canonical rules: `NAM-*`.
 | Module | dotted lowercase | `project.identity` |
 | Namespace | module identity with `::` | `project::identity` |
 | Type or concept | PascalCase | `RepositoryName`, `TextRenderable` |
+| Optional exact-width integer alias (SYN-017) | Lowercase signedness and width | `i8`, `u8`, `u32` |
 | Function | lowerCamelCase | `makePolicySummary` |
 | Parameter/local | lowerCamelCase | `repositoryName` |
 | Namespace/global, static, thread-local variable | lowerCamelCase | `instanceCount` |
@@ -77,7 +78,8 @@ Correct:
 ```cpp
 enum class ErrorCode { EmptyExpression, InvalidToken };
 
-class AppState final {
+class AppState final
+{
 private:
     std::string m_expressionText;
     ErrorCode m_errorCode {ErrorCode::EmptyExpression};
@@ -92,7 +94,8 @@ enum class ErrorCode {
     invalid_token
 };
 
-class AppState {
+class AppState
+{
 private:
     std::string my_member;
     ErrorCode error_code_;

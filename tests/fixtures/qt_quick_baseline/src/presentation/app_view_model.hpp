@@ -4,7 +4,8 @@
 #include <QQmlEngine>
 #include <QString>
 
-class AppViewModel : public QObject {
+class AppViewModel : public QObject
+{
     Q_OBJECT
     QML_ELEMENT
     Q_PROPERTY(QString status READ status CONSTANT)

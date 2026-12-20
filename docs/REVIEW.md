@@ -99,7 +99,7 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 
 - [ ] `NAM-001`: Module names are dotted, lowercase, and domain-oriented.
 - [ ] `NAM-002`: Namespaces mirror module identities.
-- [ ] `NAM-003`: Types, concepts, and enum enumerators use PascalCase.
+- [ ] `NAM-003`: Types, concepts, and enum enumerators use PascalCase except for lowercase exact-width aliases such as `u8`.
 - [ ] `NAM-004`: Introduced/modified functions, parameters, variables and constants
   at all scopes use lowerCamelCase (subject to NAM-005); no semantic `k`
   prefix or imported naming style. Required external names remain intact.
@@ -150,7 +150,7 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `SYN-026`: Short simple enums stay compact. Multiline enums use Allman braces, grouped columns, one entry per line and trailing commas. Nonempty classes, structs and function bodies are multiline; public parameters and long declarations are readable; short aliases, nested template lists, signatures, calls, captures, constraints and small initializers stay compact.
 - [ ] `SYN-027`: Global fragment, includes, module, imports and namespace are visually separated without altering dependency order.
 - [ ] `SYN-028`: English Doxygen accurately describes public contracts and stays attached; file metadata is factual.
-- [ ] `SYN-029`: Four spaces, no indentation tabs or trailing whitespace, consistent braces and sensible wrapping.
+- [ ] `SYN-029`: Four spaces, no indentation tabs or trailing whitespace, Allman class, struct and function braces and sensible wrapping.
 - [ ] `SYN-013`: Namespace directives are scoped and justified in implementation-only units; no namespace-scope directives in headers/interfaces, no broad std/vendor directives, and lookup/ADL/ownership/API semantics are preserved.
 - [ ] `SYN-030`: Formatter and supplemental layout gate passed or limitations are explicitly recorded; semantic documentation is reviewed.
 - [ ] `SYN-031`–`SYN-032`: Declaration-only file blocks use aligned `/*! ... */` Doxygen; .cpp files have no boilerplate file blocks or newly added standalone SPDX comments. Required notices are preserved, metadata is factual, @license is configured, and canonical public declarations have meaningful contracts.

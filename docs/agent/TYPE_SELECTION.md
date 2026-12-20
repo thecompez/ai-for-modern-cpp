@@ -133,8 +133,7 @@ Probe compile/link/runtime behavior as appropriate, and report selected path.
 #include <optional>
 #include <utility>
 
-[[nodiscard]] constexpr auto toWireCount(int value) noexcept
-    -> std::optional<std::uint16_t>
+[[nodiscard]] constexpr std::optional<std::uint16_t> toWireCount(int value) noexcept
 {
     if (!std::in_range<std::uint16_t>(value)) {
         return std::nullopt;

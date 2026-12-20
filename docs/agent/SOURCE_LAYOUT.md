@@ -110,15 +110,17 @@ protocol tags use the same local convention. Ordinary assignments stay
 unaffected.
 
 **Compliant optional aliases** inside a project's numeric namespace, only
-where signed 8- and 16-bit exact-width types are available. These names
-carry the standard representations and no domain distinction. Use PascalCase
+where signed and unsigned 8- and 16-bit exact-width types are available. These names
+carry the standard representations and no domain distinction. Use lowercase width aliases
 under NAM-003. Document the owning namespace and availability at the alias
 site, and prefer the standard spelling when a local vocabulary adds nothing.
 
 ```cpp
 // clang-format off: preserve related aliases.
-using I8  = std::int8_t;
-using I16 = std::int16_t;
+using i8  = std::int8_t;
+using i16 = std::int16_t;
+using u8  = std::uint8_t;
+using u16 = std::uint16_t;
 // clang-format on
 ```
 
@@ -423,7 +425,7 @@ See [Doxygen getting started](https://www.doxygen.nl/manual/starting.html).
 ## SYN-029 — Indentation And Wrapping
 
 Indent with four spaces, no indentation tabs or trailing whitespace.
-Attach braces for classes, namespaces and control flow. Multiline enums
+Attach braces for namespaces and control flow. Classes, structs, multiline enums
 and function definitions use an opening brace on a separate line. Namespace
 contents are not additionally indented. Use 110 columns as the editorial
 wrapping target. Do not change raw strings, macros, license text,
@@ -464,7 +466,8 @@ export namespace example::search {
 struct Conflict final {};
 
 /*! @brief Represents a borrowed search request. */
-struct Query final {
+struct Query final
+{
     std::string_view definition;
     std::uint64_t revision;
 };
