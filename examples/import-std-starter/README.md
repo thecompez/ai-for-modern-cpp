@@ -47,3 +47,20 @@ Open `http://127.0.0.1:8000/browser-smoke.html`. Success displays
 `[1, 2, 3, 4, 5]` with `data-result="pass"`. Serve the Wasm file with
 `Content-Type: application/wasm`; opening the local HTML as `file://` is not
 an equivalent test. Stop the local server when finished.
+
+## iOS ARM64 with upstream LLVM
+
+On an Apple Silicon Mac with Xcode 27.3 selected, install Homebrew LLVM, CMake
+4.5.1 or later, and Ninja. From this starter directory:
+
+```sh
+cmake --preset ios-simulator
+cmake --build --preset ios-simulator
+```
+
+Use `ios-device` in both commands for the device build. The presets select the
+Apple SDK and keep separate build and BMI directories. The project locates
+Homebrew's compiler, scanner, and standard-library module manifest from the same
+installation. No manually supplied manifest or experimental CMake option is
+needed. These presets do not sign a physical-device deployment or qualify Qt.
+See the [qualified toolchain matrix](../../docs/agent/CXX26_PLATFORM_QUALIFICATION.md).
