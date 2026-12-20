@@ -9,27 +9,47 @@ Existing projects are not implicitly migrated.
 
 ## Current table
 
-The [hosted five-target run](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50617643138)
-exercised the default C++26 starter and individual features. The table
-separates compiling in the requested mode, importing the
-standard module, and actual compile/link/run verification of feature probes.
-“Runtime” means the indicated test runtime, not necessarily a product build.
+The matrix distinguishes verified execution, cross-linked binaries, and vendor
+or build-system blockers. Every row is an exact tested combination, not a
+claim about an entire platform or all C++26 features.
 
-| Target and toolchain | C++26 mode | `import std;` | P2996 reflection | `std::inplace_vector` |
+| Target and tested toolchain | C++26 control | `import std;` | P2996 reflection | `std::inplace_vector` |
 | --- | --- | --- | --- | --- |
-| Linux x86-64, GCC/libstdc++ 16.2 | Pass | Pass | Pass with experimental `-freflection`, including combined with `import std;` | Pass |
-| Windows x64, MSVC 19.52.37032.0, CMake 4.5.2 | Pass | Pass | Blocked: `<meta>` unavailable in tested STL/compiler | Blocked: required library feature macro absent |
-| macOS ARM64, Homebrew Clang 23.1.7 | Pass in both console and Qt probes | Pass with Homebrew's installed manifest | Blocked in both header and module probes | Blocked in the tested tuple |
-| WebAssembly, Emscripten 7.0.5 | Pass in the standalone probe | Pass in Node with target manifest | Blocked in both header and module probes | Blocked in the tested tuple |
-| Android ARM64, NDK r30 / Clang 21 | C++26 named project module + standard headers linked with CMake 4.4.5; not run | Blocked: discovery and Bionic exports | Blocked: `<meta>` unavailable | Not qualified |
-| iOS | Not qualified | Not qualified | Not qualified | Not qualified |
+| [Linux x86-64, GCC/libstdc++ 16.2.0-8, CMake 4.5.1](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618897843/job/156191811743) | Ran | Ran | Ran with experimental `-freflection`, including with imports | Ran |
+| [Linux x86-64, upstream Clang/libc++ 23.1.8, CMake 4.5.1](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618895386/job/156191804342) | Ran | Ran | Blocked: no `<meta>` or feature macros | Blocked |
+| [Windows x64, MSVC 19.52.37032.0, CMake 4.5.2](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618897843/job/156191811329) | Ran in `/std:c++latest` | Ran | Blocked | Blocked |
+| [macOS ARM64, Homebrew GCC/libstdc++ 16.2.0, CMake 4.5.1](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618828394/job/156191589324) | Ran | Ran | Ran with experimental `-freflection`, including with imports | Ran |
+| [macOS ARM64, Homebrew Clang 23.1.7](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618753152/job/156191349784) | Ran | Ran | Blocked | Blocked |
+| [macOS ARM64, Xcode 27.3 Apple Clang 21.0.0](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618828394/job/156191589621) | Headers control ran | Blocked: Apple toolchain dependency scanner integration and no installed standard module manifest | Blocked | Blocked |
+| [Standalone WebAssembly, Emscripten 7.0.5](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040757) | Ran | Ran in Chrome 159 and separately in [Node](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618897843/job/156191811745) | Blocked | Blocked |
+| [Android NDK r30 / Clang 21](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040712) and [r31 Beta 1 / Clang 23.0.1](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618971252/job/156192040498) | Headers control linked for AArch64 and x86-64 | Blocked: target manifest discovery and direct BMI compile | Blocked | Blocked in header controls |
+| iOS 27.3 SDK, Apple Clang 21.0.0 | [Device](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618828394/job/156191589608) and [simulator](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618828394/job/156191589492) linked with textual headers | Blocked in native CMake scanning | Blocked | Blocked |
+| iOS 27.3 SDK, Homebrew Clang/libc++ 23.1.7 | C++26 linked | Native CMake linked the [iOS device](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619315659/job/156193136830) and [simulator](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50619315659/job/156193136577) binaries; verify runtime separately | Not qualified | Not qualified |
 
-Sources: [GCC feature status](https://gcc.gnu.org/projects/cxx-status.html),
-[Clang feature status](https://clang.llvm.org/cxx_status.html),
-[Microsoft language feature status](https://learn.microsoft.com/en-us/cpp/overview/visual-cpp-language-conformance?view=msvc-180),
-[standard-library and Android evidence](STDLIB_MODULE_QUALIFICATION.md), and
-[Qt desktop/Wasm evidence](../../examples/qt-import-std/README.md).
-GCC's experiment is not an unconditional ABI or portability guarantee.
+The Windows CI label is not a compiler version. Its image actually supplied
+Visual Studio 2026 18.13 and MSVC Build Tools 14.52.37025 with
+`cl.exe` reporting 19.52.37032.0. Homebrew LLVM 23.1.7 and the official
+upstream archive 23.1.8 are different distributions. Xcode 27.3 supplied
+Apple Clang build `clang-2100.5.3.3`, not upstream Clang 23.
+
+The iOS alternate tuple uses the module source and manifest from the **same**
+Homebrew LLVM installation as its compiler/scanner. It targets the official
+iOS SDK and uses the native CMake dependency graph; no standard library BMI is
+copied from macOS. Device linking is not device execution, deployment signing,
+distribution approval, or a Qt result. The `ios-device` and `ios-simulator`
+presets are provided in the standalone starter.
+
+The [NDK standard-module issue](https://github.com/android/ndk/issues/2119) is
+still open. Direct C++26 BMI generation, even outside CMake, failed with
+both Google packages: libc++ cannot export some Bionic declarations with
+internal linkage. Do not use a Linux host manifest, change Bionic internal
+macros, or turn off hardening to advertise Android coverage.
+
+Sources: [GCC status](https://gcc.gnu.org/projects/cxx-status.html),
+[Clang status](https://clang.llvm.org/cxx_status.html),
+[Microsoft STL release](https://github.com/microsoft/STL/releases/tag/msvc-build-tools-14.52),
+[NDK downloads](https://developer.android.com/ndk/downloads), and
+[Xcode 27.3](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes).
 
 ## Run the individual probes
 
@@ -58,7 +78,7 @@ therefore used CMake 4.4.5 for this comparison only, without enabling
 experimental imports or lowering C++26. In the [final Android job](https://github.com/thecompez/ai-for-modern-cpp/actions/runs/50618033173/job/156189131542),
 the named project module and standard-header consumer compiled and linked
 an AArch64 executable. The following import-first gate remained red by design.
-No device runtime was tested. A cross-linked executable alone
+That run did not test a device. A cross-linked executable alone
 does not prove that the intended runtime is supported. The production
 Qt 6.12.1 Wasm kit requires Emscripten 5.0.5; the standalone Emscripten 7.0.5
 result must not be applied to that prebuilt Qt binary. A separate header
