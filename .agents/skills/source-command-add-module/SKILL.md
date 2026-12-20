@@ -16,10 +16,9 @@ Use this skill when introducing a new project-owned C++ module.
 3. Choose a dotted lowercase domain-oriented module name.
 4. Put exported declarations and Doxygen contracts in `.cppm`.
 5. Put non-trivial implementation in `.cpp`.
-6. For the default portable baseline, include required standard headers in
-   the global module fragment before the named module declaration. An
-   explicitly approved and fully verified CMake 4.5+ project may instead use
-   `import std`; follow `docs/agent/IMPORT_STD_CMAKE45.md`.
+6. Follow the selected project profile. New projects use `import std;`;
+   place required textual headers in the global module fragment before the
+   named module declaration. See `docs/agent/IMPORT_STD_CMAKE45.md`.
 7. Register the interface with `FILE_SET CXX_MODULES`.
 8. Enable target module scanning with `CXX_SCAN_FOR_MODULES`.
 9. Link consumers to the owning CMake target.

@@ -1,18 +1,27 @@
 # Generated Project CMake Baseline
 
-Use this baseline when creating a new module-based C++ project, especially a
-Qt Quick application. It intentionally supports project-owned C++ modules while
-using standard-library headers. The copy-ready default uses no experimental
-UUID gates or mode switches. For an explicitly approved and verified CMake
-4.5+ import-std project, see [`IMPORT_STD_CMAKE45.md`](IMPORT_STD_CMAKE45.md);
-do not silently rewrite this default baseline.
+New projects start from the runnable
+[import-first starter](../../examples/import-std-starter/README.md): CMake
+4.5+, Ninja, C++23 or separately qualified C++26, named project modules,
+`import std;`, and a smoke test. Verify compiler, standard library and SDK
+on every promised target using [the qualification guide](IMPORT_STD_CMAKE45.md).
+A blocked target is not an implicit authorization to switch to headers.
+
+For Qt Quick, use the same import-first build foundation and add the Qt
+integration below. Copy and include the starter's `cmake/StdlibManifest.cmake`
+before enabling C++, so Qt Creator can use the installed Homebrew manifest
+without per-kit manual variables. The historical repository fixture remains a
+header-based regression proof, not the new-project default.
 
 ## Complete Baseline
 
 ```cmake
-cmake_minimum_required(VERSION 3.30)
+cmake_minimum_required(VERSION 4.5)
 
-project(MyApp VERSION 0.1.0 LANGUAGES CXX)
+project(MyApp VERSION 0.1.0 LANGUAGES NONE)
+include(cmake/StdlibManifest.cmake)
+starter_configure_libcxx_manifest()
+enable_language(CXX)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(AimcppProjectChecks)
@@ -23,13 +32,13 @@ include(AimcppProjectChecks)
 option(MY_APP_BUILD_GUI "Build the Qt Quick application" ON)
 option(MY_APP_BUILD_TESTS "Build tests" ON)
 
-set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(my_app_core)
-target_compile_features(my_app_core PUBLIC cxx_std_26)
+target_compile_features(my_app_core PUBLIC cxx_std_23)
 target_sources(my_app_core
     PUBLIC
         FILE_SET CXX_MODULES
@@ -118,7 +127,7 @@ if(MY_APP_BUILD_GUI)
             Qt6::Qml
             Qt6::QuickControls2
     )
-    target_compile_features(MyApp PRIVATE cxx_std_26)
+    target_compile_features(MyApp PRIVATE cxx_std_23)
     set_property(TARGET MyApp PROPERTY CXX_SCAN_FOR_MODULES ON)
 
     set(my_app_qmllint_strict_options --bare)
@@ -144,7 +153,7 @@ if(MY_APP_BUILD_TESTS)
 
     add_executable(my_app_tests tests/app_tests.cpp)
     target_link_libraries(my_app_tests PRIVATE my_app_core)
-    target_compile_features(my_app_tests PRIVATE cxx_std_26)
+    target_compile_features(my_app_tests PRIVATE cxx_std_23)
     set_property(TARGET my_app_tests PROPERTY CXX_SCAN_FOR_MODULES ON)
 
     add_test(NAME app.behavior COMMAND my_app_tests)
@@ -231,13 +240,9 @@ Every module unit that needs the standard library uses the global module
 fragment:
 
 ```cpp
-module;
-
-#include <expected>
-#include <string>
-#include <string_view>
-
 export module my.app.domain;
+
+import std;
 
 export namespace my::app::domain {
 // Exported declarations.
@@ -245,8 +250,8 @@ export namespace my::app::domain {
 ```
 
 Implementation units follow the same ordering with `module my.app.domain;`
-instead of `export module`. Executable `.cpp` files include minimal standard
-headers normally and then import project modules.
+instead of `export module`. Import `std` and project modules where used;
+keep only textual macro/third-party headers when they are needed.
 
 ## Required Qt Composition-Root Shape
 
@@ -254,12 +259,12 @@ A custom Controls design uses one explicit, customizable style. Select it before
 loading any QML that imports Qt Quick Controls:
 
 ```cpp
-#include <cstdlib>
-
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
 #include <QString>
+
+import std;
 
 int main(int argc, char* argv[])
 {

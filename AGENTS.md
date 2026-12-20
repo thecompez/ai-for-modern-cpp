@@ -118,7 +118,7 @@ After reading this file, load the applicable canonical policy files listed above
 | Create, replace, package, or verify application icons or in-application brand marks | `docs/agent/APP_ICONS_AND_BRANDING.md`, `docs/agent/PLATFORM_BOUNDARIES.md`, and `docs/agent/QT_QUICK_UI.md` when the mark appears in the interface |
 | Select the interface for an unspecified user-facing interactive application | `docs/agent/QT_QUICK_UI.md` and `docs/agent/ARCHITECTURE.md` |
 | Design or implement a Qt graphical interface | `docs/agent/QT_QUICK_UI.md`, `docs/agent/ARCHITECTURE.md`, and `docs/agent/NAMING.md` |
-| Generate a new Qt Quick/C++ project baseline | `docs/agent/PROJECT_CMAKE_BASELINE.md`, `docs/agent/QT_QUICK_UI.md`, and `docs/agent/CMAKE_AND_TOOLCHAINS.md` |
+| Generate a new C++ project or Qt Quick baseline | `docs/agent/START_PROJECT.md`, `docs/agent/PROJECT_CMAKE_BASELINE.md`, and the runnable `examples/import-std-starter/`; also read `docs/agent/QT_QUICK_UI.md` for Qt |
 | Change CMake, compilers, modules, or standard-library integration | `docs/agent/CMAKE_AND_TOOLCHAINS.md` and `docs/agent/IMPORT_STD_CMAKE45.md` |
 | Enable or audit compiler-assisted Pre-Safety | `docs/agent/PRE_SAFETY.md`, `docs/agent/CMAKE_AND_TOOLCHAINS.md`, and `docs/agent/SAFETY_AND_LIFETIME.md` |
 | Add or change behavior | `docs/agent/TESTING_AND_VERIFICATION.md` |

@@ -33,7 +33,7 @@ was collected on an Apple Silicon iMac. Do not publish BMIs compiled by these pr
 | macOS arm64, Apple Clang | Apple Clang `21.0.0` (`clang-2100.4.1.1`), `arm64-apple-darwin27.2.0`, macOS SDK `27.2`, CMake `4.5.1`, Ninja `1.13.2`. Both language modes configured but CMake generation rejected dependency scanning before compilation. | **Unsupported for the tested tuple**. Xcode 27.3 remains **untested**, as does Intel macOS. |
 | macOS arm64, Homebrew LLVM | LLVM/Clang and `clang-scan-deps` `23.1.7`, Homebrew revision `23.1.7_1`, CMake `4.5.1`, Ninja `1.13.2`, Debug. Native discovery failed at dyndep; providing the installed Homebrew `libc++.modules.json` fixed it. The C++26 probe executable linked to macOS `/usr/lib/libc++.1.dylib` (`2200.32.0`), not Homebrew's bundled runtime. | **Verified C++23**: 5/5 on the first and incremental builds; no work on repeat. **Partial C++26**: 5/5 common tests passed after excluding the unavailable `std::inplace_vector` fixture. |
 | iOS (device/simulator) | Separate Ninja builds using `-DCMAKE_SYSTEM_NAME=iOS`, the selected `CMAKE_OSX_SYSROOT`, architecture and minimum deployment; transfer/run a compatible harness on the matching target. | **Untested**. Xcode generator capability is not evidence for standard library imports. |
-| Android arm64 | Select NDK r30 with its `build/cmake/android.toolchain.cmake`, `-DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28`, then run linked binaries on the corresponding device/emulator. | **Untested**. [NDK discussion #2111](https://github.com/android/ndk/discussions/2111) concerns earlier user attempts; its copied host module sources are not a qualifying solution. |
+| Android arm64 and x86-64 | Official Linux NDK r30 `30.0.16248370` (Clang `21.0.0`, `9f872551d3c681d06fd303b36f16ed5c274735eb`); CMake `4.5.1`, Ninja `1.13.2`, NDK toolchain, API 28, `ANDROID_STL=c++_static`, C++23 starter. Both Android ABIs scanned but dyndep failed with the missing `libstdc++.modules.json` resource diagnostic. The bundle has module sources and non-Android library manifests, not a matching Android-target manifest. | **Blocked on the tested tuple** before linking; no runtime claim. See [NDK discussion #2111](https://github.com/android/ndk/discussions/2111) for historical context, not a qualification workaround. |
 | WebAssembly | Emscripten `7.0.5` (emsdk release tag `5ae2b4675db7bf3f066f9b2c74f6e45837e2c0dd`), Clang `24.0.0git` (`57e4f60633e86b57c995d8415ee79b26f9f30c7c`), driver `8a4769663e53a3b44b1da03809cb079b45e032a4`, packaged libc++/wasm32 sysroot, CMake `4.5.1` and `4.5.2`, Ninja `1.13.2`, Node `24.24.0`. Default discovery on both tested CMake patch releases and both language modes failed at dyndep with empty `CMAKE_CXX_STDLIB_MODULES_JSON`; supplying the unmodified installed target manifest resolved that stage. | **Verified C++23 with the installed manifest**: 5/5 run under Node on both CMake releases; 4.5.2 also passed the parallel, incremental and no-op checks. **Partial C++26**: the same five common fixtures passed under Node; full acceptance is blocked because packaged libc++ does not advertise or export `std::inplace_vector`. No browser run is implied. |
 
 Linux reproduction (repeat in a fresh directory for `23` and `26`):
@@ -112,6 +112,20 @@ deployment targets or the configuration that explicitly links to Homebrew's
 bundled runtime. Do not infer the available library features from the Clang
 version alone.
 
+## Import-first starter matrix
+
+The [starter](../../examples/import-std-starter/README.md) is a runnable
+new-project deliverable, not just a version check. The
+[`Import-first starter matrix`](../../.github/workflows/import-std-starter.yml)
+includes Windows/MSVC, Linux/GCC, macOS/Homebrew Clang, Android NDK and
+WebAssembly/Emscripten. A workflow definition alone does not qualify a target.
+The exact C++23 starter configured, compiled, linked and printed the expected
+list on Linux GCC 16.2.0 and in WebAssembly (Emscripten 7.0.5 with its installed
+target manifest, Node 24.24.0). Both used CMake 4.5.1 and Ninja 1.13.2.
+The macOS evidence above is for the qualification harness and a separate
+Qt Creator demonstration, not yet for this exact starter revision.
+Android's matrix job reports cross-link evidence only if it reaches linking.
+
 ## Measured build costs
 
 See [the benchmark and raw data](../../examples/stdlib-modules/benchmark/README.md)
@@ -150,7 +164,7 @@ Repeat with `-DAIMCPP_PROBE_STANDARD=26` in an independent tree; record
 actual compiler build IDs, SDK and runtime versions rather than assuming that
 the C++26 language mode exports the required library facilities.
 
-Host availability: no Windows, iOS or Android device or runner was
-available for this evidence run. The isolated GitHub qualification workflow
+Host availability: no Windows, iOS or Android device or runtime runner was
+available for these local results. The Android SDK was cross-tested on Linux. The isolated GitHub qualification workflow
 is opt-in and not claimed to have run in the hosted runner; the exact runner
 script was separately executed on Linux GCC 16.2.0/CMake 4.5.1.

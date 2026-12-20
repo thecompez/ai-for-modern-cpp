@@ -10,12 +10,12 @@ and the [CMake module manual](https://cmake.org/cmake/help/v4.5/manual/cmake-cxx
 
 ## Choose one verified source path
 
-Prefer `import std;` in new or explicitly migrated code for a fully qualified
-toolchain tuple. Do not migrate an existing project just because a CMake release
-supports the feature. The repository proof and its default Qt template retain
-minimal owning headers so the portable CMake 3.30+ baseline does not change.
-When a required tuple is unverified, retain the explicit header path. Never
-silently toggle modes, duplicate implementations, or replace project modules.
+Start new projects from the [import-first starter](../../examples/import-std-starter/README.md).
+Qualify every claimed target tuple; do not migrate an existing project just
+because a CMake release supports the feature. The historical repository proof
+retains its minimal owning headers. A required unverified target remains
+unverified; if imports are blocked, agree on a compatibility profile before
+using headers instead. Never silently toggle modes or replace project modules.
 
 - Normal declaration lookup: use `import std;` and remove redundant standard
   headers. Do not use it as justification to import unrelated dependencies.

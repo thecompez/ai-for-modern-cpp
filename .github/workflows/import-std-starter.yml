@@ -1,0 +1,123 @@
+name: Import-first starter matrix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: debian:testing-slim
+    steps:
+      - name: Install GCC and Ninja
+        run: |
+          apt-get update
+          apt-get install --yes ca-certificates git g++-16 ninja-build python3-venv
+          python3 -m venv "$RUNNER_TEMP/cmake"
+          "$RUNNER_TEMP/cmake/bin/pip" install cmake==4.5.1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile, link and run
+        run: |
+          export PATH="$RUNNER_TEMP/cmake/bin:$PATH"
+          g++-16 --version
+          ninja --version
+          cmake --version
+          cmake -S examples/import-std-starter -B out/starter -G Ninja -DCMAKE_CXX_COMPILER=/usr/bin/g++-16
+          cmake --build out/starter --parallel 3
+          ctest --test-dir out/starter --verbose --no-tests=error
+
+  windows:
+    runs-on: windows-2025-vs2026
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile, link and run with MSVC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'MSVC not present on this runner' }
+          Import-Module (Join-Path $vs 'Common7\Tools\Microsoft.VisualStudio.DevShell.dll')
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          cmake --version
+          ninja --version
+          (Get-Command cl.exe).Source
+          (Get-Item (Get-Command cl.exe).Source).VersionInfo.FileVersion
+          cmake -S examples/import-std-starter -B out/starter -G Ninja -DCMAKE_CXX_COMPILER=cl
+          cmake --build out/starter --parallel 3
+          ctest --test-dir out/starter --verbose --no-tests=error
+
+  macos:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile, link and run with Homebrew LLVM
+        shell: bash
+        run: |
+          brew install llvm ninja cmake
+          llvm="$(brew --prefix llvm)"
+          "$llvm/bin/clang++" --version
+          xcrun --show-sdk-version
+          cmake --version
+          ninja --version
+          cmake -S examples/import-std-starter -B out/starter -G Ninja "-DCMAKE_CXX_COMPILER=$llvm/bin/clang++"
+          cmake --build out/starter --parallel 3
+          ctest --test-dir out/starter --verbose --no-tests=error
+          otool -L out/starter/starter
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Inspect NDK r30 and cross-build arm64 (link only)
+        shell: bash
+        run: |
+          cmake --version
+          ninja --version
+          sdkmanager --install 'ndk;30.0.16248370'
+          ndk="$ANDROID_HOME/ndk/30.0.16248370"
+          cat "$ndk/source.properties"
+          "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" --version
+          cmake -S examples/import-std-starter -B out/starter -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_static
+          cmake --build out/starter --parallel 3
+          echo 'Cross-link only. Runtime qualification requires an Android device or emulator.' >> "$GITHUB_STEP_SUMMARY"
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile, link and run WebAssembly under Node
+        shell: bash
+        run: |
+          git clone --depth 1 --branch 7.0.5 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          test "$(git -C "$RUNNER_TEMP/emsdk" rev-parse HEAD)" = 5ae2b4675db7bf3f066f9b2c74f6e45837e2c0dd
+          "$RUNNER_TEMP/emsdk/emsdk" install 7.0.5
+          "$RUNNER_TEMP/emsdk/emsdk" activate 7.0.5
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          em="$EMSDK/upstream/emscripten"
+          meta="$em/cache/sysroot/lib/wasm32-emscripten/libc++.modules.json"
+          test -f "$meta"
+          em++ --version
+          node --version
+          cmake --version
+          ninja --version
+          cmake -S examples/import-std-starter -B out/starter -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$em/cmake/Modules/Platform/Emscripten.cmake" \
+            "-DCMAKE_CXX_STDLIB_MODULES_JSON=$meta" "-DCMAKE_CROSSCOMPILING_EMULATOR=$(command -v node)"
+          cmake --build out/starter --parallel 3
+          ctest --test-dir out/starter --verbose --no-tests=error

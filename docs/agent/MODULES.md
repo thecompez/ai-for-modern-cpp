@@ -15,8 +15,8 @@ or module-related review. Canonical rules: `MOD-*` and `BLD-*`.
 
 ## Standard Library Policy
 
-Project-owned C++ modules are required. The portable repository proof and
-generated baseline use minimal standard headers.
+Project-owned C++ modules are required. New projects start with `import std;`
+and qualify each target; the repository proof retains its historical headers.
 
 - In header-based `.cppm` and implementation units, place only necessary
   standard headers in the global module fragment before the named declaration.
@@ -29,8 +29,8 @@ generated baseline use minimal standard headers.
 - Do not introduce automatic header/import switching or duplicate source trees.
 - Never replace project-owned `.cppm` modules with project headers.
 
-The default headers path stays portable across the existing CMake 3.30+
-matrix; CMake 4.5 availability does not guarantee compiler/stdlib support.
+The explicit headers compatibility path may retain CMake 3.30+;
+CMake 4.5 availability alone does not qualify a compiler/stdlib tuple.
 
 ## Interface Test
 
@@ -176,7 +176,7 @@ entry point. Do not create a facade merely to hide unclear dependency design.
 2. Can an importer understand the public contract without the implementation?
 3. Are heavyweight operations outside the interface?
 4. Are standard headers in the global module fragment?
-5. Is the default header path intact, or has a CMake 4.5+ import-std exception been explicitly approved and verified?
+5. Does the new project use the import-first starter, with evidence for every claimed target and any compatibility profile documented?
 6. Does the namespace mirror the dotted module identity?
 7. Is the interface registered in the CMake module file set?
 8. Do tests consume the public module instead of implementation files?

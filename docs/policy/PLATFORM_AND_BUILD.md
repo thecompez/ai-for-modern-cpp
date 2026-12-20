@@ -239,16 +239,17 @@ See `docs/agent/QT_QUICK_UI.md`.
 
 ## 14. CMake And Toolchain Rules
 
-Primary path:
+Primary path for newly generated projects:
 
 ```text
-Clang 22+ or GCC 15+
-CMake 3.30+
-Ninja 1.11+
-C++26
+qualified compiler + standard library + target SDK
+CMake 4.5+ and qualified Ninja
+C++23 or separately qualified C++26
 project-owned C++ modules
-standard-library headers in global module fragments
+import std;
 ```
+
+The repository's historical header-based proof has its own toolchain floor.
 
 - **BLD-001** — Use target-based modern CMake.
 - **BLD-002** — New module interfaces MUST be declared through
@@ -263,7 +264,7 @@ standard-library headers in global module fragments
   Ninja generator, and use normal module imports. Do not set the removed
   `CMAKE_CXX_MODULE_STD` switch, experimental UUID gate, or legacy
   `CMAKE_CXX_COMPILER_IMPORT_STD` capability variable. The portable header
-  baseline does not configure stdlib modules. A verified
+  compatibility profile does not configure stdlib modules. A verified
   `CMAKE_CXX_STDLIB_MODULES_JSON` override MAY supply valid vendor-installed
   metadata if discovery fails; never fabricate or rewrite that metadata.
 - **BLD-006** — Compiler, CMake, generator, selected language standard, and
@@ -277,9 +278,9 @@ standard-library headers in global module fragments
   path when stdlib imports are not qualified; this does not undo application
   modules or silently switch the selected project mode.
 - **BLD-009** — Import-std UUID gates, vendor metadata repair, and automatic
-  header/import mode switches are forbidden. The default generated project
-  MUST retain one deterministic header path; a separately approved CMake 4.5+
-  project MAY choose one fully verified import-std path.
+  header/import mode switches are forbidden. A generated project MUST ship
+  a runnable import-std source path, CMake configuration, test and target
+  evidence. Report failed and unrun targets; do not emit an implicit fallback.
 - **BLD-010** — Qualify `import std;` with CMake 4.5+, a supported Ninja
   generator, and configure, clean/build, incremental/build, parallel/build,
   link and runtime evidence. Record the exact compiler, STL, SDK/sysroot,
@@ -289,21 +290,22 @@ standard-library headers in global module fragments
   build trees across those inputs; never copy or share them across incompatible
   tuples. CMake 3.30+ with Ninja remains valid for the header-based
   application-module path.
-- **BLD-011** — Default header-based builds MUST NOT inspect standard-library
+- **BLD-011** — Header-based compatibility builds MUST NOT inspect standard-library
   module metadata. A verified CMake 4.5+ import-std project MAY provide the
   compiler's valid metadata path if discovery fails; it MUST NOT rewrite
   vendor-supplied metadata.
 - **BLD-012** — A newer compiler major version is not automatically supported.
   Each compiler/CMake/generator combination MUST pass configure, build, and
   tests before becoming a supported project-module toolchain.
-- **BLD-013** — Each project MUST choose one standard-library strategy:
-  minimal standard headers by default, or an explicitly approved and tested
-  CMake 4.5+ import-std path. Silent mode-switching build options and compile
-  definitions remain forbidden.
+- **BLD-013** — Each project MUST choose one deterministic standard-library
+  strategy. New projects use the CMake 4.5+ import-first starter. If a required
+  target cannot qualify, document the blocker and obtain an explicit decision
+  before delivering a header-based compatibility profile. Do not silently
+  switch source modes or claim an untested target is supported.
 - **BLD-014** — Generated Qt Quick/C++ projects MUST begin from
   `docs/agent/PROJECT_CMAKE_BASELINE.md`. The baseline MUST register `.cppm`
   files through `FILE_SET CXX_MODULES`, enable target-local module scanning,
-  use standard headers, guard required Qt policies, and expose nested
+  follow the import-first strategy, guard required Qt policies, and expose nested
   presentation headers to generated QML registration code.
 - **BLD-015** — Generated Qt Quick projects MUST copy and run the baseline's
   deterministic presentation preflight against every project-owned QML

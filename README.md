@@ -722,10 +722,9 @@ The reference implementation demonstrates and enforces:
 
 - C++26 as the primary path, with modern C++20+ policy for derived work.
 - C++ modules by default.
-- Minimal standard-library headers in global module fragments remain the
-  portable default. CMake 4.5+ enables an optional, non-experimental
-  `import std;` path only for verified toolchains; project `.cppm` modules
-  remain mandatory.
+- New projects start with [`import std;`](examples/import-std-starter/README.md)
+  on CMake 4.5+, Ninja and qualified toolchains. Required textual headers
+  remain allowed; project-owned `.cppm` modules remain mandatory.
 - Declaration in `.cppm` and non-trivial implementation in `.cpp`.
 - Dotted lowercase module identities and matching namespaces.
 - PascalCase enum-class enumerators and `m_`-prefixed private members.
@@ -873,8 +872,8 @@ memory-safety guarantee.
 
 The reference build retains one deterministic architecture: project-owned
 modules plus minimal standard headers, with no UUID gates or delivery switches.
-CMake 4.5+ additionally supports opt-in `import std;` in separately approved,
-tested projects; see
+For new projects, copy the [import-first starter](examples/import-std-starter/README.md)
+and qualify the promised targets with
 [`IMPORT_STD_CMAKE45.md`](docs/agent/IMPORT_STD_CMAKE45.md).
 
 ```bash

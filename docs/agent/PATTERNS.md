@@ -875,7 +875,7 @@ set(CMAKE_CXX_MODULE_STD ON)
 
 This uses a legacy experimental UUID after compiler detection. For the default
 repository baseline use standard headers in global module fragments. For an
-explicitly approved and verified CMake 4.5+ project, use the separate minimal
+import-first CMake 4.5+ project, use the separate minimal
 probe in `IMPORT_STD_CMAKE45.md` instead of this UUID/obsolete property. Keep
 project-owned modules in either design.
 

@@ -30,9 +30,9 @@ Compiler with project-module support
 = deterministic project-module build
 ```
 
-The reference executable and copy-ready Qt baseline deliberately use
-standard headers without stdlib module metadata or UUID gates. CMake 4.5
-makes `import std;` non-experimental **for verified supported toolchains**;
+The historical reference executable deliberately uses standard headers.
+The copy-ready starter and Qt baseline use `import std;` with CMake 4.5+,
+Ninja, and a qualified compiler, library and target SDK;
 see [`IMPORT_STD_CMAKE45.md`](IMPORT_STD_CMAKE45.md).
 
 Do not introduce automatic, strict, or fallback modes to silently change
@@ -80,8 +80,8 @@ file if compiler discovery fails, never by guessing or repairing vendor files.
 
 Consult [`IMPORT_STD_CMAKE45.md`](IMPORT_STD_CMAKE45.md) for the official
 toolchain matrix, Ubuntu caveat, a working-shaped standalone probe, and
-required clean build and tests. Do not alter the portable baseline without
-explicit approval.
+required clean build and tests. Do not migrate existing code without
+explicit authorization.
 
 ## Optional Pre-Safety
 
@@ -268,9 +268,8 @@ When migrating legacy experimental import-std configurations:
 
 1. Remove the UUID gate and the obsolete pre-4.5 import-std capability and
    `CXX_MODULE_STD` toggles.
-2. For the default portable baseline, restore minimal standard headers in
-   global module fragments and keep application-owned `.cppm` modules.
-3. Prefer `import std;` for an explicitly selected CMake 4.5+ build only
+2. Preserve application-owned `.cppm` modules and the selected project profile.
+3. Use `import std;` for a CMake 4.5+ build only
    after qualifying the exact compiler, STL, SDK, target and Ninja tuple with
    the standalone probe. Treat the metadata-path override as optional.
 4. Recreate the build directory to eliminate stale experimental cache state.

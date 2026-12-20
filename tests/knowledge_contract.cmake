@@ -512,6 +512,14 @@ foreach(importStdDocText IN ITEMS
 endforeach()
 
 assert_file_contains("AGENTS.md" "docs/agent/IMPORT_STD_CMAKE45.md")
+# The runnable new-project starter is separate from the historical proof.
+assert_file_contains("docs/agent/START_PROJECT.md" "examples/import-std-starter")
+assert_file_contains("docs/agent/PROJECT_CMAKE_BASELINE.md" "cmake_minimum_required(VERSION 4.5)")
+assert_file_contains("examples/import-std-starter/CMakeLists.txt" "FILE_SET CXX_MODULES")
+assert_file_contains("examples/import-std-starter/CMakeLists.txt" "CXX_SCAN_FOR_MODULES ON")
+assert_file_contains("examples/import-std-starter/CMakeLists.txt" "add_test(NAME starter.run")
+assert_file_contains("examples/import-std-starter/src/core.cppm" "import std;")
+assert_file_not_contains("examples/import-std-starter/CMakeLists.txt" "CMAKE_CXX_MODULE_STD")
 # The proof is explicitly separate from the portable application build.
 assert_file_contains("examples/stdlib-modules/CMakeLists.txt" "CXX_SCAN_FOR_MODULES ON")
 assert_file_contains("examples/stdlib-modules/CMakeLists.txt" "FILE_SET CXX_MODULES")

@@ -79,8 +79,8 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `BLD-020` / `VER-019`: Installed-package consumers, supported interface
   modes and linkage variants are independently verified; no portable BMI or
   unverified backward-compatibility claim.
-- [ ] `MOD-010`: Default projects use minimal standard headers; any CMake
-  4.5+ `import std;` project has explicit approval and clean toolchain
+- [ ] `MOD-010`: New projects use the import-first starter; its CMake
+  4.5+ `import std;` path has a runnable entry point and clean toolchain
   configure/build/test evidence.
 - [ ] `MOD-011`: Standard headers in module units are in the global module
   fragment.

@@ -109,8 +109,10 @@ derived repositories.
   duplicate the same declarations with redundant textual headers. Reserve
   `import std.compat;` for a narrow adapter that needs the standardized global
   C names; do not re-export it from a product interface. It does not supply
-  macros. The portable repository proof and generated baseline retain minimal
-  owning standard headers. Existing projects MUST NOT migrate implicitly; see
+  macros. Newly generated projects start with the import-first baseline; a
+  documented compatibility profile may retain minimal owning standard headers
+  when an unsupported target requires it. This repository's historical proof
+  is not a new-project template. Existing projects MUST NOT migrate implicitly; see
   `docs/agent/IMPORT_STD_CMAKE45.md`. Project-owned `.cppm` modules remain mandatory.
 - **MOD-011** — A module unit MUST put required textual headers, including
   macro-owning headers and third-party headers that cannot be imported, in

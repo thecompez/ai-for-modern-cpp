@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 4.5)
+project(Starter VERSION 0.1.0 LANGUAGES NONE)
+
+include(cmake/StdlibManifest.cmake)
+starter_configure_libcxx_manifest()
+enable_language(CXX)
+
+if(NOT CMAKE_GENERATOR MATCHES "^(Ninja|Ninja Multi-Config)$")
+    message(FATAL_ERROR "The import-std starter requires Ninja or Ninja Multi-Config")
+endif()
+
+set(STARTER_CXX_STANDARD 23 CACHE STRING "Use the qualified C++23 or C++26 language mode")
+if(NOT STARTER_CXX_STANDARD MATCHES "^(23|26)$")
+    message(FATAL_ERROR "Select STARTER_CXX_STANDARD=23 or 26")
+endif()
+set(CMAKE_CXX_STANDARD "${STARTER_CXX_STANDARD}")
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_SCAN_FOR_MODULES ON)
+
+add_library(starter_core STATIC)
+target_sources(starter_core
+    PUBLIC FILE_SET CXX_MODULES FILES src/core.cppm
+    PRIVATE src/core.cpp
+)
+
+add_executable(starter src/main.cpp)
+target_link_libraries(starter PRIVATE starter_core)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_test(NAME starter.run COMMAND starter)
+endif()

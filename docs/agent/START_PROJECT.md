@@ -60,6 +60,20 @@ immutable revision that was read. If the environment can only cite the
 repository URL but cannot read the required files or identify the revision,
 report the project as blocked rather than claiming compliance.
 
+## Deliver an import-first runnable starter
+
+After the name and target scope are known, scaffold from
+[`examples/import-std-starter`](../../examples/import-std-starter/README.md)
+and [the project baseline](PROJECT_CMAKE_BASELINE.md). Use CMake 4.5+,
+Ninja, C++23 or a separately qualified newer language mode, named project
+modules, and `import std;`. Deliver actual sources, a runnable entry point,
+a test, a build/run recipe or preset, and a per-target verification status.
+For Qt use the same build foundation and keep the Qt composition-root checks.
+Qualify all promised target tuples; a successful desktop build does not
+qualify Android or Wasm. If an SDK blocks imports, report the failure and
+request an explicit compatibility-profile decision; never make a silent
+header fallback or represent an unrun target as passing.
+
 ## Establish source and dependency conventions
 
 Record the approved copyright/license metadata if available; do not infer it
