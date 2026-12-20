@@ -17,7 +17,7 @@ Do not treat a guideline as a normative ISO language requirement.
 | P — Philosophy | Intent, invariants, static checking, simplicity and resource safety | [Architecture](ARCHITECTURE.md), [Safety](SAFETY_AND_LIFETIME.md) |
 | I — Interfaces | Typed contracts, pre/postconditions, ownership, optionality, coupling and ABI | [API](API_DESIGN.md), [Safety](SAFETY_AND_LIFETIME.md) |
 | F — Functions | Single responsibility, parameter passing, return values, move/forward, lambdas, captures and noexcept | [API](API_DESIGN.md), [Style](SYNTAX_AND_STYLE.md), [Safety](SAFETY_AND_LIFETIME.md) |
-| C — Classes and class hierarchies | Invariants, initialization, special members, rule of zero/five, slicing, polymorphism, virtual destructors and value semantics | [API](API_DESIGN.md), [Errors/resources](ERRORS_AND_RESOURCES.md), [Style](SYNTAX_AND_STYLE.md) |
+| C — Classes and class hierarchies | Invariants, initialization, special members, rule of zero/five, slicing, polymorphism, virtual destructors and value semantics | [Data modeling](DATA_MODELING.md), [API](API_DESIGN.md), [Errors/resources](ERRORS_AND_RESOURCES.md), [Style](SYNTAX_AND_STYLE.md) |
 | Enum — Enumerations | Scoped typed enums, meaningful enumerators and conversions | [Style](SYNTAX_AND_STYLE.md), [Naming](NAMING.md) |
 | R — Resource management | RAII, owning vs borrowed handles, smart pointers, allocation/deallocation matching | [Errors/resources](ERRORS_AND_RESOURCES.md), [Safety](SAFETY_AND_LIFETIME.md) |
 | ES — Expressions and statements | Initialization, casts, arithmetic, bounds, control flow, narrowing, aliasing and lifetime | [Style](SYNTAX_AND_STYLE.md), [Safety](SAFETY_AND_LIFETIME.md), [Attributes](ATTRIBUTES.md) |

@@ -5,6 +5,9 @@ dependencies. Canonical rules: `ARC-*`, `MOD-*`, and `PLT-*` in the canonical po
 
 For material architecture decisions apply ARC-009–018 in docs/policy/SYSTEM_DESIGN.md and the [architecture selection guide](architecture/ARCHITECTURE_SELECTION.md), [ADR and fitness](architecture/ARCHITECTURE_DECISIONS.md), [design patterns](architecture/DESIGN_PATTERNS.md) and applicable system guides.
 
+For class-local composition and state ownership, use [DATA_MODELING.md](DATA_MODELING.md).
+Prefer ordinary value composition unless ownership, deployment or ABI requires a separate boundary.
+
 ## First Question: Who Owns The Behavior?
 
 Do not start by choosing a filename. Start by naming the responsibility.

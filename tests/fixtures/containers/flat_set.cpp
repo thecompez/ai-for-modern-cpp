@@ -4,7 +4,7 @@
 #error Required flat_set unavailable
 #endif
 
-auto main() -> int
+int main()
 {
     std::flat_set<int> unique{2, 1, 1};
     std::flat_multiset<int> multi{2, 1, 1};

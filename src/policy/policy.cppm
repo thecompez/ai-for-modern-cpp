@@ -30,14 +30,14 @@ using Selection = std::set<std::string>;
     const std::vector<std::string>& selectors) -> Selection;
 
 /** @brief Render the selected canonical rules as JSON without duplicating stored policy text. */
-[[nodiscard]] auto registryJson(const Rules& rules, const Selection& selected) -> std::string;
+[[nodiscard]] std::string registryJson(const Rules& rules, const Selection& selected);
 
 /** @brief Render a machine-readable context plan and deduplicated input byte counts. */
-[[nodiscard]] auto contextJson(
-    const Rules& rules, const Selection& selected, const std::filesystem::path& root) -> std::string;
+[[nodiscard]] std::string contextJson(
+    const Rules& rules, const Selection& selected, const std::filesystem::path& root);
 
 /** @brief Compare rule text and routing metadata between independently reviewed checkouts. */
-[[nodiscard]] auto difference(const Rules& before, const Rules& after) -> std::string;
+[[nodiscard]] std::string difference(const Rules& before, const Rules& after);
 
 /** @brief Compare routed guides, bootstrap and profiles between local revisions. */
 [[nodiscard]] auto contextDifference(const Rules& before, const Rules& after,

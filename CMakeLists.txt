@@ -97,6 +97,16 @@ if(AIMCPP_BUILD_TESTS)
     set_property(TARGET ai-modern-cpp-data-modeling-tests PROPERTY CXX_SCAN_FOR_MODULES OFF)
     add_test(NAME data_modeling_tests COMMAND ai-modern-cpp-data-modeling-tests)
 
+    find_package(Threads REQUIRED)
+    add_executable(ai-modern-cpp-class-design-tests
+        tests/class_design_tests.cpp tests/fixtures/class_design/counter.cpp)
+    target_compile_features(ai-modern-cpp-class-design-tests PRIVATE cxx_std_23)
+    target_link_libraries(ai-modern-cpp-class-design-tests PRIVATE Threads::Threads)
+    set_target_properties(ai-modern-cpp-class-design-tests PROPERTIES
+        CXX_STANDARD 23 CXX_EXTENSIONS OFF CXX_SCAN_FOR_MODULES OFF)
+    add_test(NAME class_design_tests COMMAND ai-modern-cpp-class-design-tests)
+    set_tests_properties(class_design_tests PROPERTIES TIMEOUT 20)
+
     add_library(aimcpp_namespace_reference)
     target_sources(aimcpp_namespace_reference
         PUBLIC FILE_SET CXX_MODULES FILES tests/fixtures/namespace_usage/core.cppm

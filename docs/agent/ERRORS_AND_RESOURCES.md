@@ -40,7 +40,9 @@ struct ParseError final {
 ## RAII Ownership
 
 Every acquire operation must have one deterministic owner. Cleanup belongs in
-that owner's destructor, not in every caller.
+that owner's destructor, not in every caller. If resources have interdependent
+lifetimes, review declaration order, cancellation and join under
+[MDL-005](DATA_MODELING.md#mdl-005--lifetime-resource-order-and-shutdown).
 
 ```cpp
 class NativeHandle final {

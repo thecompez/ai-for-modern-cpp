@@ -1604,3 +1604,15 @@ assert_file_contains("policy/routes.tsv" "ORC|docs/agent/PERSISTENT_ORCHESTRATIO
 assert_file_contains("README.md" "docs/agent/orchestration/OPENAI_DOT.md")
 assert_file_contains("docs/agent/AGENT_ADAPTERS.md" "orchestration/OPENAI_DOT.md")
 assert_file_contains("evals/README.md" "persistent_orchestration.md")
+
+# Semantic policy routes are checked without imposing a syntactic preference.
+assert_file_contains("docs/policy/CPP_ENGINEERING.md" "Select return syntax by contract and readability")
+assert_file_contains("docs/policy/CPP_ENGINEERING.md" "Neither spelling is mandatory")
+assert_file_contains("docs/agent/SYNTAX_AND_STYLE.md" "placeholder deduction")
+assert_file_contains("docs/agent/DATA_MODELING.md" "State Transitions, Snapshots And Concurrency")
+assert_file_contains("docs/agent/LIBRARY_AND_SDK_DESIGN.md" "C++ module can hide names")
+assert_file_contains("AGENTS.md" "synchronized state")
+assert_file_contains("policy/routes.tsv" "MDL-007|docs/agent/LIBRARY_AND_SDK_DESIGN.md")
+foreach(modelEval IN ITEMS EVAL-MDL-007 EVAL-MDL-008 EVAL-MDL-009)
+    assert_file_contains("evals/data_modeling.md" "${modelEval}")
+endforeach()

@@ -99,38 +99,45 @@ private:
 Private/protected non-static data members are always `m_` plus lowerCamelCase. A trailing underscore does
 not become acceptable because another framework or style guide uses it.
 
-## Functions And Results
+## Functions And Results (SYN-001)
 
-Prefer uniform explicit trailing return types for new project-owned functions
-under SYN-001. The return type after -> is explicit, not deduced auto.
-Preserve constructor/destructor/conversion grammar, intentional deduced returns,
-external/generated interfaces and justified established project style. Do not
-rewrite unrelated definitions merely to satisfy formatting.
-
-**Correct**
+Use conventional spelling for a straightforward explicit result. Use a
+trailing return type when lookup, a parameter-dependent expression, a
+complex declarator, a lambda result or a clearer contract makes it useful.
+A template specialization is not automatically complex. Keep both forms
+compact where readable; do not make a public type implicit just to save space.
 
 ```cpp
-auto inputDecimalPoint() -> void;
+void reset();
+[[nodiscard]] bool isReady() const noexcept;
+[[nodiscard]] std::optional<User> findUser(UserId id);
 
-[[nodiscard]] auto isReady() const noexcept -> bool;
+template <typename T, typename U>
+auto multiply(T lhs, U rhs) -> decltype(lhs * rhs);
 
-[[nodiscard]] auto loadExpression(std::filesystem::path path)
-    -> std::expected<Expression, LoadError>;
+auto Engine::state() const -> State
+{
+    return m_state;
+}
+
+auto handler = [](const Request& request) -> Response {
+    return process(request);
+};
 ```
 
-All signatures place the function name and parameters before the explicit
-return contract; longer result types may wrap. Match declarations and definitions.
-During a scoped migration, check actual type and lookup equivalence rather than
-blindly converting a leading return into deduced auto.
+In `auto count() -> std::size_t`, the result is explicit. In a definition of
+`auto count()` it is deduced from the body. Prefer explicit public results
+unless deduction is part of the generic or unnameable-result contract. Use
+`decltype(auto)` only when preserving the exact type and value category is
+needed. Deduction can preserve a dangling reference; parentheses affect
+`decltype` for names and member access. A forwarding reference does not
+extend the argument's lifetime. Review callers and both declarations and
+definitions before migrating. Grammar and class/parameter lookup take
+precedence over visual symmetry.
 
-**Incorrect for naming and failure modeling**
-
-```cpp
-Expression load_expression(std::filesystem::path path);
-```
-
-The incorrect form hides the failure contract and violates the naming rules;
-the return spelling alone is not the semantic problem.
+Primary wording: [function declarators](https://eel.is/c++draft/dcl.fct) and
+[placeholder deduction](https://eel.is/c++draft/dcl.spec.auto).
+See [DATA_MODELING.md](DATA_MODELING.md) for declaration order and class design.
 
 ## Discarded Results (`SYN-008`)
 

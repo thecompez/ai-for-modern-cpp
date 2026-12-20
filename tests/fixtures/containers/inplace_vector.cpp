@@ -36,7 +36,7 @@ struct Tracked {
     }
 };
 
-auto test() -> bool
+bool test()
 {
     std::inplace_vector<int, 0> empty;
     if (!empty.empty() || empty.capacity() != 0 || empty.try_push_back(1)) {
@@ -98,7 +98,7 @@ auto test() -> bool
 
 }
 
-auto main() -> int
+int main()
 {
     return test() ? 0 : 1;
 }

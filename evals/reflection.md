@@ -144,7 +144,7 @@ product-specific UX, and current standard formatted output.
 
 **Required reflection**
 
-- Apply the current SYN-001 preference for explicit trailing results; preserve
+- Select explicit return spelling by context under SYN-001; preserve
   justified exceptions and do not mechanically rewrite unrelated functions.
 - Require `std::print`/`std::println` for ordinary new formatted output while
   preserving explicitly justified stream-only boundaries.

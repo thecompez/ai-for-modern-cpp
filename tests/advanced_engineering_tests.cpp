@@ -18,7 +18,7 @@ namespace {
 
 class Queue final {
 public:
-    [[nodiscard]] auto push(int value) -> bool
+    [[nodiscard]] bool push(int value)
     {
         const std::scoped_lock lock{m_mutex};
         if (m_values.size() == 2) {
@@ -48,7 +48,7 @@ private:
     std::deque<int> m_values;
 };
 
-[[nodiscard]] auto verifyQueue() -> bool
+[[nodiscard]] bool verifyQueue()
 {
     Queue queue;
     if (!queue.push(1) || !queue.push(2) || queue.push(3) || queue.pop({}) != 1 || queue.pop({}) != 2) {
@@ -64,7 +64,7 @@ private:
     return !future.get().has_value();
 }
 
-[[nodiscard]] auto verifyPublication() -> bool
+[[nodiscard]] bool verifyPublication()
 {
     int payload{};
     std::atomic<bool> published{false};
@@ -77,7 +77,7 @@ private:
     return payload == 42;
 }
 
-[[nodiscard]] auto verifyResource() -> bool
+[[nodiscard]] bool verifyResource()
 {
     alignas(std::max_align_t) std::array<std::byte, 512> storage{};
     std::pmr::monotonic_buffer_resource arena{
@@ -109,7 +109,7 @@ enum class OffsetError {
     return row * columns + column;
 }
 
-[[nodiscard]] auto verifyOffsets() -> bool
+[[nodiscard]] bool verifyOffsets()
 {
     std::mt19937 generator{42};
     std::uniform_int_distribution<unsigned> small{0, 32};
@@ -134,7 +134,7 @@ enum class OffsetError {
 
 }
 
-auto main() -> int
+int main()
 {
     return verifyQueue() && verifyPublication() && verifyResource() && verifyOffsets() ? 0 : 1;
 }

@@ -15,7 +15,7 @@ module modern.cpp.agent;
 
 namespace modern::cpp::agent {
 
-auto toString(StandardLevel level) noexcept -> std::string_view
+std::string_view toString(StandardLevel level) noexcept
 {
     using enum StandardLevel;
 
@@ -31,7 +31,7 @@ auto toString(StandardLevel level) noexcept -> std::string_view
     std::unreachable();
 }
 
-auto toString(VerificationPhase phase) noexcept -> std::string_view
+std::string_view toString(VerificationPhase phase) noexcept
 {
     using enum VerificationPhase;
 
@@ -56,12 +56,12 @@ RepositoryName::RepositoryName(std::string value) : m_value(std::move(value))
     }
 }
 
-auto RepositoryName::value() const noexcept -> std::string_view
+std::string_view RepositoryName::value() const noexcept
 {
     return m_value;
 }
 
-auto makePolicySummary(const RepositoryName& repositoryName, StandardLevel standardLevel) -> std::string
+std::string makePolicySummary(const RepositoryName& repositoryName, StandardLevel standardLevel)
 {
     return std::format("{} is an executable {}+ knowledge reference with modules, cppm/cpp "
                        "separation, concepts, tests, and AI loop verification.",
@@ -100,7 +100,7 @@ auto findRuleByTitle(std::span<const AgentRule> rules, std::string_view titlePar
     return *found;
 }
 
-auto renderRules(std::span<const AgentRule> rules) -> std::string
+std::string renderRules(std::span<const AgentRule> rules)
 {
     auto output = std::string{};
     auto index = std::size_t{1};

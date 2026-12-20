@@ -13,6 +13,7 @@ VER-020|docs/agent/SOURCE_LAYOUT.md|documentation-evidence
 ATTR|docs/agent/ATTRIBUTES.md|compiler-and-review
 API|docs/agent/API_DESIGN.md|contract-review
 MDL|docs/agent/DATA_MODELING.md|contract-and-runtime
+MDL-007|docs/agent/LIBRARY_AND_SDK_DESIGN.md|layout-evidence-and-consumer-review
 ERR|docs/agent/ERRORS_AND_RESOURCES.md|negative-runtime
 RES|docs/agent/ERRORS_AND_RESOURCES.md|lifetime-review
 CST|docs/agent/CONSTRAINTS_AND_RESOURCES.md|constraint-provenance-and-boundary-review

@@ -5,7 +5,7 @@
 #error "Standard linalg not advertised"
 #endif
 
-auto main() -> int
+int main()
 {
     double data[]{1.0, 2.0, 3.0};
     const std::mdspan view{data, std::extents<std::size_t, 3>{}};

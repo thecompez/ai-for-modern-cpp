@@ -118,6 +118,14 @@ const auto now = [] {
 };
 ```
 
+## SYN-016 — Organize Class Declarations
+
+Present public types/constants, special members, operations and observers first;
+then protected extension points and private types, constants, helpers and data.
+This default is subordinate to declaration order, ABI and the actual class
+contract. Keep declaration documentation attached. See
+[DATA_MODELING.md](DATA_MODELING.md) for when groups should exist at all.
+
 ## SYN-027 — Module Sections
 
 Required visual sequence, when sections exist:

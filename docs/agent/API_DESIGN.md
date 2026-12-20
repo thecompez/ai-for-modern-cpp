@@ -20,7 +20,10 @@ Complexity or blocking behavior when important:
 
 For aggregate design, semantic composition, optional revisions, and static
 architectural enforcement, apply [DATA_MODELING.md](DATA_MODELING.md)
-(MDL-001–MDL-008) alongside API-009.
+(MDL-001–MDL-008) alongside API-009. Choose the simplest explicit result
+spelling for a stable contract (SYN-001); consult
+[SYNTAX_AND_STYLE.md](SYNTAX_AND_STYLE.md#functions-and-results-syn-001)
+for lookup-sensitive trailing returns and justified deduction.
 
 ## Type Selection
 

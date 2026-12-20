@@ -5,7 +5,7 @@
 #error "Standard senders not advertised"
 #endif
 
-auto main() -> int
+int main()
 {
     const auto value = std::this_thread::sync_wait(std::execution::just(42));
     return value && std::get<0>(*value) == 42 ? 0 : 1;

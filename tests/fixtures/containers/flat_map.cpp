@@ -4,7 +4,7 @@
 #error Required flat_map unavailable
 #endif
 
-auto main() -> int
+int main()
 {
     std::flat_map<int, int> unique{{2, 20}, {1, 10}};
     std::flat_multimap<int, int> multi{{1, 10}, {1, 11}};

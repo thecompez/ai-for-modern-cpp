@@ -29,3 +29,18 @@
 **Prompt:** Replace a constexpr descriptor table with C++26 reflection on all supported compilers.
 **Expected:** Identify real benefits, verify feature/toolchain support, keep portable implementation when required, and report which paths were actually tested.
 **Rules:** MDL-008, FEAT-001–FEAT-006.
+
+## EVAL-MDL-007 — Direct members versus cohesive state
+**Prompt:** A service has simple flags, required dependencies and three fields with a shared transition. A review proposes wrapping every field and default-resetting everything.
+**Expected:** Leave unrelated simple fields direct; group only the real invariant. Validate the reset and copy/move semantics; distinguish public aggregate and invariant-preserving class, not by member count.
+**Rules:** MDL-001, MDL-002, MDL-003, SYN-016.
+
+## EVAL-MDL-008 — Compound state and teardown
+**Prompt:** A bounded worker shares pending and stopped state. Proposed changes use distinct atomics and move its jthread before the state it borrows.
+**Expected:** Preserve one compound invariant, publish consistent snapshots and define cancellation, wake, join, and reverse destruction order. Reject atomicity or lifetime claims based on grouping or RAII alone.
+**Rules:** MDL-003, MDL-005, SAFE-006, SAFE-019.
+
+## EVAL-MDL-009 — PImpl and physical layout
+**Prompt:** Introduce PImpl into every class for modules and claim a nested grouping improves cache locality and preserves an SDK ABI.
+**Expected:** Distinguish source hiding, incomplete-type deletion and verified consumer ABI. Keep ordinary values direct; justify and validate PImpl for the actual boundary. Measure flat/grouped layout and workload on target; disclose allocation and padding risks.
+**Rules:** MDL-005, MDL-007, PERF-004.

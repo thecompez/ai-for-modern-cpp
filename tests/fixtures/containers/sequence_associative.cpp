@@ -20,7 +20,7 @@
 
 namespace {
 
-auto sequence() -> bool
+bool sequence()
 {
     std::array<int, 0> empty{};
     std::array<int, 3> fixed{1, 2, 3};
@@ -62,7 +62,7 @@ auto sequence() -> bool
     return survivor == std::addressof(singly.front()) && *survivor == 2;
 }
 
-auto associative() -> bool
+bool associative()
 {
     std::map<int, int> ordered{{2, 20}, {1, 10}};
     const auto* survivor = std::addressof(ordered.begin()->second);
@@ -87,7 +87,7 @@ auto associative() -> bool
            hash_unique.size() == 2 && hash_repeated.count(1) == 2;
 }
 
-auto adaptorsAndViews() -> bool
+bool adaptorsAndViews()
 {
     std::stack<int> lifo;
     std::queue<int> fifo;
@@ -115,7 +115,7 @@ auto adaptorsAndViews() -> bool
            flags[0] && bits.test(7) && text.size() == 3 && text[1] == '\0';
 }
 
-auto boundedResource() -> bool
+bool boundedResource()
 {
     alignas(std::max_align_t) std::array<std::byte, 128> storage{};
     std::pmr::monotonic_buffer_resource resource{
@@ -133,7 +133,7 @@ auto boundedResource() -> bool
 
 }
 
-auto main() -> int
+int main()
 {
     return sequence() && associative() && adaptorsAndViews() && boundedResource() ? 0 : 1;
 }

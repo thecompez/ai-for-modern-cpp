@@ -10,14 +10,14 @@ namespace {
 
 using namespace aimcpp::policy;
 
-auto usage() -> void
+void usage()
 {
     std::println("aimcpp [--root PATH] doctor | policy list | policy explain ID | "
                  "policy select SELECTOR... | policy registry | policy diff OLD_ROOT | "
                  "context SELECTOR... | audit SELECTOR...");
 }
 
-auto run(std::filesystem::path root, std::vector<std::string> args) -> int
+int run(std::filesystem::path root, std::vector<std::string> args)
 {
     if (args.size() >= 2 && args[0] == "--root") {
         root = args[1];
@@ -88,7 +88,7 @@ auto run(std::filesystem::path root, std::vector<std::string> args) -> int
 
 }
 
-auto main(int argc, char** argv) -> int
+int main(int argc, char** argv)
 {
     try {
         return run(std::filesystem::current_path(), {argv + 1, argv + argc});

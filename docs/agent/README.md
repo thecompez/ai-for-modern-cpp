@@ -67,7 +67,7 @@ SIMD, vectorization, CPU dispatch, data layout and cache work: load
 | How should declaration ownership, I/O, time, literal encoding, deleted functions, stack traces or assembly be handled? | `LANGUAGE_AND_SYSTEM_BOUNDARIES.md` (MOD-013–MOD-014, FEAT-012–FEAT-017) and applicable routed guides |
 | Which obsolete, removed or behavior-changing APIs need migration? | `COMPATIBILITY_AND_MIGRATION.md` (FEAT-005, FEAT-011) and `MODERN_LANGUAGE.md` |
 | Is a draft C++26 Contract appropriate while ISO standardization is unsettled? | `CPP20_26_FEATURES.md` (FEAT-006), then `SAFETY_AND_LIFETIME.md` (SAFE-010) |
-| How should I design aggregates, domain values, metadata, or compile-time architectural contracts? | `DATA_MODELING.md` (MDL-001–MDL-008), then `API_DESIGN.md` and applicable safety/performance guides |
+| How should I organize classes, lifecycle state, aggregates, domain values, or layout contracts? | `DATA_MODELING.md` (MDL-001–MDL-008), then `API_DESIGN.md`, `LIBRARY_AND_SDK_DESIGN.md` for implementation hiding, and applicable safety/performance guides |
 | What should the public contract expose? | `API_DESIGN.md` and `ATTRIBUTES.md` for attribute contracts |
 | How should a public SDK/library expose modules and compatibility headers, package artifacts and verify consumers? | `LIBRARY_AND_SDK_DESIGN.md` (MOD-015–030, BLD-020–026, VER-019–021) |
 | Is this `expected`, an exception, or RAII? | `ERRORS_AND_RESOURCES.md` |

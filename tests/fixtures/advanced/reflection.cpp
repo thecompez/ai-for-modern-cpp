@@ -9,7 +9,7 @@
 
 static_assert(std::meta::is_type(^^int));
 
-auto main() -> int
+int main()
 {
     return 0;
 }

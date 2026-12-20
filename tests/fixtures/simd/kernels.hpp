@@ -20,7 +20,7 @@ void autoAdd(std::span<Element> dst, std::span<const Element> a, std::span<const
 
 void vectorAdd(std::span<Element> dst, std::span<const Element> a, std::span<const Element> b);
 
-[[nodiscard]] auto vectorWidth() noexcept -> std::size_t;
+[[nodiscard]] std::size_t vectorWidth() noexcept;
 
 [[nodiscard]] auto backend() noexcept -> const char*;
 

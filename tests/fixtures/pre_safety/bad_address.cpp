@@ -1,6 +1,6 @@
 #include <vector>
 
-auto main() -> int
+int main()
 {
     std::vector<int> values{42};
     const auto* stale = values.data();

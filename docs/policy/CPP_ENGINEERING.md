@@ -88,16 +88,20 @@ See `docs/agent/NAMING.md`.
 
 Modern syntax is a correctness and readability contract, not optional polish.
 
-- **SYN-001** — Prefer uniform explicit trailing return types (`auto f() -> R`)
-  in new project-owned declarations and definitions, including `void` and
-  simple scalar results. This is a readability convention, not deduced auto
-  or a performance feature. Constructors, destructors, conversion functions
-  and other declarations without an explicit return type follow their language
-  grammar. Preserve intentional deduced returns, external/generated interfaces
-  and established compatible project style when justified. An explicit scoped
-  style migration MAY normalize existing declarations and definitions together;
-  MUST preserve type, qualifiers, overloads, constraints, lookup, ABI and behavior.
-  Do not mechanically rewrite unrelated functions during functional changes.
+- **SYN-001** — Select return syntax by contract and readability. Conventional
+  spelling (`R f()`) SHOULD be the default for straightforward explicit results,
+  including void, scalar, pointer and reference types and readable specializations.
+  Trailing spelling (`auto f() -> R`) SHOULD be used when parameter-dependent
+  expressions, class-scope lookup, declarator complexity, explicit lambda results
+  or materially clearer presentation justify it. Neither spelling is mandatory
+  everywhere. Prefer an explicit type for a stable public result. An explicit
+  trailing type is not deduction. Deduced `auto` and `decltype(auto)` MUST have
+  independent justification; preserve exact reference/value category only with
+  a proven lifetime. Preserve language grammar for constructors, destructors and
+  conversions. Keep paired declarations and definitions consistent, except where
+  scope or grammar justifies a difference; changes MUST preserve type, qualifiers,
+  lookup, constraints, overloads, ABI and behavior. Do not select syntax by
+  character counts, type categories alone, or blanket rewrites.
 - **SYN-002** — Variables MUST be initialized at declaration; default member
   initializers SHOULD establish safe object state.
 - **SYN-003** — Use `const`, `constexpr`, `consteval`, and `constinit` whenever
@@ -143,11 +147,17 @@ Modern syntax is a correctness and readability contract, not optional polish.
   `docs/agent/NAMESPACE_USAGE.md` for the decision and verification rules.
 - **SYN-014** — Use `noexcept` only when the contract can be upheld; destructors
   and move operations SHOULD state the guarantee when it affects generic code.
-- **SYN-015** — Braces are required for control-flow bodies, including
-  single-statement branches and loops.
-- **SYN-016** — Class declarations SHOULD order access sections as `public`,
-  `protected`, then `private`; behavior precedes data, and invariant-bearing
-  data MUST remain private.
+- **SYN-015** — Use braces for control-flow bodies, including loops. A simple
+  braceless if with one obvious early exit, no else and no attached comment MAY
+  stay on one line (SYN-026). Do not extend this exception to compound bodies
+  or ambiguous nested control flow.
+- **SYN-016** — Present the class contract before implementation details:
+  public types/constants, construction and special members, operations, then
+  observers; followed by protected extension points and private types,
+  constants, helpers and state. This is a readable default, not an ordering
+  mandate. Invariant-bearing data MUST remain private; ownership, declaration
+  and destruction order, source compatibility and ABI take precedence over
+  visual grouping (SYN-018, MDL-003, MDL-005, MDL-007).
 - **SYN-017** — Use `using` aliases instead of `typedef` for project-owned type
   aliases.
 - **SYN-018** — Constructor initializer lists MUST follow data-member declaration
@@ -339,7 +349,9 @@ See `docs/agent/API_DESIGN.md`.
   state does not conceal an invariant. Do not add constructors merely for
   member assignment; use `final` only when derivation is intentionally
   forbidden. Types that own invariants MUST encapsulate their state and
-  enforce valid construction (API-009, SYN-016).
+  enforce valid construction (API-009, SYN-016). Class and struct differ in
+  default member and base access; the keyword alone does not determine layout,
+  aggregate status, ownership or encapsulation.
 - **MDL-002** — Initialize members deliberately, using safe semantic defaults
   or explicitly required construction. Prefer C++20 designated initializers
   for readable nontrivial aggregate construction; designators follow member
@@ -350,7 +362,13 @@ See `docs/agent/API_DESIGN.md`.
   genuine absence with `std::optional<T>`, not magic sentinel values or
   independently mutable flags and payloads. Use `std::variant` for exclusive
   alternatives and `std::expected` for recoverable failure. Preserve existing
-  wire/storage sentinels at compatibility boundaries only when required.
+  wire/storage sentinels at compatibility boundaries only when required. Keep
+  simple classes flat. Group state, configuration, dependencies and resources
+  only around a coherent invariant, lifecycle, access pattern or ownership
+  boundary. State reset, snapshot, replacement and serialization MUST preserve
+  lifecycle, concurrency, ownership and representation contracts. Synchronize
+  the whole compound invariant; aggregate grouping or separate atomics do not
+  provide transactional updates.
 - **MDL-004** — Distinguish semantic quantities, identifiers, units and version
   numbers where mixing them is erroneous. Select numeric width and signedness
   from range, arithmetic and format requirements; fixed-width integers are
@@ -360,6 +378,9 @@ See `docs/agent/API_DESIGN.md`.
   (`std::string_view`, `std::span`), prove storage lifetime and invalidation
   across all copies and uses; own the data when that proof is unavailable.
   Neither `constexpr` nor a type trait proves borrowed lifetime in general.
+  Grouping MUST preserve construction/destruction order, safe callback and
+  worker shutdown, and meaningful copy/move semantics. Do not add sharing,
+  allocation or indirection solely to organize members.
 - **MDL-006** — Use `constexpr`, `consteval`, `static_assert`, type traits and
   meaningful concepts to enforce actual compile-time architectural contracts.
   Assert aggregate status, layout, triviality or move guarantees only when a
@@ -371,6 +392,10 @@ See `docs/agent/API_DESIGN.md`.
   a layout/performance improvement. Trivially copyable or standard-layout
   types are not inherently portable serialized formats or stable ABI; never
   serialize borrowed pointers or raw object representations as portable data.
+  ABI-sensitive reordering, packing, alignment and hot/cold splits MUST have
+  target and workload evidence. Use PImpl or opaque handles only for a real
+  hiding or binary-boundary requirement; measure costs and verify the consumer
+  contract. C++ Modules alone do not guarantee ABI stability.
 - **MDL-008** — Use C++26 reflection for metadata or structural validation only
   when it materially simplifies an actual requirement and the configured
   toolchain supports the needed feature. Follow FEAT-001–FEAT-006 and MOD rules;

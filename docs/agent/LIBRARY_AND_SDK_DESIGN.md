@@ -157,6 +157,27 @@ An independently textual consumer instead needs a distinct adapter contract
 Global Module design. Do not promise identical C++ types across distinct
 adapters. PImpl alone does not change declaration attachment.
 
+## Implementation Hiding (MDL-007)
+
+Prefer direct or module-private value composition for ordinary internal types.
+A named private type clarifies ownership but does not hide representation if
+it is stored by value in a published class; a C++ module can hide names from
+source consumers without guaranteeing stable layout or ABI. Introduce PImpl
+only when justified by binary compatibility, dependency isolation or a
+compilation boundary. Account for allocation, indirection, cache behavior,
+exception guarantees and ownership. A C-compatible opaque handle can better
+fit a cross-toolchain boundary; specify creator/destroyer, versioning and
+error handling explicitly.
+
+For exclusive dynamic lifetime use `std::unique_ptr<Impl>` when appropriate.
+Define the destructor and other operations that may delete an incomplete
+implementation out of line where it is complete. Define moves only if the
+moved-from state and lifecycle are valid. The
+[native consumer fixture](../../tests/fixtures/class_design/counter.hpp)
+checks header-only consumption of the declaration plus linkage to its hidden
+implementation; it is not binary-compatibility certification across versions
+or toolchains. See [unique_ptr destruction](https://eel.is/c++draft/unique.ptr.single.dtor).
+
 ## Keep compatibility at the boundary
 
 For a canonical global-module API, centralize textual inclusion in a cohesive

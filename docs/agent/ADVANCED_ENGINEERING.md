@@ -62,7 +62,9 @@ is required. No C++ exceptions across C ABI, no STL layouts or compiler
 private objects in wire protocols, no allocator mismatch. Record symbol
 visibility, versioning, calling convention, endian/encoding and ownership.
 Test independently built producer/consumer and unsupported versions;
-separate source/ABI/runtime evidence per toolchain, WASM and Rust FFI.
+separate source/ABI/runtime evidence per toolchain, WASM and Rust FFI. See
+[implementation hiding](LIBRARY_AND_SDK_DESIGN.md#implementation-hiding-mdl-007)
+for when to use PImpl rather than ordinary value composition.
 
 ## Verification and build engineering
 

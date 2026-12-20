@@ -3,6 +3,87 @@
 Canonical rules: MDL-001 through MDL-008 in [CPP_ENGINEERING.md](../policy/CPP_ENGINEERING.md).
 Apply API-009, SYN-002, SYN-016, SAFE-002 and the feature gates as well.
 
+## MDL-001 / MDL-003 — Choose Representation By Responsibility
+
+| Need | Prefer | Reassess when |
+|---|---|---|
+| A few independent fields, no coupled behavior | Direct members | A real invariant, lifecycle or access pattern emerges |
+| Passive transferable record | Transparent aggregate or independent value type | Mutation must enforce an invariant or wire schema differs |
+| Cohesive private configuration, state, resources or dependencies | Named nested struct for passive fields; nested class when the group enforces its own invariant | Another owner needs the same concept independently |
+| Tiny member type used in only one place | Unnamed class type only when the representation does not need its own name, diagnostics, public interface or tests | It starts carrying an independent concept |
+| Reusable domain behavior/invariant | Named independent type composed by value when practical | A real ownership or binary boundary requires indirection |
+| External callers need a stable boundary | Deliberate PImpl or opaque handle | The extra allocation, indirection or lifecycle cost exceeds the actual need |
+
+A `struct` defaults to public member and base access; a `class` defaults to
+private. Use the spelling to communicate intent, not as evidence of shared
+layout, ABI, aggregate status or serialization. Configuration, state,
+dependencies, resources, metrics, identity, synchronization and hot/cold data
+are examples of possible boundaries, not mandatory names or layers. Do not
+create one-member wrappers solely for grouping; a strong value wrapper can
+still be justified where it prevents substituting the wrong kind of value.
+
+Present public aliases/constants, construction, operations and observers
+before protected extension points and private types, helpers and storage.
+Do not reorder members solely to satisfy this visual organization when the
+change affects initialization, destruction, designated construction or ABI.
+Keep nested implementation data private; naming a group does not encapsulate
+it. Follow the [naming policy](NAMING.md) and [class layout rules](SOURCE_LAYOUT.md).
+The [native fixture](../../tests/class_design_tests.cpp) shows both direct
+members and a cohesive private state group.
+
+## MDL-002 / MDL-003 — State Transitions, Snapshots And Concurrency
+
+Separate immutable configuration, borrowed dependencies, owned resources and
+derived data from mutable runtime state when their lifecycles actually differ.
+Design state transitions around valid preconditions and postconditions; a
+snapshot is a copy of the documented view, not necessarily a copy of all
+internal fields. Do not expose mutable references to protected state. For
+reset, restore, move, replacement and serialization, validate the entire
+candidate before publication; only use `m_state = {}` when the default is a
+valid transition, owned resources have the intended lifetime and the operation
+is protected by the proper synchronization. Use explicit versioned DTOs at
+serialization boundaries. Do not include locks, callbacks, caches or raw
+addresses unless explicitly represented by the external contract.
+
+Prefer thread confinement when practical. Otherwise keep a lock near the
+invariant it protects, define lock ownership/order and protect the compound
+read/change/publish operation. A mutex-protected copy must take the same lock as
+updates. Atomics are suitable for independent scalar state or a deliberately
+proved publication protocol, not as a substitute for one compound invariant.
+For immutable snapshots, prove publication and old-reader lifetimes. Adopt
+lock-free designs only with a real need and proof of progress, memory ordering,
+reclamation and shutdown. Test denial and contested transitions; use an
+appropriate race detector when offered by the toolchain. See
+[SAFE-006 and SAFE-019](SAFETY_AND_LIFETIME.md).
+
+## MDL-005 — Lifetime, Resource Order And Shutdown
+
+Declare resources before workers and callbacks that need them when reverse
+destruction is part of the proof. Determine who requests stop, who wakes
+blocked operations, who joins, and what may still be called during teardown.
+If multiple workers stop through a shared protocol, request cancellation for
+all before joining when necessary; not every resource responds to cancellation.
+Do not hold a lock required by a worker while joining it. Make teardown
+observable in a test. Grouping and RAII do not prove shutdown ordering by
+themselves. Review exception paths after partial initialization, and make
+copy/move appropriate to ownership and the moved-from contract.
+[Initialization order is declaration order](https://eel.is/c++draft/class.base.init),
+not the punctuation or ordering of the initializer list.
+
+## MDL-007 — Layout Decisions Are Target Decisions
+
+A nested group may introduce independent alignment and tail padding. Compare
+flat and grouped types with `sizeof`, `alignof` and representation traits on
+each supported ABI; check `offsetof` only where its required guarantees apply.
+Measure real access order, working set and contention before choosing AoS,
+SoA, AoSoA or hot/cold splits. Investigate false sharing with a representative
+concurrent workload, not a guessed cache-line constant. Consider EBO or
+`[[no_unique_address]]` only for intentional empty state and verify toolchain,
+address and ABI consequences; do not assume storage overlap or a universal
+size. Standard layout, triviality, aggregation and portable wire encoding
+are distinct properties. The native fixture reports target sizes without
+assuming either representation is universally smaller.
+
 ## MDL-001 / MDL-002 — Aggregates, Defaults And Designated Initialization
 
 Use an aggregate for a transparent record, DTO, or metadata entry when its

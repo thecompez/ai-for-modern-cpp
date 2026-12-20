@@ -35,12 +35,12 @@ enum class VerificationPhase {
 /**
  * @brief Converts a standard level into a stable display string.
  */
-[[nodiscard]] auto toString(StandardLevel level) noexcept -> std::string_view;
+[[nodiscard]] std::string_view toString(StandardLevel level) noexcept;
 
 /**
  * @brief Converts a verification phase into a stable display string.
  */
-[[nodiscard]] auto toString(VerificationPhase phase) noexcept -> std::string_view;
+[[nodiscard]] std::string_view toString(VerificationPhase phase) noexcept;
 
 /**
  * @brief Represents a validated repository name.
@@ -57,7 +57,7 @@ public:
     /**
      * @brief Returns the stored repository name.
      */
-    [[nodiscard]] auto value() const noexcept -> std::string_view;
+    [[nodiscard]] std::string_view value() const noexcept;
 
 private:
     std::string m_value;
@@ -90,8 +90,7 @@ concept TextRenderable = requires(const T& value) {
 /**
  * @brief Creates a short agent policy summary for a repository.
  */
-[[nodiscard]] auto makePolicySummary(
-    const RepositoryName& repositoryName, StandardLevel standardLevel) -> std::string;
+[[nodiscard]] std::string makePolicySummary(const RepositoryName& repositoryName, StandardLevel standardLevel);
 
 /**
  * @brief Creates the recommended verification pipeline for AI-generated changes.
@@ -112,7 +111,7 @@ concept TextRenderable = requires(const T& value) {
 /**
  * @brief Renders a collection of rules into a clean multi-line report.
  */
-[[nodiscard]] auto renderRules(std::span<const AgentRule> rules) -> std::string;
+[[nodiscard]] std::string renderRules(std::span<const AgentRule> rules);
 
 /**
  * @brief Validates that the requested standard level is acceptable.
@@ -122,7 +121,7 @@ concept TextRenderable = requires(const T& value) {
 /**
  * @brief Returns the preferred compiler family and minimum version for this reference.
  */
-[[nodiscard]] consteval auto preferredCompiler() -> std::string_view
+[[nodiscard]] consteval std::string_view preferredCompiler()
 {
     return "Clang 22+";
 }

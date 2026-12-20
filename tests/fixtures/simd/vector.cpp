@@ -34,7 +34,7 @@ void vectorAdd(std::span<Element> dst, std::span<const Element> a, std::span<con
 #endif
 }
 
-auto vectorWidth() noexcept -> std::size_t
+std::size_t vectorWidth() noexcept
 {
 #if defined(AIMCPP_USE_SIMD)
     return std::simd::vec<Element>::size();

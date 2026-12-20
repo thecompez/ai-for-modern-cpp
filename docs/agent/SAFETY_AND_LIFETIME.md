@@ -236,7 +236,9 @@ Review condition-variable wakeups (including spurious wakeups),
 `atomic::wait/notify` (C++20) publication and memory order,
 `latch`/`barrier`/`semaphore` (C++20) participant counts and deadlock
 paths. A reference captured across thread boundaries needs a proven
-lifetime. No detached worker may access short-lived state.
+lifetime. No detached worker may access short-lived state. For member groups,
+check [resource ordering and snapshots](DATA_MODELING.md#mdl-002--mdl-003--state-transitions-snapshots-and-concurrency)
+without weakening the synchronization contract.
 
 ## SAFE-007: Coroutine Suspension And Cancellation
 

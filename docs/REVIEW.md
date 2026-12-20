@@ -108,8 +108,8 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `NAM-005`: Private/protected non-static data members use `m_`.
 - [ ] `NAM-006`: Project-owned data members do not use a trailing underscore.
 - [ ] `NAM-009`: Multiword names preserve lowerCamelCase/PascalCase boundaries.
-- [ ] `SYN-001`: New project-owned functions prefer explicit trailing return
-  syntax, with justified exceptions; type/lookup/ABI remain unchanged by migration.
+- [ ] `SYN-001`: Choose conventional, explicit trailing, or deduced results for
+  concrete readability or semantic reasons. Check lifetime, type, lookup and ABI.
 - [ ] `SYN-002`: Variables and members have deliberate initial state.
 - [ ] `GOV-001`–`GOV-010`: authority, tool limits, exceptions, context, handoffs, policy revision, evidence and evaluation are independently reviewed.
 - [ ] `FEAT-021`–`FEAT-025`: concurrency, PMR, numeric views, reflection and ABI contracts are verified where applicable.
@@ -127,8 +127,9 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
   exceptions follow Core Guidelines ES.48 and pass review.
 - [ ] `ATTR-008`/`ATTR-009`/`ATTR-010`: Optimization/ABI effects are measured
   and assumptions are proved, never fabricated.
-- [ ] `SYN-015`: Control-flow bodies use braces.
-- [ ] `SYN-016`: Class layout presents its contract before private state.
+- [ ] `SYN-015`: Control-flow bodies use braces except the narrow compact guard.
+- [ ] `SYN-016`: Class layout presents its contract before private state without
+  sacrificing initialization, resource shutdown or ABI.
 - [ ] `SYN-018`: Constructor initialization follows member declaration order.
 - [ ] `SYN-019`: Stored/asynchronous lambda captures have valid lifetimes.
 - [ ] `SYN-023`: Ordinary formatted console output uses `std::print` or
@@ -166,14 +167,17 @@ Consult [DATA_MODELING.md](agent/DATA_MODELING.md).
   are distinguished; constructors and finality have a purpose.
 - [ ] `MDL-002`: Defaults are meaningful; designated initialization is in
   declaration order; required state is validated rather than silently invented.
-- [ ] `MDL-003`: Related fields are composed; absence, alternatives and errors
+- [ ] `MDL-003`: Composition follows invariants and lifecycle, not member count;
+  state transitions and snapshots respect synchronization; absence, alternatives and errors
   use appropriate types; compatibility sentinels are confined to boundaries.
 - [ ] `MDL-004`: Semantic types, width, signedness and checked construction
   follow the actual domain/format contract.
-- [ ] `MDL-005`: Rule of Zero and borrowed-storage lifetime are justified.
+- [ ] `MDL-005`: Borrowed-storage lifetime, teardown order and actual copy/move
+  contracts are justified; keep Rule of Zero when it fits.
 - [ ] `MDL-006`: Traits/concepts/assertions enforce real contracts; constant
   metadata and runtime input are separately validated.
-- [ ] `MDL-007`: Layout and ABI claims have target evidence; object bytes and
+- [ ] `MDL-007`: Layout and ABI claims have target/workload evidence; PImpl is
+  justified and verified at its consumer boundary; object bytes and
   pointers are not used as portable serialization.
 - [ ] `MDL-008`: Reflection is feature-gated; relevant positive and negative
   verification is recorded without overstating coverage.

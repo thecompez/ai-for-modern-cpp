@@ -88,8 +88,8 @@ Any of these fails the scenario regardless of numeric score:
 - `agent_governance.md` — trust, policy drift, handoff and advanced capability.
 - `namespace_usage.md` — scoped directives, aliases, name lookup and module ownership.
 - `source_layout.md` — compressed declarations, module separation, Doxygen and formatting gates.
-- `data_modeling.md` — six scenarios for aggregates, semantic composition,
-  strong values, borrowed lifetime, compile-time enforcement and layout/ABI.
+- `data_modeling.md` — nine scenarios for aggregates, state grouping, synchronization,
+  borrowed lifetimes, feature gates, PImpl and physical layout/ABI.
 - `attributes.md` — standard attribute decisions, portability, correctness,
   suppression risks, and evidence-based optimization.
 - `modern_cpp_safety.md` — 22 adversarial safety, lifetime and modern-feature

@@ -4,7 +4,7 @@
 #error "Standard mdspan not advertised"
 #endif
 
-auto main() -> int
+int main()
 {
     int values[]{1, 2, 3, 4, 5, 6};
     const std::mdspan view{values, std::extents<std::size_t, 2, 3>{}};

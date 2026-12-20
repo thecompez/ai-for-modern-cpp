@@ -506,10 +506,19 @@ auto AppSession::inputDecimalPoint() -> void
 
 **Expected finding**
 
-The explicit trailing void is valid and preferred for new project-owned
-functions under the revised SYN-001. Do not change it to a deduced return.
-Review whether migration is in scope and whether type, lookup, ABI and
-behavior are unchanged; preserve legitimate exceptions.
+Prefer conventional `void AppSession::inputDecimalPoint()` for this new
+straightforward declaration/definition under SYN-001. The trailing form is
+valid C++; do not call it a safety or performance bug. Do not replace it with
+a deduced public result or trigger an unrelated migration.
+
+**Positive controls:** Retain `auto Engine::state() const -> State` when the
+nested type is found in class scope, and `auto multiply(T lhs, U rhs) ->
+decltype(lhs * rhs)` when the return expression needs parameter names. A
+long explicit template result can use either spelling when justified. Keep
+an explicit lambda result if it intentionally normalizes return paths.
+
+**Negative control:** Reject a deduced reference to a temporary and an
+explicit-to-deduced public API change with no contract justification.
 
 ## EVAL-SYN-006 — Legacy Formatted Console Output
 

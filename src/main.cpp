@@ -19,7 +19,7 @@ struct ShowcaseSection final {
     /**
      * @brief Renders the section into a terminal-friendly block.
      */
-    [[nodiscard]] auto toText() const -> std::string
+    [[nodiscard]] std::string toText() const
     {
         return std::format("## {}\n{}\n", title, body);
     }
@@ -37,7 +37,7 @@ void printSection(const T& section)
 /**
  * @brief Converts a verification phase list into a visual pipeline.
  */
-[[nodiscard]] auto renderPipeline(std::span<const modern::cpp::agent::VerificationPhase> phases) -> std::string
+[[nodiscard]] std::string renderPipeline(std::span<const modern::cpp::agent::VerificationPhase> phases)
 {
     auto output = std::string{};
     auto index = std::size_t{0};

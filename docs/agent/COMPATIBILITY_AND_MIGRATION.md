@@ -125,6 +125,10 @@ the exact subsection and edition paper rather than applying an unsourced
 global rule. New C++29-only draft changes, such as unprefixed octal literal
 deprecation, must not be mislabeled as C++26.
 
+Return syntax alone is not modernization. Review paired declarations and
+definitions under SYN-001; preserve lookup, qualifiers, overloads, constraints,
+ABI and behavior. See [SYNTAX_AND_STYLE.md](SYNTAX_AND_STYLE.md).
+
 ## Valid but prefer a modern alternative (P, not deprecation)
 
 | Existing idiom | Prefer where suitable | Caveat |
