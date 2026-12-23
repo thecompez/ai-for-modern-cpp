@@ -130,7 +130,8 @@ Modern syntax is a correctness and readability contract, not optional polish.
 - **SYN-008** — Results whose loss can hide an error or skip required work MUST
   be marked `[[nodiscard]]`. This includes recoverable error/status results and
   meaningful query/computation results whose discard is likely a bug. Do not
-  mark every non-`void` function mechanically: optional informational returns
+  mark every non-`void` function mechanically. Prefer type-level placement
+  for intrinsic must-use contracts under `ATTR-003`; optional informational returns
   from side-effect operations (including assignment operators) SHOULD NOT be
   marked. An intentional discard MUST be safe under the documented contract,
   explicit, and justified; it MUST NOT conceal a required error check. See
@@ -333,6 +334,13 @@ complete standard-attribute matrix, examples, portability, and evidence.
 - **ATTR-003** — Significant results MUST follow `SYN-008`. Suppression of
   `[[nodiscard]]` on mandatory errors is forbidden. Deliberate safe discards
   require review; prefer `std::ignore` per Core Guidelines ES.48 to casts.
+  Prefer type-level `[[nodiscard]]` on a project-owned class or enum (including
+  class templates) when every by-value result of that type has a must-use
+  contract. Do not repeat the attribute on functions solely to duplicate that
+  contract. Use function-level placement for operation-specific obligations,
+  reference/pointer returns requiring diagnostics, or a distinct actionable
+  diagnostic reason. Do not annotate a shared type if some results may
+  legitimately be discarded.
 - **ATTR-004** — `[[noreturn]]` MUST be used only when all execution paths
   never return normally and its first declaration agrees with the contract.
 - **ATTR-005** — `[[deprecated("reason")]]` SHOULD accompany a deliberate
