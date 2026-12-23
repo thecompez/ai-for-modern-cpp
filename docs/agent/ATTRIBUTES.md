@@ -86,6 +86,40 @@ struct [[nodiscard]] ValidationResult
 ValidationResult validateInput(std::string_view input);
 ```
 
+#### Type-level semantic contracts
+
+Prefer annotating the owning class, class template, or enum when the must-use
+obligation is intrinsic to every by-value result of that type. Avoid repeating
+the same attribute on each producer. For a shared type with mixed discard
+semantics, annotate only the functions whose results must be used.
+
+```cpp
+enum class [[nodiscard]] ErrorCode
+{
+    Success,
+    InvalidArgument,
+    InternalError
+};
+
+ErrorCode initialize();
+ErrorCode shutdown();
+
+template<typename T, typename E>
+class [[nodiscard]] Result;
+```
+
+The template declaration illustrates placement; the definition must preserve
+the intended contract. Do not annotate arbitrary domain values or all factory
+functions mechanically. A function-level attribute remains appropriate for
+reference/pointer returns with a must-use contract or a distinct actionable
+diagnostic reason. Do not assume a standard-library result type is itself
+annotated on every supported implementation.
+
+During review, check the complete producer surface and legitimate discard
+sites before moving an attribute to a type. Compile positive and negative
+diagnostic probes on the supported toolchains; a diagnostic is encouraged,
+not mandated by the language.
+
 A `[[nodiscard]]` class/enum triggers a discard diagnostic for **by-value**
 returns, but not automatically when the function returns `T&` or `const T&`.
 A `[[nodiscard]]` function returning a reference still requests a warning.
