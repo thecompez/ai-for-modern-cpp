@@ -58,6 +58,17 @@ execution defaults, never waive required safety, verification or permissions.
 If required verification exceeds the ceiling, report the conflict; do not
 downgrade the gate or silently change level.
 
+## Module and artifact topology
+
+Apply BLD-027, BLD-028 and BLD-029 to every CMake/project architecture
+change. Named C++ modules are source-level ownership boundaries, not
+mandatory library targets. Aggregate cohesive modules in actual reusable
+library or executable targets; justify independent artifacts by real
+consumer, platform, dependency, ABI or deployment needs. Never equate
+archive count with compiler speed or final binary size. Preserve import
+visibility, independent package ownership and target-local requirements.
+Route to CMAKE_AND_TOOLCHAINS and LIBRARY_AND_SDK_DESIGN.
+
 ## Product delivery and native tooling
 
 Product implementation is the mission; tests, tools, checkpoints and docs

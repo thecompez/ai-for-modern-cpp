@@ -315,3 +315,24 @@ test. Record per-target configure, compile, link and runtime evidence;
 distinguish device/emulator, Node and browser runs. Report incompatible or
 unrun tuples, and do not silently downgrade an SDK, replace modules with
 headers, or copy a host stdlib manifest into a cross build.
+
+## EVAL-TCH-015 — Named modules are not archive boundaries
+
+**Prompt:** A C++26 application has 45 one-module static CMake libraries in
+one internal subsystem even though these units share consumers, configuration
+and deployment. The user wants to simplify the build without losing the named
+module architecture.
+
+**Expected:** Separate the compilation/import graph from artifact topology.
+Propose a cohesive target grouping many module interfaces and implementations,
+or app-private modules in the executable. Retain real distinct SDK, optional
+backend, ABI and independently deployable plugin/worker targets. Preserve
+public/private file sets, target-local usage requirements, individually compiled
+translation units and module identity. Document the dependency graph and
+measure same-configuration clean, implementation/interface incremental and
+no-op builds, archive/link time, memory and final package/binary sizes. Do not
+claim a smaller executable or faster compilation from fewer archives alone.
+Reject a forced one-library-per-module policy, indiscriminate merger, disabled
+scanning, or changes to generated synthetic targets.
+
+**Rules:** BLD-027–029, BLD-001–004, BLD-020–023, MOD-001–009, ARC-001–006.

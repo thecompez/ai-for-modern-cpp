@@ -10,6 +10,8 @@ SYN-017|docs/agent/TYPE_SELECTION.md|alias-representation-review
 SYN-024:SYN-033|docs/agent/SOURCE_LAYOUT.md|formatter-and-documentation-review
 MOD-015:MOD-030|docs/agent/LIBRARY_AND_SDK_DESIGN.md|consumer-and-ownership-review
 BLD-020:BLD-026|docs/agent/LIBRARY_AND_SDK_DESIGN.md|package-and-dependency-review
+BLD-027:BLD-029|docs/agent/CMAKE_AND_TOOLCHAINS.md|artifact-topology-and-build-evidence
+BLD-027:BLD-029|docs/agent/LIBRARY_AND_SDK_DESIGN.md|cohesive-library-boundaries
 VER-021|docs/agent/CMAKE_AND_TOOLCHAINS.md|dependency-link-evidence
 VER-020|docs/agent/SOURCE_LAYOUT.md|documentation-evidence
 ATTR|docs/agent/ATTRIBUTES.md|compiler-and-review

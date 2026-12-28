@@ -389,6 +389,39 @@ The repository's historical header-based proof has its own toolchain floor.
   Use toolchain-specific prefixes/cache identities where needed; never mutate
   global system libraries or silently switch dependency providers.
 
+- **BLD-027** — Named modules, partitions, translation units, CMake targets and
+  installed/linkable artifacts represent different boundaries. Do not create a
+  library mechanically for each class, function, source file, named module or
+  partition. Prefer the smallest set of cohesive owning artifact targets that
+  satisfies real consumer and delivery requirements. A reusable subsystem,
+  framework, domain library or product core MAY contain many separately owned
+  C++ modules in one `FILE_SET CXX_MODULES`-based target. Application-private
+  modules MAY compile directly into an executable. Keep the `.cppm`/`.cpp`
+  ownership and explicit import graph; archive consolidation MUST NOT merge
+  translation units or change C++ module identity.
+- **BLD-028** — Choose separate concrete targets only for an evidenced boundary:
+  independent consumers, optional platform or dependency closure, materially
+  different compile/ABI requirements, installed SDK/contracts, independently
+  built or loaded plugins/workers, or measured build/packaging needs. Record
+  that reason. Do not introduce redundant archive, object or interface targets
+  for visual grouping. Object and interface targets are appropriate for real
+  object reuse or usage requirements; aliases do not create binary artifacts.
+  Preserve module visibility, target-local dependencies, platform isolation,
+  SDK/export surfaces, runtime trust boundaries and independent plugin
+  delivery when consolidating. Re-evaluate dependency cycles and excessive
+  transitive linkage rather than masking them by creating a blanket target.
+- **BLD-029** — Treat target/artifact topology changes as build architecture
+  changes, not automatic performance optimizations. Compare the same source,
+  compiler/STL/SDK, configuration, optimization/link/strip settings and build
+  parallelism. Measure clean, implementation-only incremental, interface-change
+  incremental and no-op builds, compile/archive/link stages, peak memory,
+  artifact count, aggregate build storage, final executable/library section and
+  packaged size. Verify independent consumers, import visibility, symbol and
+  runtime closure, installation and tests as applicable. Distinguish compiler
+  BMIs from object files and archives. Do not claim smaller final binaries,
+  faster compilation or runtime based on archive count alone. Record unmeasured
+  results as NOT VERIFIED.
+
 Do not use `std::views::enumerate` in portable examples unless the active
 standard library has been verified to provide it.
 
