@@ -158,6 +158,7 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `BLD-022`: Dependencies use qualified targets or justified isolated integration.
 - [ ] `BLD-023`: Synthetic targets are untouched; any IDE limitations are reported.
 - [ ] `BLD-024`–`BLD-026` / `VER-021`: Dependency strategy is explicit; source integration is isolated and compatible, or binary ABI probes pass; installed closure and negative cases are verified as applicable.
+- [ ] `BLD-027`–`BLD-029`: Artifact topology follows real cohesive consumer or deployment boundaries, not named-module/file count; independent SDK/plugin/platform boundaries and module visibility remain intact. Compare actual clean, incremental, no-op, archive/link, memory and binary/package metrics; unmeasured claims are marked NOT VERIFIED.
 - [ ] `VER-020`: Required documentation/format/package checks executed or explicitly not verified; legal metadata and parser/IDE limitations are reported.
 
 See [SOURCE_LAYOUT.md](agent/SOURCE_LAYOUT.md).

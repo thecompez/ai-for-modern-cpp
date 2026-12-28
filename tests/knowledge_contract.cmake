@@ -1343,6 +1343,13 @@ foreach(rule IN ITEMS BLD-024 BLD-025 BLD-026 VER-021)
     assert_file_contains("AGENTS.md" "${rule}")
 endforeach()
 assert_file_contains("docs/agent/CMAKE_AND_TOOLCHAINS.md" "BLD-024–026")
+foreach(rule IN ITEMS BLD-027 BLD-028 BLD-029)
+    assert_file_contains("AGENTS.md" "${rule}")
+    assert_file_contains("docs/policy/PLATFORM_AND_BUILD.md" "${rule}")
+endforeach()
+assert_file_contains("docs/agent/CMAKE_AND_TOOLCHAINS.md" "Module ownership versus library artifacts")
+assert_file_contains("docs/agent/LIBRARY_AND_SDK_DESIGN.md" "BLD-027–029")
+assert_file_contains("evals/toolchains.md" "EVAL-TCH-015")
 assert_file_contains("evals/toolchains.md" "EVAL-TCH-014")
 
 # Modern language adoption and compatibility catalogue remain routed.

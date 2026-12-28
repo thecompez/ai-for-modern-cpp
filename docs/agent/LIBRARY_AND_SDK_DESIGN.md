@@ -1,6 +1,6 @@
 # Public Library And SDK Design
 
-Canonical: MOD-015–030, BLD-020–026, VER-019–021; also MOD-001–014, FEAT-025.
+Canonical: MOD-015–030, BLD-020–029, VER-019–021; also MOD-001–014, FEAT-025.
 
 ## Select the consumer contract
 
@@ -178,6 +178,17 @@ moved-from state and lifecycle are valid. The
 checks header-only consumption of the declaration plus linkage to its hidden
 implementation; it is not binary-compatibility certification across versions
 or toolchains. See [unique_ptr destruction](https://eel.is/c++draft/unique.ptr.single.dtor).
+
+## Choose artifact boundaries separately from named modules
+
+Apply BLD-027–029. A library can publish a facade and multiple named module
+interfaces from one artifact while keeping other module interfaces private.
+Library, SDK, platform variant and independently deployable extension
+boundaries follow real consumer and packaging requirements, not a count of
+classes, named modules or source files. Preserve internal translation units,
+ABI and ownership when regrouping targets; verify installed consumers and
+symbol closure. An application-only module need not be a separately linkable
+library. See [target and artifact topology](CMAKE_AND_TOOLCHAINS.md).
 
 ## Keep compatibility at the boundary
 

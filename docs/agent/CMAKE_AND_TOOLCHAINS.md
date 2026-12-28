@@ -115,6 +115,64 @@ under MOD-015–030 and BLD-020: export its target-local build/install include
 paths and qualify installed consumers. See
 [`LIBRARY_AND_SDK_DESIGN.md`](LIBRARY_AND_SDK_DESIGN.md).
 
+## Module ownership versus library artifacts (BLD-027–029)
+
+A named C++ module owns declarations and definitions independently of its
+linkable packaging. A module interface compiler output (BMI/CMI) is not a
+static archive of object files. The [language rules for module units](https://eel.is/c++draft/module.unit)
+do not require one library target for each named module or partition.
+[CMake's CXX_MODULES file sets](https://cmake.org/cmake/help/latest/command/target_sources.html)
+allow multiple distinct module interfaces to share one target. The compiler
+still scans and compiles their translation units individually.
+
+For example, a cohesive reusable framework can expose several named modules
+but produce a single static library; its private implementation modules may
+remain private to the target:
+
+```cmake
+add_library(project_framework STATIC)
+add_library(Project::Framework ALIAS project_framework)
+target_compile_features(project_framework PUBLIC cxx_std_26)
+target_sources(project_framework
+    PUBLIC FILE_SET CXX_MODULES
+        FILES src/core/error.cppm src/core/url.cppm
+              src/framework/render.cppm
+    PRIVATE FILE_SET internal_modules TYPE CXX_MODULES
+        FILES src/framework/render_detail.cppm
+    PRIVATE
+        src/core/error.cpp src/core/url.cpp
+        src/framework/render.cpp src/framework/render_detail.cpp
+)
+set_property(TARGET project_framework PROPERTY CXX_SCAN_FOR_MODULES ON)
+
+add_executable(project_app apps/project/main.cpp)
+target_compile_features(project_app PRIVATE cxx_std_26)
+target_link_libraries(project_app PRIVATE Project::Framework)
+set_property(TARGET project_app PROPERTY CXX_SCAN_FOR_MODULES ON)
+```
+
+The names are illustrative, not required project directories or a universal
+two-target topology. The framework's published interfaces must not import
+private modules in a way that prevents consumers building them. Keep actual
+external dependencies target-local. A separate library is justified when an
+actual independently reusable or deployable surface, platform/backend choice,
+ABI/configuration, or measured requirement demands it. A separate executable
+or runtime-loaded plugin remains a product boundary, not a source module.
+App-private modules can belong directly to the executable; independent test
+consumers may justify a shared library. Do not force all sources into a giant
+archive if that introduces unrelated dependencies or breaks visibility.
+
+Inspect the generated compile and link graph, not only the directory of
+archives. Consolidation reduces the number of archive/index operations but
+does not mechanically reduce the number of compilation units or generated
+BMIs; changing an object may require rebuilding a larger archive. A static
+linker selects required object members; the aggregate archive size is not
+the executable size. Keep object granularity and verify actual symbol
+closure and dead-code elimination. See [Apple's linker explanation](https://developer.apple.com/videos/play/wwdc2022/110362/)
+and [GNU linker options](https://sourceware.org/binutils/docs/ld/Options.html).
+Use separate reproducible before/after build trees and report the BLD-029
+metrics, treating size and timing as measurements rather than guarantees.
+
 ## Header ownership, dependency targets and IDE integration
 
 Apply BLD-021–023. Register only actual headers (including import-based
