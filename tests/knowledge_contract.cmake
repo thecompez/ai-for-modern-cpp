@@ -497,6 +497,8 @@ foreach(moduleGuideText IN ITEMS
     "global module fragment"
     "FILE_SET CXX_MODULES"
     "CXX_SCAN_FOR_MODULES"
+    "Source Directory And File Naming"
+    "partition identity as three separate design decisions."
 )
     assert_file_contains("docs/agent/MODULES.md" "${moduleGuideText}")
 endforeach()
@@ -512,6 +514,10 @@ foreach(importStdDocText IN ITEMS
 endforeach()
 
 assert_file_contains("AGENTS.md" "docs/agent/IMPORT_STD_CMAKE45.md")
+assert_file_contains("docs/policy/CPP_ENGINEERING.md" "NAM-013")
+assert_file_contains("docs/policy/ARCHITECTURE.md" "Directory hierarchy SHOULD carry stable layer/domain/subdomain context")
+assert_file_contains("docs/agent/NAMING.md" "Source Paths And File Names (NAM-013)")
+assert_file_contains("docs/agent/NAMING.md" "store.cppm")
 # The runnable new-project starter is separate from the historical proof.
 assert_file_contains("docs/agent/START_PROJECT.md" "examples/import-std-starter")
 assert_file_contains("docs/agent/PROJECT_CMAKE_BASELINE.md" "cmake_minimum_required(VERSION 4.5)")
