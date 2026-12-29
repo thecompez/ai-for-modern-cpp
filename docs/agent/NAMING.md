@@ -20,13 +20,42 @@ it belongs. Canonical rules: `NAM-*`.
 | Necessary project-owned macro | UPPER_SNAKE_CASE | `GENY_EXPORT` |
 | Private/protected non-static member | `m_` + lowerCamelCase | `m_repositoryName` |
 | `enum class` enumerator | PascalCase | `Configure`, `Build`, `Test` |
-| File | filesystem-friendly | `project_identity.cppm` |
+| C++ source file | lowercase `snake_case`, concise within its directory context | `store.cppm`, `schema.cpp` |
 | Boolean | predicate-style lowerCamelCase | `isReady`, `hasValue` |
 | QML type/file | PascalCase | `PrimaryActionButton.qml` |
 | QML id/property/signal | lowerCamelCase | `resultDisplay`, `hasError` |
 
 Multiword identifiers preserve their word boundaries. Acronyms are treated as
 words: `HttpClient`, `UserId`, and `parseJson`.
+
+## Source Paths And File Names (NAM-013)
+
+Use the directory tree to express stable architectural context and the filename
+to express the file's local responsibility. Do not repeat every ancestor
+component in the basename. Prefer a concise filename when its directory makes
+the owner clear; add context only to distinguish sibling files or when a tool,
+generated documentation or standalone listing genuinely needs it. Keep nesting
+proportional: a subdirectory must represent a cohesive responsibility or useful
+architectural boundary, not merely wrap one file or mirror every class/type.
+
+For example, this is preferred over repeating `sqlite_workspace` in every
+basename:
+
+```text
+src/
+  platform/
+    storage/
+      sqlite/
+        workspace/
+          store.cppm
+          store.cpp
+          schema.cpp
+          transactions.cpp
+```
+
+The `.cppm` and `.cpp` files may belong to the same named module. Their physical
+path does not determine the module name, namespace, or partition. QML files
+retain their separate PascalCase convention under NAM-012.
 
 Constness and storage duration do not change the naming convention. Do not
 import Google-style `k` prefixes or Hungarian-style storage/type prefixes.
