@@ -38,36 +38,32 @@ generated documentation or standalone listing genuinely needs it. Keep nesting
 proportional: a subdirectory must represent a cohesive responsibility or useful
 architectural boundary, not merely wrap one file or mirror every class/type.
 
-For example, the directory names already establish the layer, adapter,
-technology, and domain. The basenames therefore express only the local roles:
+The following schematic expresses the relationship between architectural
+directories and local file responsibilities. Every angle-bracketed token is
+a metavariable selected from the actual architecture; none is a prescribed
+project, domain, technology, or literal directory name.
 
 ```text
-src/
-  platform/
-    storage/
-      sqlite/
-        workspace/
-          store.cppm
-          store.cpp
-          schema.cpp
-          transactions.cpp
+<source-root>/
+  <layer>/
+    <subsystem>/
+      <component>/
+        <responsibility>.cppm
+        <responsibility>.cpp
 ```
 
-**Avoid this redundant form:**
+When the parent directory already identifies `<component>`, do not repeat
+that component in the basename:
 
 ```text
-src/platform/storage/sqlite/workspace/
-  workspace_store.cppm
-  workspace_store.cpp
+Preferred: <component>/<responsibility>.cppm
+Avoid:     <component>/<component>_<responsibility>.cppm
 ```
 
-The parent directory already says `workspace`; repeating it in
-`workspace_store` adds no architectural information. Do not replace
-redundancy with arbitrary directory depth: each directory must also earn its
-place by representing a cohesive responsibility or meaningful boundary.
-
-The `.cppm` and `.cpp` files may belong to the same named module. Their physical
-path does not determine the module name, namespace, or partition. QML files
+Do not replace redundant basenames with arbitrary directory depth: each
+directory must represent a cohesive responsibility or meaningful
+architectural boundary. The physical path does not determine the named module,
+namespace, or partition. QML files
 retain their separate PascalCase convention under NAM-012.
 
 Constness and storage duration do not change the naming convention. Do not

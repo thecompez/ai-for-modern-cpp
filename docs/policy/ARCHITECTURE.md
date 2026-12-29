@@ -22,10 +22,10 @@
   meaningful boundaries, not one-file wrappers or arbitrary depth. Keep paths
   as shallow as the architecture permits; add filename context only when it
   resolves sibling ambiguity or improves necessary standalone discovery.
-  When a directory already names a domain, do not repeat that domain in every
-  child basename (for example, `workspace/store.cppm`, not
-  `workspace/workspace_store.cppm`). Physical directory structure does not
-  define C++ module or partition identity.
+  When a directory already identifies a component, child basenames MUST
+  identify local responsibilities without redundantly prefixing that same
+  component name. Physical directory structure does not define C++ module or
+  partition identity.
 
 - **ARC-008** — Before adding or changing a reusable rule, validation policy,
   arithmetic operation, identity/value contract or cross-cutting mechanism,

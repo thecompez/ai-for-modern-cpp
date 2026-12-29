@@ -517,8 +517,9 @@ assert_file_contains("AGENTS.md" "docs/agent/IMPORT_STD_CMAKE45.md")
 assert_file_contains("docs/policy/CPP_ENGINEERING.md" "NAM-013")
 assert_file_contains("docs/policy/ARCHITECTURE.md" "Directory hierarchy SHOULD carry stable layer/domain/subdomain context")
 assert_file_contains("docs/agent/NAMING.md" "Source Paths And File Names (NAM-013)")
-assert_file_contains("docs/agent/NAMING.md" "store.cppm")
-assert_file_contains("docs/agent/NAMING.md" "workspace/workspace_store.cppm")
+assert_file_contains("docs/agent/NAMING.md" "<source-root>/<layer>/<subsystem>/<component>/")
+assert_file_contains("docs/agent/NAMING.md" "<responsibility>.cppm")
+assert_file_contains("docs/agent/NAMING.md" "<component>_<responsibility>.cppm")
 assert_file_contains("docs/policy/CPP_ENGINEERING.md" "the basename MUST NOT repeat that context")
 # The runnable new-project starter is separate from the historical proof.
 assert_file_contains("docs/agent/START_PROJECT.md" "examples/import-std-starter")
@@ -1671,3 +1672,12 @@ foreach(surface IN ITEMS docs/agent/SOURCE_LAYOUT.md tests/fixtures/layout_expec
     assert_file_contains("${surface}" "using u8  = std::uint8_t;")
 endforeach()
 assert_file_contains("evals/source_layout.md" "EVAL-LAYOUT-010")
+
+
+# Naming guidance must stay schematic and independent of any consumer project.
+foreach(surface IN ITEMS docs/policy/CPP_ENGINEERING.md docs/policy/ARCHITECTURE.md
+    docs/agent/NAMING.md docs/agent/MODULES.md)
+    assert_file_not_contains("${surface}" "leap.platform.storage.sqlite_workspace")
+    assert_file_not_contains("${surface}" "platform/storage/sqlite/workspace")
+    assert_file_not_contains("${surface}" "modern.cpp.agent")
+endforeach()

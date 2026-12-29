@@ -173,29 +173,26 @@ retain the public `include/<library>/` prefix and existing import names.
 Apply NAM-013: use directories for stable architectural context and concise
 lowercase `snake_case` filenames for local responsibilities. Do not repeat the
 entire parent path in every basename, and do not add arbitrary one-file
-subdirectories. For example:
+subdirectories. Use an abstract responsibility-based layout rather than copying a fixed
+project tree:
 
 ```text
-src/platform/storage/sqlite/workspace/
-  store.cppm
-  store.cpp
-  schema.cpp
-  transactions.cpp
+<source-root>/<layer>/<subsystem>/<component>/
+  <responsibility>.cppm
+  <responsibility>.cpp
 ```
 
-Do not name the files `workspace_store.cppm` and
-`workspace_store.cpp`: the parent directory already carries the
-`workspace` context. Keep the basename focused on the local responsibility.
-The interface and implementation can both belong to
-`leap.platform.storage.sqlite_workspace`; the path does not impose that module
-identity. Multiple `.cpp` implementation units may attach to the same named
-module with `module leap.platform.storage.sqlite_workspace;`. A true module
-partition is declared in source with a colon, for example
-`module leap.platform.storage.sqlite_workspace:schema;`. A directory or a
-filename suffix never creates a partition. Do not introduce partitions merely
-to shorten filenames or split a small implementation; use them only for a
-cohesive internal module boundary. Keep module identity, source path, and
-partition identity as three separate design decisions.
+The path tokens are placeholders, not mandatory directory names. Select
+architectural boundaries from the repository being designed.
+
+The source declaration establishes named-module identity; the filesystem
+path does not. A module partition exists only when declared in the module
+declaration using the colon separator. In schematic notation, its identity is
+`<named-module>:<partition>`; directory names and filename suffixes never
+create partitions. Do not introduce partitions merely to shorten filenames
+or split a small implementation. Use them only for a cohesive internal module
+boundary. Keep module identity, source path, and partition identity as three
+separate design decisions.
 
 A facade module may re-export cohesive public modules when it provides a stable
 entry point. Do not create a facade merely to hide unclear dependency design.
