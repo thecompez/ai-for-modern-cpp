@@ -16,6 +16,13 @@
   user-facing applications SHOULD separate domain, application, presentation,
   adapter, composition, and UI assets when those responsibilities exist; empty
   ceremonial layers and technology-named dumping grounds are forbidden.
+  Directory hierarchy SHOULD carry stable layer/domain/subdomain context, while
+  filenames SHOULD identify local responsibility instead of redundantly
+  repeating the full parent path. Create subdirectories for cohesive groups or
+  meaningful boundaries, not one-file wrappers or arbitrary depth. Keep paths
+  as shallow as the architecture permits; add filename context only when it
+  resolves sibling ambiguity or improves necessary standalone discovery.
+  Physical directory structure does not define C++ module or partition identity.
 
 - **ARC-008** — Before adding or changing a reusable rule, validation policy,
   arithmetic operation, identity/value contract or cross-cutting mechanism,
