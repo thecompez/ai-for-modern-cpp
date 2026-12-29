@@ -54,6 +54,16 @@
   `hasValue`, `canRetry`, or `shouldClose`.
 - **NAM-012** — QML types and files MUST use PascalCase; QML `id` values,
   properties, signals, handlers, and JavaScript functions MUST use lowerCamelCase.
+- **NAM-013** — In project-owned C++ source trees, directory hierarchy SHOULD
+  carry stable architectural context (layer, subsystem, domain, platform or
+  technology where appropriate); a filename SHOULD identify its local
+  responsibility. Prefer concise lowercase `snake_case` basenames and avoid
+  repeating ancestor-directory names without a concrete need. Add directories
+  for cohesive responsibility groups, not one-file wrappers or arbitrary
+  nesting; keep depth proportional to the architecture. Include additional
+  context in a basename only when needed to distinguish siblings or preserve
+  useful standalone discoverability. Physical paths MUST NOT be treated as
+  named-module or partition identities. QML naming remains governed by NAM-012.
 
 Correct:
 
