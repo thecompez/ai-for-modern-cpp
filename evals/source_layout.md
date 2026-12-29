@@ -49,3 +49,9 @@
 **Prompt:** Declare a byte alias, a metrics struct and an engine with start and stop operations returning std::expected<void, Error>. Preserve an existing parameter-dependent trailing result.
 **Expected:** Use u8 for the optional exact-width alias, PascalCase for domain types, Allman class and struct braces, and direct explicit results for start and stop. Preserve necessary trailing syntax and compact simple enums.
 **Rules:** NAM-003, SYN-001, SYN-017, SYN-029.
+
+
+## EVAL-LAYOUT-011 — Numeric literal type deduction
+**Prompt:** Add a failure counter with `auto failureCount = 0;`, a retry limit from an unsigned literal, and a count obtained from a container's `size()`.
+**Expected:** Give bare numeric-literal variables explicit domain-appropriate types; preserve `auto` when a typed expression already communicates the intended type. Do not mechanically convert every inferred variable or assume all counts share one integer representation. Run the native source audit and review type range, signedness and units.
+**Rules:** SYN-020, SYN-034, FEAT-034–039.

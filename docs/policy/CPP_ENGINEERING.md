@@ -290,6 +290,7 @@ Modern syntax is a correctness and readability contract, not optional polish.
   are permitted. Do not restate syntax; no duplicate API documentation in implementation units
   or import-only compatibility headers. Review new/changed documentation with
   the corresponding code; formatting alone is not evidence of completeness.
+- **SYN-034** — A project-owned arithmetic variable initialized directly from a bare numeric literal MUST declare its intended type explicitly; do not use `auto` where deduction only repeats the literal's built-in type. This is especially important for counts, sizes, indexes, durations and domain quantities whose width, signedness or unit is part of the contract. Select the type from `TYPE_SELECTION.md`; do not default every count to one primitive type. `auto` remains appropriate when a typed expression communicates the intended type and deduction does not hide domain, ownership or conversion semantics (SYN-020, FEAT-034–039).
 - **SYN-033** — Use decimal for ordinary quantities, hexadecimal for registers,
   masks, binary identifiers and protocol fields, and binary for meaningful bit
   patterns. Use lowercase `0x` and `0b`, uppercase hex digits and meaningful

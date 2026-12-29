@@ -153,6 +153,7 @@ Cite stable rule identifiers from `AGENTS.md` for actionable findings.
 - [ ] `SYN-029`: Four spaces, no indentation tabs or trailing whitespace, Allman class, struct and function braces and sensible wrapping.
 - [ ] `SYN-013`: Namespace directives are scoped and justified in implementation-only units; no namespace-scope directives in headers/interfaces, no broad std/vendor directives, and lookup/ADL/ownership/API semantics are preserved.
 - [ ] `SYN-030`: Formatter and supplemental layout gate passed or limitations are explicitly recorded; semantic documentation is reviewed.
+- [ ] `SYN-034`: Arithmetic variables are not initialized with bare numeric literals through `auto`; explicit types reflect domain range, signedness and units.
 - [ ] `SYN-031`–`SYN-032`: Declaration-only file blocks use aligned `/*! ... */` Doxygen; .cpp files have no boilerplate file blocks or newly added standalone SPDX comments. Required notices are preserved, metadata is factual, @license is configured, and canonical public declarations have meaningful contracts.
 - [ ] `BLD-021`: Actual headers are registered with proper visibility.
 - [ ] `BLD-022`: Dependencies use qualified targets or justified isolated integration.

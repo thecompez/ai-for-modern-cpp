@@ -262,7 +262,14 @@ The repository's historical header-based proof has its own toolchain floor.
 - **BLD-002** — New module interfaces MUST be declared through
   `target_sources(... FILE_SET CXX_MODULES ...)`.
 - **BLD-003** — Use target-local compile features, definitions, include paths,
-  and options; do not mutate global compiler flags casually.
+  and options; do not mutate global compiler flags casually. A new C++26
+  project MUST establish its project-wide default before creating targets with
+  `CMAKE_CXX_STANDARD 26`, `CMAKE_CXX_STANDARD_REQUIRED ON`, and
+  `CMAKE_CXX_EXTENSIONS OFF`. Reusable libraries MUST additionally publish
+  their actual minimum language requirement through `target_compile_features`
+  with the appropriate visibility (normally `PUBLIC` for an exported API).
+  Do not replace target usage requirements with directory-wide flags or assume
+  the project default alone documents a reusable library's consumer contract.
 - **BLD-004** — `CXX_SCAN_FOR_MODULES` MUST be enabled for targets that produce
   or consume project-owned modules. `CMAKE_CXX_MODULE_STD` is not part of the
   supported build path.
