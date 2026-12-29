@@ -27,7 +27,19 @@ failure is part of the contract. Do not encode these as magic numeric values.
 | `std::intmax_t`, `uintmax_t` | Interface explicitly requires maximum-width integer family | Not arbitrary precision; do not assume it covers every vendor extended integer |
 | `std::size_t` | Object sizes and size-oriented APIs | Unsigned underflow, multiplication and signed conversions; use container's own `size_type` where relevant |
 | `std::ptrdiff_t`, iterator `difference_type` | Valid same-array pointer differences or iterator distances | Representability and valid iterator relationship; not every size fits |
+| `std::ssize(range)` (C++20) | A signed size value when an algorithm genuinely benefits from signed indexing | Converts the reported size; it does not validate representability and is not a container size or iterator difference type |
 | `std::intptr_t`, `uintptr_t` | Necessary low-level pointer/integer interoperation | Optional through C++26; never pointer persistence, ownership or permission to dereference |
+
+Keep size/capacity and iterator distance distinct: use a container's `size_type`
+(or `std::size_t` for size-oriented APIs) for sizes and capacities, and its
+iterator `difference_type` for iterator distances. Use C++20 `std::ssize(range)`
+only when the algorithm benefits from signed indexing. For a container, its
+result type is `std::common_type_t<std::ptrdiff_t,
+std::make_signed_t<decltype(range.size())>>`; the built-in array overload returns
+`std::ptrdiff_t`. `std::ssize` converts the reported size but does not verify
+that it is representable in the result type. Establish that bound before relying
+on the result, and prove non-negativity and range before converting a signed
+index back to the container's `size_type`.
 
 Use `std::numeric_limits<T>::digits`, `lowest()`, `max()` and other applicable
 properties; use `sizeof(T) * CHAR_BIT` for storage bits, not value bits.
@@ -192,6 +204,7 @@ cross-platform results without evidence.
 
 - [Type support](https://en.cppreference.com/cpp/types)
 - [Integer types](https://en.cppreference.com/cpp/types/integer)
+- [`std::size` and `std::ssize`](https://en.cppreference.com/w/cpp/iterator/size)
 - [Extended floating-point types](https://en.cppreference.com/cpp/types/floating-point)
 - [P1467R9](https://wg21.link/p1467r9), extended floating-point types
 - [P3248R5](https://wg21.link/p3248r5), C++29 draft pointer-capable integers

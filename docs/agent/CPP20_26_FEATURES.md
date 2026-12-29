@@ -64,6 +64,7 @@ earlier implementations support the new option.
 | Coroutines | Delayed/suspended state machine has explicit ownership | A synchronous call is simpler or references may dangle during suspend |
 | Ranges and views | Composable transformations reduce mistakes and owners live long enough | Pipeline laziness, invalidation, and hidden allocations are unclear |
 | `std::span`, `std::string_view` | Borrowed contiguous/string inputs with proven owners | Views may outlive temporary storage |
+| `std::ssize` | Signed size/indexing for algorithms that genuinely benefit from a signed index | Not a replacement for `size_type` or iterator `difference_type`; does not validate representability |
 | `std::jthread`, `stop_token` | Task lifetime and cooperative stop are well-defined | Worker may block indefinitely or ignores cancellation |
 | `atomic::wait/notify`, `latch`, `barrier`, `semaphore` | Synchronization fits an explicit protocol | Mutex ownership or a simpler message queue is clearer |
 | `std::format` / `std::format_string` | Safe literal formatting with type checks | The format text is untrusted or output can be unbounded |
@@ -83,9 +84,21 @@ if (!std::in_range<std::uint16_t>(untrustedPort)) {
 const auto port = static_cast<std::uint16_t>(untrustedPort);
 ```
 
-Use `std::ssize` when signed indexing matches the algorithm and conversions
-are deliberate. Defaulted `<=>` reflects structural member order, not all
-domain comparison semantics.
+Use `std::ssize(range)` only when signed indexing matches the algorithm. It is
+useful for reverse index loops that need a zero boundary without subtracting
+one from an unsigned size:
+
+```cpp
+for (auto index = std::ssize(values); index > 0; --index) {
+    process(values[static_cast<decltype(values.size())>(index - 1)]);
+}
+```
+
+This pattern requires the range size to be representable in the result of
+`std::ssize`. The `index > 0` condition proves `index - 1` is nonnegative before
+conversion to the container's size type. Do not mechanically replace `.size()`
+with `std::ssize`, or use it to validate untrusted input. Defaulted `<=>`
+reflects structural member order, not all domain comparison semantics.
 
 ## C++23: Focused New Capabilities
 
