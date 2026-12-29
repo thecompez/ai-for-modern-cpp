@@ -168,6 +168,32 @@ Directory hierarchy is independent of named-module identity. For a single SDK,
 see the responsibility-based `src/` layout in `LIBRARY_AND_SDK_DESIGN.md`;
 retain the public `include/<library>/` prefix and existing import names.
 
+## Source Directory And File Naming
+
+Apply NAM-013: use directories for stable architectural context and concise
+lowercase `snake_case` filenames for local responsibilities. Do not repeat the
+entire parent path in every basename, and do not add arbitrary one-file
+subdirectories. For example:
+
+```text
+src/platform/storage/sqlite/workspace/
+  store.cppm
+  store.cpp
+  schema.cpp
+  transactions.cpp
+```
+
+The interface and implementation can both belong to
+`leap.platform.storage.sqlite_workspace`; the path does not impose that module
+identity. Multiple `.cpp` implementation units may attach to the same named
+module with `module leap.platform.storage.sqlite_workspace;`. A true module
+partition is declared in source with a colon, for example
+`module leap.platform.storage.sqlite_workspace:schema;`. A directory or a
+filename suffix never creates a partition. Do not introduce partitions merely
+to shorten filenames or split a small implementation; use them only for a
+cohesive internal module boundary. Keep module identity, source path, and
+partition identity as three separate design decisions.
+
 A facade module may re-export cohesive public modules when it provides a stable
 entry point. Do not create a facade merely to hide unclear dependency design.
 
