@@ -489,6 +489,18 @@ This is a layout-only illustration; semantic design, initialization and
 ownership require their own review. Adding parameter names does not change
 the function type. Do not use a formatting pass to modify behavior.
 
+## SYN-034 — Explicit type for bare numeric literals
+
+Do not write `auto failureCount = 0;` or `auto retryLimit = 3U;`. A bare
+literal already has a built-in type and `auto` adds no useful information.
+Declare the domain-appropriate type, for example `std::size_t failureCount{};`
+for a nonnegative object/count quantity when that representation fits the
+contract. This is not a blanket ban on `auto`: `auto targetCount = targets.size();`
+can retain the container's declared size type. For widths, signedness, units,
+and conversion boundaries, read `TYPE_SELECTION.md`. The native source audit
+checks simple same-line numeric-literal initializers; complex, macro-generated,
+and multiline declarations remain subject to semantic review.
+
 ## SYN-030 — Automated Formatting And Quality Gate
 
 The versioned root [`.clang-format`](../../.clang-format) uses clang-format

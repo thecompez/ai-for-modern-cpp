@@ -90,6 +90,28 @@ For compiler-assisted safety without changing the language standard, use
 `cmake/AimcppPreSafety.cmake`. Apply it explicitly to owned targets and
 qualify the selected compiler, frontend, STL and module configuration.
 
+## Project Language Baseline
+
+For a new C++26 project, establish the standard before creating any targets:
+
+```cmake
+cmake_minimum_required(VERSION 4.5)
+project(ProjectName LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+```
+
+`CMAKE_CXX_STANDARD` initializes the `CXX_STANDARD` property of targets
+created afterward. `CMAKE_CXX_STANDARD_REQUIRED` prevents standard decay, and
+`CMAKE_CXX_EXTENSIONS OFF` selects the non-extension dialect. This project-wide
+default does not replace target usage requirements: reusable libraries still
+publish their language requirement with `target_compile_features`, while
+module-producing/consuming targets enable `CXX_SCAN_FOR_MODULES` explicitly.
+The starter at `examples/import-std-starter/` is the canonical copy-ready
+reference. Do not use `CMAKE_CXX_FLAGS` to force a standard.
+
 ## Target-Based CMake
 
 ```cmake

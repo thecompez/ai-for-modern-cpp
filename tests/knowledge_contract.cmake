@@ -1297,7 +1297,7 @@ foreach(exampleText IN ITEMS "std::is_aggregate_v<Descriptor>" "std::optional<Re
 endforeach()
 
 # Source layout policy, tooling and agent routing remain synchronized.
-foreach(layoutRule IN ITEMS SYN-024 SYN-025 SYN-026 SYN-027 SYN-028 SYN-029 SYN-030 SYN-033)
+foreach(layoutRule IN ITEMS SYN-024 SYN-025 SYN-026 SYN-027 SYN-028 SYN-029 SYN-030 SYN-033 SYN-034)
     foreach(surface IN ITEMS AGENTS.md docs/REVIEW.md docs/agent/SOURCE_LAYOUT.md)
         assert_file_contains("${surface}" "${layoutRule}")
     endforeach()
