@@ -303,6 +303,8 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
     static const std::regex alias{R"((?:export\s+)?using\s+\w+\s*=.*;)"};
     static const std::regex constant{R"((?:(?:export|inline|static)\s+)*(?:constexpr|const)\s+[^();=]+\s*=.*;)"};
     static const std::regex literalCase{R"(\b(?:0X[[:xdigit:]]|0B[01]|0x[0-9A-F']*[a-f]))"};
+    static const std::regex inferredNumericLiteral{
+        R"(^\s*(?:(?:const|constexpr|constinit)\s+)*auto\s+[A-Za-z_]\w*\s*(?:=\s*|\{\s*)[+-]?(?:0[xX][[:xdigit:]']+[uUlLzZ]*|0[bB][01']+[uUlLzZ]*|(?:[0-9][0-9']*(?:\.[0-9']*)?|\.[0-9][0-9']*)(?:[eE][+-]?[0-9']+)?[fFlLuUzZ]*)\s*;?\s*$)"};
     const auto related = [](string_view left, string_view right) {
         return (matches(left, alias) && matches(right, alias)) || (matches(left, constant) && matches(right, constant));
     };
@@ -331,6 +333,9 @@ void appendConstructorLayoutErrors(const string& source, const Masked& masked, s
         }
         if (std::regex_search(current.begin(), current.end(), literalCase)) {
             report(i, "SYN-033", "use lowercase base prefixes and uppercase hexadecimal digits");
+        }
+        if (matches(current, inferredNumericLiteral)) {
+            report(i, "SYN-034", "declare the intended type instead of deducing it from a bare numeric literal");
         }
         // Restrict entry checks to ordinary enumerators. Complex expressions need semantic review.
         if (inEnum) {
@@ -435,7 +440,11 @@ void selfTest()
     require(layoutErrors("using A = int;\n\n// clang-format off: group\nusing B = int;\n// clang-format on\n").empty());
     require(!layoutErrors("auto value = 0B10;\n").empty());
     require(!layoutErrors("auto value = 0XAA;\n").empty());
-    require(layoutErrors("auto value = 0xAA'BB; // 0xab\n\nconst char* s = \"0B00\";\n").empty());
+    require(!layoutErrors("auto failureCount = 0;\n").empty());
+    require(!layoutErrors("const auto maxRetryCount = 3U;\n").empty());
+    require(layoutErrors("std::size_t failureCount{};\n").empty());
+    require(layoutErrors("const auto targetCount = targets.size();\n").empty());
+    require(layoutErrors("unsigned int value = 0xAA'BB; // 0xab\n\nconst char* s = \"0B00\";\n").empty());
     require(layoutErrors("module;\n\n#include <x>\n\nexport module test;\n\nimport other;\n\n"
                          "export namespace test {\n\nstruct A {};\n\nusing B = A;\n\n}\n")
                 .empty());

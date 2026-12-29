@@ -1,0 +1,37 @@
+name: Project C++ Conformance
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  source-conformance:
+    name: C++ source conformance
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install pinned formatter and native build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clang-format-18 g++ cmake ninja-build
+
+      - name: Build native source auditor
+        run: |
+          cmake -S tools/source_audit -B build/aimcpp-source-audit -G Ninja
+          cmake --build build/aimcpp-source-audit --parallel 2
+
+      - name: Test native source auditor
+        run: ctest --test-dir build/aimcpp-source-audit --output-on-failure --no-tests=error
+
+      - name: Verify C++ source formatting and policy
+        run: |
+          cmake -DAUDIT=build/aimcpp-source-audit/aimcpp_source_audit \
+            -DPROJECT_ROOT="$GITHUB_WORKSPACE" \
+            -P scripts/check-format.cmake

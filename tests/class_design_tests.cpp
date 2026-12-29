@@ -184,7 +184,7 @@ static_assert(std::is_standard_layout_v<Grouped>);
 
 bool verifyBudget()
 {
-    constexpr auto capacity = 40U;
+    constexpr unsigned int capacity = 40U;
     Budget budget{capacity};
     constexpr auto claimCapacity = [](Budget& shared) {
         while (shared.claim()) {
