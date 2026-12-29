@@ -72,9 +72,6 @@
 Correct:
 
 ```cpp
-export module project.domain.component;
-
-export namespace project::domain::component {
 enum class StandardLevel { Cpp20, Cpp23, Cpp26 };
 
 class Expression final
@@ -82,7 +79,6 @@ class Expression final
 private:
     std::string m_expressionText;
 };
-}
 ```
 
 Incorrect:
