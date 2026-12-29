@@ -110,6 +110,14 @@ subtraction or allocation. A cast to `std::size_t` is **not** input
 validation; negative signed values may become very large unsigned values.
 Do not overflow first and check afterward.
 
+Keep sizes and capacities in the container's `size_type` or `std::size_t`, and
+use iterator `difference_type` for iterator distances. C++20 `std::ssize(range)`
+may be used when the algorithm genuinely needs signed indexing, but it does not
+check that the original size is representable in its signed result. Establish
+that bound before relying on the result. After signed arithmetic, prove a value
+is nonnegative and within the range before converting it back to a size type for
+indexing or allocation.
+
 **Correct, C++20-compatible allocation-size check:**
 
 ```cpp
