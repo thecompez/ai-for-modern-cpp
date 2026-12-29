@@ -38,8 +38,8 @@ generated documentation or standalone listing genuinely needs it. Keep nesting
 proportional: a subdirectory must represent a cohesive responsibility or useful
 architectural boundary, not merely wrap one file or mirror every class/type.
 
-For example, this is preferred over repeating `sqlite_workspace` in every
-basename:
+For example, the directory names already establish the layer, adapter,
+technology, and domain. The basenames therefore express only the local roles:
 
 ```text
 src/
@@ -52,6 +52,19 @@ src/
           schema.cpp
           transactions.cpp
 ```
+
+**Avoid this redundant form:**
+
+```text
+src/platform/storage/sqlite/workspace/
+  workspace_store.cppm
+  workspace_store.cpp
+```
+
+The parent directory already says `workspace`; repeating it in
+`workspace_store` adds no architectural information. Do not replace
+redundancy with arbitrary directory depth: each directory must also earn its
+place by representing a cohesive responsibility or meaningful boundary.
 
 The `.cppm` and `.cpp` files may belong to the same named module. Their physical
 path does not determine the module name, namespace, or partition. QML files

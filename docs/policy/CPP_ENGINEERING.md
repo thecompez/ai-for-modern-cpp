@@ -56,14 +56,20 @@
   properties, signals, handlers, and JavaScript functions MUST use lowerCamelCase.
 - **NAM-013** — In project-owned C++ source trees, directory hierarchy SHOULD
   carry stable architectural context (layer, subsystem, domain, platform or
-  technology where appropriate); a filename SHOULD identify its local
-  responsibility. Prefer concise lowercase `snake_case` basenames and avoid
-  repeating ancestor-directory names without a concrete need. Add directories
-  for cohesive responsibility groups, not one-file wrappers or arbitrary
-  nesting; keep depth proportional to the architecture. Include additional
-  context in a basename only when needed to distinguish siblings or preserve
-  useful standalone discoverability. Physical paths MUST NOT be treated as
-  named-module or partition identities. QML naming remains governed by NAM-012.
+  technology where appropriate); a filename SHOULD identify only its local
+  responsibility. Prefer concise lowercase `snake_case` basenames. When an
+  ancestor directory already identifies the domain or component, the basename
+  MUST NOT repeat that context without a concrete disambiguation or external
+  compatibility need. For example, under
+  `platform/storage/sqlite/workspace/`, use `store.cppm` and `store.cpp`,
+  not `workspace_store.cppm`, `workspace_store.cpp`, or
+  `sqlite_workspace_store.cppm`. Each additional path segment MUST contribute
+  distinct architectural or responsibility information. Add directories for
+  cohesive responsibility groups, not one-file wrappers or arbitrary nesting;
+  keep depth proportional to the architecture. Include extra basename context
+  only to distinguish siblings or satisfy a verified standalone/tooling
+  requirement. Physical paths MUST NOT be treated as named-module or partition
+  identities. QML naming remains governed by NAM-012.
 
 Correct:
 

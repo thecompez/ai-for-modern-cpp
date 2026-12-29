@@ -518,6 +518,8 @@ assert_file_contains("docs/policy/CPP_ENGINEERING.md" "NAM-013")
 assert_file_contains("docs/policy/ARCHITECTURE.md" "Directory hierarchy SHOULD carry stable layer/domain/subdomain context")
 assert_file_contains("docs/agent/NAMING.md" "Source Paths And File Names (NAM-013)")
 assert_file_contains("docs/agent/NAMING.md" "store.cppm")
+assert_file_contains("docs/agent/NAMING.md" "workspace/workspace_store.cppm")
+assert_file_contains("docs/policy/CPP_ENGINEERING.md" "the basename MUST NOT repeat that context")
 # The runnable new-project starter is separate from the historical proof.
 assert_file_contains("docs/agent/START_PROJECT.md" "examples/import-std-starter")
 assert_file_contains("docs/agent/PROJECT_CMAKE_BASELINE.md" "cmake_minimum_required(VERSION 4.5)")

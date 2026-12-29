@@ -183,6 +183,9 @@ src/platform/storage/sqlite/workspace/
   transactions.cpp
 ```
 
+Do not name the files `workspace_store.cppm` and
+`workspace_store.cpp`: the parent directory already carries the
+`workspace` context. Keep the basename focused on the local responsibility.
 The interface and implementation can both belong to
 `leap.platform.storage.sqlite_workspace`; the path does not impose that module
 identity. Multiple `.cpp` implementation units may attach to the same named
